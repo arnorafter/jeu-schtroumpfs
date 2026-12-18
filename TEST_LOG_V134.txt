@@ -1,0 +1,5 @@
+V134 — TEST LOG
+100 fichiers *.test.js : 100 PASS / 0 FAIL / 0 TIMEOUT.
+81 sous-tests TAP : 81 PASS / 0 FAIL / 0 skipped.
+Contrôles syntaxiques engine.js, controller.check.js, sw.js et script intégré index.html : PASS.
+Smoke test Playwright : non validé, navigation locale bloquée par ERR_BLOCKED_BY_ADMINISTRATOR.
