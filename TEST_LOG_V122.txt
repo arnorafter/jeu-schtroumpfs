@@ -1,0 +1,2 @@
+V122 — suite complète : 116 tests PASS, 0 FAIL, 0 skipped.
+Contrôles syntaxiques : engine.js PASS ; controller.check.js PASS ; sw.js PASS ; script inline index.html PASS.
