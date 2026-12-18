@@ -1,5 +1,6 @@
 V134 — TEST LOG
 100 fichiers *.test.js : 100 PASS / 0 FAIL / 0 TIMEOUT.
 81 sous-tests TAP : 81 PASS / 0 FAIL / 0 skipped.
+Campagne économique : 45 scénarios × 600 mois = 27 000 mois ; 0 mois de pénurie alimentaire, 0 rupture bois/fibres, 0 manque alimentaire animal. Minimum bois observé : 0,396 unité (buffer faible à surveiller).
 Contrôles syntaxiques engine.js, controller.check.js, sw.js et script intégré index.html : PASS.
 Smoke test Playwright : non validé, navigation locale bloquée par ERR_BLOCKED_BY_ADMINISTRATOR.
