@@ -1,0 +1,25 @@
+V132 — TEST LOG
+Prototype : V3.53
+Date : 18/12/2026
+
+Suite complète : 98 fichiers *.test.js
+Résultat : 98 PASS / 0 FAIL / 0 TIMEOUT
+Exécution : chaque fichier lancé individuellement, parallélisme contrôlé (6 processus max), timeout individuel 25 s.
+
+Nouveau test : legacy_job_ui_consistency.test.js — PASS.
+Régressions mises à jour et rejouées individuellement :
+- monthly_preview_animal_food.test.js — 3/3 PASS
+- player_expedition_production_wiring.test.js — 4/4 PASS
+- player_food_shortage_alert.test.js — 2/2 PASS
+- save_persistent_storage_ui.test.js — 2/2 PASS
+- save_workforce_reservation_ui.test.js — 3/3 PASS
+- workforce_productivity_ui.test.js — 6 assertions PASS
+- legacy_job_ui_consistency.test.js — PASS
+
+Contrôles syntaxiques :
+- node --check engine.js — PASS
+- node --check controller.check.js — PASS
+- node --check sw.js — PASS
+- node --check du script intégré de index.html — PASS
+
+Limite : aucune validation interactive réelle sur Safari iOS ou navigateur PC.
