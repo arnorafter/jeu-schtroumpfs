@@ -1,0 +1,19 @@
+V133 — TEST LOG
+Prototype : V3.54
+Date : 18/12/2026
+
+Suite complète : 99 fichiers *.test.js
+Résultat : 99 PASS / 0 FAIL / 0 TIMEOUT
+Exécution : chaque fichier lancé individuellement, parallélisme contrôlé (6 processus max), timeout individuel 25 s.
+
+Nouveau test : legacy_job_food_advice.test.js — 1/1 PASS.
+Test existant food_reassignment_advice.test.js — 2/2 PASS.
+Régressions liées au cache v76 rejouées dans la suite complète : PASS.
+
+Contrôles syntaxiques :
+- node --check engine.js — PASS
+- node --check controller.check.js — PASS
+- node --check sw.js — PASS
+- node --check du script intégré de index.html — PASS
+
+Limite navigateur : browser_smoke.py non validé, navigation locale bloquée par l'environnement (ERR_BLOCKED_BY_ADMINISTRATOR). Aucun test interactif Safari iOS/PC revendiqué.
