@@ -22,6 +22,7 @@ Aucun poste valide, rendement, coefficient, plafond collectif de 60 %, bonus noi
 
 - 100 fichiers `*.test.js` exécutés individuellement : 100 PASS, 0 FAIL, 0 TIMEOUT.
 - 81 sous-tests TAP déclarés par les suites `node:test` : 81 PASS, 0 FAIL, 0 skipped. Les autres fichiers utilisent des assertions directes et terminent également avec le code de sortie 0.
+- Campagne économique complémentaire `economic_robustness_v76.test.js` : 45 scénarios × 600 mois = 27 000 mois simulés ; aucun mois de pénurie alimentaire, rupture de stock bois/fibres ou manque alimentaire animal. Le stock minimum de bois observé descend à 0,396 unité : marge à surveiller, sans modifier les règles ni les coefficients.
 - Nouveau test `legacy_job_single_source_contract.test.js` : poste valide/legacy, API moteur, délégation UI/contrôleur, `canWork` par défaut, conseil alimentaire non-mutant.
 - Test `legacy_job_ui_consistency.test.js` mis à jour pour empêcher le retour de listes blanches dupliquées.
 - Contrôles syntaxiques : `engine.js`, `controller.check.js`, `sw.js` et script intégré de `index.html` : PASS.
