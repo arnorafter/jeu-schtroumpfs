@@ -1,1 +1,3 @@
 V134 — suite complète : 100 fichiers de tests exécutés individuellement ; 100 PASS / 0 FAIL / 0 TIMEOUT.
+
+Campagne économique complémentaire : economic_robustness_v76.test.js — 45 scénarios, 27 000 mois simulés ; 0 pénurie alimentaire, 0 rupture bois/fibres, 0 pénurie animale. Stock minimum de bois : 0,396 unité.
