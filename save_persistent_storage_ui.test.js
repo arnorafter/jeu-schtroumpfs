@@ -1,0 +1,4 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');
+const html=fs.readFileSync('index.html','utf8');const sw=fs.readFileSync('sw.js','utf8');
+test('save UI requests persistent storage before writing local save',()=>{assert.match(html,/async function save\(\)[\s\S]*?requestPersistentStorage\(\(\)=>navigator\.storage\)[\s\S]*?writeSaveToStorage\(\(\)=>window\.localStorage,state\)/);assert.match(html,/conserve aussi un export de sauvegarde/);});
+test('service worker cache is bumped for persistent-storage save UX',()=>assert.match(sw,/foret-schtroumpfante-v65/));
