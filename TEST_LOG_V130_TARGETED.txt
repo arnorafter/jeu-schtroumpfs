@@ -1,0 +1,22 @@
+V130 — TEST LOG CIBLÉ — 18/12/2026
+Prototype : V3.51 ; cache PWA v73.
+Base : V129 / V3.50.
+
+Corrections testées :
+1. Repos des anciennes sauvegardes sans propriété job : le moteur météo utilise le même défaut rest que monthly().
+2. Identités dupliquées : toutes les fiches partageant un identifiant sont mises en conflit avant la sélection des travailleurs ; aucun doublon ne produit.
+
+Campagne ciblée : 26 fichiers de test exécutés individuellement, tous PASS, aucun FAIL.
+Couverture : moteur, profils, santé/soins, sauvegardes, réservations, rotation de la main-d'œuvre, câblage de l'interface joueur, prévisions, chantiers, expéditions, événements et météo.
+
+Contrôles syntaxiques :
+- node --check engine.js — PASS
+- node --check controller.check.js — PASS
+- node --check sw.js — PASS
+- Compilation du script intégré index.html via new Function — PASS
+
+Suite générale : lancement de node --test *.test.js ; le processus a expiré avant de produire le récapitulatif final. Le journal partiel conserve 132 résultats marqués ok et aucun not ok capturé. Ne pas considérer la suite intégrale comme certifiée.
+
+Limites : pas de test interactif navigateur réel sur iPhone/PC.
+
+Suivi : 428 tâches, 333 terminées, 18 en cours, 77 à faire. Registre détaillé et pondérations inchangés. Clôture de tâches fonctionnelles en V130 : 0 ; progression pondérée nouvelle : 0,00 point. Avancement officiel : 79,9065 %.
