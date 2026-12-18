@@ -1,0 +1,4 @@
+V132 — résultat détaillé de la suite complète
+98 fichiers de tests exécutés individuellement.
+Résultat : 98 PASS / 0 FAIL / 0 TIMEOUT.
+
