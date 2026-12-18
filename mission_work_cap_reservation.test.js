@@ -15,8 +15,8 @@ test('existing expedition members reduce remaining mission capacity',()=>{
  assert.equal(result.ok,false);assert.equal(result.reason,'mission_work_cap');assert.equal(result.alreadyOnMission,1);assert.equal(JSON.stringify(actor),before);
 });
 test('player expedition UI limits the team to available 60% mission slots',()=>{
- const start=html.indexOf('function expedition(){');const end=html.indexOf('\\nfunction ',start+10);const body=html.slice(start,end<0?html.length:end);
- assert.match(body,/missionCap=Math\\.max\\(1,Math\\.floor\\(\\(Number\\(state\\.pop\\)\\|\\|state\\.people\\.length\\)\\*\\.6\\)\\)/);
- assert.match(body,/missionSlots=Math\\.max\\(0,missionCap-state\\.people\\.filter\\(p=>!!p\\.missionId\\)\\.length\\)/);
- assert.match(body,/scouts\\.slice\\(0,Math\\.min\\(2,missionSlots\\)\\)/);
+ const start=html.indexOf('function expedition(){');const end=html.indexOf('\nfunction ',start+10);const body=html.slice(start,end<0?html.length:end);
+ assert.match(body,/missionCap=Math\.max\(1,Math\.floor\(\(Number\(state\.pop\)\|\|state\.people\.length\)\*\.6\)\)/);
+ assert.match(body,/missionSlots=Math\.max\(0,missionCap-state\.people\.filter\(p=>!!p\.missionId\)\.length\)/);
+ assert.match(body,/scouts\.slice\(0,Math\.min\(2,missionSlots\)\)/);
 });
