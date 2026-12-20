@@ -11,7 +11,7 @@ function village(faction,seed,index){
     missions:[],construction:null,monthIndex:0,year:1,events:[],eventQueue:[],pendingEvent:null};
   E.initializeAIFaction(actor,seed,index);return actor;
 }
-function simulate(seed,guardIntervention){
+function simulate(seed,guardMode){
   const actors=['blue','black','girls'].map((f,i)=>village(f,82000+seed*211,i));
   const world=E.createSharedWorld(20261220+seed,'blue');
   const diplomaticRandom=seeded(101000+seed*1291);
@@ -26,7 +26,7 @@ function simulate(seed,guardIntervention){
     actors.forEach((actor,i)=>{
       actor.monthIndex=monthIndex+1;actor.year=Math.floor(monthIndex/12)+1;
       const jobs=E.allocateAI(actor);
-      if(guardIntervention&&actor.faction!=='black'&&actor.wood<37.5&&(actor.security??50)<75){
+      if(guardMode&&actor.faction!=='black'&&actor.wood<37.5&&(actor.security??50)<75&&(guardMode==='all_low_stock_months'||weather==='storm')){
         const replacement=actor.people.filter(p=>!p.missionId&&p.job==='gatherer').sort((a,b)=>(b.fatigue||0)-(a.fatigue||0))[0];
         if(replacement){replacement.job='guard';stats.byFaction[actor.faction].guardReassignments++;}
       }
@@ -68,10 +68,10 @@ function simulate(seed,guardIntervention){
   return stats;
 }
 test('guard intervention comparison measures timber protection against food and fibre trade-offs',()=>{
-  const baseline={};const guarded={};
+  const baseline={},stormOnly={},allLowStockMonths={};
   for(let seed=1;seed<=4;seed++){
-    for(const [target,flag] of [[baseline,false],[guarded,true]]){
-      const m=simulate(seed,flag);
+    for(const [target,mode] of [[baseline,false],[stormOnly,'storm_only'],[allLowStockMonths,'all_low_stock_months']]){
+      const m=simulate(seed,mode);
       for(const [k,v] of Object.entries(m)){
         if(typeof v==='number')target[k]=(target[k]||0)+v;
         else if(k==='byFaction')for(const [f,x] of Object.entries(v)){
@@ -82,6 +82,6 @@ test('guard intervention comparison measures timber protection against food and 
     }
   }
   assert.equal(baseline.villageMonths,1440);assert.equal(guarded.villageMonths,1440);
-  assert.equal(baseline.storms,720);assert.equal(guarded.storms,720);
-  console.log('GUARD INTERVENTION COMPARISON',JSON.stringify({baseline,guarded}));
+  assert.equal(baseline.storms,720);assert.equal(stormOnly.storms,720);assert.equal(allLowStockMonths.storms,720);
+  console.log('GUARD INTERVENTION COMPARISON',JSON.stringify({baseline,stormOnly,allLowStockMonths}));
 });
