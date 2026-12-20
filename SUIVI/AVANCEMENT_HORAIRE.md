@@ -67,3 +67,20 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** service Static Site `jeu-schtroumpfs`, auto-deploy actif. Après publication du tableau de bord, Render confirme le déploiement `dep-dcjuiq8m7kps73a3ur50`, commit `30d467fd33d539e16cb68252a876791277d6c2cf`, statut `live`, identique au HEAD de branche. Le rendu HTTP HTTPS n'a pas été lisible par le vérificateur web ; la preuve LIVE et le SHA proviennent de l'API Render.
 - **Prochaine action :** faire exécuter les tests sur un checkout exact du commit courant, puis poursuivre les corrections ciblées des affectations, missions et sauvegardes. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V143](LIVRAISON_BLOC1_V143_2026-12-20_1540.md).
+
+
+## Relevé horaire — 20 décembre 2026, 16h40 (Europe/Paris)
+
+- **Cumul : 79,46 %** — recalé sur le dernier classeur effectivement retrouvé dans la Bibliothèque, `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx` (426 tâches).
+- **Delta : +0 point** — aucun statut de tâche du classeur n'a été changé. Le correctif moteur et son test ne valent pas clôture de tâche.
+- **Histogramme par statut :** 329/426 = 77,23 % terminées (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Aucun nouveau pointillé de delta.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Les tâches 381 et 382 restent en cours ; les tâches 243, 244, 247, 308, 309, 313, 314 et 302 restent à faire selon le registre V86.
+- **Par bloc :** non calculé. Le classeur classe les tâches par phases, sans table de correspondance explicite et non ambiguë avec les blocs de pilotage.
+- **Réconciliation du classeur :** V86 est le fichier le plus récent retrouvé dans la Bibliothèque (17/12/2026 14h17 UTC). V87, cité dans les relevés précédents, n'a pas été retrouvé dans la Bibliothèque ni dans la branche GitHub. Les valeurs 331/19/78 et 79,56 % sont donc conservées comme historique mais ne constituent plus la base courante. Le classeur V69 du dépôt est plus ancien que V86.
+- **Chantier réellement réalisé :** correction dans `engine.js` : après résolution d'un doublon dans le roster, un `identityConflict` dérivé devenu obsolète ne bloque plus définitivement l'affectation. Le contrôle continue de refuser les identifiants réellement dupliqués.
+- **Commits :** test [a3b045c](https://github.com/arnorafter/jeu-schtroumpfs/commit/a3b045c02ffe59bbba1f7287750e114399d702ee) ; moteur [169cb16](https://github.com/arnorafter/jeu-schtroumpfs/commit/169cb1675a96935471a24da4b5d291e9dbeaceea).
+- **Tests :** workflow Bloc 1 lancé sur le commit moteur, encore `in_progress` au moment du relevé ; aucun PASS n'est revendiqué. Aucun test navigateur/iPhone réel.
+- **Render :** service Static Site, branche `develop/bloc1-v136`, auto-deploy sur commit. Le déploiement du commit moteur était `build_in_progress` lors du contrôle ; vérification finale du commit LIVE à faire après publication de ce relevé.
+- **Prochaine action :** contrôler le résultat CI, puis poursuivre les tests de réservation de main-d'œuvre et de sauvegarde. Bloc 2 reste fermé.
+- **Livraison :** [V144 — correction du conflit d'identité obsolète](LIVRAISON_BLOC1_V144_2026-12-20_1640.md).
+
