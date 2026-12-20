@@ -38,14 +38,14 @@ function settlement(faction, index) {
   return actor;
 }
 
-test('three-civilisation simulation remains coherent across five complete years', () => {
+test('three-civilisation simulation remains coherent across ten complete years', () => {
   const factions = ['blue','black','girls'];
   const actors = factions.map((f,i)=>settlement(f,i));
   const randoms = actors.map((_,i)=>seeded(7001+i*97));
   const world = E.createSharedWorld(20261220,'blue');
   const metrics = Object.fromEntries(factions.map(f=>[f,{launched:0,returned:0,treated:0,constructionMonths:0,foodShortageMonths:0,saveRoundTrips:0}]));
 
-  for (let monthIndex=0; monthIndex<60; monthIndex++) {
+  for (let monthIndex=0; monthIndex<120; monthIndex++) {
     const year = Math.floor(monthIndex/12)+1;
     const month = monthIndex%12;
     const season = ['spring','summer','autumn','winter'][Math.floor(month/3)];
@@ -102,9 +102,9 @@ test('three-civilisation simulation remains coherent across five complete years'
 
   actors.forEach((actor,i)=>{
     const faction=factions[i];
-    assert.ok(metrics[faction].launched>=2,`${faction} should launch several expeditions over five years`);
-    assert.ok(metrics[faction].returned>=1,`${faction} should complete at least one expedition over five years`);
-    assert.equal(metrics[faction].saveRoundTrips,5);
+    assert.ok(metrics[faction].launched>=2,`${faction} should launch several expeditions over ten years`);
+    assert.ok(metrics[faction].returned>=1,`${faction} should complete at least one expedition over ten years`);
+    assert.equal(metrics[faction].saveRoundTrips,10);
     assert.ok(metrics[faction].constructionMonths>=2,`${faction} construction should advance`);
     assert.ok(metrics[faction].treated>=1,`${faction} infirmary should treat a resident condition`);
   });
