@@ -30,6 +30,7 @@ on:
       - 'ai_mission_timber_reserve.test.js'
       - 'seasonal_mission_deferral_moderate_weather.test.js'
       - 'seasonal_mission_deferral_intermediate_weather.test.js'
+      - 'seasonal_mission_deferral_intermediate_weather_24seeds.test.js'
       - 'mission_low_timber_deferral_contract.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
@@ -76,4 +77,5 @@ jobs:
           ai_mission_timber_reserve.test.js
           seasonal_mission_deferral_moderate_weather.test.js
           seasonal_mission_deferral_intermediate_weather.test.js
+          seasonal_mission_deferral_intermediate_weather_24seeds.test.js
           mission_low_timber_deferral_contract.test.js
