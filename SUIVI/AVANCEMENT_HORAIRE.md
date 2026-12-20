@@ -474,3 +474,10 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** service `jeu-schtroumpfs`, static site, auto-deploy actif sur `develop/bloc1-v136`. Dernier déploiement observé avant la mise à jour de ce tableau : LIVE sur `062fedc266b688ee98883d2932d1f82c618f0e70`. Le déploiement du nouveau tableau de bord doit être contrôlé après son commit.
 - **Prochaine action :** contrôler CI #105, puis auditer la persistance et la reprise des projets en pause dans les sauvegardes. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V171](./LIVRAISON_BLOC1_V171_2026-12-20_2231.md).
+
+
+### Vérification complémentaire V171 — 22h33
+
+- **CI #105 :** [completed / success](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50682745283), **68/68 PASS, 0 échec**. Les deux tests ajoutés (reprise après pause de réserve et absence de double débit dans le même mois) passent ; les cas de pause et de progression normale existants passent également.
+- **Render :** tableau de bord V171 confirmé LIVE, déploiement `dep-dck4ivlt4t2c738ta01g`, commit `6ad0bfee257100eb9dd79489d7193fae29672f9d`.
+- **Cumul :** 79,46 % ; **delta : +0 point** ; aucune tâche du classeur n'est clôturée par ces tests.
