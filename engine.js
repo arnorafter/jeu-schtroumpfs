@@ -29,7 +29,10 @@
   // Provisional illness penalty: temporary sickness lowers output without changing validated fitness thresholds.
   function illnessWorkFactor(person){const months=Math.max(0,Number(person?.illnessMonths)||0);return months>=4?.7:months>0?.85:1;}
   const PHYSICAL_JOBS=new Set(['gardener','gatherer','builder','scout','artisan','guard']);
-  function canWork(person,job=person?.job||'rest'){const health=clamp(Number(person?.health??100),0,100);const fatigue=clamp(Number(person?.fatigue)||0,0,100);if(person?.missionId||job==='rest')return !person?.missionId;if(health<25||fatigue>=89)return false;if(PHYSICAL_JOBS.has(job)&&health<50)return false;if(PHYSICAL_JOBS.has(job)&&(Number(person?.injuryMonths)||0)>0)return false;return true;}
+  const VALID_JOBS=new Set(['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard']);
+  // Legacy/unknown saved job labels are interpreted as rest without rewriting the saved value.
+  function effectiveJob(personOrJob){const raw=typeof personOrJob==='string'?personOrJob:personOrJob?.job;return VALID_JOBS.has(raw)?raw:'rest';}
+  function canWork(person,job=person?.job||'rest'){job=effectiveJob(job);const health=clamp(Number(person?.health??100),0,100);const fatigue=clamp(Number(person?.fatigue)||0,0,100);if(person?.missionId||job==='rest')return !person?.missionId;if(health<25||fatigue>=89)return false;if(PHYSICAL_JOBS.has(job)&&health<50)return false;if(PHYSICAL_JOBS.has(job)&&(Number(person?.injuryMonths)||0)>0)return false;return true;}
   function assignPerson(actor,personRef,job){const p=typeof personRef==='number'?actor.people?.[personRef]:actor.people?.find(x=>x.id===personRef||x.personId===personRef);if(!p)return {ok:false,reason:'person_not_found'};const identity=p.id||p.personId;if(identity&&actor.people?.filter(x=>(x.id||x.personId)===identity).length>1)return {ok:false,reason:'duplicate_identity'};if(p.identityConflict)return {ok:false,reason:'duplicate_identity'};if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard'].includes(job))return {ok:false,reason:'invalid_job'};if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
   function maintenance(actor){
     const b=actor.buildings||{};
@@ -49,7 +52,7 @@
       const seenIds=new Set();
       actor.people.forEach((p,i)=>{if(!p.id)p.id=p.personId||`${actor.faction||'village'}-${i+1}`;p.health=clamp(Number(p.health??actor.health??100),0,100);p.fatigue=clamp(Number(p.fatigue)||0,0,100);if(seenIds.has(p.id)){p.identityConflict=true;}else{seenIds.add(p.id);p.identityConflict=false;}});
       const available=actor.people.filter(p=>!p.missionId&&!p.identityConflict);
-      const candidates=available.filter(p=>(p.job||'rest')!=='rest'&&canWork(p,p.job)).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));
+      const candidates=available.filter(p=>effectiveJob(p)!=='rest'&&canWork(p,effectiveJob(p))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));
       // A village can sustain active work for at most 60% of its residents in one month.
       const totalWorkCap=Math.max(1,Math.floor((actor.pop||actor.people.length)*.6));
       const missionWorkers=actor.people.filter(p=>!!p.missionId&&!p.identityConflict).length;
@@ -57,11 +60,11 @@
       // 60% ceiling so the village does not silently overwork everyone left behind.
       const workCap=Math.max(0,totalWorkCap-missionWorkers);
       activePeople=new Set(candidates.slice(0,workCap));
-      activePeople.forEach(p=>{const job=p.job||'rest';activeJobCounts[job]=(activeJobCounts[job]||0)+1;});
+      activePeople.forEach(p=>{const job=effectiveJob(p);activeJobCounts[job]=(activeJobCounts[job]||0)+1;});
       actor.people.forEach(p=>{
         p.fatigue=clamp(Number(p.fatigue)||0,0,100);
         if(p.missionId||!activePeople.has(p))return;
-        const j=p.job||'rest';
+        const j=effectiveJob(p);
         eff[j]=(eff[j]||0)+personWorkFactor(p,j)*fatigueFactor(p.fatigue)*healthFactor(p.health)*illnessWorkFactor(p);
       });
     } else {
@@ -136,7 +139,7 @@
       actor.people.forEach(p=>{
         if(p.missionId){p.fatigue=clamp((p.fatigue||0)+4,0,100);return;}
         const active=activePeople.has(p);
-        const load={gardener:5,gatherer:5,builder:6,healer:3,scout:6,rest:0,cook:3,artisan:5,steward:2,guard:4}[p.job]??3;
+        const load={gardener:5,gatherer:5,builder:6,healer:3,scout:6,rest:0,cook:3,artisan:5,steward:2,guard:4}[effectiveJob(p)]??3;
         p.fatigue=clamp((p.fatigue||0)+(active?load:((Number(p.injuryMonths)||0)>0?-4:-7.8)),0,100);
         if(active) p.skill=clamp((p.skill||1)+.01,1,5);
         p.forcedRest=!active&&(p.job||'rest')!=='rest';
@@ -970,7 +973,7 @@
     return {ok:true,accepted:true,give,giveAmount,receive,receiveAmount,relation:rival.relation,ratio};
   }
 
-  const api={enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
