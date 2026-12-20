@@ -129,7 +129,7 @@
       }
       actor.people.forEach(p=>{
         if(healthShortage>0){p.health=clamp((p.health??100)-3,0,100);p.healthStatus='food_stress';}
-        else if((actor.food||0)>0&&(p.job||'rest')==='rest'&&!p.missionId){p.health=clamp((p.health??100)+.5,0,100);if(p.healthStatus==='food_stress')p.healthStatus='stable';}
+        else if((actor.food||0)>0&&effectiveJob(p)==='rest'&&!p.missionId){p.health=clamp((p.health??100)+.5,0,100);if(p.healthStatus==='food_stress')p.healthStatus='stable';}
         if(p.injuryMonths>0&&p!==treatedPatient){p.injuryMonths=Math.max(0,p.injuryMonths-1);if(p.injuryMonths>0&&p.healthStatus!=='food_stress')p.healthStatus='injured';else if(p.healthStatus==='injured')p.healthStatus='recovering';}
         if(p.illnessMonths>0&&p!==treatedPatient){p.illnessMonths=Math.max(0,p.illnessMonths-1);if(p.illnessMonths>0){p.health=clamp(p.health-1,0,100);if(p.healthStatus!=='food_stress')p.healthStatus='ill';}else if(p.healthStatus==='ill')p.healthStatus='recovering';}
       });
