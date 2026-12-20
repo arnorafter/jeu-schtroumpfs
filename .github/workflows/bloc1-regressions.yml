@@ -10,6 +10,7 @@ on:
       - 'weather_forced_rest_fatigue.test.js'
       - 'save_workforce_reservation_integrity.test.js'
       - 'save_animal_reservation_integrity.test.js'
+      - 'animal_mission_lifecycle.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -35,3 +36,4 @@ jobs:
           legacy_job_rest_health_recovery.test.js
           save_workforce_reservation_integrity.test.js
           save_animal_reservation_integrity.test.js
+          animal_mission_lifecycle.test.js
