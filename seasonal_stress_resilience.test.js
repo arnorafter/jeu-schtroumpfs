@@ -35,7 +35,12 @@ test('multi-seed seasonal stress simulation preserves state invariants under fre
     seeds:4,villageMonths:0,storms:0,foodShortageMonths:0,
     zeroFoodMonths:0,zeroWoodMonths:0,zeroFibresMonths:0,
     stormWoodLoss:0,stormFibreLoss:0,missionsLaunched:0,missionsReturned:0,
-    minimumFood:Infinity,minimumWood:Infinity,minimumFibres:Infinity
+    minimumFood:Infinity,minimumWood:Infinity,minimumFibres:Infinity,
+    byFaction:Object.fromEntries(['blue','black','girls'].map(f=>[f,{
+      zeroWoodMonths:0,woodProduction:0,woodMaintenance:0,stormWoodLoss:0,
+      constructionWoodSpent:0,missionWoodDelta:0,firstZeroWoodMonth:null
+    }])),
+    bySeason:Object.fromEntries(['spring','summer','autumn','winter'].map(s=>[s,{zeroWoodMonths:0}]))
   };
   for(let seed=1;seed<=metrics.seeds;seed++){
     const factions=['blue','black','girls'];
@@ -51,8 +56,11 @@ test('multi-seed seasonal stress simulation preserves state invariants under fre
       const weather=severeWeather(monthIndex);
       actors.forEach((actor,i)=>{
         actor.monthIndex=monthIndex+1;actor.year=year;
+        const factionStats=metrics.byFaction[actor.faction];
         const jobs=E.allocateAI(actor);
         const economy=E.monthly(actor,month,actor.faction,jobs,true);
+        factionStats.woodProduction+=economy.woodProd;
+        factionStats.woodMaintenance+=economy.upkeep.wood;
         assert.ok(economy);
         if(economy.healthShortage>0)metrics.foodShortageMonths++;
         E.careAnimals(actor);
@@ -61,14 +69,18 @@ test('multi-seed seasonal stress simulation preserves state invariants under fre
           metrics.storms++;
           metrics.stormWoodLoss+=weatherResult.stockLoss.wood;
           metrics.stormFibreLoss+=weatherResult.stockLoss.fibres;
+          factionStats.stormWoodLoss+=weatherResult.stockLoss.wood;
         }
         if(actor.construction){
           E.advanceHouseConstruction(actor,economy.activeJobCounts.builder||0);
         }else if(actor.wood>=8&&actor.fibres>=4&&actor.food>35&&actor.houses*2<=actor.pop+2){
           actor.wood-=8;actor.fibres-=4;
+          factionStats.constructionWoodSpent+=8;
           actor.construction={id:`stress-house-${seed}-${i}-${monthIndex}`,name:'Maison champignon',remaining:2,total:2};
         }
+        const woodBeforeMissions=actor.wood;
         E.advanceAIMissions(actor,{seed:20261220+seed+i,year,monthIndex:monthIndex+1,season,weather,sharedWorld:world},randoms[i]);
+        factionStats.missionWoodDelta+=actor.wood-woodBeforeMissions;
         const launched=actor.expeditionsLaunched||0,returned=actor.expeditionsReturned||0;
         metrics.missionsLaunched+=Math.max(0,launched-previousMissionCounts[i].launched);
         metrics.missionsReturned+=Math.max(0,returned-previousMissionCounts[i].returned);
@@ -90,7 +102,13 @@ test('multi-seed seasonal stress simulation preserves state invariants under fre
       E.advanceAIDiplomacy(actors,world,monthIndex,diplomaticRandom);
       for(const actor of actors){
         if(actor.food===0)metrics.zeroFoodMonths++;
-        if(actor.wood===0)metrics.zeroWoodMonths++;
+        if(actor.wood===0){
+          metrics.zeroWoodMonths++;
+          const stats=metrics.byFaction[actor.faction];
+          stats.zeroWoodMonths++;
+          if(stats.firstZeroWoodMonth===null)stats.firstZeroWoodMonth={seed,month:monthIndex+1,season};
+          metrics.bySeason[season].zeroWoodMonths++;
+        }
         if(actor.fibres===0)metrics.zeroFibresMonths++;
       }
     }
