@@ -158,6 +158,51 @@
   // Save snapshots are JSON-only by design: no live references, functions or cycles
   // can leak into localStorage. Parsing is guarded so a damaged browser save never
   // crashes the whole game screen. Older saves (without eventQueue) remain valid.
+  // Validate persisted workforce reservations before a save is loaded or replaced.
+  // Mission team entries are resident indexes, matching the engine's reservation model.
+  function auditWorkforceIntegrity(state){
+    const issues=[];
+    const people=Array.isArray(state?.people)?state.people:[];
+    const missions=Array.isArray(state?.missions)?state.missions:[];
+    const ids=new Map();
+    people.forEach((person,index)=>{
+      const id=person?.id||person?.personId;
+      if(!id)return;
+      if(ids.has(id))issues.push({code:'duplicate_person_identity',personId:id,index,firstIndex:ids.get(id)});
+      else ids.set(id,index);
+    });
+    const missionById=new Map(missions.filter(m=>m&&m.id!=null).map(m=>[String(m.id),m]));
+    const reservedByPerson=new Map();
+    const reservedAnimals=new Map();
+    missions.forEach(mission=>{
+      if(!mission||mission.id==null)return;
+      const missionId=String(mission.id);
+      (Array.isArray(mission.team)?mission.team:[]).forEach(memberIndex=>{
+        if(!Number.isInteger(memberIndex)||memberIndex<0||memberIndex>=people.length){
+          issues.push({code:'invalid_mission_member',missionId,memberIndex});return;
+        }
+        if(reservedByPerson.has(memberIndex)&&reservedByPerson.get(memberIndex)!==missionId){
+          issues.push({code:'double_mission_assignment',personIndex:memberIndex,missions:[reservedByPerson.get(memberIndex),missionId]});
+        }else reservedByPerson.set(memberIndex,missionId);
+        const personMission=people[memberIndex]?.missionId;
+        if(personMission!=null&&String(personMission)!==missionId)issues.push({code:'mission_id_mismatch',personIndex:memberIndex,personMissionId:String(personMission),missionId});
+      });
+      if(mission.animalId!=null){
+        const animalId=String(mission.animalId);
+        if(reservedAnimals.has(animalId)&&reservedAnimals.get(animalId)!==missionId){
+          issues.push({code:'double_animal_assignment',animalId,missions:[reservedAnimals.get(animalId),missionId]});
+        }else reservedAnimals.set(animalId,missionId);
+      }
+    });
+    people.forEach((person,index)=>{
+      if(person?.missionId==null)return;
+      const missionId=String(person.missionId);
+      if(!missionById.has(missionId))issues.push({code:'orphan_mission_reservation',personIndex:index,missionId});
+      else if(!reservedByPerson.has(index))issues.push({code:'orphan_mission_reservation',personIndex:index,missionId});
+      else if(reservedByPerson.get(index)!==missionId)issues.push({code:'mission_id_mismatch',personIndex:index,personMissionId:missionId,missionId:reservedByPerson.get(index)});
+    });
+    return {issues};
+  }
   function serializeSaveState(state){
     if(!state||typeof state!=='object'||Array.isArray(state))return {ok:false,reason:'invalid_state'};
     try{
@@ -168,6 +213,12 @@
       if(snapshot.people!==undefined&&!Array.isArray(snapshot.people))return {ok:false,reason:'invalid_people'};
       if(snapshot.missions!==undefined&&!Array.isArray(snapshot.missions))return {ok:false,reason:'invalid_missions'};
       if(snapshot.ai!==undefined&&!Array.isArray(snapshot.ai))return {ok:false,reason:'invalid_ai'};
+      const workforce=auditWorkforceIntegrity(snapshot);
+      if(workforce.issues.length)return {ok:false,reason:'invalid_workforce_reservations',issues:workforce.issues};
+      for(let i=0;i<(snapshot.ai||[]).length;i++){
+        const aiWorkforce=auditWorkforceIntegrity(snapshot.ai[i]||{});
+        if(aiWorkforce.issues.length)return {ok:false,reason:'invalid_ai_workforce_reservations',factionIndex:i,issues:aiWorkforce.issues};
+      }
       return {ok:true,serialized,bytes:typeof Blob!=='undefined'?new Blob([serialized]).size:serialized.length};
     }catch(error){return {ok:false,reason:error?.name==='TypeError'?'not_serializable':'serialization_failed',message:String(error?.message||error)};}
   }
@@ -184,6 +235,12 @@
       if(!Array.isArray(state.eventQueue))state.eventQueue=[];
       if(!state.pendingEvent&&state.eventQueue.length)state.pendingEvent=state.eventQueue.shift();
       if(!Array.isArray(state.missions))state.missions=[];
+      const workforce=auditWorkforceIntegrity(state);
+      if(workforce.issues.length)return {ok:false,reason:'invalid_workforce_reservations',issues:workforce.issues};
+      for(let i=0;i<(state.ai||[]).length;i++){
+        const aiWorkforce=auditWorkforceIntegrity(state.ai[i]||{});
+        if(aiWorkforce.issues.length)return {ok:false,reason:'invalid_ai_workforce_reservations',factionIndex:i,issues:aiWorkforce.issues};
+      }
       return {ok:true,state};
     }catch(error){return {ok:false,reason:'invalid_json',message:String(error?.message||error)};}
   }
@@ -973,7 +1030,7 @@
     return {ok:true,accepted:true,give,giveAmount,receive,receiveAmount,relation:rival.relation,ratio};
   }
 
-  const api={effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={auditWorkforceIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
