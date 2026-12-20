@@ -896,7 +896,10 @@
       {give:'stone',receive:'wood',giveAmount:3,receiveAmount:4}
     ];
     const reserve={food:(a.pop||15)*1.25,wood:12,fibres:8,stone:5,med:2};
-    const viable=candidates.filter(o=>(a[o.give]||0)>=o.giveAmount&&(b[o.receive]||0)>=o.receiveAmount&&((a[o.give]||0)-o.giveAmount)>=(reserve[o.give]||0)&&((b[o.receive]||0)-o.receiveAmount)>=(reserve[o.receive]||0));
+    const reserveFor=(village,resource)=>resource==='wood'
+      ?Math.max(reserve.wood,village.faction==='black'?Math.max(18,(village.pop||15)*1.2):Math.max(30,(village.pop||15)*2.5))
+      :(reserve[resource]||0);
+    const viable=candidates.filter(o=>(a[o.give]||0)>=o.giveAmount&&(b[o.receive]||0)>=o.receiveAmount&&((a[o.give]||0)-o.giveAmount)>=reserveFor(a,o.give)&&((b[o.receive]||0)-o.receiveAmount)>=reserveFor(b,o.receive));
     if(!viable.length)return null;
     const shortage={food:(b.pop||15)*1.5,wood:20,fibres:15,stone:10,med:5};
     viable.sort((x,y)=>((b[x.receive]||0)/Math.max(1,shortage[x.receive]||1))-((b[y.receive]||0)/Math.max(1,shortage[y.receive]||1)));
