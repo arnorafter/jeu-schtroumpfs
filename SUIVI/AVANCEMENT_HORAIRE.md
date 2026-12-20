@@ -84,3 +84,10 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Prochaine action :** contrôler le résultat CI, puis poursuivre les tests de réservation de main-d'œuvre et de sauvegarde. Bloc 2 reste fermé.
 - **Livraison :** [V144 — correction du conflit d'identité obsolète](LIVRAISON_BLOC1_V144_2026-12-20_1640.md).
 
+
+
+### Complément de vérification — 20 décembre 2026, 16h42
+
+- Le workflow GitHub Actions `Bloc 1 — régressions affectations et repos` s'est terminé avec succès sur le commit moteur `169cb1675a96935471a24da4b5d291e9dbeaceea`. Le job `legacy-rest-regressions` et son étape `Run focused Bloc 1 regression tests` sont `completed / success` : [exécution #3](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50645327326).
+- Le dernier commit de la branche au moment de ce complément est `41f0c8826b1aec9b46de65a115d177f10bf25649`. Render a bien reçu ce commit, mais son déploiement est encore `build_in_progress` au contrôle. Le statut LIVE du nouveau HEAD reste donc à confirmer après le prochain contrôle API.
+- Le test de régression est ainsi exécuté dans le workflow sur le commit moteur ; aucune tâche du classeur n'est pour autant clôturée. Le cumul reste 79,46 % et le delta reste +0 point.
