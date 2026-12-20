@@ -25,8 +25,9 @@ Aucun coefficient, rendement, seuil, règle de production ou format de sauvegard
 
 - Vérification statique des deux points d'appel et des assertions ciblées effectuée.
 - Les tests Node n'ont pas été exécutés dans cet environnement ; aucun PASS n'est revendiqué.
-- Le classeur V86 n'est pas modifié : aucune tâche fonctionnelle n'est clôturée par ce correctif seul.
-- Avancement officiel conservé : 79,46 % (329 terminées / 426 tâches selon le tableau de bord V86).
+- Le registre détaillé du classeur V86 contient 428 lignes de tâches uniques : 331 terminées, 19 en cours et 78 à faire. Le tableau de bord V86 était resté à 426 / 329 / 19 / 78 : deux tâches déjà marquées « Terminé » dans les deux dernières lignes du registre n'étaient pas reprises dans le récapitulatif.
+- Avancement recalculé depuis le registre détaillé : (331 + 19 × 0,5) / 428 = 79,5561 %, soit 79,56 %. Il s'agit d'une correction du récapitulatif, pas de tâches nouvellement terminées pendant cette livraison.
+- Une copie de suivi V87 a été préparée avec les seuls compteurs et le pourcentage du tableau de bord corrigés ; l'original V86 est conservé. Son dépôt dans la Bibliothèque a échoué car l'espace de stockage de la Bibliothèque est saturé. Le fichier corrigé reste disponible dans l'espace de travail pour téléchargement.
 - Bloc 1 toujours en cours ; Bloc 2 non commencé.
 - Aucun test navigateur ou iPhone revendiqué.
 
