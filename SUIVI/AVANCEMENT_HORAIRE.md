@@ -481,3 +481,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **CI #105 :** [completed / success](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50682745283), **68/68 PASS, 0 échec**. Les deux tests ajoutés (reprise après pause de réserve et absence de double débit dans le même mois) passent ; les cas de pause et de progression normale existants passent également.
 - **Render :** tableau de bord V171 confirmé LIVE, déploiement `dep-dck4ivlt4t2c738ta01g`, commit `6ad0bfee257100eb9dd79489d7193fae29672f9d`.
 - **Cumul :** 79,46 % ; **delta : +0 point** ; aucune tâche du classeur n'est clôturée par ces tests.
+
+
+## Relevé horaire — 20 décembre 2026, 22h40 (Europe/Paris) — V172
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86 : 329 terminées, 19 en cours, 78 à faire, 426 tâches.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Les tests de sauvegarde/rechargement ne sont pas assimilés à des tâches clôturées.
+- **Barre par statut :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Cumul pondéré : 79,46 %.
+- **Par bloc :** non calculable de façon fiable depuis V86, faute de correspondance explicite et vérifiée des tâches vers Bloc 1 / Bloc 2.
+- **Chantier réalisé :** trois tests couvrent la persistance des projets actifs, en pause et terminés via serializeSaveState/parseSaveState, la reprise après rechargement sans double débit mensuel et l'inertie des projets terminés. Aucun changement moteur ni coefficient.
+- **Commits :** tests `405051dff5a653568278b8edcf117471b6ce20ff` ; workflow `57a2e471cb10306de991a49db32129b06d5c1cef`.
+- **CI :** l'exécution déclenchée par les commits V172 n'est pas encore remontée par l'API au moment du relevé. Aucun résultat PASS n'est revendiqué. Dernière preuve complète : V171, 68/68 PASS, 0 échec.
+- **Render :** service `jeu-schtroumpfs` auto-deploy sur `develop/bloc1-v136`. Dernier déploiement vérifié avant V172 : LIVE sur `760dfa176e7be4395ff3127e00361a48f67970f8`. Le dashboard V172 sera contrôlé après publication.
+- **Prochaine action :** contrôler CI V172, puis vérifier les identifiants dupliqués et la cohérence des infrastructures lors du chargement. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V172](./LIVRAISON_BLOC1_V172_2026-12-20_2240.md).
