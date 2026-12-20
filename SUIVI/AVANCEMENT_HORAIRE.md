@@ -1,34 +1,35 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **20 décembre 2026 — 15h40 (Europe/Paris)**  
+Dernier relevé : **20 décembre 2026 — 19h04 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
 ## Avancement global
 
-**79,56 % — dernier chiffre issu du classeur V87, non recalculé ce cycle** — delta horaire : **+0 point**. Le classeur de référence V87 n'est toujours pas publié dans cette branche ; aucun pourcentage par sous-bloc n'est donc certifié.
+**79,46 % — référence de suivi V86** — delta horaire : **+0 point**. Aucun statut du classeur n'est modifié par la seule preuve technique.
 
-Barre segmentée par statut (total 100 %) : **77,34 % réalisé** (#00D65A) · **4,44 % en cours** (#008CFF) · **18,22 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré reste 79,56 % (terminé + moitié des tâches en cours).
+Barre segmentée par statut (total 100 %) : **77,23 % réalisé** (#00D65A) · **4,46 % en cours** (#008CFF) · **18,31 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré compte les tâches en cours à 50 %.
 
-| Registre de référence V87 | Nombre |
+| Registre de référence V86 | Nombre |
 |---|---:|
-| Tâches terminées | 331 |
+| Tâches terminées | 329 |
 | Tâches en cours | 19 |
 | Tâches à faire | 78 |
-| Total | 428 |
+| Total | 426 |
 
-Le pourcentage provient du registre détaillé V87 disponible dans la conversation : 428 lignes de tâches, 331 terminées, 19 en cours, 78 à faire. Le tableau secondaire de V87 affiche 329 terminées ; le registre détaillé et le compteur principal affichent 331. Le classeur V87 n'est pas encore synchronisé dans GitHub. Les pourcentages par bloc ne sont pas publiés car aucune correspondance explicite des lignes vers les blocs n'est définie.
+Les pourcentages par bloc ne sont pas publiés : la correspondance explicite des lignes vers les blocs n'est pas vérifiable.
 
 ## Dernière livraison technique
 
-- Livraison V142 : [commit 530b43c](https://github.com/arnorafter/jeu-schtroumpfs/commit/530b43cac37320cfb777f456225cb2ea799f659b).
-- 6 tests réussis, 0 échec sur le workflow de régression Bloc 1.
-- Render : au début du relevé 15h40, l'API confirme le service LIVE sur le commit b22436f, égal au HEAD de branche ; le rendu navigateur/iPhone n'est pas certifié.
-- Site : [https://jeu-schtroumpfs.onrender.com](https://jeu-schtroumpfs.onrender.com).
+- **V149 :** test d'intégration du cycle missions → production mensuelle → disponibilité des bâtisseurs → avancement du chantier, joueur et IA.
+- GitHub Actions [exécution #14](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50660542042) : **30 tests réussis, 0 échec**, dont les 3 nouveaux tests d'intégration.
+- Render : déploiement `dep-dck1gs6nj1oc73ftl7k0` confirmé **LIVE** sur le commit `ab44bffe49fc1569a1cd71c535e6848b22021d5c`, identique au HEAD de branche au contrôle.
+- Site : [https://jeu-schtroumpfs.onrender.com](https://jeu-schtroumpfs.onrender.com). Statut et SHA vérifiés par l'API Render ; lecture HTTP du contenu et rendu navigateur/iPhone non certifiés.
+- Preuve : [Livraison V149](LIVRAISON_BLOC1_V149_2026-12-20_1904.md).
 
 ## Chantier en cours
 
-Audit croisé des contrats individuels de santé et d'affectation, repos, fatigue, soins, missions et sauvegardes. Prochaine étape : poursuivre l'intégration et les tests sans modifier les règles validées.
+Validation élargie du cycle de vie complet des missions sur plusieurs mois : retours joueur/IA, fatigue, soins, animaux, événements et cohérence des sauvegardes. Aucun coefficient ni règle validée modifié.
 
 ## Historique horaire
 
@@ -141,3 +142,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement `dep-dck168qi4fis73ftrahg` confirmé **LIVE** sur le commit `fdef9a6da9dfa571da4f702175bc255ece55bada`. L'ouverture HTTP externe du tableau de bord a échoué ; le statut LIVE et le commit déployé sont établis par l'API Render, mais le contenu servi n'a pas été vérifié par lecture HTTP. Aucun test navigateur/iPhone n'est revendiqué.
 - **Prochaine action :** poursuivre l'audit du retour de mission et des sauvegardes joueur/IA, sans changer les règles validées. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V148](LIVRAISON_BLOC1_V148_2026-12-20_1841.md).
+
+
+## Relevé horaire — 20 décembre 2026, 19h04 (Europe/Paris)
+
+- **Cumul : 79,46 %** — référence V86 : (329 tâches terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé. Le test d'intégration confirme le raccordement technique mais ne clôture pas à lui seul une tâche du registre.
+- **Histogramme :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Ventilation par bloc non publiée, faute de correspondance vérifiable dans le classeur.
+- **Chantier réellement livré :** test d'intégration couvrant l'absence d'un membre en mission sur la production alimentaire réelle, la suspension d'un chantier lorsque moins de deux bâtisseurs restent actifs, sa reprise au retour du bâtisseur, et le raccordement des boucles joueur/IA au résultat mensuel.
+- **Commits :** test `51cb85f28a764fce69874d0b05f8306e4f2e5e46` ; workflow `ab44bffe49fc1569a1cd71c535e6848b22021d5c`.
+- **Tests :** GitHub Actions [exécution #14](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50660542042) terminée avec succès : **30/30 PASS, 0 échec**. Les trois nouveaux tests d'intégration sont les tests 12, 13 et 14. Aucun test navigateur/iPhone réel.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy sur `develop/bloc1-v136`. Déploiement `dep-dck1gs6nj1oc73ftl7k0` confirmé **LIVE** sur `ab44bffe49fc1569a1cd71c535e6848b22021d5c`, identique au HEAD de branche. La lecture HTTP du contenu servi n'a pas été confirmée.
+- **Prochaine action :** poursuivre la validation multi-cycle du retour de mission et des effets santé/fatigue/soins/animaux, sans modifier les règles validées. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V149](LIVRAISON_BLOC1_V149_2026-12-20_1904.md).
