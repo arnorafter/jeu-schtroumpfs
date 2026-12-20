@@ -142,7 +142,7 @@
         const load={gardener:5,gatherer:5,builder:6,healer:3,scout:6,rest:0,cook:3,artisan:5,steward:2,guard:4}[effectiveJob(p)]??3;
         p.fatigue=clamp((p.fatigue||0)+(active?load:((Number(p.injuryMonths)||0)>0?-4:-7.8)),0,100);
         if(active) p.skill=clamp((p.skill||1)+.01,1,5);
-        p.forcedRest=!active&&(p.job||'rest')!=='rest';
+        p.forcedRest=!active&&effectiveJob(p)!=='rest';
       });
       actor.fatigue=actor.people.reduce((s,p)=>s+(p.fatigue||0),0)/Math.max(1,actor.people.length);
     } else {
@@ -263,7 +263,7 @@
     let fatigueAdded=0;
     if(Array.isArray(actor.people)){
       actor.people.forEach(person=>{
-        if(person.missionId||person.job==='rest')return;
+        if(person.missionId||effectiveJob(person)==='rest')return;
         const addition=guarded?1:2;
         person.fatigue=clamp((Number(person.fatigue)||0)+addition,0,100);
         fatigueAdded+=addition;
