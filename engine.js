@@ -598,10 +598,20 @@
   function assignAnimalToMission(actor,animalId,missionId){
     const animal=(actor.animals||[]).find(a=>a.id===animalId);
     if(!animal||!animal.available||animal.missionId)return {ok:false,reason:'unavailable'};
-    animal.missionId=missionId;animal.available=false;return {ok:true,animal};
+    if(missionId==null||String(missionId).trim()==='')return {ok:false,reason:'invalid_mission'};
+    const missions=Array.isArray(actor.missions)?actor.missions:[];
+    const mission=missions.find(m=>m&&String(m.id)===String(missionId));
+    if(Array.isArray(actor.missions)&&!mission)return {ok:false,reason:'mission_not_found'};
+    if(missions.some(m=>m&&String(m.id)!==String(missionId)&&String(m.animalId)===String(animalId)))return {ok:false,reason:'animal_already_reserved'};
+    if(mission?.animalId!=null&&String(mission.animalId)!==String(animalId))return {ok:false,reason:'mission_has_animal'};
+    animal.missionId=String(missionId);animal.available=false;
+    if(mission)mission.animalId=animal.id;
+    return {ok:true,animal,mission:mission||null};
   }
   function releaseAnimalFromMission(actor,animalId){
     const animal=(actor.animals||[]).find(a=>a.id===animalId);if(!animal)return null;
+    const missionId=animal.missionId==null?null:String(animal.missionId);
+    if(missionId!==null)(actor.missions||[]).forEach(m=>{if(m&&String(m.id)===missionId&&String(m.animalId)===String(animalId))m.animalId=null;});
     animal.missionId=null;animal.fatigue=clamp((animal.fatigue||0)+12,0,100);animal.available=animal.health>=35&&animal.trust>=25&&animal.fatigue<85;return animal;
   }
   function chooseAIAnimal(actor){
@@ -777,8 +787,12 @@
     const id=`AI${actor.aiIndex||0}-${(actor.expeditionsLaunched||0)+1}`;
     const mission={id,nodeId:pick.target,resource:pick.node.res,team,remaining:pick.route.months,total:pick.route.months,route:pick.route,terrain:pick.route.terrain,risk:pick.route.risk,animalId:companion?.id||null,incidents:[],provisions,launchedAt:context.monthIndex||0};
     team.forEach(i=>{actor.people[i].missionId=id;});
-    if(companion)assignAnimalToMission(actor,companion.id,id);
-    actor.missions.push(mission);actor.expeditionsLaunched++;
+    actor.missions.push(mission);
+    if(companion){
+      const assigned=assignAnimalToMission(actor,companion.id,id);
+      if(!assigned.ok){actor.missions=actor.missions.filter(m=>m.id!==id);team.forEach(i=>{delete actor.people[i].missionId;});actor.food+=provisions;return {launched:false,reason:'animal_reservation_failed'};}
+    }
+    actor.expeditionsLaunched++;
     actor.lastAIAction=`Expédition envoyée vers ${pick.target} (${pick.node.res}), ${pick.route.roundTripDays} jours estimés.`;
     return {launched:true,mission,target:pick.target,teamSize:team.length,provisions,animal:companion?.species||null};
   }
