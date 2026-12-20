@@ -1,0 +1,976 @@
+/* La Forêt Schtroumpfante — moteur commun joueur/IA v3.1
+   Règles partagées joueur/IA. Les valeurs sont des paramètres de prototype. */
+(function(root){
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  function fatigueFactor(f){return f<=25?1:f<=50?.95:f<=70?.85:f<=88?.65:.4;}
+  function skillFactor(s){return .8+clamp(Number(s)||1,1,5)*.05;}
+  // Character profile: explicit domain skills override the legacy general skill. Trait effects are provisional balancing values.
+  const JOB_SKILL={gardener:'agriculture',gatherer:'observation',builder:'construction',healer:'soin',scout:'exploration',cook:'cuisine',artisan:'artisanat',steward:'organization',guard:'protection'};
+  const TRAIT_EFFECTS={
+    worker:{all:.03}, diligent:{all:.03}, organized:{steward:.03}, patient:{healer:.02,gardener:.02}, thoughtful:{steward:.03,research:.03},
+    curious:{scout:.03,gatherer:.02}, cautious:{scout:.02,guard:.02},
+    brave:{scout:.02,guard:.03}, creative:{artisan:.03,builder:.02},
+    clumsy:{builder:-.03,artisan:-.03}, generous:{healer:.03,steward:.02},
+    sociable:{healer:.02,cook:.02,steward:.03}, grumpy:{cook:-.03,healer:-.02},
+    gourmand:{cook:.03,gardener:-.01}, impatient:{builder:-.02,healer:-.02},
+    solitary:{steward:-.02,healer:-.01}, joker:{gatherer:.02,guard:-.01}
+  };
+  const TRAIT_ALIASES={travailleur:'diligent',curieux:'curious',prudent:'cautious',courageux:'brave',creatif:'creative',maladroit:'clumsy',genereux:'generous',grognon:'grumpy',farceur:'joker',organise:'organized',reflechi:'thoughtful',audacieux:'brave',courageuse:'brave',curieuse:'curious',travailleuse:'diligent',genereuse:'generous',organisee:'organized',prudente:'cautious'};
+  function personWorkFactor(person,job){
+    const domain=JOB_SKILL[job];
+    const hasDomainSkill=!!(domain&&person?.skills&&person.skills[domain]!=null);
+    const domainSkill=hasDomainSkill?person.skills[domain]:null;
+    let factor=hasDomainSkill?(0.95+(clamp(Number(domainSkill)||1,1,5)-1)*0.025):skillFactor(person?.skill);
+    const traits=Array.isArray(person?.traits)?person.traits:[person?.traits].filter(Boolean);
+    for(const raw of traits){const key=String(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');const effect=TRAIT_EFFECTS[TRAIT_ALIASES[key]||key];if(effect)factor+=effect[job]??effect.all??0;}
+    return clamp(factor,.8,1.2);
+  }
+  function healthFactor(h){h=clamp(Number(h??100),0,100);return h>=75?1:h>=50?.9:h>=25?.7:0;}
+  // Provisional illness penalty: temporary sickness lowers output without changing validated fitness thresholds.
+  function illnessWorkFactor(person){const months=Math.max(0,Number(person?.illnessMonths)||0);return months>=4?.7:months>0?.85:1;}
+  const PHYSICAL_JOBS=new Set(['gardener','gatherer','builder','scout','artisan','guard']);
+  function canWork(person,job=person?.job||'rest'){const health=clamp(Number(person?.health??100),0,100);const fatigue=clamp(Number(person?.fatigue)||0,0,100);if(person?.missionId||job==='rest')return !person?.missionId;if(health<25||fatigue>=89)return false;if(PHYSICAL_JOBS.has(job)&&health<50)return false;if(PHYSICAL_JOBS.has(job)&&(Number(person?.injuryMonths)||0)>0)return false;return true;}
+  function assignPerson(actor,personRef,job){const p=typeof personRef==='number'?actor.people?.[personRef]:actor.people?.find(x=>x.id===personRef||x.personId===personRef);if(!p)return {ok:false,reason:'person_not_found'};const identity=p.id||p.personId;if(identity&&actor.people?.filter(x=>(x.id||x.personId)===identity).length>1)return {ok:false,reason:'duplicate_identity'};if(p.identityConflict)return {ok:false,reason:'duplicate_identity'};if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard'].includes(job))return {ok:false,reason:'invalid_job'};if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
+  function maintenance(actor){
+    const b=actor.buildings||{};
+    return {
+      wood:(actor.houses||0)*.12+(b.garden||0)*.08+(b.kitchen||0)*.08+(b.warehouse||0)*.08+(b.workshop||0)*.12+(b.infirmary||0)*.08+(b.watch||0)*.12,
+      fibres:(actor.houses||0)*.02+(b.workshop||0)*.02+(b.infirmary||0)*.01
+    };
+  }
+  function monthly(actor, month, faction, jobs, isAI=false){
+    const season=Math.floor(month/3), foodYield=[5,6,3,1][season];
+    const keys=['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard'];
+    let eff=Object.fromEntries(keys.map(k=>[k,0]));
+    let activePeople=new Set();
+    const activeJobCounts=Object.fromEntries(keys.map(k=>[k,0]));
+    let healthShortage=0;
+    if(Array.isArray(actor.people)){
+      const seenIds=new Set();
+      actor.people.forEach((p,i)=>{if(!p.id)p.id=p.personId||`${actor.faction||'village'}-${i+1}`;p.health=clamp(Number(p.health??actor.health??100),0,100);p.fatigue=clamp(Number(p.fatigue)||0,0,100);if(seenIds.has(p.id)){p.identityConflict=true;}else{seenIds.add(p.id);p.identityConflict=false;}});
+      const available=actor.people.filter(p=>!p.missionId&&!p.identityConflict);
+      const candidates=available.filter(p=>(p.job||'rest')!=='rest'&&canWork(p,p.job)).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));
+      // A village can sustain active work for at most 60% of its residents in one month.
+      const totalWorkCap=Math.max(1,Math.floor((actor.pop||actor.people.length)*.6));
+      const missionWorkers=actor.people.filter(p=>!!p.missionId&&!p.identityConflict).length;
+      // Expedition members are already active workers. Count them against the same
+      // 60% ceiling so the village does not silently overwork everyone left behind.
+      const workCap=Math.max(0,totalWorkCap-missionWorkers);
+      activePeople=new Set(candidates.slice(0,workCap));
+      activePeople.forEach(p=>{const job=p.job||'rest';activeJobCounts[job]=(activeJobCounts[job]||0)+1;});
+      actor.people.forEach(p=>{
+        p.fatigue=clamp(Number(p.fatigue)||0,0,100);
+        if(p.missionId||!activePeople.has(p))return;
+        const j=p.job||'rest';
+        eff[j]=(eff[j]||0)+personWorkFactor(p,j)*fatigueFactor(p.fatigue)*healthFactor(p.health)*illnessWorkFactor(p);
+      });
+    } else {
+      const f=fatigueFactor(actor.fatigue||0);
+      Object.keys(jobs||{}).forEach(k=>{eff[k]=(jobs[k]||0)*f;});
+    }
+    const b=actor.buildings||{};
+    const coverage=(job,building)=>b[building]>0?clamp((eff[job]||0)/Math.max(1,b[building]),0,1):0;
+    const services={
+      kitchen:coverage('cook','kitchen'),
+      warehouse:coverage('steward','warehouse'),
+      workshop:coverage('artisan','workshop'),
+      infirmary:coverage('healer','infirmary'),
+      watch:coverage('guard','watch')
+    };
+    // Persist the actual service coverage for downstream monthly systems
+    // (notably village threats). Previously threat resolution read serviceLast,
+    // but the monthly loop never refreshed it, so guards had no effect.
+    actor.serviceLast={...services};
+    let foodProd=eff.gardener*foodYield+eff.gatherer*(season===3?2:1);
+    if(faction==='girls' && season===0) foodProd+=eff.gardener*.33;
+    let woodProd=eff.builder*.4+eff.gatherer*.45;
+    if(faction==='black') woodProd+=eff.gatherer*.4;
+    let fibreProd=eff.gatherer*.25;
+    let medProd=eff.healer*.2;
+    const upkeep=maintenance(actor);
+    const warehouseCap=90+30*(b.warehouse||0)+15*services.warehouse;
+    const woodCap=120+20*(b.warehouse||0);
+    const fibreCap=120+20*(b.warehouse||0);
+    const toolProd=services.workshop*.25;
+    const medUse=services.infirmary>0&&((actor.med||0)>0)?Math.min(actor.med,.05*services.infirmary):0;
+    const foodBalance=(actor.food||0)+foodProd-(actor.pop||0);
+    healthShortage=foodBalance<0?Math.min(actor.pop||0,Math.ceil(-foodBalance)):0;
+    actor.food=clamp(foodBalance,0,warehouseCap);
+    actor.wood=clamp((actor.wood||0)+woodProd-upkeep.wood,0,woodCap);
+    actor.fibres=clamp((actor.fibres||0)+fibreProd-upkeep.fibres,0,fibreCap);
+    actor.med=clamp((actor.med||0)+medProd-medUse,0,60+20*(b.warehouse||0));
+    actor.tools=clamp((actor.tools||0)+toolProd,0,40);
+    if(faction==='blue') actor.knowledge=(actor.knowledge||0)+eff.builder*.25;
+    // Services give modest, visible benefits only when a resident is actually assigned.
+    const moraleGain=services.kitchen*.7;
+    actor.morale=clamp((actor.morale??70)+moraleGain,0,100);
+    const infirmaryHeal=services.infirmary>0&&medUse>0?1.5*services.infirmary:0;
+    const naturalHeal=(actor.food||0)>0?.5:0;
+    if((actor.food||0)<=0){actor.health=clamp((actor.health??100)-5,0,100);actor.morale=clamp((actor.morale??70)-8,0,100);}
+    else {actor.health=clamp((actor.health??100)+naturalHeal+infirmaryHeal,0,100);actor.morale=clamp((actor.morale??70)+((actor.food||0)>10?1:-1),0,100);}
+    let peopleTreated=0, treatedPersonId=null, illnessCasesTreated=0, injuriesTreated=0, treatedPatient=null;
+    if(Array.isArray(actor.people)){
+      // Treatment is allocated to the most urgent eligible resident, prioritizing an active illness or injury.
+      // A treated condition advances by two months (one natural month plus one additional
+      // month of recovery), while untreated conditions advance by one month below.
+      const sorted=actor.people.filter(p=>!p.missionId&&!p.identityConflict&&(Number(p.illnessMonths)>0||Number(p.injuryMonths)>0||Number(p.health??100)<90))
+        .sort((a,b)=>((Number(b.illnessMonths)>0||Number(b.injuryMonths)>0)?1:0)-((Number(a.illnessMonths)>0||Number(a.injuryMonths)>0)?1:0)||(a.health??100)-(b.health??100));
+      if(infirmaryHeal>0&&sorted.length){
+        const patient=sorted[0];treatedPatient=patient;
+        patient.health=clamp((patient.health??100)+infirmaryHeal,0,100);
+        if(Number(patient.illnessMonths)>0){patient.illnessMonths=Math.max(0,Number(patient.illnessMonths)-2);illnessCasesTreated=1;}
+        else if(Number(patient.injuryMonths)>0){patient.injuryMonths=Math.max(0,Number(patient.injuryMonths)-2);injuriesTreated=1;}
+        patient.lastTreatmentMonth=actor.monthIndex??null;
+        if(patient.illnessMonths===0&&patient.injuryMonths===0&&patient.healthStatus!=='food_stress')patient.healthStatus='recovering';
+        treatedPersonId=patient.id||patient.personId||null;peopleTreated=1;
+      }
+      actor.people.forEach(p=>{
+        if(healthShortage>0){p.health=clamp((p.health??100)-3,0,100);p.healthStatus='food_stress';}
+        else if((actor.food||0)>0&&(p.job||'rest')==='rest'&&!p.missionId){p.health=clamp((p.health??100)+.5,0,100);if(p.healthStatus==='food_stress')p.healthStatus='stable';}
+        if(p.injuryMonths>0&&p!==treatedPatient){p.injuryMonths=Math.max(0,p.injuryMonths-1);if(p.injuryMonths>0&&p.healthStatus!=='food_stress')p.healthStatus='injured';else if(p.healthStatus==='injured')p.healthStatus='recovering';}
+        if(p.illnessMonths>0&&p!==treatedPatient){p.illnessMonths=Math.max(0,p.illnessMonths-1);if(p.illnessMonths>0){p.health=clamp(p.health-1,0,100);if(p.healthStatus!=='food_stress')p.healthStatus='ill';}else if(p.healthStatus==='ill')p.healthStatus='recovering';}
+      });
+    }
+    actor.security=clamp((actor.security??50)+services.watch*2-.5,0,100);
+    if(Array.isArray(actor.people)){
+      actor.people.forEach(p=>{
+        if(p.missionId){p.fatigue=clamp((p.fatigue||0)+4,0,100);return;}
+        const active=activePeople.has(p);
+        const load={gardener:5,gatherer:5,builder:6,healer:3,scout:6,rest:0,cook:3,artisan:5,steward:2,guard:4}[p.job]??3;
+        p.fatigue=clamp((p.fatigue||0)+(active?load:((Number(p.injuryMonths)||0)>0?-4:-7.8)),0,100);
+        if(active) p.skill=clamp((p.skill||1)+.01,1,5);
+        p.forcedRest=!active&&(p.job||'rest')!=='rest';
+      });
+      actor.fatigue=actor.people.reduce((s,p)=>s+(p.fatigue||0),0)/Math.max(1,actor.people.length);
+    } else {
+      const load=(jobs.gardener||0)*1.5+(jobs.gatherer||0)*1.5+(jobs.builder||0)*2+(jobs.healer||0)+(jobs.scout||0)*2+(jobs.cook||0)+(jobs.artisan||0)*1.5+(jobs.steward||0)*.5+(jobs.guard||0);
+      actor.fatigue=clamp((actor.fatigue||0)+load-(jobs.rest||0)*4,0,100);
+    }
+    if(!Array.isArray(actor.people))Object.keys(jobs||{}).forEach(k=>{activeJobCounts[k]=Math.max(0,Number(jobs[k])||0);});
+    return {jobs,effectiveJobs:eff,activeJobCounts,foodProd,foodConsumed:actor.pop||0,woodProd,fibreProd,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
+  }
+  // Shared housing progress rule: a home needs two actually active builders for each of its two work months.
+  // Keep simultaneous narrative events instead of silently discarding every event
+  // generated while another decision is awaiting the player's response.
+  // Save snapshots are JSON-only by design: no live references, functions or cycles
+  // can leak into localStorage. Parsing is guarded so a damaged browser save never
+  // crashes the whole game screen. Older saves (without eventQueue) remain valid.
+  function serializeSaveState(state){
+    if(!state||typeof state!=='object'||Array.isArray(state))return {ok:false,reason:'invalid_state'};
+    try{
+      const serialized=JSON.stringify(state);
+      if(typeof serialized!=='string')return {ok:false,reason:'not_serializable'};
+      const snapshot=JSON.parse(serialized);
+      if(!snapshot||typeof snapshot!=='object'||Array.isArray(snapshot))return {ok:false,reason:'invalid_snapshot'};
+      if(snapshot.people!==undefined&&!Array.isArray(snapshot.people))return {ok:false,reason:'invalid_people'};
+      if(snapshot.missions!==undefined&&!Array.isArray(snapshot.missions))return {ok:false,reason:'invalid_missions'};
+      if(snapshot.ai!==undefined&&!Array.isArray(snapshot.ai))return {ok:false,reason:'invalid_ai'};
+      return {ok:true,serialized,bytes:typeof Blob!=='undefined'?new Blob([serialized]).size:serialized.length};
+    }catch(error){return {ok:false,reason:error?.name==='TypeError'?'not_serializable':'serialization_failed',message:String(error?.message||error)};}
+  }
+  function parseSaveState(raw){
+    if(typeof raw!=='string'||!raw.trim())return {ok:false,reason:'empty_save'};
+    try{
+      const state=JSON.parse(raw);
+      if(!state||typeof state!=='object'||Array.isArray(state))return {ok:false,reason:'invalid_root'};
+      if(state.people!==undefined&&!Array.isArray(state.people))return {ok:false,reason:'invalid_people'};
+      if(state.missions!==undefined&&!Array.isArray(state.missions))return {ok:false,reason:'invalid_missions'};
+      if(state.ai!==undefined&&!Array.isArray(state.ai))return {ok:false,reason:'invalid_ai'};
+      // Additive migration defaults. The UI loader still performs its existing
+      // detailed normalization of residents, factions, routes and shared-world data.
+      if(!Array.isArray(state.eventQueue))state.eventQueue=[];
+      if(!state.pendingEvent&&state.eventQueue.length)state.pendingEvent=state.eventQueue.shift();
+      if(!Array.isArray(state.missions))state.missions=[];
+      return {ok:true,state};
+    }catch(error){return {ok:false,reason:'invalid_json',message:String(error?.message||error)};}
+  }
+  // Storage access is isolated from gameplay so privacy settings, quota limits or
+  // browser security policies produce a recoverable result instead of an uncaught UI error.
+  function readSaveFromStorage(storageSource,key='smurfPrototypeSave'){
+    try{
+      const storage=typeof storageSource==='function'?storageSource():storageSource;
+      if(!storage||typeof storage.getItem!=='function')return {ok:false,reason:'storage_unavailable'};
+      const raw=storage.getItem(key);
+      if(raw===null)return {ok:false,reason:'no_save'};
+      return parseSaveState(raw);
+    }catch(error){
+      return {ok:false,reason:error?.name==='SecurityError'?'storage_denied':'storage_read_failed',message:String(error?.message||error)};
+    }
+  }
+  function writeSaveToStorage(storageSource,state,key='smurfPrototypeSave'){
+    const snapshot=serializeSaveState(state);
+    if(!snapshot.ok)return snapshot;
+    try{
+      const storage=typeof storageSource==='function'?storageSource():storageSource;
+      if(!storage||typeof storage.setItem!=='function')return {ok:false,reason:'storage_unavailable'};
+      storage.setItem(key,snapshot.serialized);
+      return {ok:true,bytes:snapshot.bytes};
+    }catch(error){
+      const quota=error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED';
+      const denied=error?.name==='SecurityError';
+      return {ok:false,reason:quota?'storage_quota':denied?'storage_denied':'storage_write_failed',message:String(error?.message||error)};
+    }
+  }
+  function queuePendingEvent(state,event){
+    if(!state||!event)return {queued:false,reason:'invalid_event'};
+    state.eventQueue=Array.isArray(state.eventQueue)?state.eventQueue:[];
+    if(!state.pendingEvent){state.pendingEvent=event;return {queued:true,active:true,queuedCount:state.eventQueue.length};}
+    state.eventQueue.push(event);
+    return {queued:true,active:false,queuedCount:state.eventQueue.length};
+  }
+  function completePendingEvent(state){
+    if(!state)return null;
+    state.eventQueue=Array.isArray(state.eventQueue)?state.eventQueue:[];
+    state.pendingEvent=state.eventQueue.shift()||null;
+    return state.pendingEvent;
+  }
+  function addResident(actor,resident={}){
+    if(!actor||typeof actor!=='object')return {ok:false,reason:'invalid_village'};
+    actor.people=Array.isArray(actor.people)?actor.people:[];
+    const capacity=Math.max(0,Number(actor.houses||0)*2);
+    const population=Math.max(Number(actor.pop)||0,actor.people.length);
+    if(population>=capacity)return {ok:false,reason:'housing_full',capacity,population};
+    const base=String(resident.id||`${actor.faction||'village'}-new-${Number(actor.monthIndex)||0}`);
+    let id=base, suffix=2;
+    const ids=new Set(actor.people.map(p=>p.id||p.personId).filter(Boolean));
+    while(ids.has(id))id=`${base}-${suffix++}`;
+    const person={
+      id,name:resident.name||`Nouvel habitant ${actor.people.length+1}`,
+      role:resident.role||'newcomer',job:'rest',emoji:resident.emoji||'🧢',
+      skill:Math.max(1,Math.min(5,Number(resident.skill)||1)),fatigue:0,
+      health:100,healthStatus:'stable',traits:[],skills:{},
+      arrivalMonth:Number(actor.monthIndex)||0
+    };
+    actor.people.push(person);
+    actor.pop=population+1;
+    return {ok:true,person,population:actor.pop,capacity};
+  }
+  function applyWeatherImpact(actor,weather='calm',random=Math.random){
+    if(!actor||!['calm','rain','storm','snow'].includes(weather))return {applied:false,reason:'invalid_weather'};
+    if(weather!=='storm')return {applied:true,weather,stockLoss:{wood:0,fibres:0},fatigueAdded:0,moraleLoss:0,guarded:false};
+    const rnd=typeof random==='function'?random:()=>0.5;
+    const guardCoverage=clamp(Number(actor.serviceLast?.watch)||0,0,1);
+    const guarded=guardCoverage>=0.5;
+    const woodBase=1+Math.floor(clamp(rnd(),0,0.999999)*3);
+    const fibreBase=Math.floor(clamp(rnd(),0,0.999999)*3);
+    const woodLoss=Math.max(0,woodBase-(guarded?1:0));
+    const fibreLoss=Math.max(0,fibreBase-(guarded?1:0));
+    actor.wood=Math.max(0,(Number(actor.wood)||0)-woodLoss);
+    actor.fibres=Math.max(0,(Number(actor.fibres)||0)-fibreLoss);
+    let fatigueAdded=0;
+    if(Array.isArray(actor.people)){
+      actor.people.forEach(person=>{
+        if(person.missionId||person.job==='rest')return;
+        const addition=guarded?1:2;
+        person.fatigue=clamp((Number(person.fatigue)||0)+addition,0,100);
+        fatigueAdded+=addition;
+      });
+    }else{
+      actor.fatigue=clamp((Number(actor.fatigue)||0)+(guarded?1:2),0,100);
+      fatigueAdded=guarded?1:2;
+    }
+    const moraleLoss=guarded?1:2;
+    actor.morale=clamp((Number(actor.morale??70)||0)-moraleLoss,0,100);
+    actor.lastWeatherImpact={weather,woodLoss,fibreLoss,fatigueAdded,moraleLoss,guarded};
+    return {applied:true,weather,stockLoss:{wood:woodLoss,fibres:fibreLoss},fatigueAdded,moraleLoss,guarded};
+  }
+  function advanceHouseConstruction(actor,activeBuilders=0){
+    if(!actor?.construction)return {advanced:false,completed:false,reason:'no_construction'};
+    if((Number(activeBuilders)||0)<2)return {advanced:false,completed:false,reason:'builders_required',activeBuilders:Number(activeBuilders)||0,remaining:actor.construction.remaining};
+    actor.construction.remaining=Math.max(0,(Number(actor.construction.remaining)||0)-1);
+    if(actor.construction.remaining===0){actor.houses=(Number(actor.houses)||0)+1;actor.construction=null;return {advanced:true,completed:true,houses:actor.houses,capacity:actor.houses*2};}
+    return {advanced:true,completed:false,remaining:actor.construction.remaining};
+  }
+
+  function allocateAI(actor){
+    const people=actor.people||(actor.people=[]);
+    const pool=people.filter(p=>!p.missionId&&!p.identityConflict);
+    pool.forEach(p=>p.job='rest');
+    const totalWorkCap=Math.max(1,Math.floor((actor.pop||people.length)*.6));
+    const missionWorkers=people.filter(p=>!!p.missionId&&!p.identityConflict).length;
+    const maxWork=Math.max(0,totalWorkCap-missionWorkers);
+    let used=0;
+    const take=(count,job)=>{
+      const n=Math.max(0,Math.min(count,maxWork-used,pool.length));
+      pool.sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||((b.role===job?1:0)-(a.role===job?1:0))||personWorkFactor(b,job)-personWorkFactor(a,job)||(Number(b.skill)||1)-(Number(a.skill)||1));
+      const eligible=pool.filter(p=>canWork(p,job));
+      const chosen=eligible.slice(0,n);
+      chosen.forEach(p=>{p.job=job;pool.splice(pool.indexOf(p),1);});used+=chosen.length;
+    };
+    const medicalNeed=(actor.health??100)<85||people.some(p=>(Number(p.health??100)<75)||(Number(p.illnessMonths)||0)>0||(Number(p.injuryMonths)||0)>0);
+    const hasInfirmary=(actor.buildings?.infirmary||0)>0;
+    // Reserve one workforce slot for care when a resident is ill/injured. Without
+    // this reservation, food/building priorities could consume the 60% work cap first.
+    const reserveHealer=medicalNeed&&hasInfirmary;
+    const population=actor.pop||people.length;
+    let gardenerTarget=Math.ceil(population*.25);
+    let gathererTarget=Math.ceil(population*.20);
+    // During house construction, reserve two active builder places within the shared 60% cap.
+    if(actor.construction)gathererTarget=Math.max(1,gathererTarget-1);
+    const woodStock=Number(actor.wood)||0;
+    // Resource-aware maintenance: blue/girls villages need two builders when
+    // timber falls below a safe reserve; black gatherers already collect extra wood.
+    // A low food reserve temporarily takes precedence over the second builder.
+    let builderTarget=0;
+    if(actor.construction)builderTarget=2;
+    else if(actor.faction==='black'&&woodStock<Math.max(18,population*1.2))builderTarget=1;
+    else if(actor.faction!=='black'&&woodStock<Math.max(30,population*2.5))builderTarget=2;
+    const animalFoodDemand=(actor.animals||[]).filter(a=>!a.missionId).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species]?.food??.5),0);
+    // Companions are a real recurring food obligation. Trigger food protection early
+    // enough to build a reserve before winter instead of waiting for a shortage.
+    const foodSafetyThreshold=population*1.5+animalFoodDemand*6;
+    if((Number(actor.food)||0)<foodSafetyThreshold){gardenerTarget+=1;builderTarget=Math.min(builderTarget,1);}
+    // Care has strict priority, including settlements whose 60% cap is a single slot.
+    if(reserveHealer)take(1,'healer');
+    // Do not steal a food-production slot to staff the healer: the 60% cap
+    // will naturally drop the lowest-priority secondary job instead.
+    take(gardenerTarget,'gardener');
+    take(gathererTarget,'gatherer');
+    if(builderTarget)take(builderTarget,'builder');
+    if((actor.security??50)<75)take(1,'guard');
+    else if((actor.buildings?.warehouse||0)>0)take(1,'steward');
+    if((actor.buildings?.kitchen||0)>0)take(1,'cook');
+    // In calm months, healer staffing still responds to aggregate health as before.
+    if(!reserveHealer&&(actor.health??100)<85)take(1,'healer');
+    const jobs={};people.filter(p=>!p.missionId).forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
+    return jobs;
+  }
+  function travelRisk(mission, context={}){
+    const terrain={meadow:.045,forest:.075,deep:.12,marsh:.16,cave:.18,river:.11}[mission.terrain||mission.nodeId]??.09;
+    const weather={calm:0,rain:.035,storm:.10,snow:.075}[context.weather||'calm']??0;
+    const skill=clamp(Number(context.scoutSkill)||1,1,5);
+    const fatigue=clamp(Number(context.teamFatigue)||0,0,100);
+    return clamp(terrain+weather-(skill-1)*.012+fatigue*.0007,.02,.38);
+  }
+  function resolveTravelMonth(mission, context={}, random=Math.random){
+    const risk=travelRisk(mission,context);
+    const roll=random();
+    if(roll>=risk)return {risk,incident:null,delay:0,fatigue:0,injury:0};
+    const kind=random();
+    if(kind<.45)return {risk,incident:'detour',delay:1,fatigue:5,injury:0};
+    if(kind<.82)return {risk,incident:'fatigue',delay:0,fatigue:9,injury:0};
+    return {risk,incident:'minor_injury',delay:0,fatigue:4,injury:8};
+  }
+  function threatChance(security){return clamp(.13-clamp(Number(security)||0,0,100)*.001,.025,.13);}
+  function resolveVillageThreat(actor, random=Math.random){
+    const chance=threatChance(actor.security);
+    if(random()>=chance)return {threat:false,chance,loss:null};
+    const guardCoverage=clamp(Number(actor.serviceLast?.watch)||0,0,1);
+    const severity=random();
+    if(severity<.45){
+      const loss=guardCoverage>.5?1:3;
+      actor.food=Math.max(0,(actor.food||0)-loss);
+      actor.morale=clamp((actor.morale??70)-(guardCoverage>.5?1:4),0,100);
+      return {threat:true,chance,loss:'food',amount:loss,guarded:guardCoverage>.5};
+    }
+    if(severity<.8){
+      const loss=guardCoverage>.5?1:2;
+      actor.wood=Math.max(0,(actor.wood||0)-loss);
+      return {threat:true,chance,loss:'wood',amount:loss,guarded:guardCoverage>.5};
+    }
+    const damage=guardCoverage>.5?2:6;
+    actor.health=clamp((actor.health??100)-damage,0,100);
+    actor.morale=clamp((actor.morale??70)-2,0,100);
+    return {threat:true,chance,loss:'health',amount:damage,guarded:guardCoverage>.5};
+  }
+  function expeditionDecisionOptions(mission, actor){
+    const type=mission.pendingDecision?.incident;
+    if(type==='detour') return [
+      {id:'safe_detour',label:'Prendre le détour sûr',description:'+1 mois, +2 fatigue par éclaireur. Aucun dégât supplémentaire.',delay:1,fatigue:2},
+      {id:'press_on',label:'Continuer tout droit',description:'Pas de retard, mais +7 fatigue par éclaireur.',delay:0,fatigue:7},
+      {id:'retreat',label:'Revenir au village',description:'+1 mois de retour. La mission ne rapportera pas de ressources.',delay:1,fatigue:1,retreat:true}
+    ];
+    if(type==='fatigue') return [
+      {id:'rest',label:'Faire une pause',description:'+1 mois, −5 fatigue par éclaireur.',delay:1,fatigue:-5},
+      {id:'press_on',label:'Poursuivre la mission',description: 'Pas de retard, +9 fatigue par éclaireur.',delay:0,fatigue:9},
+      {id:'retreat',label:'Rentrer immédiatement',description:'+1 mois de retour, sans récolte.',delay:1,fatigue:0,retreat:true}
+    ];
+    if(type==='minor_injury'){
+      const opts=[];
+      if((actor.med||0)>=1) opts.push({id:'treat',label:'Utiliser une plante médicinale',description:'−1 plante médicinale ; blessure limitée à −2 santé.',delay:0,health:2,med:1});
+      opts.push({id:'first_aid',label:'Faire les premiers soins',description:'Pas de ressource consommée ; −5 santé.',delay:0,health:5});
+      opts.push({id:'retreat',label:'Rentrer au village',description:'+1 mois de retour ; −2 santé et aucune récolte.',delay:1,health:2,retreat:true});
+      opts.push({id:'press_on',label:'Continuer malgré la blessure',description:'Pas de retard ; −8 santé et +4 fatigue.',delay:0,health:8,fatigue:4});
+      return opts;
+    }
+    return [];
+  }
+  function resolveExpeditionDecision(mission, actor, choiceId){
+    const option=expeditionDecisionOptions(mission,actor).find(x=>x.id===choiceId);
+    if(!option) return {ok:false,reason:'choice_unavailable'};
+    if(option.med && (actor.med||0)<option.med) return {ok:false,reason:'insufficient_medicine'};
+    if(option.med) actor.med=Math.max(0,(actor.med||0)-option.med);
+    const members=(mission.team||[]).map(i=>actor.people?.[i]).filter(Boolean);
+    members.forEach(p=>{
+      p.fatigue=clamp((p.fatigue||0)+(option.fatigue||0),0,100);
+      if(option.health){p.health=clamp((p.health??100)-option.health,0,100);p.injuryMonths=Math.max(p.injuryMonths||0,2);p.healthStatus='injured';}
+    });
+    mission.remaining=Math.max(0,(mission.remaining||0)-1+(option.delay||0));
+    if(option.retreat){mission.retreating=true;mission.rewardMultiplier=0;mission.remaining=Math.max(1,mission.remaining);}
+    mission.pendingDecision=null;
+    mission.lastDecision=choiceId;
+    return {ok:true,option,teamSize:members.length,remaining:mission.remaining,retreating:!!option.retreat};
+  }
+
+  function resolveExpeditionReturn(mission,node){
+    if(!node||mission.retreating)return {gain:0,resource:mission.resource||null,discovered:!!node?.discovered};
+    const gain=Math.max(0,Math.min(5,Number(node.stock)||0));
+    node.stock=Math.max(0,(Number(node.stock)||0)-gain);
+    node.discovered=true;
+    return {gain,resource:mission.resource||node.res||null,discovered:true};
+  }
+
+  function chooseAIExpeditionDecision(mission, actor){
+    const options=expeditionDecisionOptions(mission,actor);
+    if(!options.length) return null;
+    const type=mission.pendingDecision?.incident;
+    if(type==='minor_injury') return options.find(x=>x.id==='treat')?.id || options.find(x=>x.id==='first_aid')?.id || 'retreat';
+    if(type==='fatigue') return options.find(x=>x.id==='rest')?.id || 'retreat';
+    return options.find(x=>x.id==='safe_detour')?.id || 'retreat';
+  }
+
+
+  // Réseau de chemins commun à toutes les factions. Les distances sont des unités de terrain.
+  const ROUTE_GRAPH={
+    village:[{to:'clearing',distance:2,terrain:'forest',quality:1.12},{to:'meadow',distance:3,terrain:'meadow',quality:1.05},{to:'rock',distance:4,terrain:'river',quality:.92}],
+    clearing:[{to:'village',distance:2,terrain:'forest',quality:1.12},{to:'meadow',distance:2.5,terrain:'meadow',quality:1.05},{to:'deep',distance:3.5,terrain:'deep',quality:.94},{to:'marsh',distance:4,terrain:'marsh',quality:.82},{to:'rock',distance:2.5,terrain:'river',quality:.92},{to:'cave',distance:4,terrain:'cave',quality:.78}],
+    meadow:[{to:'village',distance:3,terrain:'meadow',quality:1.05},{to:'clearing',distance:2.5,terrain:'meadow',quality:1.05},{to:'deep',distance:4,terrain:'forest',quality:1.0}],
+    deep:[{to:'clearing',distance:3.5,terrain:'deep',quality:.94},{to:'meadow',distance:4,terrain:'forest',quality:1.0},{to:'cave',distance:3,terrain:'cave',quality:.78},{to:'marsh',distance:4.5,terrain:'marsh',quality:.82}],
+    marsh:[{to:'clearing',distance:4,terrain:'marsh',quality:.82},{to:'deep',distance:4.5,terrain:'marsh',quality:.82}],
+    rock:[{to:'village',distance:4,terrain:'river',quality:.92},{to:'clearing',distance:2.5,terrain:'river',quality:.92},{to:'cave',distance:5,terrain:'cave',quality:.78}],
+    cave:[{to:'clearing',distance:4,terrain:'cave',quality:.78},{to:'deep',distance:3,terrain:'cave',quality:.78},{to:'rock',distance:5,terrain:'cave',quality:.78}]
+  };
+  function generateRouteGraph(seed=1){
+    let x=(Number(seed)||1)>>>0; const rnd=()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};
+    const graph={};
+    Object.entries(ROUTE_GRAPH).forEach(([from,edges])=>{graph[from]=edges.map(e=>({...e,distance:Number((e.distance*(.9+rnd()*.2)).toFixed(2)),quality:Number((e.quality*(.96+rnd()*.08)).toFixed(3))}));});
+    return graph;
+  }
+  const SEASON_SPEED={spring:1,summer:1,autumn:.9,winter:.65};
+  const WEATHER_SPEED={calm:1,rain:.82,storm:.58,snow:.62};
+  const TERRAIN_RISK={meadow:.045,forest:.075,deep:.12,marsh:.16,cave:.18,river:.11};
+  const EDGE_HAZARDS=['mud','fallen_tree','flood','ice'];
+  const HAZARD_DATA={mud:{days:1.18,risk:.025,label:'Boue épaisse'},fallen_tree:{days:1.22,risk:.03,label:'Arbre tombé'},flood:{days:1.35,risk:.055,label:'Crue'},ice:{days:1.28,risk:.045,label:'Verre de glace'}};
+  const edgeKey=(a,b)=>[a,b].sort().join('|');
+  function generateRoadConditions(seed=1,season='spring',weather='calm'){
+    let x=(Number(seed)||1)>>>0; const rnd=()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};
+    const out={}; const seen=new Set();
+    Object.entries(ROUTE_GRAPH).forEach(([from,edges])=>edges.forEach(e=>{
+      const key=edgeKey(from,e.to); if(seen.has(key))return; seen.add(key);
+      let chance=season==='winter'?.24:season==='autumn'?.20:season==='spring'?.16:.11;
+      if(weather==='storm'||weather==='snow')chance+=.18; else if(weather==='rain')chance+=.10;
+      if(rnd()<chance){
+        let pool=season==='winter'?['ice','fallen_tree','mud']:season==='autumn'?['fallen_tree','mud','flood']:['mud','fallen_tree','flood'];
+        let hazard=pool[Math.floor(rnd()*pool.length)];
+        if(weather==='storm'&&rnd()<.45)hazard='fallen_tree';
+        if(weather==='rain'&&rnd()<.55)hazard='flood';
+        out[key]={hazard,severity:Number((.35+rnd()*.65).toFixed(2)),createdSeason:season,createdWeather:weather};
+      }
+    }));
+    return out;
+  }
+
+  // Compagnons animaux : quatre espèces maximum, un compagnon de chaque espèce.
+  const ANIMAL_SPECIES={
+    squirrel:{name:'Écureuil',emoji:'🐿️',food:.5,role:'Repère les passages et révèle certains dangers.'},
+    stork:{name:'Cigogne',emoji:'🪽',food:.8,role:'Accélère les trajets par météo favorable et aide aux traversées.'},
+    owl:{name:'Chouette',emoji:'🦉',food:.5,role:'Observe les alentours et réduit les risques.'},
+    rabbit:{name:'Lapin',emoji:'🐇',food:.4,role:'Trouve des passages discrets et contourne certains obstacles.'}
+  };
+  function animalEncounter(actor,nodeId,random=Math.random){
+    const roster=actor.animals||(actor.animals=[]);
+    const present=new Set(roster.map(a=>a.species));
+    const choices=Object.keys(ANIMAL_SPECIES).filter(k=>!present.has(k));
+    if(!choices.length||roster.length>=4||Number(actor.food||0)<2)return null;
+    if(random()>=.38)return null;
+    const preferred={meadow:'rabbit',deep:'squirrel',marsh:'owl',rock:'stork',cave:'owl',clearing:'squirrel'}[nodeId];
+    const species=choices.includes(preferred)?preferred:choices[Math.floor(random()*choices.length)];
+    return {species,...ANIMAL_SPECIES[species],nodeId,costFood:2};
+  }
+  function adoptAnimal(actor,offer,name){
+    if(!offer||!ANIMAL_SPECIES[offer.species])return {ok:false,reason:'invalid_offer'};
+    const animals=actor.animals||(actor.animals=[]);
+    if(animals.length>=4||animals.some(a=>a.species===offer.species))return {ok:false,reason:'species_limit'};
+    if((actor.food||0)<2)return {ok:false,reason:'insufficient_food'};
+    actor.food-=2;
+    const animal={id:`${offer.species}-${animals.length+1}`,species:offer.species,name:name||ANIMAL_SPECIES[offer.species].name,health:100,trust:55,fatigue:0,available:true,missionId:null};
+    animals.push(animal);
+    return {ok:true,animal,costFood:2};
+  }
+  function careAnimals(actor){
+    const animals=actor.animals||[]; let fed=0,shortage=0,cost=0;
+    animals.forEach(a=>{
+      if(a.missionId)return;
+      const need=ANIMAL_SPECIES[a.species]?.food??.5;
+      if((actor.food||0)>=need){actor.food-=need;cost+=need;fed++;a.trust=clamp((a.trust??50)+2,0,100);a.health=clamp((a.health??100)+1,0,100);a.fatigue=clamp((a.fatigue||0)-10,0,100);}
+      else {shortage++;a.trust=clamp((a.trust??50)-6,0,100);a.health=clamp((a.health??100)-3,0,100);a.fatigue=clamp((a.fatigue||0)+5,0,100);}
+      a.available=a.health>=35&&a.trust>=25&&a.fatigue<85;
+    });
+    return {fed,shortage,cost:Number(cost.toFixed(2)),available:animals.filter(a=>a.available&&!a.missionId).length};
+  }
+  function assignAnimalToMission(actor,animalId,missionId){
+    const animal=(actor.animals||[]).find(a=>a.id===animalId);
+    if(!animal||!animal.available||animal.missionId)return {ok:false,reason:'unavailable'};
+    animal.missionId=missionId;animal.available=false;return {ok:true,animal};
+  }
+  function releaseAnimalFromMission(actor,animalId){
+    const animal=(actor.animals||[]).find(a=>a.id===animalId);if(!animal)return null;
+    animal.missionId=null;animal.fatigue=clamp((animal.fatigue||0)+12,0,100);animal.available=animal.health>=35&&animal.trust>=25&&animal.fatigue<85;return animal;
+  }
+  function chooseAIAnimal(actor){
+    const animals=(actor.animals||[]).filter(a=>a.available&&!a.missionId&&a.health>=50&&a.trust>=40&&a.fatigue<65);
+    return animals.sort((a,b)=>((b.trust||0)+(b.health||0)-(b.fatigue||0))-((a.trust||0)+(a.health||0)-(a.fatigue||0)))[0]||null;
+  }
+
+  function animalRouteEffect(animal,weather='calm'){
+    if(!animal||animal.available===false)return {days:1,risk:0,hazard:1,reveals:false,label:null};
+    const species=animal.species||animal.type;
+    if(species==='squirrel')return {days:1,risk:-.018,hazard:.8,reveals:true,label:'Écureuil éclaireur'};
+    if(species==='stork')return {days:(weather==='storm'||weather==='snow')?1:.88,risk:(weather==='storm'||weather==='snow')?.025:0,hazard:1,reveals:false,label:'Cigogne messagère'};
+    if(species==='owl')return {days:1,risk:-.025,hazard:.9,reveals:true,label:'Chouette veilleuse'};
+    if(species==='rabbit')return {days:1,risk:-.01,hazard:.55,reveals:true,label:'Lapin des sentiers'};
+    return {days:1,risk:0,hazard:1,reveals:false,label:null};
+  }
+  function chooseAIRoute(from,to,context={}){
+    const routes=enumerateRoutes(from,to,context); if(!routes.length)return null;
+    // Same visible information and route costs as the player; AI prefers a balanced risk/time score.
+    return routes.slice().sort((a,b)=>(a.roundTripDays+a.risk*100)-(b.roundTripDays+b.risk*100))[0];
+  }
+  function enumerateRoutes(from,to,context={}){
+    const season=SEASON_SPEED[context.season||'spring']??1;
+    const weather=WEATHER_SPEED[context.weather||'calm']??1;
+    const weatherRisk={calm:0,rain:.035,storm:.10,snow:.075}[context.weather||'calm']??0;
+    const routes=[]; const graph=context.graph||ROUTE_GRAPH; const blocked=new Set((context.blockedEdges||[]).map(e=>Array.isArray(e)?e.slice().sort().join('|'):String(e)));
+    const conditions=context.roadConditions||{}; const animal=animalRouteEffect(context.animal,context.weather||'calm');
+    function walk(node,path,edges,distance){
+      if(node===to){
+        const keys=edges.map((e,i)=>edgeKey(path[i],path[i+1]));
+        const hazards=keys.map(k=>({key:k,...(conditions[k]||{})})).filter(h=>h.hazard);
+        const hazardDays=hazards.reduce((v,h)=>v*Math.pow(HAZARD_DATA[h.hazard]?.days||1,animal.hazard),1);
+        const hazardRisk=hazards.reduce((v,h)=>v+(HAZARD_DATA[h.hazard]?.risk||0)*(h.severity||.5)*animal.hazard,0);
+        const weighted=edges.reduce((sum,e)=>sum+e.distance/e.quality,0);
+        const terrainRisk=edges.length?edges.reduce((sum,e)=>sum+(TERRAIN_RISK[e.terrain]||.09),0)/edges.length:.09;
+        const baseDays=Math.max(1,Math.ceil((distance*40/3)/(season*weather)));
+        const roundTripDays=Math.max(1,Math.ceil(baseDays*hazardDays*animal.days));
+        const risk=Math.max(.02,Math.min(.38,terrainRisk+weatherRisk+hazardRisk+animal.risk));
+        routes.push({from,to,nodes:path.slice(),distance:Number(distance.toFixed(1)),weightedDistance:Number(weighted.toFixed(1)),roundTripDays,months:Math.max(1,Math.ceil(roundTripDays/30)),risk:Number(risk.toFixed(3)),terrain:edges.length?edges.slice().sort((a,b)=>(TERRAIN_RISK[b.terrain]||0)-(TERRAIN_RISK[a.terrain]||0))[0].terrain:'forest',weather:context.weather||'calm',season:context.season||'spring',hazards:hazards.map(h=>({key:h.key,hazard:h.hazard,severity:h.severity,label:HAZARD_DATA[h.hazard]?.label||h.hazard})),animalSupport:animal.label,animalRevealsHazards:animal.reveals});
+        return;
+      }
+      if(path.length>7)return;
+      for(const edge of (graph[node]||[])){
+        const key=edgeKey(node,edge.to), condition=conditions[key], species=context.animal?.species||context.animal?.type;
+        const severeFlood=condition?.hazard==='flood'&&(condition.severity||0)>=.86;
+        const severeTree=condition?.hazard==='fallen_tree'&&(condition.severity||0)>=.92;
+        const blockedByHazard=(severeFlood&&!(species==='stork'&&(condition.severity||0)<.96))||(severeTree&&species!=='rabbit');
+        if(!path.includes(edge.to)&&!blocked.has(key)&&!blockedByHazard) walk(edge.to,[...path,edge.to],[...edges,edge],distance+edge.distance);
+      }
+    }
+    walk(from,[from],[],0);
+    const unique=[...new Map(routes.map(r=>[r.nodes.join('>'),r])).values()];
+    unique.sort((a,b)=>a.roundTripDays-b.roundTripDays||a.risk-b.risk||a.distance-b.distance);
+    const shortest=unique[0];
+    const safest=unique.slice().sort((a,b)=>a.risk-b.risk||a.roundTripDays-b.roundTripDays)[0];
+    const balanced=unique.slice().sort((a,b)=>(a.roundTripDays+a.risk*90)-(b.roundTripDays+b.risk*90))[0];
+    const candidates=[{route:shortest,id:'quick',label:'Le plus rapide'},{route:safest,id:'safe',label:'Le plus prudent'},{route:balanced,id:'balanced',label:'Équilibré'}].filter(x=>x.route);
+    const uniqueChoices=new Map(); candidates.forEach(x=>{const key=x.route.nodes.join('>');if(!uniqueChoices.has(key))uniqueChoices.set(key,{...x.route,id:x.id,label:x.label});});
+    return [...uniqueChoices.values()];
+  }
+  function routeEstimate(route,weather){
+    const w=WEATHER_SPEED[weather||route.weather||'calm']??1;
+    const riskAdd=({calm:0,rain:.035,storm:.10,snow:.075}[weather||route.weather||'calm']??0)-({calm:0,rain:.035,storm:.10,snow:.075}[route.weather]??0);
+    const days=Math.max(1,Math.ceil(route.roundTripDays*(WEATHER_SPEED[route.weather]||1)/w));
+    return {...route,roundTripDays:days,months:Math.max(1,Math.ceil(days/30)),risk:Number(Math.max(.02,Math.min(.38,route.risk+riskAdd)).toFixed(3)),weather:weather||route.weather};
+  }
+
+
+  // Civilisations IA autonomes : chaque peuple possède sa carte connue, ses stocks locaux,
+  // ses habitants et ses animaux. Les dangers inconnus ne sont jamais utilisés pour choisir une route.
+  const AI_NODE_SEEDS={meadow:{res:'fibres',stock:24},deep:{res:'wood',stock:32},marsh:{res:'med',stock:16},rock:{res:'stone',stock:22},cave:{res:'rare',stock:8},clearing:{res:'fibres',stock:18}};
+  // Distinct resident archetypes give each AI faction a real workforce identity.
+  // Profiles are seeded once and never overwrite an existing custom/save profile.
+  const AI_RESIDENT_PROFILES={
+    blue:[
+      ['Bricoleur du village','builder','creative',{construction:5,artisanat:5,organization:3}],['Inventeur','artisan','curious',{artisanat:5,research:5,construction:3}],['Jardinier','gardener','diligent',{agriculture:5,observation:3}],['Cueilleur','gatherer','curious',{observation:4,agriculture:3}],['Soigneur','healer','patient',{soin:5,observation:4}],['Éclaireur','scout','cautious',{exploration:5,observation:4}],['Cuisinier','cook','gourmand',{cuisine:5,agriculture:3}],['Gardien','guard','brave',{protection:4,exploration:3}],['Intendant','steward','organized',{organization:5,research:3}],['Artisan','artisan','creative',{artisanat:4,construction:4}],['Botaniste','gardener','thoughtful',{agriculture:4,soin:3}],['Messager','scout','sociable',{exploration:4,diplomacy:3}],['Réparateur','builder','diligent',{construction:4,organization:3}],['Observateur','gatherer','curious',{observation:5,research:3}],['Aide-cuisinier','cook','patient',{cuisine:4,soin:2}]
+    ],
+    black:[
+      ['Récupérateur','gatherer','diligent',{observation:5,protection:3}],['Pisteur','scout','cautious',{exploration:5,observation:4}],['Protecteur','guard','brave',{protection:5,exploration:3}],['Cueilleur des bois','gatherer','curious',{observation:4,agriculture:2}],['Soigneur des marais','healer','patient',{soin:4,observation:4}],['Bûcheron','builder','worker',{construction:4,protection:3}],['Jardinier rustique','gardener','diligent',{agriculture:4,observation:3}],['Cuisinier','cook','gourmand',{cuisine:4,agriculture:3}],['Guetteur','guard','cautious',{protection:4,exploration:4}],['Intendant','steward','organized',{organization:4,observation:3}],['Chasseur de fibres','gatherer','brave',{observation:5,exploration:3}],['Artisan','artisan','creative',{artisanat:4,construction:3}],['Éclaireur nocturne','scout','brave',{exploration:5,protection:3}],['Cultivateur','gardener','patient',{agriculture:4,soin:2}],['Aide-soigneur','healer','generous',{soin:4,organization:2}]
+    ],
+    girls:[
+      ['Botaniste','gardener','thoughtful',{agriculture:5,soin:4}],['Herboriste','healer','patient',{soin:5,observation:4}],['Observatrice','scout','curious',{observation:5,exploration:4}],['Cueilleuse','gatherer','diligent',{observation:4,agriculture:4}],['Gardienne','guard','brave',{protection:4,exploration:3}],['Cuisinière','cook','gourmand',{cuisine:5,agriculture:3}],['Artisane','artisan','creative',{artisanat:5,construction:3}],['Organisatrice','steward','organized',{organization:5,diplomacy:4}],['Jardinière','gardener','patient',{agriculture:5,observation:3}],['Éclaireuse','scout','cautious',{exploration:4,observation:5}],['Soigneuse','healer','generous',{soin:5,diplomacy:3}],['Cueilleuse de fleurs','gatherer','sociable',{observation:4,diplomacy:3}],['Bâtisseuse','builder','diligent',{construction:4,artisanat:4}],['Médiatrice','steward','sociable',{diplomacy:5,organization:4}],['Protectrice','guard','brave',{protection:4,soin:2}]
+    ]
+  };
+  function seedAIResidentProfiles(actor){
+    if(!Array.isArray(actor.people))return;
+    const profiles=AI_RESIDENT_PROFILES[actor.faction]||AI_RESIDENT_PROFILES.blue;
+    actor.people.forEach((person,i)=>{
+      const profile=profiles[i%profiles.length];
+      const isPlaceholder=!person.name||/^Habitant \d+$/i.test(person.name);
+      if(isPlaceholder)person.name=profile[0];
+      if(!person.role||person.role==='ordinary')person.role=profile[1];
+      if(!person.emoji)person.emoji=actor.faction==='girls'?'🌸':actor.faction==='black'?'🌑':'🧢';
+      if(!person.skills||!Object.keys(person.skills).length)person.skills={...profile[3]};
+      if(!Array.isArray(person.traits)||!person.traits.length)person.traits=[profile[2]];
+      if(isPlaceholder&&(!person.job||person.job==='rest'))person.job=profile[1];
+      person.profileVersion=Math.max(Number(person.profileVersion)||0,1);
+    });
+  }
+  function initializeAIFaction(actor,seed=1,index=0){
+    actor.aiIndex=index;
+    seedAIResidentProfiles(actor);
+    actor.routeGraph=actor.routeGraph||generateRouteGraph((Number(seed)||1)+7919*(index+1));
+    actor.knownNodes=Array.isArray(actor.knownNodes)?actor.knownNodes:['village','clearing'];
+    actor.knownRoadConditions=actor.knownRoadConditions||{};
+    actor.localNodes=actor.localNodes||Object.fromEntries(Object.entries(AI_NODE_SEEDS).map(([id,n])=>[id,{id,res:n.res,stock:n.stock,discovered:false}]));
+    actor.animals=actor.animals||[];
+    actor.missions=actor.missions||[];
+    actor.missionCooldown=actor.missionCooldown||0;
+    actor.expeditionsLaunched=actor.expeditionsLaunched||0;
+    actor.expeditionsReturned=actor.expeditionsReturned||0;
+    actor.lastAIAction=actor.lastAIAction||'Le village organise ses habitants.';
+    return actor;
+  }
+  function aiVisibleGraph(actor,target,baseGraph=null){
+    const known=new Set(actor.knownNodes||['village','clearing']);
+    const graph=baseGraph||actor.routeGraph||ROUTE_GRAPH;
+    const visible={};
+    Object.entries(graph).forEach(([from,edges])=>{
+      if(!known.has(from))return;
+      visible[from]=edges.filter(e=>known.has(e.to)||e.to===target).map(e=>({...e}));
+    });
+    return visible;
+  }
+  function aiFrontier(actor){
+    const known=new Set(actor.knownNodes||['village','clearing']);
+    const graph=actor.routeGraph||ROUTE_GRAPH;
+    const out=new Set();
+    known.forEach(node=>(graph[node]||[]).forEach(e=>{if(!known.has(e.to)&&actor.localNodes?.[e.to])out.add(e.to);}));
+    return [...out];
+  }
+  function planAIMission(actor,context={},random=Math.random){
+    initializeAIFaction(actor,context.seed||1,actor.aiIndex||0);
+    if((actor.missions||[]).length||actor.missionCooldown>0)return {launched:false,reason:'busy_or_cooldown'};
+    if((actor.pop||0)<8||(actor.food||0)<24||(actor.health??100)<45)return {launched:false,reason:'village_needs'};
+    // An expedition must not strip the village of its essential production and care roles.
+    // Prefer scouts and resting residents; gardeners, gatherers, builders and healers remain
+    // in the settlement so that food, maintenance and medical services survive the absence.
+    const essentialJobs=new Set(['gardener','gatherer','builder','healer']);
+    const available=(actor.people||[]).map((p,i)=>({...p,index:i}))
+      .filter(p=>!p.missionId&&p.fatigue<78&&canWork(p,'scout')&&!essentialJobs.has(p.job||'rest'))
+      .sort((a,b)=>((b.job==='scout'?1:0)-(a.job==='scout'?1:0))||((a.job==='rest'?0:1)-(b.job==='rest'?0:1))||(a.fatigue||0)-(b.fatigue||0)||(b.skill||1)-(a.skill||1));
+    if(available.length<2)return {launched:false,reason:'no_safe_team'};
+    const team=available.slice(0,2).map(p=>p.index), provisions=team.length*2;
+    const animalReserve=(actor.animals||[]).filter(a=>!a.missionId).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species]?.food??.5),0)*2;
+    const foodReserve=Math.max(24,(actor.pop||0)*2+provisions+animalReserve*6);
+    if((actor.food||0)<foodReserve)return {launched:false,reason:'reserve_food'};
+    // Expeditions cannot be used to solve an immediate structural stockout if
+    // their absence would further weaken local maintenance production.
+    const woodReserve=Math.max(8,(actor.pop||0)*.8);
+    const fibreReserve=Math.max(4,(actor.pop||0)*.3);
+    if((actor.wood||0)<woodReserve||(actor.fibres||0)<fibreReserve)
+      return {launched:false,reason:'reserve_materials'};
+    const season=context.season||'spring',weather=context.weather||'calm';
+    const companion=chooseAIAnimal(actor);
+    const candidates=[];
+    const frontier=aiFrontier(actor);
+    const knownHarvestable=(actor.knownNodes||[]).filter(n=>n!=='village'&&(actor.localNodes?.[n]?.stock||0)>0);
+    const targetPool=frontier.length?frontier:knownHarvestable;
+    [...new Set(targetPool)].forEach(target=>{
+      const sharedGraph=applySharedInfrastructure(actor.routeGraph,context.sharedWorld?.infrastructure||[],actor.faction);
+      const graph=aiVisibleGraph(actor,target,sharedGraph);
+      const routes=enumerateRoutes('village',target,{season,weather,animal:companion,graph,roadConditions:actor.knownRoadConditions||{}});
+      routes.forEach(route=>candidates.push({target,route,node:actor.localNodes[target]}));
+    });
+    const viable=candidates.filter(x=>x.node&&x.node.stock>0);
+    if(!viable.length)return {launched:false,reason:'frontier_exhausted'};
+    // Priorité aux ressources rares pour le village, mais aucun accès aux stocks du joueur.
+    const weights={food:0,wood:(actor.wood||0)<16?3:1,fibres:(actor.fibres||0)<8?3:1,stone:(actor.stone||0)<8?2:1,med:(actor.med||0)<2?2:1,rare:1};
+    viable.sort((a,b)=>((weights[b.node.res]||1)/(b.route.roundTripDays*(1+b.route.risk*2)))-((weights[a.node.res]||1)/(a.route.roundTripDays*(1+a.route.risk*2))));
+    const pick=viable[Math.min(viable.length-1,Math.floor(random()*Math.min(2,viable.length)))];
+    actor.food=Math.max(0,(actor.food||0)-provisions);
+    const id=`AI${actor.aiIndex||0}-${(actor.expeditionsLaunched||0)+1}`;
+    const mission={id,nodeId:pick.target,resource:pick.node.res,team,remaining:pick.route.months,total:pick.route.months,route:pick.route,terrain:pick.route.terrain,risk:pick.route.risk,animalId:companion?.id||null,incidents:[],provisions,launchedAt:context.monthIndex||0};
+    team.forEach(i=>{actor.people[i].missionId=id;});
+    if(companion)assignAnimalToMission(actor,companion.id,id);
+    actor.missions.push(mission);actor.expeditionsLaunched++;
+    actor.lastAIAction=`Expédition envoyée vers ${pick.target} (${pick.node.res}), ${pick.route.roundTripDays} jours estimés.`;
+    return {launched:true,mission,target:pick.target,teamSize:team.length,provisions,animal:companion?.species||null};
+  }
+  function advanceAIMissions(actor,context={},random=Math.random){
+    initializeAIFaction(actor,context.seed||1,actor.aiIndex||0);
+    if(actor.missionCooldown>0)actor.missionCooldown--;
+    let completed=[];
+    (actor.missions||[]).slice().forEach(m=>{
+      if(m.pendingDecision){const choice=chooseAIExpeditionDecision(m,actor);if(choice)resolveExpeditionDecision(m,actor,choice);}
+      else {
+        const members=(m.team||[]).map(i=>actor.people?.[i]).filter(Boolean);
+        const skill=members.length?members.reduce((n,p)=>n+(p.skill||1),0)/members.length:1;
+        const fatigue=members.length?members.reduce((n,p)=>n+(p.fatigue||0),0)/members.length:0;
+        const weather=context.weather||'calm';
+        const outcome=resolveTravelMonth(m,{scoutSkill:skill,teamFatigue:fatigue,weather},random);
+        m.risk=outcome.risk;
+        if(outcome.incident){m.pendingDecision={incident:outcome.incident,weather};const choice=chooseAIExpeditionDecision(m,actor);if(choice)resolveExpeditionDecision(m,actor,choice);}
+        else m.remaining=Math.max(0,(m.remaining||0)-1);
+      }
+      if((m.remaining||0)<=0){
+        const node=actor.localNodes?.[m.nodeId];
+        const result=resolveExpeditionReturn(m,node);
+        if(result.gain>0&&result.resource)actor[result.resource]=(actor[result.resource]||0)+result.gain;
+        actor.knownNodes=[...new Set([...(actor.knownNodes||[]),...(m.route?.nodes||[]),m.nodeId])];
+        if(context.sharedWorld){const worldResult=updateSharedWorldDiscovery(context.sharedWorld,actor.faction,m.route?.nodes||[m.nodeId],context.year||1,context.monthIndex||0);actor.lastWorldDiscoveries=worldResult;actor.knownRivals=[...(context.sharedWorld.sightingsBy?.[actor.faction]||[])];actor.contactedRivals=[...(context.sharedWorld.contactsBy?.[actor.faction]||[])];}
+        // Le compagnon et les éclaireurs rentrent; leur fatigue est individuelle.
+        (m.team||[]).forEach(i=>{const p=actor.people?.[i];if(p){delete p.missionId;p.fatigue=clamp((p.fatigue||0)-3,0,100);p.skill=clamp((p.skill||1)+.05,1,5);}});
+        if(m.animalId)releaseAnimalFromMission(actor,m.animalId);
+        const offer=animalEncounter(actor,m.nodeId,random);
+        if(offer&&(actor.food||0)>=(actor.pop||0)*1.2+2){const adopted=adoptAnimal(actor,offer);if(adopted.ok)actor.lastAIAction=`Expédition revenue : ${result.gain} ${result.resource||'ressources'} et rencontre avec un ${offer.name.toLowerCase()} accueilli.`;else actor.lastAIAction=`Expédition revenue : ${result.gain} ${result.resource||'ressources'}.`;}
+        else actor.lastAIAction=`Expédition revenue de ${m.nodeId} : ${result.gain} ${result.resource||'ressources'} rapportées.`;
+        actor.expeditionsReturned=(actor.expeditionsReturned||0)+1;actor.missionCooldown=1;completed.push({mission:m,result});
+        actor.missions=actor.missions.filter(x=>x.id!==m.id);
+      }
+    });
+    if(!actor.missions.length){const launched=planAIMission(actor,context,random);if(launched.launched)completed.push({launched:launched.mission});}
+    return {completed,active:(actor.missions||[]).length,knownNodes:(actor.knownNodes||[]).length,launched:completed.some(x=>x.launched)};
+  }
+
+
+  // Monde partagé : implantations distinctes, découverte asymétrique et premiers contacts.
+  const FACTIONS=['blue','black','girls'];
+  const WORLD_ANCHORS=[{x:12,y:22},{x:84,y:18},{x:86,y:83},{x:15,y:85},{x:52,y:4},{x:51,y:65}];
+  const WORLD_REGION_COORDS={meadow:{x:20,y:28},deep:{x:76,y:24},marsh:{x:80,y:75},rock:{x:23,y:78},cave:{x:52,y:10},clearing:{x:51,y:55}};
+  function worldRng(seed){let x=(Number(seed)||1)>>>0;return ()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+  function createSharedWorld(seed=1,playerFaction='blue'){
+    const rnd=worldRng(seed^0x5f3759df), anchors=WORLD_ANCHORS.map(x=>({...x}));
+    for(let i=anchors.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[anchors[i],anchors[j]]=[anchors[j],anchors[i]];}
+    const order=[playerFaction,...FACTIONS.filter(f=>f!==playerFaction)];
+    const settlements={}; order.forEach((f,i)=>{const a=anchors[i],x=a.x+Math.round((rnd()-.5)*5),y=a.y+Math.round((rnd()-.5)*5);const region=Object.entries(WORLD_REGION_COORDS).sort((u,v)=>Math.hypot(u[1].x-x,u[1].y-y)-Math.hypot(v[1].x-x,v[1].y-y))[0][0];settlements[f]={faction:f,x,y,region};});
+    return {version:1,seed:Number(seed)||1,settlements,discoveredBy:Object.fromEntries(FACTIONS.map(f=>[f,['clearing']])),sightingsBy:Object.fromEntries(FACTIONS.map(f=>[f,[]])),contactsBy:Object.fromEntries(FACTIONS.map(f=>[f,[]])),lastUpdate:0};
+  }
+  function updateSharedWorldDiscovery(world,faction,nodes=[],year=1,monthIndex=0){
+    if(!world||!FACTIONS.includes(faction))return {newSightings:[],newContacts:[],explored:[]};
+    world.discoveredBy=world.discoveredBy||Object.fromEntries(FACTIONS.map(f=>[f,['clearing']]));
+    world.sightingsBy=world.sightingsBy||Object.fromEntries(FACTIONS.map(f=>[f,[]]));
+    world.contactsBy=world.contactsBy||Object.fromEntries(FACTIONS.map(f=>[f,[]]));
+    const known=new Set(world.discoveredBy[faction]||['clearing']);
+    const explored=[]; (nodes||[]).forEach(n=>{if(WORLD_REGION_COORDS[n]&&!known.has(n)){known.add(n);explored.push(n);}});
+    world.discoveredBy[faction]=[...known];
+    const own=world.settlements[faction], newSightings=[],newContacts=[];
+    for(const rival of FACTIONS.filter(f=>f!==faction)){
+      const settlement=world.settlements[rival];
+      const nearest=[...known].map(n=>WORLD_REGION_COORDS[n]).filter(Boolean).reduce((m,c)=>Math.min(m,Math.hypot(c.x-settlement.x,c.y-settlement.y)),Infinity);
+      const seen=(world.sightingsBy[faction]||[]).includes(rival);
+      if(nearest<=31&&!seen){world.sightingsBy[faction].push(rival);newSightings.push({faction:rival,distance:Number(nearest.toFixed(1)),x:settlement.x,y:settlement.y,year,monthIndex});}
+      const contacted=(world.contactsBy[faction]||[]).includes(rival);
+      if(nearest<=15&&!contacted){world.contactsBy[faction].push(rival);newContacts.push({faction:rival,distance:Number(nearest.toFixed(1)),year,monthIndex});}
+    }
+    world.lastUpdate=monthIndex;
+    return {newSightings,newContacts,explored,knownNodes:[...known]};
+  }
+  // Diplomatie autonome entre civilisations IA : seuls les contacts réciproques autorisent les échanges.
+  function ensureAIRelation(world,a,b){
+    world.aiRelations=world.aiRelations||[];
+    let r=world.aiRelations.find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));
+    if(!r){r={a,b,score:0,history:[],treaties:[],lastActionMonth:-1};world.aiRelations.push(r);}
+    r.history=r.history||[];r.treaties=r.treaties||[];return r;
+  }
+  function recordAIRelation(r,entry){r.history.unshift({...entry});r.history=r.history.slice(0,30);}
+  function aiTradeBetween(a,b,relation,monthIndex){
+    const candidates=[
+      {give:'wood',receive:'fibres',giveAmount:4,receiveAmount:4},
+      {give:'fibres',receive:'wood',giveAmount:4,receiveAmount:4},
+      {give:'food',receive:'med',giveAmount:6,receiveAmount:2},
+      {give:'med',receive:'food',giveAmount:2,receiveAmount:6},
+      {give:'stone',receive:'wood',giveAmount:3,receiveAmount:4}
+    ];
+    const reserve={food:(a.pop||15)*1.25,wood:12,fibres:8,stone:5,med:2};
+    const viable=candidates.filter(o=>(a[o.give]||0)>=o.giveAmount&&(b[o.receive]||0)>=o.receiveAmount&&((a[o.give]||0)-o.giveAmount)>=(reserve[o.give]||0));
+    if(!viable.length)return null;
+    const shortage={food:(b.pop||15)*1.5,wood:20,fibres:15,stone:10,med:5};
+    viable.sort((x,y)=>((b[x.receive]||0)/Math.max(1,shortage[x.receive]||1))-((b[y.receive]||0)/Math.max(1,shortage[y.receive]||1)));
+    const o=viable[0];a[o.give]-=o.giveAmount;b[o.give]=(b[o.give]||0)+o.giveAmount;b[o.receive]-=o.receiveAmount;a[o.receive]=(a[o.receive]||0)+o.receiveAmount;
+    relation.score=clamp(relation.score+3,-100,100);
+    const entry={type:'trade',monthIndex,giveFaction:a.faction,receiveFaction:b.faction,...o};recordAIRelation(relation,entry);
+    recordRelation(a,{type:'ai_trade',partner:b.faction,monthIndex,...o});recordRelation(b,{type:'ai_trade',partner:a.faction,monthIndex,...o});return entry;
+  }
+  function resolveDiplomaticVisit(visitor,host,monthIndex=0){
+    if(!visitor||!host||visitor===host)return {ok:false,reason:'invalid'};
+    if((visitor.food||0)<2)return {ok:false,reason:'visitor_food'};
+    visitor.food-=2;
+    visitor.relation=clamp((visitor.relation||0)+4,-100,100);
+    host.relation=clamp((host.relation||0)+2,-100,100);
+    recordRelation(visitor,{type:'visit_sent',partner:host.faction||null,monthIndex,cost:2});
+    recordRelation(host,{type:'visit_received',partner:visitor.faction||null,monthIndex});
+    return {ok:true,visitor:visitor.faction||null,host:host.faction||null,visitorRelation:visitor.relation,hostRelation:host.relation};
+  }
+  function resolveMutualAid(donor,recipient,resource='food',amount=3,monthIndex=0){
+    if(!donor||!recipient||donor===recipient||!['food','wood','fibres','stone','med'].includes(resource))return {ok:false,reason:'invalid'};
+    amount=Math.max(1,Math.floor(Number(amount)||0));
+    const reserve=resource==='food'?(donor.pop||15)*1.5+2:resource==='wood'?14:resource==='fibres'?8:resource==='stone'?5:2;
+    if((donor[resource]||0)-amount<reserve)return {ok:false,reason:'reserve'};
+    donor[resource]-=amount;recipient[resource]=(recipient[resource]||0)+amount;
+    donor.relation=clamp((donor.relation||0)+3,-100,100);recipient.relation=clamp((recipient.relation||0)+5,-100,100);
+    recordRelation(donor,{type:'aid_sent',partner:recipient.faction||null,resource,amount,monthIndex});
+    recordRelation(recipient,{type:'aid_received',partner:donor.faction||null,resource,amount,monthIndex});
+    return {ok:true,resource,amount,donor:donor.faction||null,recipient:recipient.faction||null};
+  }
+  function resolveJointProject(a,b,relation,monthIndex=0,world=null){
+    if(!a||!b||!relation)return {ok:false,reason:'invalid'};
+    const treaty=(relation.treaties||[]).find(t=>t.type==='cooperation'&&t.status==='active'&&monthIndex<=t.endMonth);
+    if(!treaty)return {ok:false,reason:'no_cooperation'};
+    relation.project=relation.project||{type:'shared_clearing',progress:0,required:3,completed:0};
+    if(relation.project.completed)return {ok:false,reason:'already_completed'};
+    if((a.wood||0)<2||(b.wood||0)<2||(a.fibres||0)<1||(b.fibres||0)<1)return {ok:false,reason:'resources'};
+    a.wood-=2;b.wood-=2;a.fibres-=1;b.fibres-=1;
+    relation.project.progress++;
+    recordRelation(a,{type:'joint_project_contribution',partner:b.faction||null,monthIndex,progress:relation.project.progress});
+    recordRelation(b,{type:'joint_project_contribution',partner:a.faction||null,monthIndex,progress:relation.project.progress});
+    if(relation.project.progress>=relation.project.required){
+      relation.project.completed=1;relation.score=clamp((relation.score||0)+5,-100,100);
+      a.morale=clamp((a.morale||50)+3,0,100);b.morale=clamp((b.morale||50)+3,0,100);
+      if(world){world.infrastructure=world.infrastructure||[];const def=SHARED_PROJECT_TYPES.bridge;if(!world.infrastructure.some(x=>x.type==='bridge'&&(x.partners||[]).includes(a.faction)&&(x.partners||[]).includes(b.faction)))world.infrastructure.push({id:`INF-AI-${a.faction}-${b.faction}-${monthIndex}`,type:'bridge',label:def.label,emoji:def.emoji,edge:[...def.edge],factor:def.factor,partners:[a.faction,b.faction],completedMonth:monthIndex});}
+      relation.project.completedMonth=monthIndex;
+      recordAIRelation(relation,{type:'joint_project_completed',monthIndex,project:relation.project.type});
+      return {ok:true,completed:true,progress:relation.project.progress,project:relation.project.type};
+    }
+    recordAIRelation(relation,{type:'joint_project_progress',monthIndex,progress:relation.project.progress});
+    return {ok:true,completed:false,progress:relation.project.progress,project:relation.project.type};
+  }
+
+
+  // Infrastructures partagées : les projets achevés modifient réellement les trajets.
+  const SHARED_PROJECT_TYPES={
+    bridge:{label:'Pont de la clairière',emoji:'🌉',edge:['clearing','rock'],factor:.78,description:'Raccourcit le passage entre la clairière et les berges rocheuses.'},
+    boardwalk:{label:'Passerelle des marais',emoji:'🪵',edge:['clearing','marsh'],factor:.82,description:'Facilite la traversée entre la clairière et les marais.'},
+    trail:{label:'Sentier balisé',emoji:'🪧',edge:['meadow','deep'],factor:.88,description:'Rend le chemin entre la prairie et la forêt profonde plus direct.'}
+  };
+  function startSharedProject(player,partner,world,type,monthIndex=0){
+    if(!player||!partner||!world||!SHARED_PROJECT_TYPES[type])return {ok:false,reason:'invalid'};
+    if(!partner.known)return {ok:false,reason:'not_met'};
+    if((partner.relation||0)<20)return {ok:false,reason:'trust'};
+    world.sharedProjects=world.sharedProjects||[];
+    const existing=world.sharedProjects.find(x=>x.status==='active'&&[x.playerFaction,x.partnerFaction].includes(player.faction)&&[x.playerFaction,x.partnerFaction].includes(partner.faction));
+    if(existing)return {ok:false,reason:'project_active',project:existing};
+    if((player.wood||0)<1||(player.fibres||0)<1)return {ok:false,reason:'player_resources'};
+    if((partner.wood||0)<1||(partner.fibres||0)<1)return {ok:false,reason:'partner_resources'};
+    const project={id:`SP-${player.faction}-${partner.faction}-${monthIndex}-${world.sharedProjects.length+1}`,type,playerFaction:player.faction,partnerFaction:partner.faction,progress:0,required:3,status:'active',createdMonth:monthIndex,lastProgressMonth:null};
+    world.sharedProjects.push(project);
+    recordRelation(player,{type:'shared_project_proposed',partner:partner.faction,project:type,monthIndex});
+    recordRelation(partner,{type:'shared_project_accepted',partner:player.faction,project:type,monthIndex});
+    return {ok:true,project:{...project},costPerStage:{wood:1,fibres:1},totalStages:3};
+  }
+  function advanceSharedProjects(world,actors,monthIndex=0){
+    if(!world||!Array.isArray(actors))return {advanced:[],completed:[],paused:[]};
+    world.sharedProjects=world.sharedProjects||[];world.infrastructure=world.infrastructure||[];
+    const byFaction=new Map(actors.filter(Boolean).map(a=>[a.faction,a]));
+    const advanced=[],completed=[],paused=[];
+    for(const project of world.sharedProjects){
+      if(project.status!=='active'||monthIndex<=project.createdMonth||project.lastProgressMonth===monthIndex)continue;
+      const a=byFaction.get(project.playerFaction),b=byFaction.get(project.partnerFaction);
+      if(!a||!b){project.status='paused';project.pauseReason='participant_missing';paused.push(project.id);continue;}
+      if((a.wood||0)<1||(a.fibres||0)<1||(b.wood||0)<1||(b.fibres||0)<1){project.pauseReason='resources';paused.push(project.id);continue;}
+      a.wood-=1;a.fibres-=1;b.wood-=1;b.fibres-=1;
+      project.progress++;project.lastProgressMonth=monthIndex;delete project.pauseReason;
+      recordRelation(a,{type:'shared_project_stage',partner:b.faction,project:project.type,progress:project.progress,monthIndex});
+      recordRelation(b,{type:'shared_project_stage',partner:a.faction,project:project.type,progress:project.progress,monthIndex});
+      advanced.push({id:project.id,progress:project.progress,type:project.type});
+      if(project.progress>=project.required){
+        project.status='completed';project.completedMonth=monthIndex;
+        const def=SHARED_PROJECT_TYPES[project.type];
+        world.infrastructure.push({id:`INF-${project.id}`,type:project.type,label:def.label,emoji:def.emoji,edge:[...def.edge],factor:def.factor,partners:[project.playerFaction,project.partnerFaction],completedMonth:monthIndex});
+        a.relation=clamp((a.relation||0)+5,-100,100);b.relation=clamp((b.relation||0)+5,-100,100);
+        a.morale=clamp((a.morale??70)+2,0,100);b.morale=clamp((b.morale??70)+2,0,100);
+        recordRelation(a,{type:'shared_project_completed',partner:b.faction,project:project.type,monthIndex});
+        recordRelation(b,{type:'shared_project_completed',partner:a.faction,project:project.type,monthIndex});
+        completed.push({id:project.id,type:project.type,label:def.label,partners:[a.faction,b.faction]});
+      }
+    }
+    return {advanced,completed,paused};
+  }
+  function applySharedInfrastructure(graph,infrastructure=[],faction=null){
+    const out={};Object.entries(graph||ROUTE_GRAPH).forEach(([from,edges])=>{out[from]=edges.map(e=>({...e}));});
+    (infrastructure||[]).filter(x=>x&&x.factor>0&&(!faction||(x.partners||[]).includes(faction))).forEach(item=>{
+      const [a,b]=item.edge||[];if(!a||!b)return;
+      for(const [from,to] of [[a,b],[b,a]]){const edge=(out[from]||[]).find(e=>e.to===to);if(edge)edge.distance=Number((edge.distance*item.factor).toFixed(2));}
+    });
+    return out;
+  }
+
+  function advanceAIDiplomacy(actors,world,monthIndex=0,random=Math.random){
+    if(!world||!Array.isArray(actors))return {contacts:0,actions:[],treaties:[]};
+    world.contactsBy=world.contactsBy||{};const actions=[],newTreaties=[];let contacts=0;
+    for(let i=0;i<actors.length;i++)for(let j=i+1;j<actors.length;j++){
+      const a=actors[i],b=actors[j];if(!a||!b||!FACTIONS.includes(a.faction)||!FACTIONS.includes(b.faction))continue;
+      if(!(world.contactsBy[a.faction]||[]).includes(b.faction)||!(world.contactsBy[b.faction]||[]).includes(a.faction))continue;
+      contacts++;const rel=ensureAIRelation(world,a.faction,b.faction);
+      if(rel.firstContactMonth===undefined){rel.firstContactMonth=monthIndex;recordAIRelation(rel,{type:'first_contact',monthIndex});}
+      a.diplomaticContacts=a.diplomaticContacts||[];b.diplomaticContacts=b.diplomaticContacts||[];
+      if(!a.diplomaticContacts.includes(b.faction))a.diplomaticContacts.push(b.faction);
+      if(!b.diplomaticContacts.includes(a.faction))b.diplomaticContacts.push(a.faction);
+      rel.treaties.forEach(t=>{if(t.status==='active'&&monthIndex>t.endMonth){t.status='expired';recordAIRelation(rel,{type:'treaty_expired',treaty:t.type,monthIndex});}});
+      if(monthIndex%3!==0||rel.lastActionMonth===monthIndex)continue;rel.lastActionMonth=monthIndex;
+      const active=rel.treaties.some(t=>t.status==='active'&&monthIndex<=t.endMonth);
+      const cooperationActive=rel.treaties.some(t=>t.type==='cooperation'&&t.status==='active'&&monthIndex<=t.endMonth);
+      if(monthIndex%3===0&&cooperationActive&&rel.project?.completed!==1&&random()<.55){const project=resolveJointProject(a,b,rel,monthIndex,world);if(project.ok){actions.push({type:'joint_project',a:a.faction,b:b.faction,...project});continue;}}
+      if(monthIndex%3===0&&random()<.20){const aNeed=(a.pop||15)*1.15,bNeed=(b.pop||15)*1.15;let aid=null;if((a.food||0)<aNeed&&(b.food||0)>=(b.pop||15)*1.8)aid=resolveMutualAid(b,a,'food',3,monthIndex);else if((b.food||0)<bNeed&&(a.food||0)>=(a.pop||15)*1.8)aid=resolveMutualAid(a,b,'food',3,monthIndex);if(aid?.ok){actions.push({type:'aid',...aid});continue;}}
+      if(!active&&rel.score>=15&&random()<.22){const t={type:'non_aggression',status:'active',startMonth:monthIndex,endMonth:monthIndex+11};rel.treaties.push(t);newTreaties.push({...t,a:a.faction,b:b.faction});rel.score=clamp(rel.score+2,-100,100);recordAIRelation(rel,{type:'treaty_signed',treaty:t.type,monthIndex});actions.push({type:'treaty',a:a.faction,b:b.faction,treaty:t.type});continue;}
+      if(!active&&rel.score>=35&&a.food>=(a.pop||15)*1.5&&b.food>=(b.pop||15)*1.5&&random()<.16){const t={type:'cooperation',status:'active',startMonth:monthIndex,endMonth:monthIndex+11};rel.treaties.push(t);newTreaties.push({...t,a:a.faction,b:b.faction});rel.score=clamp(rel.score+3,-100,100);recordAIRelation(rel,{type:'treaty_signed',treaty:t.type,monthIndex});actions.push({type:'treaty',a:a.faction,b:b.faction,treaty:t.type});continue;}
+      if(!active&&rel.score>=0&&random()<.18){const visit=resolveDiplomaticVisit(a,b,monthIndex);if(visit.ok){actions.push({type:'visit',a:a.faction,b:b.faction,...visit});continue;}}
+      if(rel.score>=-10&&random()<.42){const trade=aiTradeBetween(a,b,rel,monthIndex);if(trade){actions.push(trade);continue;}}
+      if(rel.score>0&&random()<.08){rel.score=clamp(rel.score-1,-100,100);recordAIRelation(rel,{type:'cooling',monthIndex});}
+    }
+    return {contacts,actions,treaties:newTreaties,relations:world.aiRelations||[]};
+  }
+  function sharedWorldStatus(world,faction){
+    if(!world)return {settlement:null,sightings:[],contacts:[]};
+    return {settlement:world.settlements?.[faction]||null,sightings:[...(world.sightingsBy?.[faction]||[])],contacts:[...(world.contactsBy?.[faction]||[])]};
+  }
+
+  // Diplomatie : cadeaux et troc utilisent les stocks réels, sans révéler les réserves du rival.
+  const TRADE_VALUES={food:.7,wood:1,fibres:1,stone:1.2,med:1.8,tools:2.4};
+  function recordRelation(actor,entry){
+    actor.diplomacyHistory=actor.diplomacyHistory||[];
+    actor.diplomacyHistory.unshift({...entry});
+    actor.diplomacyHistory=actor.diplomacyHistory.slice(0,20);
+  }
+  function sendDiplomaticGift(sender,rival,resource='food',amount=3){
+    amount=Math.max(1,Math.floor(Number(amount)||0));
+    if(!sender||!rival||!['food','wood','fibres','stone','med'].includes(resource))return {ok:false,reason:'invalid'};
+    if((sender[resource]||0)<amount)return {ok:false,reason:'stock'};
+    sender[resource]-=amount;
+    rival[resource]=(rival[resource]||0)+amount;
+    rival.relation=clamp((rival.relation||0)+Math.min(14,4+amount*1.5),-100,100);
+    recordRelation(rival,{type:'gift_received',resource,amount,delta:Math.min(14,4+amount*1.5)});
+    recordRelation(sender,{type:'gift_sent',resource,amount,rival:rival.faction||null});
+    return {ok:true,resource,amount,relation:rival.relation};
+  }
+  function resolveTradeOffer(sender,rival,offer){
+    const give=offer?.give,receive=offer?.receive;
+    const giveAmount=Math.max(1,Math.floor(Number(offer?.giveAmount)||0));
+    const receiveAmount=Math.max(1,Math.floor(Number(offer?.receiveAmount)||0));
+    if(!sender||!rival||!TRADE_VALUES[give]||!TRADE_VALUES[receive]||give===receive)return {ok:false,accepted:false,reason:'invalid'};
+    if((sender[give]||0)<giveAmount)return {ok:false,accepted:false,reason:'sender_stock'};
+    const ratio=(giveAmount*TRADE_VALUES[give])/(receiveAmount*TRADE_VALUES[receive]);
+    const relation=clamp(Number(rival.relation)||0,-100,100);
+    const threshold=.78-relation*.0015;
+    if((rival[receive]||0)<receiveAmount){
+      rival.relation=clamp(relation-1,-100,100);
+      recordRelation(rival,{type:'trade_declined',reason:'unavailable',give,receive});
+      recordRelation(sender,{type:'trade_refused',reason:'unavailable',give,receive});
+      return {ok:true,accepted:false,reason:'unavailable',relation:rival.relation};
+    }
+    if(ratio<threshold){
+      rival.relation=clamp(relation-2,-100,100);
+      recordRelation(rival,{type:'trade_declined',reason:'unbalanced',give,receive});
+      recordRelation(sender,{type:'trade_refused',reason:'unbalanced',give,receive});
+      return {ok:true,accepted:false,reason:'unbalanced',relation:rival.relation,ratio};
+    }
+    sender[give]-=giveAmount; rival[give]=(rival[give]||0)+giveAmount;
+    rival[receive]-=receiveAmount; sender[receive]=(sender[receive]||0)+receiveAmount;
+    rival.relation=clamp(relation+3,-100,100);
+    recordRelation(rival,{type:'trade_completed',give, giveAmount,receive,receiveAmount,delta:3});
+    recordRelation(sender,{type:'trade_completed',rival:rival.faction||null,give,giveAmount,receive,receiveAmount});
+    return {ok:true,accepted:true,give,giveAmount,receive,receiveAmount,relation:rival.relation,ratio};
+  }
+
+  const api={enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  if(typeof module!=='undefined'&&module.exports) module.exports=api;
+  root.SmurfEngine=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
