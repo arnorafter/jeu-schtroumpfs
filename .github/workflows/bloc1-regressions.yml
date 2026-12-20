@@ -20,6 +20,7 @@ on:
       - 'multi_seed_full_economy_diplomacy.test.js'
       - 'paired_economy_diplomacy_comparison.test.js'
       - 'diplomacy_trade_counterparty_reserve.test.js'
+      - 'joint_project_resource_reserve.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -55,3 +56,4 @@ jobs:
           multi_seed_full_economy_diplomacy.test.js
           paired_economy_diplomacy_comparison.test.js
           diplomacy_trade_counterparty_reserve.test.js
+          joint_project_resource_reserve.test.js
