@@ -35,6 +35,7 @@ test('multi-seed full-economy diplomacy preserves village and workforce invarian
     const factions=['blue','black','girls'];
     const actors=factions.map((f,i)=>settlement(f,50000+seed*101,i));
     const randoms=actors.map((_,i)=>seeded(61000+seed*997+i*113));
+    const previousMissionCounts=actors.map(()=>({launched:0,returned:0}));
     const diplomaticRandom=seeded(71000+seed*1297);
     const world=E.createSharedWorld(20261220+seed,'blue');
 
@@ -65,8 +66,10 @@ test('multi-seed full-economy diplomacy preserves village and workforce invarian
           seed:20261220+seed+i,year,monthIndex:monthIndex+1,season,weather,sharedWorld:world
         },randoms[i]);
         assert.ok(mission);
-        metrics.missionsLaunched+=actor.expeditionsLaunched||0;
-        metrics.missionsReturned+=actor.expeditionsReturned||0;
+        const launched=actor.expeditionsLaunched||0, returned=actor.expeditionsReturned||0;
+        metrics.missionsLaunched+=Math.max(0,launched-previousMissionCounts[i].launched);
+        metrics.missionsReturned+=Math.max(0,returned-previousMissionCounts[i].returned);
+        previousMissionCounts[i]={launched,returned};
 
         const audit=E.auditWorkforceIntegrity(actor);
         assert.deepEqual(audit.issues,[],`${actor.faction} workforce integrity seed ${seed}, month ${monthIndex+1}`);
@@ -91,11 +94,13 @@ test('multi-seed full-economy diplomacy preserves village and workforce invarian
               `food aid must preserve donor reserve: ${donor.faction} month ${monthIndex+1}`);
           }
         }
-        if(action.type==='joint_project')metrics.jointProjectStages++;
+        if(action.type==='joint_project') {
+          metrics.jointProjectStages++;
+          if(action.completed)metrics.completedProjects++;
+        }
       }
       metrics.cooperationTreaties+=diplomacy.treaties.filter(t=>t.type==='cooperation').length;
       for(const relation of world.aiRelations||[]) {
-        if(relation.project?.completed) metrics.completedProjects++;
         assert.ok(relation.score>=-100&&relation.score<=100);
       }
     }
@@ -114,5 +119,7 @@ test('multi-seed full-economy diplomacy preserves village and workforce invarian
 
   assert.equal(metrics.villageMonths,8*3*120);
   assert.ok(metrics.contacts>0,'economic simulation should establish diplomatic contacts');
+  assert.ok(metrics.cooperationTreaties>0,'cooperation should emerge in the real economy');
+  assert.ok(metrics.jointProjectStages>0,'at least one joint project should progress with real resource costs');
   console.log('FULL-ECONOMY DIPLOMACY METRICS',JSON.stringify(metrics));
 });
