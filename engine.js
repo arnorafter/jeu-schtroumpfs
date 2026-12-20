@@ -180,6 +180,14 @@
     });
     const reservedByPerson=new Map();
     const reservedAnimals=new Map();
+    const animals=Array.isArray(state?.animals)?state.animals:[];
+    const animalIds=new Map();
+    animals.forEach((animal,index)=>{
+      const id=animal?.id||animal?.animalId;
+      if(!id)return;
+      if(animalIds.has(id))issues.push({code:'duplicate_animal_identity',animalId:id,index,firstIndex:animalIds.get(id)});
+      else animalIds.set(id,index);
+    });
     missions.forEach(mission=>{
       if(!mission||mission.id==null)return;
       const missionId=String(mission.id);
@@ -198,6 +206,19 @@
         if(reservedAnimals.has(animalId)&&reservedAnimals.get(animalId)!==missionId){
           issues.push({code:'double_animal_assignment',animalId,missions:[reservedAnimals.get(animalId),missionId]});
         }else reservedAnimals.set(animalId,missionId);
+        if(Array.isArray(state?.animals)&&!animalIds.has(animalId))issues.push({code:'orphan_animal_reservation',animalId,missionId});
+        const animalIndex=animalIds.get(animalId);
+        const animal=animalIndex===undefined?null:animals[animalIndex];
+        if(animal?.missionId!=null&&String(animal.missionId)!==missionId)issues.push({code:'animal_mission_id_mismatch',animalId,animalMissionId:String(animal.missionId),missionId});
+      }
+    });
+    animals.forEach((animal,index)=>{
+      if(animal?.missionId==null)return;
+      const missionId=String(animal.missionId);
+      if(!missionById.has(missionId))issues.push({code:'orphan_animal_reservation',animalIndex:index,animalId:animal.id||animal.animalId||null,missionId});
+      else if(animal.id||animal.animalId){
+        const matchingMission=missions.find(m=>m&&String(m.id)===missionId);
+        if(String(matchingMission?.animalId)!==String(animal.id||animal.animalId))issues.push({code:'animal_mission_id_mismatch',animalIndex:index,animalId:String(animal.id||animal.animalId),animalMissionId:missionId,missionAnimalId:matchingMission?.animalId==null?null:String(matchingMission.animalId)});
       }
     });
     people.forEach((person,index)=>{
