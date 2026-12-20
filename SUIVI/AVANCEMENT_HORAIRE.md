@@ -508,3 +508,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 
 - **CI #112 :** [completed / success](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50683649097), **71/71 PASS, 0 échec**. Les trois nouveaux tests de sauvegarde/rechargement des projets communs passent.
 - **Cumul :** 79,46 % ; **delta : +0 point** ; aucune tâche du classeur n'est clôturée par cette livraison.
+
+
+## Relevé horaire — 20 décembre 2026, 22h48 (Europe/Paris) — V173
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86 : 329 terminées, 19 en cours, 78 à faire, 426 tâches.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Les tests et le correctif de validation ne clôturent pas une tâche de suivi à eux seuls.
+- **Histogramme par statut :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Cumul pondéré : 79,46 %. Aucun segment pointillé de delta.
+- **Par bloc :** non calculable de façon fiable depuis V86, faute de correspondance explicite et vérifiée des tâches vers Bloc 1 / Bloc 2.
+- **Chantier livré dans le code :** ajout de `auditSharedProjectIntegrity` dans `engine.js`, branché sur `serializeSaveState` et `parseSaveState`. Les sauvegardes contrôlent maintenant les identifiants dupliqués, les statuts/progressions incohérents, les doublons logiques d'infrastructure et la correspondance projet terminé/infrastructure. Six tests déterministes ajoutés ; fixture V172 corrigée pour représenter un état terminé cohérent.
+- **Commits :** moteur `3cd2befa972771e7bbe7b3a0d6cb76a7c430b01f` ; fixture `92cad91cf8467eaff0027464be1cb25b77410c46` ; tests `80f1177ade6e0cce6fe0a31297029724f9ca8317` ; workflow `0eef176c4e88658030a5c87435c8a205bfb9bd58` ; correction test `0b72c0ee1fa59788d4f96747646368f6e3b3b521`.
+- **Tests :** CI #113 a échoué sur deux fixtures V172 incohérentes avec la nouvelle règle ; CI #115 a échoué sur une assertion de doublon logique, corrigée dans le dernier test. CI #117 sur le commit de correction est encore en cours ; aucun PASS V173 n'est revendiqué.
+- **Render :** service static site auto-deploy sur `develop/bloc1-v136`. Dernier déploiement vérifié avant ce cycle : LIVE sur `06e958682b201f28c34121c0f70c897f8d941e95`. Les fichiers moteur/tests ne sont pas servis par Render ; le dashboard V173 sera contrôlé après son commit.
+- **Prochaine action :** attendre CI #117 ; corriger toute régression, puis poursuivre les tests de compatibilité des sauvegardes anciennes et des participants absents. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V173](./LIVRAISON_BLOC1_V173_2026-12-20_2248.md).
