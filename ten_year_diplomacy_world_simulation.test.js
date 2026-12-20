@@ -1,0 +1,80 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const E = require('./engine.js');
+
+function seeded(seed) {
+  let value = seed >>> 0;
+  return () => { value = (value * 1664525 + 1013904223) >>> 0; return value / 4294967296; };
+}
+function settlement(faction, index) {
+  const people = Array.from({length:15}, (_, i) => ({
+    id: `${faction}-${i+1}`, name:`Habitant ${i+1}`, job:'rest',
+    role:'ordinary', health:100, fatigue:0, skill:2, skills:{}, traits:[]
+  }));
+  return {
+    faction,name:faction,aiIndex:index,pop:15,houses:8,
+    food:145,wood:90,fibres:55,stone:28,med:24,tools:10,
+    knowledge:0,health:100,morale:78,security:55,fatigue:0,
+    buildings:{garden:1,kitchen:1,warehouse:1,infirmary:1,watch:1,workshop:1},
+    people,animals:[{id:`${faction}-squirrel`,species:'squirrel',health:90,trust:65,fatigue:0,available:true,missionId:null}],
+    missions:[],construction:null,monthIndex:0,year:1,events:[],eventQueue:[],pendingEvent:null
+  };
+}
+
+test('ten-year shared-world simulation runs autonomous diplomacy between all three civilisations', () => {
+  const factions=['blue','black','girls'];
+  const actors=factions.map(settlement);
+  const randoms=actors.map((_,i)=>seeded(9011+i*113));
+  const diplomaticRandom=seeded(77123);
+  const world=E.createSharedWorld(20261221,'blue');
+  const metrics={
+    contactPairs:new Set(), sightings:0, diplomaticTurns:0, visits:0, trades:0,
+    aid:0, treaties:0, jointProjectStages:0, jointProjectsCompleted:0
+  };
+
+  for(let monthIndex=0;monthIndex<120;monthIndex++){
+    const year=Math.floor(monthIndex/12)+1, month=monthIndex%12;
+    const season=['spring','summer','autumn','winter'][Math.floor(month/3)];
+    const weather=month%11===4?'storm':month%7===2?'rain':'calm';
+    actors.forEach((actor,i)=>{
+      actor.monthIndex=monthIndex+1;actor.year=year;
+      const jobs=E.allocateAI(actor);
+      const economy=E.monthly(actor,month,actor.faction,jobs,true);
+      E.careAnimals(actor); E.applyWeatherImpact(actor,weather,randoms[i]);
+      const mission=E.advanceAIMissions(actor,{
+        seed:20261221+i,year,monthIndex:monthIndex+1,season,weather,sharedWorld:world
+      },randoms[i]);
+      const audit=E.auditWorkforceIntegrity(actor);
+      assert.deepEqual(audit.issues,[],`${actor.faction} workforce integrity month ${monthIndex+1}`);
+      assert.ok(actor.food>=0&&actor.wood>=0&&actor.fibres>=0,`${actor.faction} stocks non-negative`);
+      assert.ok(actor.people.every(p=>p.health>=0&&p.health<=100&&p.fatigue>=0&&p.fatigue<=100));
+      assert.ok(economy&&mission);
+    });
+
+    const diplomacy=E.advanceAIDiplomacy(actors,world,monthIndex,diplomaticRandom);
+    metrics.diplomaticTurns+=diplomacy.contacts>0?1:0;
+    for(const action of diplomacy.actions){
+      if(action.type==='visit')metrics.visits++;
+      if(action.type==='trade')metrics.trades++;
+      if(action.type==='aid')metrics.aid++;
+      if(action.type==='joint_project')metrics.jointProjectStages++;
+    }
+    metrics.treaties+=diplomacy.treaties.length;
+    for(const relation of world.aiRelations||[]){
+      if(relation.firstContactMonth!==undefined)metrics.contactPairs.add([relation.a,relation.b].sort().join(':'));
+      if(relation.project?.completed)metrics.jointProjectsCompleted++;
+      assert.ok(relation.score>=-100&&relation.score<=100,'relationship score remains bounded');
+      for(const treaty of relation.treaties||[]){
+        assert.ok(treaty.endMonth>=treaty.startMonth,'treaty dates remain ordered');
+        assert.ok(['active','expired'].includes(treaty.status),'treaty status remains valid');
+      }
+    }
+    assert.ok(Object.values(world.contactsBy||{}).every(list=>new Set(list).size===list.length),'no duplicate contacts');
+    assert.ok(actors.every(a=>a.food>=0&&a.wood>=0&&a.fibres>=0&&a.med>=0&&a.stone>=0),'all village stocks remain non-negative');
+  }
+
+  assert.equal(metrics.contactPairs.size,3,'all three bilateral pairs should establish contact within ten years');
+  assert.ok(metrics.diplomaticTurns>0,'diplomacy should run after first contacts');
+  assert.ok(metrics.visits+metrics.trades+metrics.aid+metrics.jointProjectStages>0,'the autonomous world should produce diplomatic actions');
+  console.log('TEN-YEAR DIPLOMACY METRICS',JSON.stringify({...metrics,contactPairs:[...metrics.contactPairs].sort(),relations:(world.aiRelations||[]).map(r=>({a:r.a,b:r.b,score:r.score,treaties:r.treaties.map(t=>({type:t.type,status:t.status,startMonth:t.startMonth,endMonth:t.endMonth})),project:r.project||null}))}));
+});
