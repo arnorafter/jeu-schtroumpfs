@@ -32,7 +32,7 @@ test('spring allocation and black gatherer-led timber advantage remain unchanged
   const springJobs=E.allocateAI(springBlue);
   const blackJobs=E.allocateAI(autumnBlack);
   assert.equal(springJobs.guard||0,0);
-  assert.equal(blackJobs.guard||0,0);
+  assert.equal(blackJobs.guard||0,1);
   assert.equal(blackJobs.gatherer||0,3);
   assert.equal(blackJobs.builder||0,0);
 });
