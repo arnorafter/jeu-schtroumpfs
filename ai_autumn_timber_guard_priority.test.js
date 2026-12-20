@@ -8,14 +8,14 @@ function village(faction,monthIndex,wood=20,security=55,food=145){
     buildings:{garden:1,kitchen:1,warehouse:1,infirmary:1,watch:1,workshop:1},missions:[]};
 }
 
-test('blue and girls keep the same allocation in spring and autumn when the work cap is full',()=>{
+test('blue and girls move one gatherer to guard in autumn when timber is low and food is safe',()=>{
   for(const faction of ['blue','girls']){
     const spring=E.allocateAI(village(faction,1));
     const autumn=E.allocateAI(village(faction,7));
     assert.equal(spring.guard||0,0);
-    assert.equal(autumn.guard||0,0);
+    assert.equal(autumn.guard||0,1);
     assert.equal(autumn.gardener||0,4);
-    assert.equal(autumn.gatherer||0,3);
+    assert.equal(autumn.gatherer||0,2);
     assert.equal(autumn.builder||0,2);
   }
 });
