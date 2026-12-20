@@ -294,3 +294,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** ventilation confirmée LIVE sur le commit `b558f92a4a8b4cfbccfd5a8d06d7d00cec32da8b`.
 - **Preuve détaillée :** [Livraison V160](./LIVRAISON_BLOC1_V160_2026-12-20_2020.md).
 - **Prochaine action :** examiner les journaux mensuels des expéditions, retours, constructions et échanges chez les bleus et les filles, surtout en automne. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h32 (Europe/Paris) — V161
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Diagnostic par étape du mois (économie seule / + missions / + missions et diplomatie) :** 0 / 3 / 11 ruptures après économie ; 62 / 117 / 166 après météo ; 62 / 117 / 166 après construction ; 62 / 115 / 165 après missions ; 62 / 115 / 164 après diplomatie.
+- **Conclusion intermédiaire :** la tempête est le déclencheur immédiat dans la plupart des cas. Les missions diminuent la production locale et la couverture de garde ; les retours de missions en résorbent certains. Les échanges ne sont pas la cause directe et résorbent une rupture supplémentaire dans le scénario complet.
+- **Couverture des 720 tempêtes :** économie seule 174 protégées / 546 non protégées ; missions 94 / 626 ; missions + diplomatie 88 / 632.
+- **Expérimentation écartée :** une priorité accrue aux bâtisseurs a augmenté les ruptures à 135 avec missions et 192 avec diplomatie (au lieu de 115 et 164). Le changement moteur a été annulé ; l'allocation antérieure est restaurée et le test expérimental retiré.
+- **Règles préservées :** aucun seuil, coefficient, coût, rendement ou règle de gameplay modifié.
+- **Tests :** GitHub Actions [exécution #57](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50669967305), **44/44 PASS, 0 échec**.
+- **Render :** commit `b515a8b552969223032e6aceaf80de637e52d807` confirmé LIVE.
+- **Preuve détaillée :** [Livraison V161](./LIVRAISON_BLOC1_V161_2026-12-20_2032.md).
+- **Prochaine action :** mesurer en simulation dédiée le compromis entre protection des gardes, production de bois, nourriture et fibres, sans modifier l'allocation actuelle. Bloc 2 reste fermé.
