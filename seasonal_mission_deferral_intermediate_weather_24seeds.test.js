@@ -57,7 +57,7 @@ test('intermediate seasonal weather preserves expedition activity with timber re
       const diplomacy=E.advanceAIDiplomacy(actors,world,monthIndex,diplomaticRandom);
       for(const action of diplomacy.actions){
         if(action.type==='trade'&&action.give==='wood'){
-          total.tradeWoodOut+=action.giveAmount;
+          total.tradeWoodOut+=action.giveAmount;total.tradeWoodIn+=action.giveAmount;
           total.byFaction[action.giveFaction].woodTradeOut+=action.giveAmount;
           total.byFaction[action.receiveFaction].woodTradeIn+=action.giveAmount;
         }
