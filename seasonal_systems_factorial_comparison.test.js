@@ -40,7 +40,7 @@ function simulate(seed,mode){
       missionWoodDelta:0,missionsLaunched:0,missionsReturned:0,
       monthsWithMission:0,missionWorkers:0,localActiveWorkers:0,
       builderWorkers:0,gathererWorkers:0,zeroAfterEconomy:0,zeroAfterWeather:0,
-      zeroAfterConstruction:0,zeroAfterMission:0,woodTradeOut:0,woodTradeIn:0
+      zeroAfterConstruction:0,zeroAfterMission:0,woodTradeOut:0,woodTradeIn:0,guardedStorms:0,unguardedStorms:0,lowWoodUnguardedStorms:0
     }]))
   };
   for(let monthIndex=0;monthIndex<120;monthIndex++){
@@ -63,7 +63,11 @@ function simulate(seed,mode){
       E.careAnimals(actor);
       const weatherRandom=seeded(700000+seed*10007+i*1009+monthIndex*37);
       const impact=E.applyWeatherImpact(actor,weather,weatherRandom);
-      if(weather==='storm'){metrics.storms++;metrics.stormWoodLoss+=impact.stockLoss.wood;stats.stormWoodLoss+=impact.stockLoss.wood;}
+      if(weather==='storm'){
+        metrics.storms++;metrics.stormWoodLoss+=impact.stockLoss.wood;stats.stormWoodLoss+=impact.stockLoss.wood;
+        if(impact.guarded)stats.guardedStorms++;else stats.unguardedStorms++;
+        if((actor.wood||0)<37.5&&!impact.guarded)stats.lowWoodUnguardedStorms++;
+      }
       if(actor.wood===0){stats.zeroAfterWeather++;metrics.byStage.afterWeather++;}
       if(actor.construction){
         E.advanceHouseConstruction(actor,economy.activeJobCounts.builder||0);
