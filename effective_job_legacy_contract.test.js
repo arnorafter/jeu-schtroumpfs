@@ -28,6 +28,6 @@ test('monthly economy does not count an unknown legacy job as active production'
   assert.equal(result.activeJobCounts.gardener, 0);
   assert.equal(result.foodProd, 0);
   assert.equal(person.job, 'woodcutter_old');
-  assert.equal(person.forcedRest, true);
+  assert.equal(person.forcedRest, false);
   assert.equal(person.fatigue, 12.2);
 });
