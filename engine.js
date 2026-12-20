@@ -171,7 +171,13 @@
       if(ids.has(id))issues.push({code:'duplicate_person_identity',personId:id,index,firstIndex:ids.get(id)});
       else ids.set(id,index);
     });
-    const missionById=new Map(missions.filter(m=>m&&m.id!=null).map(m=>[String(m.id),m]));
+    const missionById=new Map();
+    missions.forEach((mission,index)=>{
+      if(!mission||mission.id==null)return;
+      const id=String(mission.id);
+      if(missionById.has(id))issues.push({code:'duplicate_mission_identity',missionId:id,index,firstIndex:missionById.get(id).__index});
+      else missionById.set(id,{...mission,__index:index});
+    });
     const reservedByPerson=new Map();
     const reservedAnimals=new Map();
     missions.forEach(mission=>{
