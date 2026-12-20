@@ -412,12 +412,8 @@
     // Do not steal a food-production slot to staff the healer: the 60% cap
     // will naturally drop the lowest-priority secondary job instead.
     take(gardenerTarget,'gardener');
-    // When timber is low or a house is under construction, reserve builder
-    // capacity before filling the remaining gatherer slots. Otherwise mission
-    // workers can consume the shared cap and leave the intended builder target
-    // permanently unfilled despite the resource-aware target being active.
-    if(builderTarget)take(builderTarget,'builder');
     take(gathererTarget,'gatherer');
+    if(builderTarget)take(builderTarget,'builder');
     if((actor.security??50)<75)take(1,'guard');
     else if((actor.buildings?.warehouse||0)>0)take(1,'steward');
     if((actor.buildings?.kitchen||0)>0)take(1,'cook');
