@@ -280,3 +280,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement confirmé LIVE sur `3f7b13804051b63c3035a19fca3b4f0182d07977`.
 - **Preuve détaillée :** [Livraison V159](./LIVRAISON_BLOC1_V159_2026-12-20_2018.md).
 - **Prochaine action :** ventiler les 164 mois à bois nul par civilisation et par période, puis examiner le calendrier des expéditions, des pertes météo, des constructions et des échanges. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h20 (Europe/Paris) — V160
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Ventilation des 164 mois à bois nul du mode complet V159 :** bleus 66, noirs 0, filles 98. En économie seule : bleus 28, noirs 0, filles 34. Avec missions seules : bleus 54, noirs 0, filles 61.
+- **Par saison dans le mode complet :** printemps 50, été 27, automne 58, hiver 29. L'automne concentre le plus de ruptures dans les trois modes.
+- **Premiers constats graine 1 :** économie seule, bleus mois 101 / filles 107 ; missions, bleus 91 / filles 103 ; missions + diplomatie, bleus 97 / filles 53.
+- **Analyse :** la fragilité est concentrée chez les bleus et les filles, avec une sensibilité accrue chez les filles lorsque la diplomatie est activée. Le bonus de production des noirs reste un avantage existant. Aucun coefficient, seuil ou règle n'a été modifié.
+- **Tests :** GitHub Actions [exécution #45](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50668769685), **44/44 PASS, 0 échec**.
+- **Render :** ventilation confirmée LIVE sur le commit `b558f92a4a8b4cfbccfd5a8d06d7d00cec32da8b`.
+- **Preuve détaillée :** [Livraison V160](./LIVRAISON_BLOC1_V160_2026-12-20_2020.md).
+- **Prochaine action :** examiner les journaux mensuels des expéditions, retours, constructions et échanges chez les bleus et les filles, surtout en automne. Bloc 2 reste fermé.
