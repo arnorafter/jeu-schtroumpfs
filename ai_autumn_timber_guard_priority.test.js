@@ -19,6 +19,15 @@ test('blue and girls reserve one guard slot in autumn when timber is low and foo
   }
 });
 
+test('autumn timber guard does not add a second guard when one is already assigned',()=>{
+  const actor=village('blue',7,20,55,145);
+  actor.pop=20;
+  actor.people=Array.from({length:20},(_,i)=>({id:`blue-large-${i+1}`,name:`Habitant ${i+1}`,job:'rest',role:'ordinary',health:100,fatigue:0,skill:2,skills:{},traits:[]}));
+  const jobs=E.allocateAI(actor);
+  assert.equal(jobs.guard||0,1);
+  assert.equal(jobs.gatherer||0,4);
+});
+
 test('autumn timber guard does not override food safety or higher security',()=>{
   const foodPressure=village('blue',7,20,55,10);
   const secureVillage=village('blue',7,20,80,145);
