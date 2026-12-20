@@ -540,7 +540,7 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Chantier livré dans le code :** reprise des projets communs après absence d'un participant. Un projet suspendu avec `pauseReason='participant_missing'` repasse actif lorsque les deux villages sont présents ; les projets suspendus pour réserves et les projets terminés ne sont pas modifiés.
 - **Commits :** moteur [db68889](https://github.com/arnorafter/jeu-schtroumpfs/commit/db6888992016087694ea61ca4d0edb3495453680) ; test [9ffc30e](https://github.com/arnorafter/jeu-schtroumpfs/commit/9ffc30ec6cec9627e8d1a8d098d5a9e40f382a23).
 - **Tests :** GitHub Actions [exécution #119](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50689978543) — **completed / success, 78/78 PASS, 0 échec**. Le test ajouté couvre l'absence, le retour du participant, la reprise et l'idempotence du débit mensuel.
-- **Render :** avant publication de ce relevé, le dernier déploiement vérifié était LIVE sur `7e07c5e3006a829ae9a1971d4f5534f2c8b49c21`. Le nouveau commit de tableau de bord doit encore être confirmé LIVE. Aucun test navigateur/iPhone réel.
+- **Render :** tableau de bord V174 confirmé **LIVE** par l'API Render sur le commit `a17f958fae9051574473bd4679233a8abf676e58`, déploiement `dep-dck5jgqi4fis7380d8q0`. La lecture HTTPS indépendante a échoué ; le statut LIVE et le SHA sont confirmés par l'API Render. Aucun test navigateur/iPhone réel.
 - **Prochaine action :** poursuivre la compatibilité des anciennes sauvegardes et le cycle de vie des projets partagés en cas d'absence, de retour ou de réinitialisation d'un participant. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V174](./LIVRAISON_BLOC1_V174_2026-12-20_2340.md).
 
