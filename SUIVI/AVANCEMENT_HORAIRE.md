@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **20 décembre 2026 — 14h40 (Europe/Paris)**  
+Dernier relevé : **20 décembre 2026 — 15h40 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -18,13 +18,13 @@ Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FF
 | Tâches à faire | 78 |
 | Total | 428 |
 
-Le pourcentage provient du registre détaillé V87. **Réserve de fiabilité :** le classeur V87 n'est pas encore publié dans cette branche GitHub ; le dépôt contient encore l'ancien classeur maj69_2. Un tableau secondaire de V87 affiche 329 tâches terminées alors que le registre et le compteur principal en affichent 331. Aucun statut n'a été modifié pour cette livraison. Les pourcentages par sous-bloc ne sont pas publiés tant que leur calcul à partir des tâches n'est pas réconcilié.
+Le pourcentage provient du registre détaillé V87 disponible dans la conversation : 428 lignes de tâches, 331 terminées, 19 en cours, 78 à faire. Le tableau secondaire de V87 affiche 329 terminées ; le registre détaillé et le compteur principal affichent 331. Le classeur V87 n'est pas encore synchronisé dans GitHub. Les pourcentages par bloc ne sont pas publiés car aucune correspondance explicite des lignes vers les blocs n'est définie.
 
 ## Dernière livraison technique
 
 - Livraison V142 : [commit 530b43c](https://github.com/arnorafter/jeu-schtroumpfs/commit/530b43cac37320cfb777f456225cb2ea799f659b).
 - 6 tests réussis, 0 échec sur le workflow de régression Bloc 1.
-- Render : livraison annoncée LIVE sur le commit applicatif contrôlé dans la note V142 ; l'interface navigateur/iPhone n'est pas certifiée.
+- Render : au début du relevé 15h40, l'API confirme le service LIVE sur le commit b22436f, égal au HEAD de branche ; le rendu navigateur/iPhone n'est pas certifié.
 - Site : [https://jeu-schtroumpfs.onrender.com](https://jeu-schtroumpfs.onrender.com).
 
 ## Chantier en cours
@@ -53,3 +53,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Prochaine action :** retrouver le classeur de référence et le jeu de tests exacts dans la branche, puis exécuter une régression ciblée avant toute modification du moteur.
 
 \* Le 79,56 % est un chiffre historique du classeur V87 fourni dans la conversation ; il n'est pas une mesure recalculée depuis un classeur publié dans GitHub.
+
+
+## Relevé horaire — 20 décembre 2026, 15h40 (Europe/Paris)
+
+- **Cumul : 79,56 %** — calculé depuis les 428 lignes de la feuille `Avancement détaillé` du classeur V87 présent dans la conversation : (331 terminées + 19 × 0,5) / 428.
+- **Delta : +0 point** — aucune tâche nouvellement clôturée ; aucun pointillé de delta.
+- **Histogramme par statut :** 331/428 = 77,34 % terminées (vert #00D65A) ; 19/428 = 4,44 % en cours (bleu #008CFF) ; 78/428 = 18,22 % à faire (jaune #FFE600). Les couleurs orange #FF7900 et rose #FF35A8 restent réservées aux difficultés et alertes critiques.
+- **Tâches :** 331 terminées, 19 en cours, 78 à faire, 428 au total. Le tableau secondaire du classeur V87 indique encore 329 terminées ; le registre détaillé comporte bien 331 lignes « Terminé ». Aucun statut n'a été changé.
+- **Par bloc :** non calculable de façon fiable : le registre ne porte pas de correspondance explicite entre ses lignes et les blocs de pilotage. Aucun pourcentage de Bloc 1 ou Bloc 2 n'est inventé.
+- **Chantier commencé :** réconciliation des sources et vérification de la chaîne de livraison. Le classeur V87 de la conversation est plus récent que le V76 présent dans la Bibliothèque ; V87 n'est pas encore synchronisé dans GitHub.
+- **GitHub :** HEAD au début du cycle `b22436f3b36a991e569304a46aff1a242048bb45`. Livraison documentaire V143 : [commit b138626](https://github.com/arnorafter/jeu-schtroumpfs/commit/b1386264d138d66367457785836ea05c6f89cc82).
+- **Tests :** aucun test exécuté pendant ce cycle. Les 6/6 de V142 restent une preuve historique. Le checkout local a échoué car l'environnement ne résout pas `github.com`; aucun correctif moteur n'a été livré sans exécution reproductible.
+- **Render :** service Static Site `jeu-schtroumpfs`, auto-deploy actif. Dernier déploiement vérifié au début du cycle : `dep-dcjtltne40os73etouj0`, commit `b22436f3b36a991e569304a46aff1a242048bb45`, statut `live`, correspondant au HEAD de branche avant la livraison V143. Le rendu HTTP HTTPS n'a pas été lisible par le vérificateur web ; la preuve LIVE provient de l'API Render.
+- **Prochaine action :** faire exécuter les tests sur un checkout exact du commit courant, puis poursuivre les corrections ciblées des affectations, missions et sauvegardes. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V143](LIVRAISON_BLOC1_V143_2026-12-20_1540.md).
