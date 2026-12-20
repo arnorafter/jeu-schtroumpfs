@@ -522,3 +522,10 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** service static site auto-deploy sur `develop/bloc1-v136`. Dernier déploiement vérifié avant ce cycle : LIVE sur `06e958682b201f28c34121c0f70c897f8d941e95`. Les fichiers moteur/tests ne sont pas servis par Render ; le dashboard V173 sera contrôlé après son commit.
 - **Prochaine action :** attendre CI #117 ; corriger toute régression, puis poursuivre les tests de compatibilité des sauvegardes anciennes et des participants absents. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V173](./LIVRAISON_BLOC1_V173_2026-12-20_2248.md).
+
+
+### Résultat final V173 — 22h50
+
+- **CI #117 :** [completed / success](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50684508865), **77/77 PASS, 0 échec**. Les six tests V173 passent : projet terminé avec infrastructure cohérente, IDs projets dupliqués, IDs infrastructures dupliqués, doublon logique de route, projet terminé sans infrastructure et progression incompatible avec le statut.
+- Les échecs intermédiaires #113 et #115 ont été corrigés dans les fixtures et assertions avant la réussite #117.
+- **Cumul :** 79,46 % ; **delta : +0 point** ; aucune tâche du classeur n'est clôturée par ces tests.
