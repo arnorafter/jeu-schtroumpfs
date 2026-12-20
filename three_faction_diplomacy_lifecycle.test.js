@@ -44,6 +44,8 @@ test('three-faction diplomacy: contacts gate treaties, trade, aid and shared pro
   assert.equal(relation.treaties[0].status, 'expired');
 
   // A reciprocal contact enables a resource-balanced autonomous trade.
+  // Isolate this pair so a separate blue-black trade cannot affect the pair totals.
+  world.contactsBy = {};
   contacts(world, [['black', 'girls']]);
   const beforeTrade = {
     blackWood: black.wood, blackFibres: black.fibres,
