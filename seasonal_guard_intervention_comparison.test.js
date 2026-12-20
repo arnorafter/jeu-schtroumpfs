@@ -26,7 +26,7 @@ function simulate(seed,guardMode){
     actors.forEach((actor,i)=>{
       actor.monthIndex=monthIndex+1;actor.year=Math.floor(monthIndex/12)+1;
       const jobs=E.allocateAI(actor);
-      if(guardMode&&actor.faction!=='black'&&actor.wood<37.5&&(actor.security??50)<75&&(guardMode==='all_low_stock_months'||weather==='storm')){
+      if(guardMode&&actor.faction!=='black'&&actor.wood<37.5&&(actor.security??50)<75&&(guardMode==='all_low_stock_months'||(guardMode==='storm_only'&&weather==='storm')||(guardMode==='autumn_only'&&season==='autumn')||(guardMode==='autumn_winter'&&(season==='autumn'||season==='winter')))){
         const replacement=actor.people.filter(p=>!p.missionId&&p.job==='gatherer').sort((a,b)=>(b.fatigue||0)-(a.fatigue||0))[0];
         if(replacement){replacement.job='guard';stats.byFaction[actor.faction].guardReassignments++;}
       }
@@ -68,9 +68,9 @@ function simulate(seed,guardMode){
   return stats;
 }
 test('guard intervention comparison measures timber protection against food and fibre trade-offs',()=>{
-  const baseline={},stormOnly={},allLowStockMonths={};
+  const baseline={},stormOnly={},autumnOnly={},autumnWinter={},allLowStockMonths={};
   for(let seed=1;seed<=4;seed++){
-    for(const [target,mode] of [[baseline,false],[stormOnly,'storm_only'],[allLowStockMonths,'all_low_stock_months']]){
+    for(const [target,mode] of [[baseline,false],[stormOnly,'storm_only'],[autumnOnly,'autumn_only'],[autumnWinter,'autumn_winter'],[allLowStockMonths,'all_low_stock_months']]){
       const m=simulate(seed,mode);
       for(const [k,v] of Object.entries(m)){
         if(typeof v==='number')target[k]=(target[k]||0)+v;
@@ -81,7 +81,7 @@ test('guard intervention comparison measures timber protection against food and 
       }
     }
   }
-  assert.equal(baseline.villageMonths,1440);assert.equal(stormOnly.villageMonths,1440);assert.equal(allLowStockMonths.villageMonths,1440);
-  assert.equal(baseline.storms,720);assert.equal(stormOnly.storms,720);assert.equal(allLowStockMonths.storms,720);
-  console.log('GUARD INTERVENTION COMPARISON',JSON.stringify({baseline,stormOnly,allLowStockMonths}));
+  assert.equal(baseline.villageMonths,1440);assert.equal(stormOnly.villageMonths,1440);assert.equal(autumnOnly.villageMonths,1440);assert.equal(autumnWinter.villageMonths,1440);assert.equal(allLowStockMonths.villageMonths,1440);
+  assert.equal(baseline.storms,720);assert.equal(stormOnly.storms,720);assert.equal(autumnOnly.storms,720);assert.equal(autumnWinter.storms,720);assert.equal(allLowStockMonths.storms,720);
+  console.log('GUARD INTERVENTION COMPARISON',JSON.stringify({baseline,stormOnly,autumnOnly,autumnWinter,allLowStockMonths}));
 });
