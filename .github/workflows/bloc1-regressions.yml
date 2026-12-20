@@ -16,6 +16,7 @@ on:
       - 'five_year_three_faction_simulation.test.js'
       - 'three_faction_diplomacy_lifecycle.test.js'
       - 'ten_year_diplomacy_world_simulation.test.js'
+      - 'multi_seed_diplomacy_reachability.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -47,3 +48,4 @@ jobs:
           five_year_three_faction_simulation.test.js
           three_faction_diplomacy_lifecycle.test.js
           ten_year_diplomacy_world_simulation.test.js
+          multi_seed_diplomacy_reachability.test.js
