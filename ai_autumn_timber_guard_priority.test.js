@@ -8,11 +8,11 @@ function village(faction,monthIndex,wood=20,security=55,food=145){
     buildings:{garden:1,kitchen:1,warehouse:1,infirmary:1,watch:1,workshop:1},missions:[]};
 }
 
-test('blue and girls reserve one guard slot in autumn when timber is low and food is safe',()=>{
+test('blue and girls keep existing low-timber builder priority without an autumn-only guard',()=>{
   for(const faction of ['blue','girls']){
     const actor=village(faction,7);
     const jobs=E.allocateAI(actor);
-    assert.equal(jobs.guard||0,1);
+    assert.equal(jobs.guard||0,0);
     assert.equal(jobs.builder||0,2);
     assert.equal(jobs.gatherer||0,2);
     assert.equal(jobs.gardener||0,4);
@@ -26,7 +26,7 @@ test('autumn timber guard does not override food safety or higher security',()=>
   assert.equal(E.allocateAI(secureVillage).guard||0,0);
 });
 
-test('spring allocation and black gatherer-led timber advantage remain unchanged',()=>{
+test('season-independent allocation and black gatherer-led timber advantage remain unchanged',()=>{
   const springBlue=village('blue',1);
   const autumnBlack=village('black',7);
   const springJobs=E.allocateAI(springBlue);
