@@ -60,8 +60,8 @@ function simulate(seed){
     });
     const diplomacy=E.advanceAIDiplomacy(actors,world,monthIndex,diplomaticRandom);
     for(const action of diplomacy.actions){
-      if(action.type==='trade'&&action.give==='wood')stats.tradeWoodOut+=action.giveAmount;
-      if(action.type==='trade'&&action.receive==='wood')stats.tradeWoodIn+=action.receiveAmount;
+      if(action.type==='trade'&&action.give==='wood'){stats.tradeWoodOut+=action.giveAmount;stats.tradeWoodIn+=action.giveAmount;}
+      if(action.type==='trade'&&action.receive==='wood'){stats.tradeWoodOut+=action.receiveAmount;stats.tradeWoodIn+=action.receiveAmount;}
     }
     for(const actor of actors)if(actor.wood===0){stats.zeroWoodMonths++;stats.byFaction[actor.faction].zeroWoodMonths++;}
     for(const actor of actors)if(actor.fibres===0)stats.zeroFibresMonths++;
