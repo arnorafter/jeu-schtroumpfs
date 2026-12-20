@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **20 décembre 2026 — 19h09 (Europe/Paris)**  
+Dernier relevé : **20 décembre 2026 — 21h40 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -446,3 +446,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** tableau de bord confirmé LIVE sur `bc5885eb9bc8fc6b0b96cdf533edc703a43526b9`.
 - **Preuve détaillée :** [Livraison V169](./LIVRAISON_BLOC1_V169_2026-12-20_2100.md).
 - **Prochaine action :** analyser les 211 ruptures restantes en scénario extrême, surtout chez les filles, en séparant pertes météo, production, entretien et constructions. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 21h40 (Europe/Paris) — V170
+
+- **Cumul officiel : 79,46 %** — classeur V86 vérifié : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucune tâche du classeur n'a été clôturée par ce correctif. Aucun segment pointillé de delta n'est ajouté.
+- **Barre par statut :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Le cumul pondéré compte les tâches en cours à 50 %.
+- **Par bloc :** non calculable de façon fiable depuis le classeur V86 ; les lignes sont classées par phases sans correspondance explicite et vérifiée avec Bloc 1 / Bloc 2.
+- **Chantier livré :** V170 corrige le contournement des réserves dans `advanceSharedProjects`. Les étapes mensuelles d'un projet commun ne peuvent plus débiter le bois ou les fibres au-dessous des réserves existantes de 12 bois et 8 fibres. Si l'un des participants ne peut pas contribuer, le projet est mis en pause sans débit ni progression.
+- **Commits :** moteur `d22716b7578b0b0f1b9424281c5caf03d4fab6ac` ; tests `13bcbb66e8ba95cb7811f15d5ba9e025202897ee` ; workflow `ea6e0adbdd192d24d41b3f1d783447b9ce919c60`.
+- **Tests :** GitHub Actions [exécution #103](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50677310141) terminée avec succès. Deux nouveaux tests couvrent les deux côtés du projet et les deux ressources ; la sortie détaillée n'étant pas disponible dans la réponse API, aucun total global de tests n'est inventé.
+- **Render :** déploiement `dep-dck3qrq35qos73cmufkg` confirmé LIVE sur le HEAD `ea6e0adbdd192d24d41b3f1d783447b9ce919c60`. La lecture HTTP indépendante du contenu HTTPS a échoué sur une résolution DNS ; le SHA et le statut Render sont confirmés, mais pas la lecture du contenu de page.
+- **Prochaine action :** contrôler les autres chemins de progression et de contribution des projets communs pour assurer une protection identique des réserves dans toute la boucle joueur/IA. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V170](./LIVRAISON_BLOC1_V170_2026-12-20_2140.md).
