@@ -5,6 +5,7 @@ const E=require('./engine.js');
 function relation(){
   return {
     score:40,
+    history:[],
     treaties:[{type:'cooperation',status:'active',startMonth:0,endMonth:12}],
     project:{type:'shared_clearing',progress:0,required:3,completed:0}
   };
