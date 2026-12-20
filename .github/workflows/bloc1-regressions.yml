@@ -14,6 +14,7 @@ on:
       - 'player_expedition_launch_contract.test.js'
       - 'mission_economy_construction_integration.test.js'
       - 'five_year_three_faction_simulation.test.js'
+      - 'three_faction_diplomacy_lifecycle.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -43,3 +44,4 @@ jobs:
           player_expedition_launch_contract.test.js
           mission_economy_construction_integration.test.js
           five_year_three_faction_simulation.test.js
+          three_faction_diplomacy_lifecycle.test.js
