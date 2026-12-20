@@ -1,0 +1,28 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+
+const html=fs.readFileSync('index.html','utf8');
+const start=html.indexOf('function expedition(){');
+const end=html.indexOf('function registerPlayerWorldDiscovery',start);
+assert.ok(start>=0&&end>start,'player expedition function must exist');
+const expedition=html.slice(start,end);
+
+test('player expedition validates route before consuming provisions',()=>{
+ const routeGuard=expedition.indexOf("if(!route)return popup('Chemin indisponible'");
+ const foodDebit=expedition.indexOf('state.food-=provisions');
+ assert.ok(routeGuard>=0,'route availability guard must exist');
+ assert.ok(foodDebit>routeGuard,'provisions must only be consumed after a route is found');
+});
+
+test('player expedition rolls back a failed animal reservation',()=>{
+ const assign=expedition.indexOf('const animalAssignment=window.SmurfEngine.assignAnimalToMission');
+ const failure=expedition.indexOf('if(!animalAssignment.ok)',assign);
+ const missionRollback=expedition.indexOf('state.missions=state.missions.filter',failure);
+ const teamRollback=expedition.indexOf('delete state.people[x.index].missionId',failure);
+ const foodRefund=expedition.indexOf('state.food+=provisions',failure);
+ assert.ok(assign>=0&&failure>assign,'animal reservation result must be checked');
+ assert.ok(missionRollback>failure,'failed mission must be removed');
+ assert.ok(teamRollback>failure,'failed team reservations must be cleared');
+ assert.ok(foodRefund>failure,'provisions must be refunded');
+});
