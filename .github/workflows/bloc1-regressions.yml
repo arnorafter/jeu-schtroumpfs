@@ -27,6 +27,7 @@ on:
       - 'seasonal_guard_intervention_comparison.test.js'
       - 'ai_autumn_timber_guard_priority.test.js'
       - 'mission_low_timber_deferral_comparison.test.js'
+      - 'ai_mission_timber_reserve.test.js'
       - 'mission_low_timber_deferral_contract.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
@@ -70,4 +71,5 @@ jobs:
           seasonal_guard_intervention_comparison.test.js
           ai_autumn_timber_guard_priority.test.js
           mission_low_timber_deferral_comparison.test.js
+          ai_mission_timber_reserve.test.js
           mission_low_timber_deferral_contract.test.js
