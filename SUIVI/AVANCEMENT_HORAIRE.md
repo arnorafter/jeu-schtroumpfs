@@ -357,3 +357,11 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - GitHub Actions [exécution #82](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671176511) terminée avec succès : **51/51 tests PASS, 0 échec**.
 - Le test de garde automnale et de protection météo réelle est inclus dans ces 51 tests ; le test comparatif de report des expéditions à faible réserve de bois est également exécuté.
 - Le commit testé est `41e405871fca4b1282de9fd9842e26595f779422`. La validation technique ne clôture aucune tâche du classeur : cumul 79,46 %, delta +0 point.
+
+
+### Complément de validation — 20 décembre 2026, 20h44 (Europe/Paris)
+
+- GitHub Actions [exécution #86](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671330211) : **56/56 tests PASS, 0 échec**, sur le HEAD `0d22a645514d703f37a6e9ac8941564ea49ac7d7`.
+- Les tests incluent les réserves de bois avant lancement des missions IA, en complément des tests d'affectation automnale et de protection météo.
+- Render : `dep-dck302samepc73803e5g` confirmé **LIVE** sur le même SHA que le HEAD de branche.
+- Cumul officiel 79,46 %, delta +0 point ; aucune tâche du classeur n'est clôturée par ces tests.
