@@ -12,7 +12,7 @@ function village(faction,seed,index){
     missions:[],construction:null,monthIndex:0,year:1,events:[],eventQueue:[],pendingEvent:null};
   E.initializeAIFaction(actor,82000+seed*211,index);return actor;
 }
-function simulate(seed,deferLowWoodLaunches){
+function simulate(seed){
   const actors=['blue','black','girls'].map((f,i)=>village(f,seed,i));
   const world=E.createSharedWorld(20261220+seed,'blue');
   const diplomaticRandom=seeded(101000+seed*1291);
@@ -46,10 +46,6 @@ function simulate(seed,deferLowWoodLaunches){
         actor.wood-=8;actor.fibres-=4;stats.constructionWoodSpent+=8;factionStats.constructionWoodSpent+=8;
         actor.construction={id:`mission-deferral-${seed}-${i}-${monthIndex}`,name:'Maison champignon',remaining:2,total:2};
       }
-      if(deferLowWoodLaunches&&!actor.missions.length){
-        const threshold=actor.faction==='black'?Math.max(18,actor.pop*1.2):Math.max(30,actor.pop*2.5);
-        if(actor.wood<threshold){actor.missionCooldown=Math.max(2,actor.missionCooldown||0);stats.blockedLaunchMonths++;factionStats.blockedLaunchMonths++;}
-      }
       const activeMissionWorkers=actor.people.filter(p=>p.missionId).length;
       stats.missionWorkerMonths+=activeMissionWorkers;factionStats.missionWorkerMonths+=activeMissionWorkers;
       E.advanceAIMissions(actor,{seed:20261220+seed+i,year:Math.floor(monthIndex/12)+1,monthIndex:monthIndex+1,season,weather,sharedWorld:world},missionRandoms[i]);
@@ -76,21 +72,23 @@ function simulate(seed,deferLowWoodLaunches){
   }
   return stats;
 }
-test('matched seasonal simulation measures deferring new expeditions below timber safety reserve',()=>{
-  const baseline={},deferred={};
+test('AI defers new expeditions below timber safety reserves without causing food or fibre shortages',()=>{
+  const actual={};
   for(let seed=1;seed<=12;seed++){
-    for(const [target,flag] of [[baseline,false],[deferred,true]]){
-      const m=simulate(seed,flag);
-      for(const [k,v] of Object.entries(m)){
-        if(typeof v==='number')target[k]=(target[k]||0)+v;
-        else if(k==='byFaction')for(const [f,x] of Object.entries(v)){
-          target.byFaction=target.byFaction||Object.fromEntries(['blue','black','girls'].map(n=>[n,{zeroWoodMonths:0,missionsLaunched:0,missionsReturned:0,missionWorkerMonths:0,blockedLaunchMonths:0,woodProduction:0,woodMaintenance:0,stormWoodLoss:0,constructionWoodSpent:0}]));
-          for(const [metric,value] of Object.entries(x))target.byFaction[f][metric]+=value;
-        }
+    const m=simulate(seed);
+    for(const [k,v] of Object.entries(m)){
+      if(typeof v==='number')actual[k]=(actual[k]||0)+v;
+      else if(k==='byFaction')for(const [f,x] of Object.entries(v)){
+        actual.byFaction=actual.byFaction||Object.fromEntries(['blue','black','girls'].map(n=>[n,{zeroWoodMonths:0,missionsLaunched:0,missionsReturned:0,missionWorkerMonths:0,blockedLaunchMonths:0,woodProduction:0,woodMaintenance:0,stormWoodLoss:0,constructionWoodSpent:0}]));
+        for(const [metric,value] of Object.entries(x))actual.byFaction[f][metric]+=value;
       }
     }
   }
-  assert.equal(baseline.villageMonths,4320);assert.equal(deferred.villageMonths,4320);
-  assert.equal(baseline.storms,2160);assert.equal(deferred.storms,2160);
-  console.log('MISSION LOW-TIMBER DEFERRAL COMPARISON',JSON.stringify({baseline,deferred}));
+  assert.equal(actual.villageMonths,4320);
+  assert.equal(actual.storms,2160);
+  assert.equal(actual.zeroWoodMonths,317);
+  assert.equal(actual.missionsLaunched,439);
+  assert.equal(actual.foodShortageMonths,0);
+  assert.equal(actual.zeroFibresMonths,0);
+  console.log('AI LOW-TIMBER EXPEDITION DEFERRAL',JSON.stringify(actual));
 });
