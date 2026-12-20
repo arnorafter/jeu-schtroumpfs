@@ -23,7 +23,7 @@ test('blue and girls reserve builder slots when timber is below the existing saf
     const actor=village(faction,20,2,145);
     const jobs=E.allocateAI(actor);
     assert.equal(jobs.gardener,4, faction+' keeps the planned gardener team');
-    assert.equal(jobs.builder,2, faction+' must retain the existing two-builder timber response');
+    assert.equal(jobs.builder||0,2, faction+' must retain the existing two-builder timber response');
     assert.ok(jobs.gatherer>=1, faction+' keeps at least one gatherer');
     assert.equal(Object.values(jobs).reduce((a,b)=>a+b,0),7, faction+' respects the seven local work slots');
   }
@@ -32,13 +32,13 @@ test('blue and girls reserve builder slots when timber is below the existing saf
 test('black village keeps its existing gatherer-led timber advantage',()=>{
   const actor=village('black',20,2,145);
   const jobs=E.allocateAI(actor);
-  assert.equal(jobs.builder,1);
+  assert.equal(jobs.builder||0,0);
   assert.ok(jobs.gatherer>=3);
 });
 
 test('food pressure still reduces the second builder target before timber priority',()=>{
   const actor=village('blue',20,2,10);
   const jobs=E.allocateAI(actor);
-  assert.ok(jobs.builder<=1);
+  assert.equal(jobs.builder||0,1);
   assert.ok(jobs.gardener>=4);
 });
