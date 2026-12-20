@@ -45,3 +45,16 @@ test('season-independent allocation and black gatherer-led timber advantage rema
   assert.equal(blackJobs.gatherer||0,3);
   assert.equal(blackJobs.builder||0,0);
 });
+
+test('autumn timber guard provides real storm protection after the monthly allocation',()=>{
+  const actor=village('blue',7);
+  const jobs=E.allocateAI(actor);
+  const month=E.monthly(actor,6,'blue',jobs,true);
+  assert.equal(month.activeJobCounts.guard,1);
+  assert.ok(month.services.watch>=0.5);
+  actor.wood=20;actor.fibres=20;
+  const impact=E.applyWeatherImpact(actor,'storm',()=>0.5);
+  assert.equal(impact.guarded,true);
+  assert.equal(impact.stockLoss.wood,1);
+  assert.equal(impact.stockLoss.fibres,0);
+});
