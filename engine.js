@@ -919,6 +919,8 @@
     relation.project=relation.project||{type:'shared_clearing',progress:0,required:3,completed:0};
     if(relation.project.completed)return {ok:false,reason:'already_completed'};
     if((a.wood||0)<2||(b.wood||0)<2||(a.fibres||0)<1||(b.fibres||0)<1)return {ok:false,reason:'resources'};
+    // Shared-project contributions must preserve the same protected timber/fibre reserves as autonomous trade.
+    if((a.wood||0)-2<12||(b.wood||0)-2<12||(a.fibres||0)-1<8||(b.fibres||0)-1<8)return {ok:false,reason:'reserve'};
     a.wood-=2;b.wood-=2;a.fibres-=1;b.fibres-=1;
     relation.project.progress++;
     recordRelation(a,{type:'joint_project_contribution',partner:b.faction||null,monthIndex,progress:relation.project.progress});
