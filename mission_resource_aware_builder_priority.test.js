@@ -25,7 +25,7 @@ test('blue and girls reserve builder slots when timber is below the existing saf
     assert.equal(jobs.gardener,4, faction+' keeps the planned gardener team');
     assert.equal(jobs.builder||0,2, faction+' must retain the existing two-builder timber response');
     assert.ok(jobs.gatherer>=1, faction+' keeps at least one gatherer');
-    assert.equal(Object.values(jobs).reduce((a,b)=>a+b,0),7, faction+' respects the seven local work slots');
+    assert.equal(Object.entries(jobs).filter(([job])=>job!=='rest').reduce((a,[,count])=>a+count,0),7, faction+' respects the seven local work slots');
   }
 });
 
