@@ -4,6 +4,15 @@ Dernier relevé : **20 décembre 2026 — 19h09 (Europe/Paris)**
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
+
+## Livraison V151 — cycle diplomatique (20 décembre 2026, 19h12)
+
+- Nouveau test d'intégration : contacts réciproques, traités et expiration, troc, aide mutuelle, projet commun et pont partagé, sauvegarde/relecture de l'historique.
+- GitHub Actions [exécution #23 — 32 tests réussis, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661454744).
+- Render LIVE sur le commit `46ad3c8a19a60bb2e3f34a33f4cd2d8f6800563d`.
+- Cette livraison teste les mécanismes existants ; elle ne modifie pas les règles du moteur. La boucle diplomatique autonome reste à intégrer à la simulation multi-annuelle.
+- Rapport : [LIVRAISON_BLOC1_V151_2026-12-20_1912.md](./LIVRAISON_BLOC1_V151_2026-12-20_1912.md).
+
 ## Avancement global
 
 **79,46 % — référence de suivi V86** — delta horaire : **+0 point**. Aucun statut du classeur n'est modifié par la seule preuve technique.
