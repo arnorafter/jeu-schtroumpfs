@@ -31,3 +31,17 @@ test('monthly economy does not count an unknown legacy job as active production'
   assert.equal(person.forcedRest, false);
   assert.equal(person.fatigue, 12.2);
 });
+
+
+test('a resolved duplicate identity does not leave a resident permanently unassignable', () => {
+  const first = {id:'same-id', job:'rest', health:100, fatigue:0};
+  const second = {id:'same-id', job:'rest', health:100, fatigue:0};
+  const actor = {faction:'blue', pop:2, monthIndex:4, people:[first, second]};
+  E.monthly(actor, 0, 'blue', {}, false);
+  assert.equal(second.identityConflict, true, 'the duplicate is detected during the monthly pass');
+  actor.people.splice(0, 1);
+  const result = E.assignPerson(actor, 'same-id', 'gatherer');
+  assert.equal(result.ok, true);
+  assert.equal(second.job, 'gatherer');
+  assert.equal(second.identityConflict, false);
+});
