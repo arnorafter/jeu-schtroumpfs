@@ -350,3 +350,10 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement `dep-dck2v86o40vs7385o3i0` **LIVE**, commit `41e405871fca4b1282de9fd9842e26595f779422`, identique au commit de cette livraison. Le statut LIVE et le SHA sont vérifiés par l'API Render ; le contenu HTTP servi n'est pas validé par lecture navigateur.
 - **Prochaine action :** vérifier l'exécution #82 puis analyser les reports de missions lorsque le bois est sous la réserve de sécurité. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V164](./LIVRAISON_BLOC1_V164_2026-12-20_2043.md).
+
+
+### Complément de validation V164 — 20 décembre 2026, 20h43 (Europe/Paris)
+
+- GitHub Actions [exécution #82](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671176511) terminée avec succès : **51/51 tests PASS, 0 échec**.
+- Le test de garde automnale et de protection météo réelle est inclus dans ces 51 tests ; le test comparatif de report des expéditions à faible réserve de bois est également exécuté.
+- Le commit testé est `41e405871fca4b1282de9fd9842e26595f779422`. La validation technique ne clôture aucune tâche du classeur : cumul 79,46 %, delta +0 point.
