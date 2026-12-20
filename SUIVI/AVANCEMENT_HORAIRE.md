@@ -558,3 +558,10 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** le déploiement du commit workflow `dabe0fb0a7e09958ca10a258c33c084d0f07111e` est en cours de construction au contrôle. Le dernier commit LIVE sera revérifié après cette publication. Aucun test navigateur/iPhone réel.
 - **Prochaine action :** confirmer CI et Render sur le dernier commit, puis poursuivre l'audit des sauvegardes et du cycle de vie des projets partagés. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V175](./LIVRAISON_BLOC1_V175_2026-12-21_0040.md).
+
+
+### Complément de validation V175 — 21 décembre 2026, 00h42
+
+- GitHub Actions [exécution #121](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50696079316) : **completed / success — 80 tests, 80 PASS, 0 échec**. Le journal confirme `# tests 80`, `# pass 80`, `# fail 0`.
+- Le test de validation des factions des projets partagés est exécuté avec le lot complet de régressions Bloc 1.
+- Le déploiement du dernier commit de tableau de bord est toujours en cours au contrôle ; le statut LIVE du HEAD final sera vérifié via l'API Render. L'ouverture externe de l'URL HTTPS n'a pas renvoyé le contenu, aucun test navigateur/iPhone n'est revendiqué.
