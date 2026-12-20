@@ -266,3 +266,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement confirmé LIVE sur `cf69b1832f97311cf1c4644e05c8330ede521476`.
 - **Preuve détaillée :** [Livraison V158](./LIVRAISON_BLOC1_V158_2026-12-20_2017.md).
 - **Prochaine action :** comparaison factorielle économie seule / avec missions / avec missions et diplomatie, sous tempêtes extrêmes, mêmes graines. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h18 (Europe/Paris) — V159
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Comparaison factorielle appariée :** mêmes 4 graines, 3 civilisations, 120 mois et tempêtes un mois sur deux. Trois modes : économie seule ; économie + missions ; économie + missions + diplomatie. Chaque mode représente 1 440 mois-village et 720 tempêtes.
+- **Mois à bois nul :** économie seule 62 ; avec missions 115 ; avec missions et diplomatie 164. Aucune pénurie alimentaire dans les trois modes.
+- **Flux mesurés :** 194 expéditions lancées / 191 revenues avec missions seules ; 177 / 173 avec diplomatie. Le mode complet a donné 68 bois en troc et reçu 100 ; bilan agrégé positif, mais des ruptures ponctuelles subsistent.
+- **Analyse :** missions +53 mois de rupture par rapport à l'économie seule ; ajout de la diplomatie +49. Les flux globaux ne suffisent pas à expliquer les ruptures dans le temps. Aucun seuil, rendement, coût ou coefficient n'a été modifié.
+- **Tests :** GitHub Actions [exécution #43](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50668573372), **44/44 PASS, 0 échec**.
+- **Render :** déploiement confirmé LIVE sur `3f7b13804051b63c3035a19fca3b4f0182d07977`.
+- **Preuve détaillée :** [Livraison V159](./LIVRAISON_BLOC1_V159_2026-12-20_2018.md).
+- **Prochaine action :** ventiler les 164 mois à bois nul par civilisation et par période, puis examiner le calendrier des expéditions, des pertes météo, des constructions et des échanges. Bloc 2 reste fermé.
