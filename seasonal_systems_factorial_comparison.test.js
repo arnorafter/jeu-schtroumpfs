@@ -98,12 +98,20 @@ function simulate(seed,mode){
 }
 
 test('factorial storm simulation isolates economy, missions and diplomacy with matched seeds',()=>{
-  const results={economy:{},missions:{},missions_diplomacy:{}};
+  const results={economy:{byFaction:{},bySeason:{}},missions:{byFaction:{},bySeason:{}},missions_diplomacy:{byFaction:{},bySeason:{}}};
   for(let seed=1;seed<=4;seed++){
     for(const mode of Object.keys(results)){
       const metrics=simulate(seed,mode);
       for(const [key,value] of Object.entries(metrics)){
         if(typeof value==='number')results[mode][key]=(results[mode][key]||0)+value;
+        else if(key==='byFaction'||key==='bySeason'){
+          for(const [group,stats] of Object.entries(value)){
+            results[mode][key][group]=results[mode][key][group]||{zeroWoodMonths:0,firstZeroWoodMonth:null};
+            results[mode][key][group].zeroWoodMonths+=stats.zeroWoodMonths;
+            if(results[mode][key][group].firstZeroWoodMonth===null&&stats.firstZeroWoodMonth)
+              results[mode][key][group].firstZeroWoodMonth=stats.firstZeroWoodMonth;
+          }
+        }
       }
     }
   }
