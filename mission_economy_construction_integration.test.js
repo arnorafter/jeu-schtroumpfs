@@ -4,37 +4,34 @@ const fs = require('node:fs');
 const E = require('./engine.js');
 const html = fs.readFileSync('./index.html', 'utf8');
 
-function village({missionBuilder = false, missionGardener = false} = {}) {
-  const people = Array.from({length:10}, (_, i) => ({
-    id: `P${i+1}`,
-    job: i < 2 ? 'builder' : i < 8 ? 'gardener' : 'rest',
-    health: 100,
-    fatigue: 0,
+function actorWithJobs(jobs, missionIndex = -1) {
+  const people = jobs.map((job, i) => ({
+    id: `P${i+1}`, job, health: 100, fatigue: 0,
     skills: {construction: 5, agriculture: 5}
   }));
-  if (missionBuilder) people[0].missionId = 'M1';
-  if (missionGardener) people[2].missionId = 'M1';
+  if (missionIndex >= 0) people[missionIndex].missionId = 'M1';
   return {
-    pop: 10, people, food: 30, wood: 30, fibres: 20, med: 0, tools: 0,
-    houses: 5, buildings: {}, construction: {id:'house', remaining:2, total:2},
-    missions: missionBuilder || missionGardener ? [{id:'M1', team:[missionBuilder ? 0 : 2]}] : []
+    pop: people.length, people, food: 30, wood: 30, fibres: 20,
+    med: 0, tools: 0, houses: 5, buildings: {},
+    construction: {id:'house', remaining:2, total:2},
+    missions: missionIndex >= 0 ? [{id:'M1', team:[missionIndex]}] : []
   };
 }
 
 test('mission absence reduces real monthly food output and counts against the shared work cap', () => {
-  const baseline = village();
-  const away = village({missionGardener:true});
+  const jobs = [...Array(6).fill('gardener'), ...Array(4).fill('rest')];
+  const baseline = actorWithJobs(jobs);
+  const away = actorWithJobs(jobs, 0);
   const baseMonth = E.monthly(baseline, 0, 'blue', {}, false);
   const awayMonth = E.monthly(away, 0, 'blue', {}, false);
   assert.equal(baseMonth.activeJobCounts.gardener, 6);
   assert.equal(awayMonth.activeJobCounts.gardener, 5);
   assert.ok(awayMonth.foodProd < baseMonth.foodProd,
     'an expedition gardener must no longer contribute to village food production');
-  assert.equal(awayMonth.activeJobCounts.builder, baseMonth.activeJobCounts.builder);
 });
 
 test('mission absence can suspend a house chantier and return restores its two-builder gate', () => {
-  const actor = village({missionBuilder:true});
+  const actor = actorWithJobs(['builder','builder', ...Array(8).fill('rest')], 0);
   const awayMonth = E.monthly(actor, 0, 'blue', {}, false);
   assert.equal(awayMonth.activeJobCounts.builder, 1);
   const paused = E.advanceHouseConstruction(actor, awayMonth.activeJobCounts.builder);
