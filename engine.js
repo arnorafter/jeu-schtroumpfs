@@ -929,6 +929,11 @@
     recordRelation(recipient,{type:'aid_received',partner:donor.faction||null,resource,amount,monthIndex});
     return {ok:true,resource,amount,donor:donor.faction||null,recipient:recipient.faction||null};
   }
+  const SHARED_PROJECT_RESERVE={wood:12,fibres:8};
+  function preservesSharedProjectReserve(actor,woodCost,fibreCost){
+    return (Number(actor?.wood)||0)-woodCost>=SHARED_PROJECT_RESERVE.wood&&
+      (Number(actor?.fibres)||0)-fibreCost>=SHARED_PROJECT_RESERVE.fibres;
+  }
   function resolveJointProject(a,b,relation,monthIndex=0,world=null){
     if(!a||!b||!relation)return {ok:false,reason:'invalid'};
     const treaty=(relation.treaties||[]).find(t=>t.type==='cooperation'&&t.status==='active'&&monthIndex<=t.endMonth);
@@ -937,7 +942,7 @@
     if(relation.project.completed)return {ok:false,reason:'already_completed'};
     if((a.wood||0)<2||(b.wood||0)<2||(a.fibres||0)<1||(b.fibres||0)<1)return {ok:false,reason:'resources'};
     // Shared-project contributions must preserve the same protected timber/fibre reserves as autonomous trade.
-    if((a.wood||0)-2<12||(b.wood||0)-2<12||(a.fibres||0)-1<8||(b.fibres||0)-1<8)return {ok:false,reason:'reserve'};
+    if(!preservesSharedProjectReserve(a,2,1)||!preservesSharedProjectReserve(b,2,1))return {ok:false,reason:'reserve'};
     a.wood-=2;b.wood-=2;a.fibres-=1;b.fibres-=1;
     relation.project.progress++;
     recordRelation(a,{type:'joint_project_contribution',partner:b.faction||null,monthIndex,progress:relation.project.progress});
@@ -986,6 +991,8 @@
       const a=byFaction.get(project.playerFaction),b=byFaction.get(project.partnerFaction);
       if(!a||!b){project.status='paused';project.pauseReason='participant_missing';paused.push(project.id);continue;}
       if((a.wood||0)<1||(a.fibres||0)<1||(b.wood||0)<1||(b.fibres||0)<1){project.pauseReason='resources';paused.push(project.id);continue;}
+      // Ongoing player/partner projects must preserve the same 12-wood / 8-fibre hard reserves as their initial contribution.
+      if(!preservesSharedProjectReserve(a,1,1)||!preservesSharedProjectReserve(b,1,1)){project.pauseReason='reserve';paused.push(project.id);continue;}
       a.wood-=1;a.fibres-=1;b.wood-=1;b.fibres-=1;
       project.progress++;project.lastProgressMonth=monthIndex;delete project.pauseReason;
       recordRelation(a,{type:'shared_project_stage',partner:b.faction,project:project.type,progress:project.progress,monthIndex});
