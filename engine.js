@@ -416,6 +416,17 @@
     if(builderTarget)take(builderTarget,'builder');
     if((actor.security??50)<75)take(1,'guard');
     else if((actor.buildings?.warehouse||0)>0)take(1,'steward');
+    // Autumn is known before AI workforce allocation. When blue/girls timber
+    // is below its existing safety threshold and food is secure, move one
+    // gatherer to guard so the coming seasonal storms are less damaging.
+    const monthOfYear=((Math.max(1,Math.floor(Number(actor.monthIndex)||1))-1)%12);
+    const autumnMonth=monthOfYear>=6&&monthOfYear<9;
+    if(actor.faction!=='black'&&autumnMonth&&woodStock<Math.max(30,population*2.5)&&
+      (actor.security??50)<75&&(Number(actor.food)||0)>=foodSafetyThreshold){
+      const guardCandidate=people.filter(p=>!p.missionId&&!p.identityConflict&&p.job==='gatherer')
+        .sort((a,b)=>(Number(b.fatigue)||0)-(Number(a.fatigue)||0))[0];
+      if(guardCandidate)guardCandidate.job='guard';
+    }
     if((actor.buildings?.kitchen||0)>0)take(1,'cook');
     // In calm months, healer staffing still responds to aggregate health as before.
     if(!reserveHealer&&(actor.health??100)<85)take(1,'healer');
