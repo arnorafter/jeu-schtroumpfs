@@ -181,8 +181,8 @@
         if(!Number.isInteger(memberIndex)||memberIndex<0||memberIndex>=people.length){
           issues.push({code:'invalid_mission_member',missionId,memberIndex});return;
         }
-        if(reservedByPerson.has(memberIndex)&&reservedByPerson.get(memberIndex)!==missionId){
-          issues.push({code:'double_mission_assignment',personIndex:memberIndex,missions:[reservedByPerson.get(memberIndex),missionId]});
+        if(reservedByPerson.has(memberIndex)){
+          issues.push({code:'double_mission_assignment',personIndex:memberIndex,missions:[reservedByPerson.get(memberIndex),missionId],duplicateWithinMission:reservedByPerson.get(memberIndex)===missionId});
         }else reservedByPerson.set(memberIndex,missionId);
         const personMission=people[memberIndex]?.missionId;
         if(personMission!=null&&String(personMission)!==missionId)issues.push({code:'mission_id_mismatch',personIndex:memberIndex,personMissionId:String(personMission),missionId});
