@@ -322,3 +322,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Tests :** GitHub Actions [exécution #61](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50670325160), **45/45 PASS, 0 échec**.
 - **Preuve détaillée :** [Livraison V162](./LIVRAISON_BLOC1_V162_2026-12-20_2035.md).
 - **Prochaine action :** étudier une éventuelle prévision météo séparément, ou poursuivre les optimisations utilisant uniquement les informations connues avant l'affectation. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h42 (Europe/Paris) — V163
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Correctif IA :** en automne, si le bois des villages bleus ou des filles est sous le seuil de sécurité existant, si la nourriture reste au-dessus de son seuil de sécurité et si la sécurité du village est inférieure à 75, un récolteur disponible est réaffecté à la garde. Aucun tirage météo anticipé n'est utilisé.
+- **Comparaison appariée sur 12 graines :** 4 320 mois-village, 2 160 tempêtes. Mois à bois nul : 478 avant → **425 après**. Bleus 178 → 155 ; noirs 0 → 0 ; filles 300 → 270.
+- **Effets mesurés :** 588 tempêtes protégées contre 269 auparavant ; pertes météo 3 734 bois / 1 774 fibres contre 4 053 / 1 986 ; production de bois 8 022,84 contre 8 168,34. 0 pénurie alimentaire et 0 mois à fibres nulles.
+- **Vérification complémentaire :** simulation intégrée extrême sur 4 graines 187 → 170 mois à bois nul ; profil économique extrême 62 → 44 ; profil modéré reste à 0.
+- **Règles préservées :** aucun seuil, coefficient, coût, rendement ou capacité de mission modifié. Seule l'allocation saisonnière de l'IA est adaptée ; le joueur garde ses affectations manuelles.
+- **Tests :** GitHub Actions [exécution #78](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671020943), **50/50 PASS, 0 échec**.
+- **Preuve détaillée :** [Livraison V163](./LIVRAISON_BLOC1_V163_2026-12-20_2042.md).
+- **Prochaine action :** poursuivre les simulations saisonnières sur davantage de graines et surveiller les compromis garde / bois / nourriture / fibres. Bloc 2 reste fermé.
