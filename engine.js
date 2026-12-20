@@ -1039,8 +1039,15 @@
     const byFaction=new Map(actors.filter(Boolean).map(a=>[a.faction,a]));
     const advanced=[],completed=[],paused=[];
     for(const project of world.sharedProjects){
-      if(project.status!=='active'||monthIndex<=project.createdMonth||project.lastProgressMonth===monthIndex)continue;
+      if(monthIndex<=project.createdMonth||project.lastProgressMonth===monthIndex)continue;
       const a=byFaction.get(project.playerFaction),b=byFaction.get(project.partnerFaction);
+      // A project paused only because a participant was absent may resume when both villages return.
+      // Reserve-paused projects keep their existing active state and resume through the normal reserve checks.
+      if(project.status==='paused'&&project.pauseReason==='participant_missing'&&a&&b){
+        project.status='active';
+        delete project.pauseReason;
+      }
+      if(project.status!=='active')continue;
       if(!a||!b){project.status='paused';project.pauseReason='participant_missing';paused.push(project.id);continue;}
       if((a.wood||0)<1||(a.fibres||0)<1||(b.wood||0)<1||(b.fibres||0)<1){project.pauseReason='resources';paused.push(project.id);continue;}
       // Ongoing player/partner projects must preserve the same 12-wood / 8-fibre hard reserves as their initial contribution.
