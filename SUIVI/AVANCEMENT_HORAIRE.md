@@ -91,3 +91,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Le workflow GitHub Actions `Bloc 1 — régressions affectations et repos` s'est terminé avec succès sur le commit moteur `169cb1675a96935471a24da4b5d291e9dbeaceea`. Le job `legacy-rest-regressions` et son étape `Run focused Bloc 1 regression tests` sont `completed / success` : [exécution #3](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50645327326).
 - Le dernier commit de la branche au moment de ce complément est `41f0c8826b1aec9b46de65a115d177f10bf25649`. Render a bien reçu ce commit, mais son déploiement est encore `build_in_progress` au contrôle. Le statut LIVE du nouveau HEAD reste donc à confirmer après le prochain contrôle API.
 - Le test de régression est ainsi exécuté dans le workflow sur le commit moteur ; aucune tâche du classeur n'est pour autant clôturée. Le cumul reste 79,46 % et le delta reste +0 point.
+
+
+## Relevé horaire — 20 décembre 2026, 17h40 (Europe/Paris)
+
+- **Cumul : 79,46 %** — calculé exclusivement depuis le dernier classeur retrouvé, `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx` : (329 tâches terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé. Le correctif technique de sauvegarde et l'ajout d'un test ne constituent pas une clôture de tâche.
+- **Histogramme par statut :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Aucun pointillé : aucun nouveau point de progression pondérée n'est prouvé. Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. **Par bloc :** non calculable avec preuve, car le classeur V86 ne relie pas explicitement les lignes aux blocs de pilotage.
+- **Chantier commencé et livré dans le code :** ajout de `auditWorkforceIntegrity` ; validation des doubles affectations, identités dupliquées, réservations orphelines et doubles réservations d'animaux. Le parseur et le sérialiseur refusent désormais les sauvegardes incohérentes avant chargement ou écrasement. Aucun coefficient ni règle validée modifié.
+- **GitHub :** moteur [80b01e7](https://github.com/arnorafter/jeu-schtroumpfs/commit/80b01e7e918707c4dbd6897586d52f08a146625d) ; workflow [93867c5](https://github.com/arnorafter/jeu-schtroumpfs/commit/93867c578bbc05c68d1968ca0f276e79cede1d40) ; livraison [V145](LIVRAISON_BLOC1_V145_2026-12-20_1740.md).
+- **Tests :** l'exécution GitHub Actions [#4](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50651792769), qui inclut maintenant `save_workforce_reservation_integrity.test.js`, était en attente au moment du relevé. Aucun PASS n'est revendiqué avant la fin de l'exécution.
+- **Render :** auto-déploiement actif sur `develop/bloc1-v136`. Le commit 80b01e7 a été confirmé LIVE, puis Render a commencé le déploiement du commit workflow 93867c5 ; le dernier HEAD n'est donc pas encore déclaré LIVE. Le site HTTPS n'a pas pu être lu par le vérificateur externe. Aucun test navigateur/iPhone réel n'est revendiqué.
+- **Prochaine action :** contrôler l'exécution #4, corriger toute régression, puis confirmer le statut LIVE du HEAD final Render. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V145](LIVRAISON_BLOC1_V145_2026-12-20_1740.md).
+
