@@ -1,4 +1,4 @@
-name: Bloc 1 — régressions affectations et repos # diplomacy lifecycle validation (pair-isolated accounting)
+name: Bloc 1 — régressions affectations et repos # diplomacy lifecycle validation (pair-isolated accounting; shared-project reserve coverage)
 
 on:
   push:
