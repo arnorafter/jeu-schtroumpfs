@@ -28,3 +28,14 @@ La source web actuellement présente ne comporte pas `controller.check.js` à la
 4. Après correction, vérifier le déploiement Render et tester l'interface dans un vrai navigateur si l'environnement le permet.
 
 Bloc 2 non commencé. Aucune validation navigateur ou iPhone n'est revendiquée dans cet audit.
+
+## Vérification statique des tests présents dans la branche
+
+La racine contient bien plusieurs tests JavaScript, mais leur présence ne prouve pas qu'ils s'appliquent au moteur web actuellement publié. La lecture des contrats révèle des écarts concrets :
+- `legacy_job_single_source_contract.test.js` appelle `E.effectiveJob` et lit `controller.check.js`, alors que l'API du `engine.js` publié n'expose pas cette fonction et que `controller.check.js` est absent de la racine.
+- `legacy_job_ui_consistency.test.js` dépend du même adaptateur UI/contrôleur absent.
+- Plusieurs tests de raccordement de sauvegarde et d'expédition exigent des fonctions et des structures précises qui doivent être comparées au code présent avant exécution.
+- Les tests UI de sauvegarde attendent des caches PWA v64/v65, et un test d'expédition attend v63, tandis que le service worker publié avant cette clarification était v39 (maintenant v40). Ces attentes signalent un mélange de générations de tests et de sources.
+- Aucun `package.json`, script de test ou workflow CI n'apparaît dans la liste des fichiers racine consultée.
+
+Il s'agit d'une revue statique des contrats, pas d'une exécution. Aucun résultat PASS/FAIL n'est revendiqué. La prochaine étape est de reconstituer une paire cohérente moteur + interface + tests d'une même livraison, puis d'exécuter toute la suite sur cette paire.
