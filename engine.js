@@ -422,7 +422,8 @@
     const monthOfYear=((Math.max(1,Math.floor(Number(actor.monthIndex)||1))-1)%12);
     const autumnMonth=monthOfYear>=6&&monthOfYear<9;
     if(actor.faction!=='black'&&autumnMonth&&woodStock<Math.max(30,population*2.5)&&
-      (actor.security??50)<75&&(Number(actor.food)||0)>=foodSafetyThreshold){
+      (actor.security??50)<75&&(Number(actor.food)||0)>=foodSafetyThreshold&&
+      !people.some(p=>!p.missionId&&!p.identityConflict&&p.job==='guard')){
       const guardCandidate=people.filter(p=>!p.missionId&&!p.identityConflict&&p.job==='gatherer')
         .sort((a,b)=>(Number(b.fatigue)||0)-(Number(a.fatigue)||0))[0];
       if(guardCandidate)guardCandidate.job='guard';
