@@ -237,3 +237,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** correctif moteur confirmé LIVE sur `f974533ed96bbf92cfe341f98c7a2ffcb5947c4c`; HEAD de suivi `05ef0e7a3c0202ecd4124e5fbac8826a53628d87` également confirmé LIVE après le commit de workflow.
 - **Preuve détaillée :** [Livraison V156](./LIVRAISON_BLOC1_V156_2026-12-20_2012.md).
 - **Prochaine action :** lancer des simulations saisonnières plus difficiles et analyser les pénuries naturelles par ressource et par civilisation. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h15 (Europe/Paris) — V157
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Simulation de résistance :** 4 graines × 3 civilisations × 120 mois = 1 440 mois-village, avec tempêtes un mois sur deux (720 tempêtes), pluie hors hiver et neige en hiver.
+- **Résultats :** 0 mois de pénurie alimentaire, 0 mois à nourriture nulle, 0 mois à fibres nulles ; 187 mois-village à bois nul. Pertes météo : 1 364 bois et 660 fibres. 157 expéditions lancées, 153 revenues. Stock minimal nourriture 14,47 ; fibres 20,40.
+- **Bois par civilisation :** bleus 92 mois à zéro (premier constat graine 1, mois 71, hiver) ; noirs 0 ; filles 95 (premier constat graine 1, mois 63, printemps). Par saison : printemps 59, été 31, automne 62, hiver 35.
+- **Analyse :** le scénario est volontairement extrême (une tempête tous les deux mois). Le bonus de récolte déjà présent pour les villages noirs explique une partie de leur meilleure résistance. Les stocks des bleus et des filles sont fragilisés lorsque les pertes répétées s'ajoutent à l'entretien et aux constructions. Aucun coefficient ni règle n'a été modifié.
+- **Tests :** GitHub Actions [exécution #41](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50668228905), **42/42 PASS, 0 échec**.
+- **Render :** simulation confirmée LIVE sur le commit `54f6b086a4c6496a8a1a6120739cfffbefd243b2`.
+- **Preuve détaillée :** [Livraison V157](./LIVRAISON_BLOC1_V157_2026-12-20_2015.md).
+- **Prochaine action :** comparer plusieurs fréquences de tempêtes et isoler production, entretien, météo, constructions et expéditions par civilisation. Bloc 2 reste fermé.
