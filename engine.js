@@ -263,7 +263,7 @@
     let fatigueAdded=0;
     if(Array.isArray(actor.people)){
       actor.people.forEach(person=>{
-        if(person.missionId||effectiveJob(person)==='rest')return;
+        if(person.missionId||person.forcedRest||effectiveJob(person)==='rest')return;
         const addition=guarded?1:2;
         person.fatigue=clamp((Number(person.fatigue)||0)+addition,0,100);
         fatigueAdded+=addition;
