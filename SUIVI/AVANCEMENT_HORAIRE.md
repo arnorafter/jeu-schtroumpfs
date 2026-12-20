@@ -180,3 +180,15 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** Static Site `jeu-schtroumpfs`, auto-deploy sur `develop/bloc1-v136`. Déploiements de test et de suivi déclenchés automatiquement ; statut final du dernier commit à recontrôler après publication du présent tableau de bord.
 - **Prochaine action :** analyser démographie, équilibre saisonnier des ressources, blessures/maladies, adoption/indisponibilité des animaux, diplomatie et événements différés. Ne modifier le moteur que si un défaut reproductible est démontré. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V150](LIVRAISON_BLOC1_V150_2026-12-20_1909.md).
+
+
+## Relevé horaire — 20 décembre 2026, 19h32 (Europe/Paris) — V153
+
+- **Cumul : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Chantier livré :** test multi-graines de la diplomatie autonome sur 12 graines déterministes et 36 relations bilatérales suivies sur dix ans chacune. Résultats : 96 traités de coopération signés, 85 étapes de projets communs, 24 projets achevés ; le scénario ciblé d'aide alimentaire autonome passe également.
+- **Code moteur :** aucun changement dans `engine.js`. Les probabilités et règles diplomatiques validées sont conservées ; les résultats montrent que l'absence de coopération en V152 était propre à cette graine et non un blocage du moteur.
+- **Tests :** GitHub Actions [exécution #26](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50663649727), **35/35 PASS, 0 échec**.
+- **Render :** déploiement `dep-dck1u74t0k6s73ea2g20` confirmé **LIVE** sur le commit `2088505012de5f2384e6d5d6e541440eeb586237`. Le commit documentaire V153 est postérieur à ce déploiement et son déploiement Render reste à confirmer.
+- **Prochaine action :** mesurer la coopération et l'aide dans une simulation économique complète, avec évolution naturelle des réserves et des pénuries, sans modifier les règles validées.
+- **Preuve détaillée :** [Livraison V153](LIVRAISON_BLOC1_V153_2026-12-20_1932.md).
