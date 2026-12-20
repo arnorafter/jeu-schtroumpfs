@@ -502,3 +502,9 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **CI :** l'exécution #106 a échoué avant les tests à cause d'un échappement de retour à la ligne mal formé dans le workflow. Correction commit `7b8beb501c22e7b884c3cd980d8be1beadd869a3` ; chemins de tests vérifiés sur deux lignes YAML distinctes. Nouvelle exécution [#112](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50683649097) créée, statut **queued**. Aucun PASS V172 revendiqué.
 - **Render :** dashboard V172 LIVE sur `3486232ded18b425da3f32b890ab26956528e372`, déploiement `dep-dck4mo5flo6c73b72r40`. Les commits correctifs du workflow n'affectent pas le contenu statique.
 - **Cumul :** 79,46 % ; **delta : +0 point** ; aucune tâche du classeur n'est clôturée.
+
+
+### Résultat final V172 — 22h43
+
+- **CI #112 :** [completed / success](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50683649097), **71/71 PASS, 0 échec**. Les trois nouveaux tests de sauvegarde/rechargement des projets communs passent.
+- **Cumul :** 79,46 % ; **delta : +0 point** ; aucune tâche du classeur n'est clôturée par cette livraison.
