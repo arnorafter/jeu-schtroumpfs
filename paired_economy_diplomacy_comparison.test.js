@@ -72,9 +72,6 @@ function simulate(seed,diplomacyEnabled) {
       assert.ok(actor.people.every(p=>Number.isFinite(p.fatigue)&&p.fatigue>=0&&p.fatigue<=100));
       assert.ok(actor.food>=0&&actor.wood>=0&&actor.fibres>=0&&actor.med>=0&&actor.stone>=0);
       metrics.villageMonths++;
-      if(actor.food===0)metrics.zeroFoodMonths++;
-      if(actor.wood===0)metrics.zeroWoodMonths++;
-      if(actor.fibres===0)metrics.zeroFibresMonths++;
     });
     if(diplomacyEnabled){
       const diplomacy=E.advanceAIDiplomacy(actors,world,monthIndex,diplomaticRandom);
@@ -86,6 +83,11 @@ function simulate(seed,diplomacyEnabled) {
         if(action.type==='joint_project')metrics.projectWoodSpent+=4;
         if(action.type==='joint_project')metrics.jointProjectStages++;
       }
+    }
+    for(const actor of actors){
+      if(actor.food===0)metrics.zeroFoodMonths++;
+      if(actor.wood===0)metrics.zeroWoodMonths++;
+      if(actor.fibres===0)metrics.zeroFibresMonths++;
     }
   }
   return metrics;
