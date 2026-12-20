@@ -309,3 +309,16 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** commit `b515a8b552969223032e6aceaf80de637e52d807` confirmé LIVE.
 - **Preuve détaillée :** [Livraison V161](./LIVRAISON_BLOC1_V161_2026-12-20_2032.md).
 - **Prochaine action :** mesurer en simulation dédiée le compromis entre protection des gardes, production de bois, nourriture et fibres, sans modifier l'allocation actuelle. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h35 (Europe/Paris) — V162
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Comparaison de garde sous météo appariée :** allocation actuelle 164 mois à bois nul ; réaffectation d'un récolteur vers la garde uniquement lors d'un mois de tempête et lorsque le bois est inférieur à 37,5 : 49 ; garde réaffectée tous les mois à stock faible : 180.
+- **Variante ciblée (prévision parfaite) :** 375 tempêtes protégées sur 720, pertes météo 1 061 bois et 472 fibres, contre 1 348 bois et 662 fibres en référence. 0 pénurie alimentaire et 0 mois à fibres nulles.
+- **Limite :** le cycle réel affecte les habitants via `allocateAI` / `monthlyEconomy` avant de tirer `aiWeather`. L'IA ne connaît donc pas la tempête à l'avance. Le résultat de 49 est une borne expérimentale non applicable telle quelle au moteur actuel.
+- **Décision :** aucune modification moteur ni règle adoptée. La garde permanente à stock faible est rejetée (180 mois à bois nul). Les règles, seuils et coefficients restent inchangés.
+- **Tests :** GitHub Actions [exécution #61](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50670325160), **45/45 PASS, 0 échec**.
+- **Preuve détaillée :** [Livraison V162](./LIVRAISON_BLOC1_V162_2026-12-20_2035.md).
+- **Prochaine action :** étudier une éventuelle prévision météo séparément, ou poursuivre les optimisations utilisant uniquement les informations connues avant l'affectation. Bloc 2 reste fermé.
