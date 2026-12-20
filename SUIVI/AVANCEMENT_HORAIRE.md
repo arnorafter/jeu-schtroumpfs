@@ -251,3 +251,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** simulation confirmée LIVE sur le commit `54f6b086a4c6496a8a1a6120739cfffbefd243b2`.
 - **Preuve détaillée :** [Livraison V157](./LIVRAISON_BLOC1_V157_2026-12-20_2015.md).
 - **Prochaine action :** comparer plusieurs fréquences de tempêtes et isoler production, entretien, météo, constructions et expéditions par civilisation. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h17 (Europe/Paris) — V158
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Comparaison appariée :** mêmes 4 graines, 3 civilisations et 120 mois ; économie, météo et constructions isolées des missions et de la diplomatie.
+- **Tempêtes tous les 2 mois :** 720 tempêtes, 62 mois-village à bois nul (bleus 28, noirs 0, filles 34), 0 pénurie alimentaire.
+- **Tempêtes tous les 4 mois :** 360 tempêtes, 0 mois-village à bois nul dans les trois civilisations, 0 pénurie alimentaire.
+- **Stocks finaux agrégés (extrême → modéré) :** bleus 0,71 → 127,77 ; noirs 335,54 → 555,43 ; filles 0,54 → 137,55. Les pertes de bois dues aux tempêtes sont presque divisées par deux dans le profil modéré.
+- **Interprétation :** la fréquence des tempêtes suffit à créer des ruptures de bois dans le profil extrême, même sans missions ni diplomatie. Les 187 mois à bois nul de V157 appartiennent à une simulation intégrée différente ; la prochaine étape isolera l'effet additionnel des missions et de la diplomatie. Aucun coefficient ni règle n'a été modifié.
+- **Tests :** GitHub Actions [exécution #42](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50668403781), **43/43 PASS, 0 échec**.
+- **Render :** déploiement confirmé LIVE sur `cf69b1832f97311cf1c4644e05c8330ede521476`.
+- **Preuve détaillée :** [Livraison V158](./LIVRAISON_BLOC1_V158_2026-12-20_2017.md).
+- **Prochaine action :** comparaison factorielle économie seule / avec missions / avec missions et diplomatie, sous tempêtes extrêmes, mêmes graines. Bloc 2 reste fermé.
