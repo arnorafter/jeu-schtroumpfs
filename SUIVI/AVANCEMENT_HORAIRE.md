@@ -222,3 +222,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement `dep-dck291m0tbcc7396m9dg` confirmé **LIVE** sur le commit testé `532249defbaa7ff8d64b82e6032cd32408aace24`. Le rapport V155 ci-dessous est documentaire et son déploiement Render reste à confirmer.
 - **Preuve détaillée :** [Livraison V155](LIVRAISON_BLOC1_V155_2026-12-20_1955.md).
 - **Prochaine action :** poursuivre les tests de transfert de ressources et de projets communs sous réserves variables, puis tester des scénarios saisonniers plus sévères. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h12 (Europe/Paris) — V156
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Défaut reproduit :** `resolveJointProject` acceptait une contribution de 2 bois + 1 fibre même lorsque le stock restant passait sous les réserves minimales. Le test pré-correctif a échoué comme attendu sur un village à 13 bois (le débit était accepté et le stock tombait à 11).
+- **Correctif livré :** chaque village doit conserver au moins 12 bois et 8 fibres après contribution. Le contrôle porte sur les deux participants avant tout débit ; un refus ne modifie ni les stocks ni la progression.
+- **Règles préservées :** coût inchangé de 2 bois + 1 fibre par civilisation et par étape. Aucun seuil, rendement, coefficient, coût de construction ou règle diplomatique validée n'a été modifié.
+- **Tests ciblés :** quatre cas de refus (bois/fibres, premier/second village), stocks inchangés après refus, et un cas de réussite avec 14 bois / 9 fibres au départ, laissant exactement 12 bois / 8 fibres.
+- **Simulation multi-graines :** elle ne réclame plus artificiellement qu'une graine aléatoire finance un projet au-dessus des réserves. La progression financée est testée séparément de façon déterministe.
+- **Tests CI :** GitHub Actions [exécution #37](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50667987481), **41/41 PASS, 0 échec**. [Exécution #36](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50667965148) également verte sur le commit moteur.
+- **Render :** correctif moteur confirmé LIVE sur `f974533ed96bbf92cfe341f98c7a2ffcb5947c4c`; HEAD de suivi `05ef0e7a3c0202ecd4124e5fbac8826a53628d87` également confirmé LIVE après le commit de workflow.
+- **Preuve détaillée :** [Livraison V156](./LIVRAISON_BLOC1_V156_2026-12-20_2012.md).
+- **Prochaine action :** lancer des simulations saisonnières plus difficiles et analyser les pénuries naturelles par ressource et par civilisation. Bloc 2 reste fermé.
