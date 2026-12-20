@@ -26,7 +26,7 @@ function simulate(seed,guardMode){
     actors.forEach((actor,i)=>{
       actor.monthIndex=monthIndex+1;actor.year=Math.floor(monthIndex/12)+1;
       const jobs=E.allocateAI(actor);
-      if(guardMode&&actor.faction!=='black'&&actor.wood<37.5&&(actor.security??50)<75&&(guardMode==='all_low_stock_months'||(guardMode==='storm_only'&&weather==='storm')||(guardMode==='autumn_only'&&season==='autumn')||(guardMode==='autumn_winter'&&(season==='autumn'||season==='winter')))){
+      if(guardMode&&actor.faction!=='black'&&!(actor.people||[]).some(p=>!p.missionId&&p.job==='guard')&&actor.wood<37.5&&(actor.security??50)<75&&(guardMode==='all_low_stock_months'||(guardMode==='storm_only'&&weather==='storm')||(guardMode==='autumn_only'&&season==='autumn')||(guardMode==='autumn_winter'&&(season==='autumn'||season==='winter')))){
         const replacement=actor.people.filter(p=>!p.missionId&&p.job==='gatherer').sort((a,b)=>(b.fatigue||0)-(a.fatigue||0))[0];
         if(replacement){replacement.job='guard';stats.byFaction[actor.faction].guardReassignments++;}
       }
