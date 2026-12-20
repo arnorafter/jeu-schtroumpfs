@@ -63,3 +63,27 @@ test('completed shared project remains inert after save and reload',()=>{
   assert.deepEqual({wood:b.wood,fibres:b.fibres},before.b);
   assert.equal(decoded.state.sharedWorld.infrastructure.length,before.infra);
 });
+
+
+test('a project paused for a missing participant resumes when both villages return',()=>{
+  const world={sharedProjects:[project('SP-return','active',{progress:1,lastProgressMonth:1})],infrastructure:[]};
+  const blue=actor('blue',30,20);
+  const girls=actor('girls',30,20);
+  const absent=E.advanceSharedProjects(world,[blue],2);
+  assert.deepEqual(absent.paused,['SP-return']);
+  assert.equal(world.sharedProjects[0].status,'paused');
+  assert.equal(world.sharedProjects[0].pauseReason,'participant_missing');
+  const before={blue:{wood:blue.wood,fibres:blue.fibres},girls:{wood:girls.wood,fibres:girls.fibres}};
+  const resumed=E.advanceSharedProjects(world,[blue,girls],3);
+  assert.deepEqual(resumed.advanced,[{id:'SP-return',progress:2,type:'bridge'}]);
+  assert.equal(world.sharedProjects[0].status,'active');
+  assert.equal(world.sharedProjects[0].pauseReason,undefined);
+  assert.equal(blue.wood,before.blue.wood-1);
+  assert.equal(blue.fibres,before.blue.fibres-1);
+  assert.equal(girls.wood,before.girls.wood-1);
+  assert.equal(girls.fibres,before.girls.fibres-1);
+  const repeated=E.advanceSharedProjects(world,[blue,girls],3);
+  assert.deepEqual(repeated.advanced,[]);
+  assert.equal(blue.wood,before.blue.wood-1);
+  assert.equal(girls.wood,before.girls.wood-1);
+});
