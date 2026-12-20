@@ -30,16 +30,16 @@ Les pourcentages par bloc ne sont pas publiés : la correspondance explicite des
 
 ## Dernière livraison technique
 
-- **V150 : simulation décennale des trois civilisations**, 120 mois chacune, soit 360 mois-village.
-- Résultat mesuré : 81 expéditions lancées et 81 retours ; zéro mois de pénurie alimentaire ; 30 sauvegardes annuelles relues sans erreur.
-- GitHub Actions [exécution #18 — 31 tests réussis, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661064148). Le scénario de dix ans est explicitement PASS.
-- Exécution #19 [succès](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661072487) après correction du libellé de rapport.
-- Preuve : [Livraison V150](LIVRAISON_BLOC1_V150_2026-12-20_1909.md).
-- Aucun coefficient ni règle de jeu validée modifié.
+- **V170 : protection des réserves dans la progression mensuelle des projets communs.** Le contrôle commun protège 12 bois et 8 fibres pour chaque participant pendant la contribution initiale et les étapes en cours.
+- Un projet qui ne peut plus financer une étape sans franchir ces réserves est mis en pause sans débit ni progression.
+- GitHub Actions [exécution #103 — completed / success](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50677310141). Deux nouveaux tests déterministes couvrent les deux participants et les deux ressources.
+- Correctif moteur : [d22716b](https://github.com/arnorafter/jeu-schtroumpfs/commit/d22716b7578b0b0f1b9424281c5caf03d4fab6ac) ; tests : [13bcbb6](https://github.com/arnorafter/jeu-schtroumpfs/commit/13bcbb66e8ba95cb7811f15d5ba9e025202897ee).
+- Preuve : [Livraison V170](LIVRAISON_BLOC1_V170_2026-12-20_2140.md).
+- Aucun seuil, coût, coefficient ou règle validée modifié.
 
 ## Chantier en cours
 
-Exploitation des résultats décennaux pour tester les évolutions démographiques, l'équilibre des ressources par saison, la santé individuelle, la disponibilité des animaux, la diplomatie et les événements différés. Correction moteur uniquement sur anomalie reproductible.
+Audit des autres chemins de progression et de contribution des projets communs, puis vérification des réserves dans les flux joueur/IA. Bloc 1 reste prioritaire ; Bloc 2 reste fermé.
 
 ## Historique horaire
 
