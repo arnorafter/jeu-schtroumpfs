@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Forêt Schtroumpfante — Suivi du projet</title>
+<style>
+:root{color-scheme:dark;--green:#00D65A;--blue:#008CFF;--yellow:#FFE600;--orange:#FF7900;--pink:#FF35A8;--bg:#101820;--panel:#192633;--muted:#a9bac8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f8fb;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:900px;margin:auto;padding:28px 18px 56px}h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.15rem;margin:26px 0 10px}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid #2b3d4c;border-radius:16px;padding:18px;margin:16px 0}
+.big{font-size:2.6rem;font-weight:800;color:var(--green);letter-spacing:-.04em}.bar{height:18px;background:#334352;border-radius:99px;overflow:hidden;display:flex;margin:12px 0 8px}.done{background:var(--green);width:79.56%}.active{background:var(--blue);width:4.44%}.todo{background:var(--yellow);flex:1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#223342;border-radius:12px;padding:12px}.stat strong{font-size:1.5rem;display:block}.green{color:var(--green)}.blue{color:var(--blue)}.yellow{color:var(--yellow)}.orange{color:var(--orange)}.pink{color:var(--pink)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid #344655;font-size:.92rem}a{color:#7dc1ff}code{overflow-wrap:anywhere}.note{border-left:4px solid var(--orange);padding:10px 12px;background:#2c2a22;border-radius:6px;color:#ffe9c9}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.big{font-size:2.2rem}}
+</style>
+</head>
+<body><main>
+<p class="muted">TABLEAU DE BORD • 20 DÉCEMBRE 2026 • DERNIER RELEVÉ 13H45</p>
+<h1>La Forêt Schtroumpfante</h1>
+<p class="muted">Bloc 1 — Personnages et économie · branche develop/bloc1-v136</p>
+<section class="panel">
+<div class="muted">Avancement global validé par le registre V87</div><div class="big">79,56 %</div>
+<div class="bar" role="img" aria-label="79,56 % réalisé, progression restante en cours et à faire"><div class="done"></div><div class="active"></div><div class="todo"></div></div>
+<div class="legend"><span><i class="dot" style="background:var(--green)"></i>Réalisé</span><span><i class="dot" style="background:var(--blue)"></i>En cours</span><span><i class="dot" style="background:var(--yellow)"></i>À faire</span><span><i class="dot" style="background:var(--orange)"></i>Difficulté</span><span><i class="dot" style="background:var(--pink)"></i>Critique</span></div>
+<p><strong>Delta du dernier relevé : <span class="blue">+0 point</span></strong> — aucun nouveau point de tâche clôturée n'a été validé pendant ce cycle.</p>
+<div class="stats"><div class="stat"><strong class="green">331</strong><span class="muted">Terminées</span></div><div class="stat"><strong class="blue">19</strong><span class="muted">En cours</span></div><div class="stat"><strong class="yellow">78</strong><span class="muted">À faire</span></div></div>
+</section>
+<section class="panel"><h2>Dernière livraison</h2><p><strong class="green">V142 — tests 6/6 réussis</strong></p><p>Correctifs repos, santé et fatigue météo validés par les tests automatisés.</p><p>Commit : <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/530b43cac37320cfb777f456225cb2ea799f659b"><code>530b43c</code></a></p><p>Déploiement HTTPS : <strong class="green">LIVE</strong> — <a href="https://jeu-schtroumpfs.onrender.com">ouvrir le jeu</a>.</p></section>
+<section class="panel"><h2>Fiabilité des chiffres</h2><div class="note">Le classeur V87 n'est pas encore publié dans cette branche GitHub. Le dépôt contient encore l'ancien classeur maj69_2. V87 présente aussi un écart de 2 tâches entre le registre/compteur principal (331) et un tableau secondaire (329). Les statuts n'ont pas été modifiés ; le pourcentage reste provisoire jusqu'à synchronisation du classeur de référence.</div></section>
+<section class="panel"><h2>Chantier en cours</h2><p>Audit croisé des contrats individuels de santé et d'affectation, repos, fatigue, soins, missions et sauvegardes.</p><p><strong>Prochaine étape :</strong> poursuivre l'intégration et les tests sans modifier les règles validées. Bloc 2 reste fermé.</p></section>
+<section class="panel"><h2>Historique</h2><table><thead><tr><th>Date / heure</th><th>Cumul</th><th>Delta</th><th>Livraison</th></tr></thead><tbody><tr><td>20/12/2026 13h45</td><td>79,56 %</td><td>+0 pt</td><td>V142 · 6/6 tests</td></tr></tbody></table><p class="muted">Les prochains relevés horaires seront ajoutés à l'historique GitHub sans effacer les précédents.</p><p><a href="./AVANCEMENT_HORAIRE.md">Voir le relevé détaillé et les preuves GitHub</a></p></section>
+</main></body></html>
