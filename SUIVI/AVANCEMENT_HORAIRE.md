@@ -412,3 +412,19 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Tests :** GitHub Actions [exécution #88](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671788065), **58/58 PASS, 0 échec**.
 - **Preuve détaillée :** [Livraison V167](./LIVRAISON_BLOC1_V167_2026-12-20_2050.md).
 - **Prochaine action :** poursuivre l'analyse des ruptures par saison et suivre construction, découvertes de carte et échanges sur d'autres graines. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h51 (Europe/Paris) — V168
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Simulation intermédiaire étendue :** 24 graines × 3 civilisations × 120 mois = 8 640 mois-village, 2 880 tempêtes (une tous les trois mois), report des expéditions V165 et garde automnale V163 actifs.
+- **Résultats :** 116 mois à bois nul (1,34 % des mois-village), 0 mois à fibres nulles, 0 pénurie alimentaire. Bleus 3, noirs 0, filles 113.
+- **Saisons :** printemps 16, été 21, automne 47, hiver 32. Les ruptures restantes se concentrent chez les filles et davantage en automne/hiver.
+- **Exploration :** 1 053 expéditions lancées, 1 035 revenues, 8 854 mois-habitants en expédition, 360 découvertes supplémentaires de nœuds connus et 144 contacts diplomatiques cumulés.
+- **Ressources :** production de bois 16 497,58 ; entretien 14 079,12 ; pertes météo 5 104 ; bois donné en troc 480, reçu 824.
+- **Analyse :** le report des départs conserve une activité d'exploration élevée sous météo intermédiaire. Les pénuries alimentaires et de fibres restent absentes. Le point de fragilité restant est le bois des filles en automne/hiver ; aucun seuil ni coefficient n'a été modifié.
+- **Tests :** GitHub Actions [exécution #89](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671971733), **59/59 PASS, 0 échec**.
+- **Render :** déploiement confirmé LIVE sur `fa892e8aa5c0cc1232cd6c3bc1ad8ae25446e478`.
+- **Preuve détaillée :** [Livraison V168](./LIVRAISON_BLOC1_V168_2026-12-20_2051.md).
+- **Prochaine action :** analyser la production, les pertes météo, les constructions et les retours d'expédition des filles en automne/hiver. Bloc 2 reste fermé.
