@@ -21,6 +21,7 @@ on:
       - 'paired_economy_diplomacy_comparison.test.js'
       - 'diplomacy_trade_counterparty_reserve.test.js'
       - 'joint_project_resource_reserve.test.js'
+      - 'ongoing_shared_project_resource_reserve.test.js'
       - 'seasonal_stress_resilience.test.js'
       - 'seasonal_storm_frequency_comparison.test.js'
       - 'seasonal_systems_factorial_comparison.test.js'
@@ -71,6 +72,7 @@ jobs:
           paired_economy_diplomacy_comparison.test.js
           diplomacy_trade_counterparty_reserve.test.js
           joint_project_resource_reserve.test.js
+          ongoing_shared_project_resource_reserve.test.js
           seasonal_stress_resilience.test.js
           seasonal_storm_frequency_comparison.test.js
           seasonal_systems_factorial_comparison.test.js
