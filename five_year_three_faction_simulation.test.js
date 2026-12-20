@@ -109,4 +109,5 @@ test('three-civilisation simulation remains coherent across five complete years'
     assert.ok(metrics[faction].treated>=1,`${faction} infirmary should treat a resident condition`);
   });
   assert.equal(world.version,1);
+  console.log('FIVE-YEAR THREE-FACTION METRICS', JSON.stringify(metrics));
 });
