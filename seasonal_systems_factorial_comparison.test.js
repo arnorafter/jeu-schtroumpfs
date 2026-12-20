@@ -31,7 +31,9 @@ function simulate(seed,mode){
     villageMonths:0,storms:0,zeroWoodMonths:0,foodShortageMonths:0,
     woodProduction:0,woodMaintenance:0,stormWoodLoss:0,constructionWoodSpent:0,
     missionWoodDelta:0,missionsLaunched:0,missionsReturned:0,
-    tradeWoodOut:0,tradeWoodIn:0,projectWoodSpent:0,jointProjectStages:0
+    tradeWoodOut:0,tradeWoodIn:0,projectWoodSpent:0,jointProjectStages:0,
+    byFaction:Object.fromEntries(['blue','black','girls'].map(f=>[f,{zeroWoodMonths:0,firstZeroWoodMonth:null}])),
+    bySeason:Object.fromEntries(['spring','summer','autumn','winter'].map(s=>[s,{zeroWoodMonths:0}]))
   };
   for(let monthIndex=0;monthIndex<120;monthIndex++){
     const month=monthIndex%12,season=['spring','summer','autumn','winter'][Math.floor(month/3)];
@@ -76,7 +78,15 @@ function simulate(seed,mode){
         if(action.type==='joint_project'){metrics.projectWoodSpent+=4;metrics.jointProjectStages++;}
       }
     }
-    actors.forEach(actor=>{if(actor.wood===0)metrics.zeroWoodMonths++;});
+    actors.forEach(actor=>{
+      if(actor.wood===0){
+        metrics.zeroWoodMonths++;
+        const stats=metrics.byFaction[actor.faction];
+        stats.zeroWoodMonths++;
+        if(stats.firstZeroWoodMonth===null)stats.firstZeroWoodMonth={seed,month:monthIndex+1,season};
+        metrics.bySeason[season].zeroWoodMonths++;
+      }
+    });
   }
   for(const actor of actors){
     const saved=E.serializeSaveState(actor);
