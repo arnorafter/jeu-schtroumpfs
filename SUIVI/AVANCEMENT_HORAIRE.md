@@ -428,3 +428,21 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement confirmé LIVE sur `fa892e8aa5c0cc1232cd6c3bc1ad8ae25446e478`.
 - **Preuve détaillée :** [Livraison V168](./LIVRAISON_BLOC1_V168_2026-12-20_2051.md).
 - **Prochaine action :** analyser la production, les pertes météo, les constructions et les retours d'expédition des filles en automne/hiver. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 21h00 (Europe/Paris) — V169
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Correctif IA diplomatique :** un troc ne peut plus faire descendre le stock de bois d'un participant sous son seuil opérationnel de civilisation : bleus/filles 37,5 pour 15 habitants ; noirs 18. Le plancher historique de 12 bois et les réserves des autres ressources restent inchangés.
+- **Reproduction avant correctif :** filles à 20 bois pouvaient céder 4 bois et tomber à 16 ; noirs à 15 pouvaient céder 4 et tomber à 11. Après correctif, le sens du troc peut s'inverser afin d'alimenter le village qui manque de bois.
+- **Scénario extrême apparié, 12 graines :** mois à bois nul 421 avant les améliorations, 317 après report des expéditions V165, puis **117 après protection diplomatique V169**. Répartition finale : bleus 14, noirs 0, filles 103. 0 pénurie alimentaire et 0 mois à fibres nulles ; 469 expéditions lancées, 460 revenues.
+- **Scénario intermédiaire, 24 graines :** 8 640 mois-village, 2 880 tempêtes ; 0 mois à bois nul, 0 pénurie alimentaire, 0 mois à fibres nulles. 1 048 expéditions lancées, 1 029 revenues, 360 découvertes supplémentaires, 144 contacts.
+- **Scénario extrême, 24 graines :** 8 640 mois-village, 4 320 tempêtes ; 211 mois à bois nul (bleus 35, filles 176, noirs 0), 0 pénurie alimentaire et 0 mois à fibres nulles. 911 expéditions lancées, 892 revenues, 358 découvertes et 143 contacts.
+- **Échanges de bois en météo extrême, 24 graines :** bleus 156 donnés / 760 reçus ; noirs 988 / 224 ; filles 212 / 372. Les filles sont désormais importatrices nettes (+160) au lieu d'exporter massivement leur bois.
+- **Garde automnale :** comparaison appariée sur 24 graines extrêmes : 211 mois à bois nul avec la garde contre 265 sans elle (54 de moins, −20,4 %). La garde est conservée ; aucune prévision parfaite de la météo future n'est utilisée.
+- **Correction des métriques de troc :** V166 624 unités transférées dans chaque sens ; V167 640 ; V168 1 304. Les anciens champs « donné/reçu » séparaient les rôles du proposant et du partenaire et ne représentaient pas chacun un total global. Cette correction est une correction de mesure, sans effet sur le moteur.
+- **Tests :** GitHub Actions [exécution #102](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50672927126), **64/64 PASS, 0 échec**.
+- **Render :** tableau de bord confirmé LIVE sur `bc5885eb9bc8fc6b0b96cdf533edc703a43526b9`.
+- **Preuve détaillée :** [Livraison V169](./LIVRAISON_BLOC1_V169_2026-12-20_2100.md).
+- **Prochaine action :** analyser les 211 ruptures restantes en scénario extrême, surtout chez les filles, en séparant pertes météo, production, entretien et constructions. Bloc 2 reste fermé.
