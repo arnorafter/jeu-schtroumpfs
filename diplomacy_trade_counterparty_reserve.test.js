@@ -33,9 +33,9 @@ test('autonomous trade is refused when it would breach any counterparty resource
 
 test('autonomous trade remains possible when both parties retain their reserves',()=>{
   const proposer={faction:'blue',pop:15,food:0,wood:0,fibres:100,stone:0,med:0};
-  const counterparty={faction:'black',pop:15,food:0,wood:16,fibres:0,stone:0,med:0};
+  const counterparty={faction:'black',pop:15,food:0,wood:22,fibres:0,stone:0,med:0};
   const result=E.advanceAIDiplomacy([proposer,counterparty],tradeWorld(),0,controlledRolls());
   assert.equal(result.actions.filter(x=>x.type==='trade').length,1);
-  assert.equal(counterparty.wood,12);
+  assert.equal(counterparty.wood,18);
   assert.equal(proposer.wood,4);
 });
