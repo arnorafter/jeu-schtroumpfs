@@ -208,3 +208,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement `dep-dck22ue0tbcc7396f3i0` confirmé LIVE sur le commit testé `9ffe14257bc27b9c2582185821d33e9925730d02`. Les commits documentaires V154 qui suivent ce commit doivent encore être déployés et vérifiés. La lecture HTTP externe du site n'a pas abouti ; aucun contrôle navigateur/iPhone n'est revendiqué.
 - **Prochaine action :** lancer une comparaison appariée, mêmes graines et mêmes flux, avec diplomatie activée/désactivée, puis ventiler les sept mois de bois nul par faction et par cause (production, entretien, missions, météo, projet). Aucun coefficient ne sera modifié sans cause reproductible et règle validée.
 - **Preuve détaillée :** [Livraison V154](LIVRAISON_BLOC1_V154_2026-12-20_1942.md). Bloc 1 reste en cours ; Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 19h55 (Europe/Paris) — V155
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Anomalie reproduite :** dans les échanges autonomes, le moteur protégeait la réserve du village proposant la première ressource, mais pas celle du partenaire fournissant la contrepartie. Une civilisation à 12 unités de bois pouvait ainsi tomber à 8 après un troc.
+- **Correctif moteur livré :** `aiTradeBetween` vérifie maintenant la réserve après débit pour les deux civilisations et pour la ressource réellement fournie par chacune. Seuils inchangés : nourriture `pop × 1,25`, bois 12, fibres 8, pierre 5, plantes médicinales 2. Aucun coefficient ou règle économique modifié.
+- **Comparaison appariée après correction :** 8 graines × 3 factions × 120 mois, diplomatie activée/désactivée. Dans les deux modes : 2 880 mois-village, 0 mois avec nourriture à zéro, 0 mois avec bois à zéro, 0 mois avec fibres à zéro. Avant correction, le mode diplomatique comptait 7 mois-village à bois nul ; ils disparaissent après correction.
+- **Activité diplomatique après correction :** 4 traités de coopération et 2 étapes de projets communs sur cette matrice. Aucune aide alimentaire, car aucune pénurie n'a été observée.
+- **Tests :** GitHub Actions [exécution #34](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50666091846), **39/39 PASS, 0 échec**. Le test ciblé couvre les cinq réserves de ressources et confirme qu'un échange reste possible quand les deux réserves sont préservées.
+- **Render :** déploiement `dep-dck291m0tbcc7396m9dg` confirmé **LIVE** sur le commit testé `532249defbaa7ff8d64b82e6032cd32408aace24`. Le rapport V155 ci-dessous est documentaire et son déploiement Render reste à confirmer.
+- **Preuve détaillée :** [Livraison V155](LIVRAISON_BLOC1_V155_2026-12-20_1955.md).
+- **Prochaine action :** poursuivre les tests de transfert de ressources et de projets communs sous réserves variables, puis tester des scénarios saisonniers plus sévères. Bloc 2 reste fermé.
