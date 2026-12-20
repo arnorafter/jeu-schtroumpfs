@@ -127,3 +127,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** auto-deploy configuré sur develop/bloc1-v136. Le dernier déploiement LIVE précédemment vérifié était b8aba2f ; le déploiement des commits V146 est à confirmer après cette publication.
 - **Prochaine action :** vérifier CI et Render sur le HEAD publié, puis couvrir la libération/retour d'animaux à la fin des missions.
 - **Preuve :** [Livraison V146](LIVRAISON_BLOC1_V146_2026-12-20_1817.md).
+
+
+## Relevé horaire — 20 décembre 2026, 18h41 (Europe/Paris)
+
+- **Cumul : 79,46 %** — classeur de référence V86 : (329 terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié ; aucune tâche n'est clôturée par le seul ajout d'un correctif ou de tests. Aucun segment pointillé de delta n'est donc ajouté.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Barre des statuts : 77,23 % vert #00D65A ; 4,46 % bleu #008CFF ; 18,31 % jaune #FFE600. Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Par bloc :** non calculé. Le classeur V86 ne permet pas une ventilation vérifiable des lignes de tâches par bloc.
+- **Chantier livré :** V148 sécurise le lancement d'expédition joueur : la route est validée avant débit des provisions ; une réservation animale refusée annule la mission, libère les éclaireurs et rembourse les rations.
+- **Commits :** code UI `c6c381f5e7b4a158733dc00a178a28e78f2a852a` ; test `b0c9804c1c5f6e27f98de492fde348223bc9da13` ; workflow `fdef9a6da9dfa571da4f702175bc255ece55bada`.
+- **Tests :** GitHub Actions [exécution #13](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50658136806), terminée avec succès ; l'étape de tests ciblés est réussie. La régression V147 est également validée par [l'exécution #12](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50656639307).
+- **Render :** déploiement `dep-dck168qi4fis73ftrahg` confirmé **LIVE** sur le commit `fdef9a6da9dfa571da4f702175bc255ece55bada`. L'ouverture HTTP externe du tableau de bord a échoué ; le statut LIVE et le commit déployé sont établis par l'API Render, mais le contenu servi n'a pas été vérifié par lecture HTTP. Aucun test navigateur/iPhone n'est revendiqué.
+- **Prochaine action :** poursuivre l'audit du retour de mission et des sauvegardes joueur/IA, sans changer les règles validées. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V148](LIVRAISON_BLOC1_V148_2026-12-20_1841.md).
