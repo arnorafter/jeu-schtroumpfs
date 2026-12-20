@@ -249,7 +249,7 @@
       if(projectIds.has(id))issues.push({code:'duplicate_shared_project_identity',projectId:id,index,firstIndex:projectIds.get(id)});
       else projectIds.set(id,index);
       if(!Object.prototype.hasOwnProperty.call(SHARED_PROJECT_TYPES,project.type))issues.push({code:'invalid_shared_project_type',projectId:id,type:project.type});
-      if(!project.playerFaction||!project.partnerFaction||project.playerFaction===project.partnerFaction)issues.push({code:'invalid_shared_project_participants',projectId:id});
+      if(!FACTIONS.includes(project.playerFaction)||!FACTIONS.includes(project.partnerFaction)||project.playerFaction===project.partnerFaction)issues.push({code:'invalid_shared_project_participants',projectId:id,playerFaction:project.playerFaction,partnerFaction:project.partnerFaction});
       const required=Number(project.required),progress=Number(project.progress);
       if(!Number.isInteger(required)||required<1||!Number.isInteger(progress)||progress<0||progress>required)issues.push({code:'invalid_shared_project_progress',projectId:id,progress:project.progress,required:project.required});
       if(!['active','paused','completed'].includes(project.status))issues.push({code:'invalid_shared_project_status',projectId:id,status:project.status});
