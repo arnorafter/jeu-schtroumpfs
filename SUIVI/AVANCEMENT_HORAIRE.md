@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **20 décembre 2026 — 23h40 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 00h40 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -544,3 +544,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Prochaine action :** poursuivre la compatibilité des anciennes sauvegardes et le cycle de vie des projets partagés en cas d'absence, de retour ou de réinitialisation d'un participant. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V174](./LIVRAISON_BLOC1_V174_2026-12-20_2340.md).
 
+
+
+## Relevé horaire — 21 décembre 2026, 00h40 (Europe/Paris) — V175
+
+- **Cumul officiel : 79,46 %** — classeur V86 : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré `(329 + 19 × 0,5) / 426`.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Le correctif et les tests n'entraînent aucune clôture automatique.
+- **Histogramme :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Par bloc :** non calculable de façon fiable depuis V86, faute de correspondance explicite et vérifiée des tâches vers Bloc 1 / Bloc 2.
+- **Chantier livré dans le code :** l'audit des projets partagés refuse désormais les sauvegardes dont la faction du joueur ou du partenaire est inconnue, ainsi que les paires où les deux participants désignent la même faction. Cela évite les projets qui resteraient bloqués indéfiniment avec une faction que le moteur ne peut pas retrouver.
+- **Commits :** moteur [30be7fc](https://github.com/arnorafter/jeu-schtroumpfs/commit/30be7fc09a62b0c198286ab9d3a02048c4577e84) ; test [b8518bc](https://github.com/arnorafter/jeu-schtroumpfs/commit/b8518bc30357f7ba4d6c6e627ce78d5e35ae4a9c) ; workflow [dabe0fb](https://github.com/arnorafter/jeu-schtroumpfs/commit/dabe0fb0a7e09958ca10a258c33c084d0f07111e).
+- **Tests :** GitHub Actions [exécution #121](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50696079316) déclenchée sur le commit workflow ; résultat en cours au moment de ce relevé. Aucun PASS n'est revendiqué avant la fin du job.
+- **Render :** le déploiement du commit workflow `dabe0fb0a7e09958ca10a258c33c084d0f07111e` est en cours de construction au contrôle. Le dernier commit LIVE sera revérifié après cette publication. Aucun test navigateur/iPhone réel.
+- **Prochaine action :** confirmer CI et Render sur le dernier commit, puis poursuivre l'audit des sauvegardes et du cycle de vie des projets partagés. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V175](./LIVRAISON_BLOC1_V175_2026-12-21_0040.md).
