@@ -192,3 +192,19 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement `dep-dck1u74t0k6s73ea2g20` confirmé **LIVE** sur le commit `2088505012de5f2384e6d5d6e541440eeb586237`. Le commit documentaire V153 est postérieur à ce déploiement et son déploiement Render reste à confirmer.
 - **Prochaine action :** mesurer la coopération et l'aide dans une simulation économique complète, avec évolution naturelle des réserves et des pénuries, sans modifier les règles validées.
 - **Preuve détaillée :** [Livraison V153](LIVRAISON_BLOC1_V153_2026-12-20_1932.md).
+
+
+## Relevé horaire — 20 décembre 2026, 19h42 (Europe/Paris) — V154
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total. Pondération : (329 + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé. Les tests et le nouveau fichier de test ne constituent pas une clôture de tâche.
+- **Histogramme :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta acquis.
+- **Ventilation par bloc :** non calculable depuis les statuts du tableau de bord V86 ; aucune répartition par bloc n'est inventée.
+- **Chantier livré :** test d'intégration économique/diplomatique multi-graines. Huit graines × trois factions × 120 mois = 2 880 mois-village, avec production/consommation réelles, météo, missions, chantiers, soins, diplomatie et aller-retour de sauvegarde.
+- **Résultats :** 2 460 contacts bilatéraux cumulés ; 599 missions lancées, 596 revenues ; 49 traitements ; 5 traités de coopération ; 2 étapes de projets communs, 0 projet achevé ; 0 aide alimentaire ; 0 mois de pénurie alimentaire signalée ; 7 mois-village à stock de bois nul ; 0 mois à stock de fibres nul. Aucun stock négatif ni incohérence d'affectation. Les compteurs du test ont été corrigés pour ne pas additionner plusieurs fois les totaux cumulés.
+- **Code moteur :** aucune règle de gameplay ni coefficient modifié. Les sept mois à bois nul constituent un signal à isoler, pas une preuve suffisante pour modifier le rendement. La matrice montre que la coopération est moins fréquente dans une économie vivante que dans le scénario diplomatique isolé V153.
+- **Commits :** test intégré `2e7e2eb86c823f3325d2563916524ac03aadea47` ; compteurs corrigés `9ffe14257bc27b9c2582185821d33e9925730d02` ; rapport V154 `b0b31d9ad39b39e8c136ced985ba262a8989d406`.
+- **Tests :** GitHub Actions [exécution #28](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50664724964), **36/36 PASS, 0 échec**.
+- **Render :** déploiement `dep-dck22ue0tbcc7396f3i0` confirmé LIVE sur le commit testé `9ffe14257bc27b9c2582185821d33e9925730d02`. Les commits documentaires V154 qui suivent ce commit doivent encore être déployés et vérifiés. La lecture HTTP externe du site n'a pas abouti ; aucun contrôle navigateur/iPhone n'est revendiqué.
+- **Prochaine action :** lancer une comparaison appariée, mêmes graines et mêmes flux, avec diplomatie activée/désactivée, puis ventiler les sept mois de bois nul par faction et par cause (production, entretien, missions, météo, projet). Aucun coefficient ne sera modifié sans cause reproductible et règle validée.
+- **Preuve détaillée :** [Livraison V154](LIVRAISON_BLOC1_V154_2026-12-20_1942.md). Bloc 1 reste en cours ; Bloc 2 reste fermé.
