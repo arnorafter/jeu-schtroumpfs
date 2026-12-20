@@ -8,8 +8,7 @@ Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
 **79,56 % — dernier chiffre issu du classeur V87, non recalculé ce cycle** — delta horaire : **+0 point**. Le classeur de référence V87 n'est toujours pas publié dans cette branche ; aucun pourcentage par sous-bloc n'est donc certifié.
 
-`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░`  
-Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
+Barre segmentée par statut (total 100 %) : **77,34 % réalisé** (#00D65A) · **4,44 % en cours** (#008CFF) · **18,22 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré reste 79,56 % (terminé + moitié des tâches en cours).
 
 | Registre de référence V87 | Nombre |
 |---|---:|
