@@ -15,7 +15,7 @@ test('intermediate seasonal weather preserves expedition activity with timber re
     byFactionSeason:Object.fromEntries(['blue','black','girls'].map(f=>[f,Object.fromEntries(['spring','summer','autumn','winter'].map(s=>[s,0]))])),
     missionsLaunched:0,missionsReturned:0,missionWorkerMonths:0,knownNodeDiscoveries:0,contacts:0,
     woodProduction:0,woodMaintenance:0,stormWoodLoss:0,tradeWoodOut:0,tradeWoodIn:0,
-    byFaction:Object.fromEntries(['blue','black','girls'].map(f=>[f,{zeroWoodMonths:0,missionsLaunched:0,missionsReturned:0,knownNodes:0,contacts:0,woodProduction:0,woodMaintenance:0,stormWoodLoss:0,constructionWoodSpent:0}]))};
+    byFaction:Object.fromEntries(['blue','black','girls'].map(f=>[f,{zeroWoodMonths:0,missionsLaunched:0,missionsReturned:0,knownNodes:0,contacts:0,woodProduction:0,woodMaintenance:0,stormWoodLoss:0,constructionWoodSpent:0,missionWoodDelta:0,woodTradeOut:0,woodTradeIn:0,minimumWood:Infinity,endingWood:0,missionWorkerMonths:0}]))};
   for(let seed=1;seed<=24;seed++){
     const actors=['blue','black','girls'].map((f,i)=>village(f,seed,i));
     const world=E.createSharedWorld(20261220+seed,'blue');
@@ -31,6 +31,8 @@ test('intermediate seasonal weather preserves expedition activity with timber re
         const economy=E.monthly(actor,month,actor.faction,E.allocateAI(actor),true);
         total.woodProduction+=economy.woodProd;total.woodMaintenance+=economy.upkeep.wood;
         factionStats.woodProduction+=economy.woodProd;factionStats.woodMaintenance+=economy.upkeep.wood;
+        const missionWorkers=actor.people.filter(p=>p.missionId).length;
+        factionStats.missionWorkerMonths+=missionWorkers;
         if(economy.healthShortage>0)total.foodShortageMonths++;
         E.careAnimals(actor);
         const impact=E.applyWeatherImpact(actor,weather,seeded(700000+seed*10007+i*1009+monthIndex*37));
@@ -39,8 +41,10 @@ test('intermediate seasonal weather preserves expedition activity with timber re
         else if(actor.wood>=8&&actor.fibres>=4&&actor.food>35&&actor.houses*2<=actor.pop+2){
           actor.wood-=8;actor.fibres-=4;factionStats.constructionWoodSpent+=8;actor.construction={id:`moderate-${seed}-${i}-${monthIndex}`,name:'Maison champignon',remaining:2,total:2};
         }
-        total.missionWorkerMonths+=actor.people.filter(p=>p.missionId).length;
+        total.missionWorkerMonths+=missionWorkers;
+        const woodBeforeMission=actor.wood;
         E.advanceAIMissions(actor,{seed:20261220+seed+i,year:Math.floor(monthIndex/12)+1,monthIndex:monthIndex+1,season,weather,sharedWorld:world},missionRandoms[i]);
+        factionStats.missionWoodDelta+=actor.wood-woodBeforeMission;
         const launched=actor.expeditionsLaunched||0,returned=actor.expeditionsReturned||0;
         const ld=Math.max(0,launched-counts[i].launched),rd=Math.max(0,returned-counts[i].returned);
         total.missionsLaunched+=ld;total.missionsReturned+=rd;
@@ -52,10 +56,20 @@ test('intermediate seasonal weather preserves expedition activity with timber re
       });
       const diplomacy=E.advanceAIDiplomacy(actors,world,monthIndex,diplomaticRandom);
       for(const action of diplomacy.actions){
-        if(action.type==='trade'&&action.give==='wood')total.tradeWoodOut+=action.giveAmount;
-        if(action.type==='trade'&&action.receive==='wood')total.tradeWoodIn+=action.receiveAmount;
+        if(action.type==='trade'&&action.give==='wood'){
+          total.tradeWoodOut+=action.giveAmount;
+          total.byFaction[action.giveFaction].woodTradeOut+=action.giveAmount;
+          total.byFaction[action.receiveFaction].woodTradeIn+=action.giveAmount;
+        }
+        if(action.type==='trade'&&action.receive==='wood'){
+          total.tradeWoodOut+=action.receiveAmount;
+          total.tradeWoodIn+=action.receiveAmount;
+          total.byFaction[action.receiveFaction].woodTradeOut+=action.receiveAmount;
+          total.byFaction[action.giveFaction].woodTradeIn+=action.receiveAmount;
+        }
       }
       for(const actor of actors){
+        total.byFaction[actor.faction].minimumWood=Math.min(total.byFaction[actor.faction].minimumWood,actor.wood);
         if(actor.wood===0){total.zeroWoodMonths++;total.byFaction[actor.faction].zeroWoodMonths++;total.bySeason[season]++;total.byFactionSeason[actor.faction][season]++;}
         if(actor.fibres===0)total.zeroFibresMonths++;
       }
@@ -65,6 +79,7 @@ test('intermediate seasonal weather preserves expedition activity with timber re
       total.byFaction[actor.faction].knownNodes+=(actor.knownNodes||[]).length;
       const contacts=(world.contactsBy?.[actor.faction]||[]).length;
       total.contacts+=contacts;total.byFaction[actor.faction].contacts+=contacts;
+      total.byFaction[actor.faction].endingWood+=actor.wood;
       const saved=E.serializeSaveState(actor);assert.equal(saved.ok,true);
       assert.equal(E.parseSaveState(saved.serialized).ok,true);
     }
