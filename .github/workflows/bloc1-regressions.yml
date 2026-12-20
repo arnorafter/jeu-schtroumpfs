@@ -31,3 +31,4 @@ jobs:
           invalid_legacy_job_rest_behavior.test.js
           weather_forced_rest_fatigue.test.js
           legacy_job_rest_health_recovery.test.js
+          save_workforce_reservation_integrity.test.js
