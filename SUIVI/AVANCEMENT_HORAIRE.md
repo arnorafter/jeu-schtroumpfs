@@ -382,17 +382,3 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Preuve détaillée :** [Livraison V165](./LIVRAISON_BLOC1_V165_2026-12-20_2045.md).
 - **Prochaine action :** comparer le report des expéditions sous météo moins extrême et mesurer le compromis exploration / construction / réserves. Bloc 2 reste fermé.
 
-
-## Relevé horaire — 20 décembre 2026, 20h46 (Europe/Paris) — V165
-
-- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
-- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
-- **Correctif IA :** une nouvelle expédition est différée si le bois est sous la réserve de sécurité existante : bleus/filles max(30 ; population × 2,5), noirs max(18 ; population × 1,2). Les missions déjà en cours continuent normalement. Aucun débit ni réservation d'habitants lorsqu'un départ est refusé.
-- **Comparaison appariée sur 12 graines :** 4 320 mois-village, 2 160 tempêtes. Mois à bois nul 421 → **317** ; bleus 119 → 73, noirs 0 → 0, filles 302 → 244.
-- **Expéditions :** lancées 555 → 439 ; revenues 545 → 430 ; mois-habitant en expédition 4 912 → 4 016. Production de bois 8 030,08 → 8 325,42. Pertes météo presque identiques (3 743 → 3 741), donc le gain vient surtout du maintien des habitants au village lorsque les réserves sont basses.
-- **Garde-fous :** 0 pénurie alimentaire et 0 mois à fibres nulles ; tests de blocage sous seuil, reprise au-dessus seuil, absence de débit et maintien des missions en cours.
-- **Règles préservées :** seuils existants réutilisés ; aucun coût, coefficient, rendement ou capacité de mission modifié. Changement limité aux nouveaux départs des civilisations IA.
-- **Tests :** GitHub Actions [exécution #86](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671330211), **56/56 PASS, 0 échec**.
-- **Render :** déploiement `dep-dck302samepc73803e5g` confirmé LIVE sur `0d22a645514d703f37a6e9ac8941564ea49ac7d7`.
-- **Preuve détaillée :** [Livraison V165](./LIVRAISON_BLOC1_V165_2026-12-20_2046.md).
-- **Prochaine action :** poursuivre les simulations multi-graines et vérifier l'effet du report sur les découvertes de carte et l'équilibre des ressources. Bloc 2 reste fermé.
