@@ -43,7 +43,7 @@ function simulate(seed,guardMode){
       }
       if(actor.construction)E.advanceHouseConstruction(actor,economy.activeJobCounts.builder||0);
       else if(actor.wood>=8&&actor.fibres>=4&&actor.food>35&&actor.houses*2<=actor.pop+2){
-        actor.wood-=8;actor.fibres-=4;actor.construction={id:`guard-house-${guardIntervention}-${seed}-${i}-${monthIndex}`,name:'Maison champignon',remaining:2,total:2};
+        actor.wood-=8;actor.fibres-=4;actor.construction={id:`guard-house-${guardMode}-${seed}-${i}-${monthIndex}`,name:'Maison champignon',remaining:2,total:2};
       }
       const missionRandom=seeded(800000+seed*11003+i*1013+monthIndex*41);
       E.advanceAIMissions(actor,{seed:20261220+seed+i,year:Math.floor(monthIndex/12)+1,monthIndex:monthIndex+1,season,weather,sharedWorld:world},missionRandom);
@@ -81,7 +81,7 @@ test('guard intervention comparison measures timber protection against food and 
       }
     }
   }
-  assert.equal(baseline.villageMonths,1440);assert.equal(guarded.villageMonths,1440);
+  assert.equal(baseline.villageMonths,1440);assert.equal(stormOnly.villageMonths,1440);assert.equal(allLowStockMonths.villageMonths,1440);
   assert.equal(baseline.storms,720);assert.equal(stormOnly.storms,720);assert.equal(allLowStockMonths.storms,720);
   console.log('GUARD INTERVENTION COMPARISON',JSON.stringify({baseline,stormOnly,allLowStockMonths}));
 });
