@@ -69,7 +69,7 @@ function simulate(seed,guardMode){
 }
 test('guard intervention comparison measures timber protection against food and fibre trade-offs',()=>{
   const baseline={},stormOnly={},autumnOnly={},autumnWinter={},allLowStockMonths={};
-  for(let seed=1;seed<=4;seed++){
+  for(let seed=1;seed<=12;seed++){
     for(const [target,mode] of [[baseline,false],[stormOnly,'storm_only'],[autumnOnly,'autumn_only'],[autumnWinter,'autumn_winter'],[allLowStockMonths,'all_low_stock_months']]){
       const m=simulate(seed,mode);
       for(const [k,v] of Object.entries(m)){
@@ -81,7 +81,7 @@ test('guard intervention comparison measures timber protection against food and 
       }
     }
   }
-  assert.equal(baseline.villageMonths,1440);assert.equal(stormOnly.villageMonths,1440);assert.equal(autumnOnly.villageMonths,1440);assert.equal(autumnWinter.villageMonths,1440);assert.equal(allLowStockMonths.villageMonths,1440);
-  assert.equal(baseline.storms,720);assert.equal(stormOnly.storms,720);assert.equal(autumnOnly.storms,720);assert.equal(autumnWinter.storms,720);assert.equal(allLowStockMonths.storms,720);
+  assert.equal(baseline.villageMonths,4320);assert.equal(stormOnly.villageMonths,4320);assert.equal(autumnOnly.villageMonths,4320);assert.equal(autumnWinter.villageMonths,4320);assert.equal(allLowStockMonths.villageMonths,4320);
+  assert.equal(baseline.storms,2160);assert.equal(stormOnly.storms,2160);assert.equal(autumnOnly.storms,2160);assert.equal(autumnWinter.storms,2160);assert.equal(allLowStockMonths.storms,2160);
   console.log('GUARD INTERVENTION COMPARISON',JSON.stringify({baseline,stormOnly,autumnOnly,autumnWinter,allLowStockMonths}));
 });
