@@ -33,7 +33,7 @@ test('save integrity rejects duplicate shared project identifiers',()=>{
 
 test('save integrity rejects duplicate infrastructure identifiers and duplicate built routes',()=>{
   const state=validWorld();
-  state.sharedWorld.infrastructure.push({...state.sharedWorld.infrastructure[0],type:'trail'});
+  state.sharedWorld.infrastructure.push({...state.sharedWorld.infrastructure[0],type:'bridge'});\n  state.sharedWorld.infrastructure.push({...state.sharedWorld.infrastructure[0],id:'INF-SP-bridge-duplicate'});
   const result=E.parseSaveState(JSON.stringify(state));
   assert.equal(result.ok,false);
   assert.equal(result.reason,'invalid_shared_project_integrity');
