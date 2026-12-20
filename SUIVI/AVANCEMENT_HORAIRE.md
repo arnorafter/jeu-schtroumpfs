@@ -382,3 +382,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Preuve détaillée :** [Livraison V165](./LIVRAISON_BLOC1_V165_2026-12-20_2045.md).
 - **Prochaine action :** comparer le report des expéditions sous météo moins extrême et mesurer le compromis exploration / construction / réserves. Bloc 2 reste fermé.
 
+
+
+## Relevé horaire — 20 décembre 2026, 20h48 (Europe/Paris) — V166
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Simulation météo modérée :** 12 graines × 3 civilisations × 120 mois = 4 320 mois-village, 1 080 tempêtes (une tous les quatre mois), économie, missions, diplomatie et découvertes du monde actives.
+- **Résultats :** 0 mois à bois nul, 0 mois à fibres nulles, 0 pénurie alimentaire. 595 expéditions lancées, 586 revenues, 5 070 mois-habitants en expédition.
+- **Exploration :** 180 découvertes supplémentaires de nœuds connus cumulées et 72 contacts diplomatiques cumulés (24 par civilisation). Bleus 216 expéditions, noirs 276, filles 103.
+- **Ressources :** production de bois 8 027,41 ; entretien 7 037,64 ; pertes météo 1 835 ; bois donné en troc 164, reçu 460.
+- **Analyse :** sous météo modérée, le report des expéditions sous la réserve de bois n'étouffe pas l'exploration et aucune rupture de stock n'apparaît dans les 4 320 mois-village. Le résultat reste limité au scénario testé.
+- **Tests :** GitHub Actions [exécution #87](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671618916), **57/57 PASS, 0 échec**.
+- **Render :** tableau de bord confirmé LIVE sur le HEAD documentaire `1232d31f5c3edee5b06fa2c4c7b0a0ceaaf34f3e`, incluant le moteur V165 et les tests.
+- **Preuve détaillée :** [Livraison V166](./LIVRAISON_BLOC1_V166_2026-12-20_2048.md).
+- **Prochaine action :** poursuivre avec d'autres graines et une météo intermédiaire, puis mesurer l'effet des reports sur les découvertes de carte et les projets communs. Bloc 2 reste fermé.
