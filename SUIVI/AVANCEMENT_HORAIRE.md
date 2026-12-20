@@ -336,3 +336,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Tests :** GitHub Actions [exécution #78](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671020943), **50/50 PASS, 0 échec**.
 - **Preuve détaillée :** [Livraison V163](./LIVRAISON_BLOC1_V163_2026-12-20_2042.md).
 - **Prochaine action :** poursuivre les simulations saisonnières sur davantage de graines et surveiller les compromis garde / bois / nourriture / fibres. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h43 (Europe/Paris) — V164
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86 : 329 terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé ; aucun pointillé de delta n'est ajouté.
+- **Histogramme par statut :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Par bloc :** non calculable avec preuve depuis les champs du classeur V86 ; aucune ventilation inventée.
+- **Chantier livré :** restauration de la couverture de non-régression de la garde automnale IA. Le fichier de test conserve les assertions d'affectation bleue/filles, de capacité de travail, de garde-fous, de l'avantage des noirs et de protection météo réelle après affectation. Aucun changement moteur ni paramètre de gameplay.
+- **Commit :** [41e4058](https://github.com/arnorafter/jeu-schtroumpfs/commit/41e405871fca4b1282de9fd9842e26595f779422).
+- **Tests :** GitHub Actions [exécution #82](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671176511) en cours ; aucun PASS revendiqué avant la fin.
+- **Render :** déploiement `dep-dck2v86o40vs7385o3i0` **LIVE**, commit `41e405871fca4b1282de9fd9842e26595f779422`, identique au commit de cette livraison. Le statut LIVE et le SHA sont vérifiés par l'API Render ; le contenu HTTP servi n'est pas validé par lecture navigateur.
+- **Prochaine action :** vérifier l'exécution #82 puis analyser les reports de missions lorsque le bois est sous la réserve de sécurité. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V164](./LIVRAISON_BLOC1_V164_2026-12-20_2043.md).
