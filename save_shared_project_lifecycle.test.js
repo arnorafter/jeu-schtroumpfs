@@ -17,7 +17,7 @@ function state(){
         project('SP-paused','active',{pauseReason:'reserve',progress:0,lastProgressMonth:null}),
         project('SP-done','completed',{progress:3,completedMonth:4})
       ],
-      infrastructure:[{id:'INF-existing',type:'trail',partners:['blue','girls'],completedMonth:2}]
+      infrastructure:[{id:'INF-existing',type:'trail',partners:['blue','girls'],completedMonth:2},{id:'INF-SP-done',type:'bridge',partners:['blue','girls'],completedMonth:4}]
     }
   };
 }
