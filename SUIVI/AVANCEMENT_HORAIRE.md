@@ -495,3 +495,10 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** service `jeu-schtroumpfs` auto-deploy sur `develop/bloc1-v136`. Dernier déploiement vérifié avant V172 : LIVE sur `760dfa176e7be4395ff3127e00361a48f67970f8`. Le dashboard V172 sera contrôlé après publication.
 - **Prochaine action :** contrôler CI V172, puis vérifier les identifiants dupliqués et la cohérence des infrastructures lors du chargement. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V172](./LIVRAISON_BLOC1_V172_2026-12-20_2240.md).
+
+
+### Vérification complémentaire V172 — 22h42
+
+- **CI :** l'exécution #106 a échoué avant les tests à cause d'un échappement de retour à la ligne mal formé dans le workflow. Correction commit `7b8beb501c22e7b884c3cd980d8be1beadd869a3` ; chemins de tests vérifiés sur deux lignes YAML distinctes. Nouvelle exécution [#112](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50683649097) créée, statut **queued**. Aucun PASS V172 revendiqué.
+- **Render :** dashboard V172 LIVE sur `3486232ded18b425da3f32b890ab26956528e372`, déploiement `dep-dck4mo5flo6c73b72r40`. Les commits correctifs du workflow n'affectent pas le contenu statique.
+- **Cumul :** 79,46 % ; **delta : +0 point** ; aucune tâche du classeur n'est clôturée.
