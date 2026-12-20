@@ -23,6 +23,20 @@ test('AI trade must not export girls timber below their existing operational saf
   assert.equal(blue.wood,56);
 });
 
+test('black village uses its lower operational timber reserve of 18 in AI trade',()=>{
+  const blue=village('blue',60,40);
+  const black=village('black',15,40);
+  const world=E.createSharedWorld(20261222,'blue');
+  world.contactsBy.blue=['black'];world.contactsBy.black=['blue'];
+  const result=E.advanceAIDiplomacy([blue,black],world,0,controlledRandom());
+  const blackExportedWood=result.actions.some(a=>a.type==='trade'&&a.receive==='wood'&&a.receiveFaction==='black');
+  assert.equal(blackExportedWood,false,'black village must keep at least 18 wood');
+  const blueSentWood=result.actions.some(a=>a.type==='trade'&&a.give==='wood'&&a.giveFaction==='blue'&&a.receiveFaction==='black');
+  assert.equal(blueSentWood,true);
+  assert.equal(black.wood,19);
+  assert.equal(blue.wood,56);
+});
+
 test('AI trade keeps the hard timber reserve of 12 and the faction-specific operational reserve',()=>{
   const blue=village('blue',40,40);
   const girls=village('girls',38,40);
