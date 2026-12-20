@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **20 décembre 2026 — 19h04 (Europe/Paris)**  
+Dernier relevé : **20 décembre 2026 — 19h09 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -8,7 +8,7 @@ Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
 **79,46 % — référence de suivi V86** — delta horaire : **+0 point**. Aucun statut du classeur n'est modifié par la seule preuve technique.
 
-Barre segmentée par statut (total 100 %) : **77,23 % réalisé** (#00D65A) · **4,46 % en cours** (#008CFF) · **18,31 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré compte les tâches en cours à 50 %.
+Barre segmentée par statut : **77,23 % réalisé** (#00D65A) · **4,46 % en cours** (#008CFF) · **18,31 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré compte les tâches en cours à 50 %.
 
 | Registre de référence V86 | Nombre |
 |---|---:|
@@ -21,15 +21,16 @@ Les pourcentages par bloc ne sont pas publiés : la correspondance explicite des
 
 ## Dernière livraison technique
 
-- **V149 :** test d'intégration du cycle missions → production mensuelle → disponibilité des bâtisseurs → avancement du chantier, joueur et IA.
-- GitHub Actions [exécution #14](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50660542042) : **30 tests réussis, 0 échec**, dont les 3 nouveaux tests d'intégration.
-- Render : déploiement `dep-dck1gs6nj1oc73ftl7k0` confirmé **LIVE** sur le commit `ab44bffe49fc1569a1cd71c535e6848b22021d5c`, identique au HEAD de branche au contrôle.
-- Site : [https://jeu-schtroumpfs.onrender.com](https://jeu-schtroumpfs.onrender.com). Statut et SHA vérifiés par l'API Render ; lecture HTTP du contenu et rendu navigateur/iPhone non certifiés.
-- Preuve : [Livraison V149](LIVRAISON_BLOC1_V149_2026-12-20_1904.md).
+- **V150 : simulation décennale des trois civilisations**, 120 mois chacune, soit 360 mois-village.
+- Résultat mesuré : 81 expéditions lancées et 81 retours ; zéro mois de pénurie alimentaire ; 30 sauvegardes annuelles relues sans erreur.
+- GitHub Actions [exécution #18 — 31 tests réussis, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661064148). Le scénario de dix ans est explicitement PASS.
+- Exécution #19 [succès](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661072487) après correction du libellé de rapport.
+- Preuve : [Livraison V150](LIVRAISON_BLOC1_V150_2026-12-20_1909.md).
+- Aucun coefficient ni règle de jeu validée modifié.
 
 ## Chantier en cours
 
-Validation élargie du cycle de vie complet des missions sur plusieurs mois : retours joueur/IA, fatigue, soins, animaux, événements et cohérence des sauvegardes. Aucun coefficient ni règle validée modifié.
+Exploitation des résultats décennaux pour tester les évolutions démographiques, l'équilibre des ressources par saison, la santé individuelle, la disponibilité des animaux, la diplomatie et les événements différés. Correction moteur uniquement sur anomalie reproductible.
 
 ## Historique horaire
 
@@ -156,3 +157,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** Static Site `jeu-schtroumpfs`, auto-deploy sur `develop/bloc1-v136`. Déploiement `dep-dck1gs6nj1oc73ftl7k0` confirmé **LIVE** sur `ab44bffe49fc1569a1cd71c535e6848b22021d5c`, identique au HEAD de branche. La lecture HTTP du contenu servi n'a pas été confirmée.
 - **Prochaine action :** poursuivre la validation multi-cycle du retour de mission et des effets santé/fatigue/soins/animaux, sans modifier les règles validées. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V149](LIVRAISON_BLOC1_V149_2026-12-20_1904.md).
+
+
+## Relevé horaire — 20 décembre 2026, 19h09 (Europe/Paris)
+
+- **Cumul : 79,46 %** — référence V86 : (329 tâches terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé. Le scénario décennal est une validation technique et ne clôture pas à lui seul une tâche du registre.
+- **Histogramme :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Ventilation par bloc non publiée, faute de correspondance vérifiable dans le classeur.
+- **Chantier livré :** simulation déterministe de dix années sur chacune des trois civilisations, avec production, consommation, météo, fatigue, santé, soins, animaux, constructions, missions, découvertes partagées, croissance conditionnelle et sauvegardes annuelles.
+- **Résultats :** bleus 27 missions lancées/27 retours, 4 soins, 12 mois de chantier avancés ; noirs 27/27, 6 soins, 12 mois de chantier ; village des filles 27/27, 7 soins, 12 mois de chantier. **0 pénurie alimentaire** pour chacune des trois civilisations sur les 120 mois. 10 sauvegardes annuelles sérialisées et relues par civilisation (30 au total).
+- **Tests :** GitHub Actions [exécution #18](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661064148) : **31/31 PASS, 0 échec**, scénario décennal explicitement PASS. Exécution #19 [succès](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661072487) après correction du libellé de métriques.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy sur `develop/bloc1-v136`. Déploiements de test et de suivi déclenchés automatiquement ; statut final du dernier commit à recontrôler après publication du présent tableau de bord.
+- **Prochaine action :** analyser démographie, équilibre saisonnier des ressources, blessures/maladies, adoption/indisponibilité des animaux, diplomatie et événements différés. Ne modifier le moteur que si un défaut reproductible est démontré. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V150](LIVRAISON_BLOC1_V150_2026-12-20_1909.md).
