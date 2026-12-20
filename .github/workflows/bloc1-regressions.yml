@@ -18,6 +18,7 @@ on:
       - 'ten_year_diplomacy_world_simulation.test.js'
       - 'multi_seed_diplomacy_reachability.test.js'
       - 'multi_seed_full_economy_diplomacy.test.js'
+      - 'paired_economy_diplomacy_comparison.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -51,3 +52,4 @@ jobs:
           ten_year_diplomacy_world_simulation.test.js
           multi_seed_diplomacy_reachability.test.js
           multi_seed_full_economy_diplomacy.test.js
+          paired_economy_diplomacy_comparison.test.js
