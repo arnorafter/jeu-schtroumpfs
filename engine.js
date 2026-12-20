@@ -773,7 +773,9 @@
     if((actor.food||0)<foodReserve)return {launched:false,reason:'reserve_food'};
     // Expeditions cannot be used to solve an immediate structural stockout if
     // their absence would further weaken local maintenance production.
-    const woodReserve=Math.max(8,(actor.pop||0)*.8);
+    // Defer new expeditions until the settlement is above its existing timber safety reserve.
+    // These are the same faction-specific thresholds already used by allocateAI for local workforce planning.
+    const woodReserve=actor.faction==='black'?Math.max(18,(actor.pop||0)*1.2):Math.max(30,(actor.pop||0)*2.5);
     const fibreReserve=Math.max(4,(actor.pop||0)*.3);
     if((actor.wood||0)<woodReserve||(actor.fibres||0)<fibreReserve)
       return {launched:false,reason:'reserve_materials'};
