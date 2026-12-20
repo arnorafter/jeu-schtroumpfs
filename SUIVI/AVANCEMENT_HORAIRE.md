@@ -1,0 +1,193 @@
+# La Forêt Schtroumpfante — tableau de bord
+
+Dernier relevé : **20 décembre 2026 — 19h09 (Europe/Paris)**  
+Branche : `develop/bloc1-v136`  
+Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
+
+
+## Livraison V151 — cycle diplomatique (20 décembre 2026, 19h12)
+
+- Nouveau test d'intégration : contacts réciproques, traités et expiration, troc, aide mutuelle, projet commun et pont partagé, sauvegarde/relecture de l'historique.
+- GitHub Actions [exécution #23 — 32 tests réussis, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661454744).
+- Render LIVE sur le commit `46ad3c8a19a60bb2e3f34a33f4cd2d8f6800563d`.
+- Cette livraison teste les mécanismes existants ; elle ne modifie pas les règles du moteur. La boucle diplomatique autonome reste à intégrer à la simulation multi-annuelle.
+- Rapport : [LIVRAISON_BLOC1_V151_2026-12-20_1912.md](./LIVRAISON_BLOC1_V151_2026-12-20_1912.md).
+
+
+## Livraison V152 — simulation diplomatique autonome sur dix ans (20 décembre 2026, 19h24)
+
+- Simulation de 120 mois pour les trois villages, avec exploration réelle, découverte du monde partagé et appel mensuel à la diplomatie autonome.
+- Les trois paires bilatérales ont établi un contact ; 109 mois avec activité diplomatique, 9 visites, 30 échanges et 6 traités de non-agression.
+- Dans cette graine, aucun traité de coopération ni projet commun n'a été conclu ; aucune aide alimentaire n'a été nécessaire, faute de pénurie. Ce résultat est conservé comme point d'équilibrage à examiner, pas présenté comme un succès.
+- Contrôles mensuels : stocks non négatifs, cohérence des affectations, santé/fatigue bornées, traités valides.
+- GitHub Actions [exécution #24 — 33 tests réussis, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50662708352).
+- Rapport : [LIVRAISON_BLOC1_V152_2026-12-20_1924.md](./LIVRAISON_BLOC1_V152_2026-12-20_1924.md).
+- Cette livraison ajoute un test de simulation ; aucun changement des règles ou du moteur.
+
+## Avancement global
+
+**79,46 % — référence de suivi V86** — delta horaire : **+0 point**. Aucun statut du classeur n'est modifié par la seule preuve technique.
+
+Barre segmentée par statut : **77,23 % réalisé** (#00D65A) · **4,46 % en cours** (#008CFF) · **18,31 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré compte les tâches en cours à 50 %.
+
+| Registre de référence V86 | Nombre |
+|---|---:|
+| Tâches terminées | 329 |
+| Tâches en cours | 19 |
+| Tâches à faire | 78 |
+| Total | 426 |
+
+Les pourcentages par bloc ne sont pas publiés : la correspondance explicite des lignes vers les blocs n'est pas vérifiable.
+
+## Dernière livraison technique
+
+- **V150 : simulation décennale des trois civilisations**, 120 mois chacune, soit 360 mois-village.
+- Résultat mesuré : 81 expéditions lancées et 81 retours ; zéro mois de pénurie alimentaire ; 30 sauvegardes annuelles relues sans erreur.
+- GitHub Actions [exécution #18 — 31 tests réussis, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661064148). Le scénario de dix ans est explicitement PASS.
+- Exécution #19 [succès](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661072487) après correction du libellé de rapport.
+- Preuve : [Livraison V150](LIVRAISON_BLOC1_V150_2026-12-20_1909.md).
+- Aucun coefficient ni règle de jeu validée modifié.
+
+## Chantier en cours
+
+Exploitation des résultats décennaux pour tester les évolutions démographiques, l'équilibre des ressources par saison, la santé individuelle, la disponibilité des animaux, la diplomatie et les événements différés. Correction moteur uniquement sur anomalie reproductible.
+
+## Historique horaire
+
+| Date/heure | Avancement | Delta | Livrable / preuve |
+|---|---:|---:|---|
+| 20/12/2026 13h45 | 79,56 % | +0 pt | V142, 6/6 tests, [commit](https://github.com/arnorafter/jeu-schtroumpfs/commit/530b43cac37320cfb777f456225cb2ea799f659b) |
+| 20/12/2026 14h40 | 79,56 %* | +0 pt | Audit moteur et contrôles d'accès GitHub/Render ; aucune tâche du classeur clôturée |
+
+Les relevés suivants doivent être ajoutés à la fin de ce tableau sans supprimer les entrées historiques.
+
+
+## Relevé horaire — 20 décembre 2026, 14h40
+
+- **Cumul :** 79,56 %* (dernier chiffre de V87, conservé sans recalcul).
+- **Delta :** +0 point ; aucune tâche du classeur n'a été validée comme terminée pendant ce cycle.
+- **Tâches :** 331 terminées, 19 en cours, 78 à faire — chiffres du registre V87, non revalidés par une nouvelle version du classeur.
+- **Par bloc :** non publié ; la ventilation réelle par bloc n'est pas disponible dans les éléments vérifiés.
+- **Chantier commencé :** audit des affectations individuelles et de la production mensuelle dans `engine.js`. Le contrôle du code confirme la normalisation des anciens métiers, le filtrage des personnes en mission et la détection des identités dupliquées ; aucune correction sûre n'a été isolée sans les tests sources.
+- **Tests :** les 6/6 de V142 restent une preuve historique, pas un test exécuté dans ce cycle.
+- **Render :** non vérifiable dans ce cycle : l'intégration Render n'a retourné aucun service et l'ouverture HTTP du site n'a pas fourni de réponse exploitable. Aucun statut LIVE ni commit déployé n'est revendiqué.
+- **Prochaine action :** retrouver le classeur de référence et le jeu de tests exacts dans la branche, puis exécuter une régression ciblée avant toute modification du moteur.
+
+\* Le 79,56 % est un chiffre historique du classeur V87 fourni dans la conversation ; il n'est pas une mesure recalculée depuis un classeur publié dans GitHub.
+
+
+## Relevé horaire — 20 décembre 2026, 15h40 (Europe/Paris)
+
+- **Cumul : 79,56 %** — calculé depuis les 428 lignes de la feuille `Avancement détaillé` du classeur V87 présent dans la conversation : (331 terminées + 19 × 0,5) / 428.
+- **Delta : +0 point** — aucune tâche nouvellement clôturée ; aucun pointillé de delta.
+- **Histogramme par statut :** 331/428 = 77,34 % terminées (vert #00D65A) ; 19/428 = 4,44 % en cours (bleu #008CFF) ; 78/428 = 18,22 % à faire (jaune #FFE600). Les couleurs orange #FF7900 et rose #FF35A8 restent réservées aux difficultés et alertes critiques.
+- **Tâches :** 331 terminées, 19 en cours, 78 à faire, 428 au total. Le tableau secondaire du classeur V87 indique encore 329 terminées ; le registre détaillé comporte bien 331 lignes « Terminé ». Aucun statut n'a été changé.
+- **Par bloc :** non calculable de façon fiable : le registre ne porte pas de correspondance explicite entre ses lignes et les blocs de pilotage. Aucun pourcentage de Bloc 1 ou Bloc 2 n'est inventé.
+- **Chantier commencé :** réconciliation des sources et vérification de la chaîne de livraison. Le classeur V87 de la conversation est plus récent que le V76 présent dans la Bibliothèque ; V87 n'est pas encore synchronisé dans GitHub.
+- **GitHub :** HEAD au début du cycle `b22436f3b36a991e569304a46aff1a242048bb45`. Livraisons documentaires V143 : [commit initial b138626](https://github.com/arnorafter/jeu-schtroumpfs/commit/b1386264d138d66367457785836ea05c6f89cc82), puis [actualisation visuelle 30d467f](https://github.com/arnorafter/jeu-schtroumpfs/commit/30d467fd33d539e16cb68252a876791277d6c2cf).
+- **Tests :** aucun test exécuté pendant ce cycle. Les 6/6 de V142 restent une preuve historique. Le checkout local a échoué car l'environnement ne résout pas `github.com`; aucun correctif moteur n'a été livré sans exécution reproductible.
+- **Render :** service Static Site `jeu-schtroumpfs`, auto-deploy actif. Après publication du tableau de bord, Render confirme le déploiement `dep-dcjuiq8m7kps73a3ur50`, commit `30d467fd33d539e16cb68252a876791277d6c2cf`, statut `live`, identique au HEAD de branche. Le rendu HTTP HTTPS n'a pas été lisible par le vérificateur web ; la preuve LIVE et le SHA proviennent de l'API Render.
+- **Prochaine action :** faire exécuter les tests sur un checkout exact du commit courant, puis poursuivre les corrections ciblées des affectations, missions et sauvegardes. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V143](LIVRAISON_BLOC1_V143_2026-12-20_1540.md).
+
+
+## Relevé horaire — 20 décembre 2026, 16h40 (Europe/Paris)
+
+- **Cumul : 79,46 %** — recalé sur le dernier classeur effectivement retrouvé dans la Bibliothèque, `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx` (426 tâches).
+- **Delta : +0 point** — aucun statut de tâche du classeur n'a été changé. Le correctif moteur et son test ne valent pas clôture de tâche.
+- **Histogramme par statut :** 329/426 = 77,23 % terminées (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Aucun nouveau pointillé de delta.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Les tâches 381 et 382 restent en cours ; les tâches 243, 244, 247, 308, 309, 313, 314 et 302 restent à faire selon le registre V86.
+- **Par bloc :** non calculé. Le classeur classe les tâches par phases, sans table de correspondance explicite et non ambiguë avec les blocs de pilotage.
+- **Réconciliation du classeur :** V86 est le fichier le plus récent retrouvé dans la Bibliothèque (17/12/2026 14h17 UTC). V87, cité dans les relevés précédents, n'a pas été retrouvé dans la Bibliothèque ni dans la branche GitHub. Les valeurs 331/19/78 et 79,56 % sont donc conservées comme historique mais ne constituent plus la base courante. Le classeur V69 du dépôt est plus ancien que V86.
+- **Chantier réellement réalisé :** correction dans `engine.js` : après résolution d'un doublon dans le roster, un `identityConflict` dérivé devenu obsolète ne bloque plus définitivement l'affectation. Le contrôle continue de refuser les identifiants réellement dupliqués.
+- **Commits :** test [a3b045c](https://github.com/arnorafter/jeu-schtroumpfs/commit/a3b045c02ffe59bbba1f7287750e114399d702ee) ; moteur [169cb16](https://github.com/arnorafter/jeu-schtroumpfs/commit/169cb1675a96935471a24da4b5d291e9dbeaceea).
+- **Tests :** workflow Bloc 1 lancé sur le commit moteur, encore `in_progress` au moment du relevé ; aucun PASS n'est revendiqué. Aucun test navigateur/iPhone réel.
+- **Render :** service Static Site, branche `develop/bloc1-v136`, auto-deploy sur commit. Le déploiement du commit moteur était `build_in_progress` lors du contrôle ; vérification finale du commit LIVE à faire après publication de ce relevé.
+- **Prochaine action :** contrôler le résultat CI, puis poursuivre les tests de réservation de main-d'œuvre et de sauvegarde. Bloc 2 reste fermé.
+- **Livraison :** [V144 — correction du conflit d'identité obsolète](LIVRAISON_BLOC1_V144_2026-12-20_1640.md).
+
+
+
+### Complément de vérification — 20 décembre 2026, 16h42
+
+- Le workflow GitHub Actions `Bloc 1 — régressions affectations et repos` s'est terminé avec succès sur le commit moteur `169cb1675a96935471a24da4b5d291e9dbeaceea`. Le job `legacy-rest-regressions` et son étape `Run focused Bloc 1 regression tests` sont `completed / success` : [exécution #3](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50645327326).
+- Le dernier commit de la branche au moment de ce complément est `41f0c8826b1aec9b46de65a115d177f10bf25649`. Render a bien reçu ce commit, mais son déploiement est encore `build_in_progress` au contrôle. Le statut LIVE du nouveau HEAD reste donc à confirmer après le prochain contrôle API.
+- Le test de régression est ainsi exécuté dans le workflow sur le commit moteur ; aucune tâche du classeur n'est pour autant clôturée. Le cumul reste 79,46 % et le delta reste +0 point.
+
+
+## Relevé horaire — 20 décembre 2026, 17h40 (Europe/Paris)
+
+- **Cumul : 79,46 %** — calculé exclusivement depuis le dernier classeur retrouvé, `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx` : (329 tâches terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé. Le correctif technique de sauvegarde et l'ajout d'un test ne constituent pas une clôture de tâche.
+- **Histogramme par statut :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Aucun pointillé : aucun nouveau point de progression pondérée n'est prouvé. Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. **Par bloc :** non calculable avec preuve, car le classeur V86 ne relie pas explicitement les lignes aux blocs de pilotage.
+- **Chantier commencé et livré dans le code :** ajout de `auditWorkforceIntegrity` ; validation des doubles affectations, y compris un résident répété dans une seule équipe, identités dupliquées, réservations orphelines et doubles réservations d'animaux. Le parseur et le sérialiseur refusent désormais les sauvegardes incohérentes avant chargement ou écrasement. Aucun coefficient ni règle validée modifié.
+- **GitHub :** moteur [80b01e7](https://github.com/arnorafter/jeu-schtroumpfs/commit/80b01e7e918707c4dbd6897586d52f08a146625d) ; workflow [93867c5](https://github.com/arnorafter/jeu-schtroumpfs/commit/93867c578bbc05c68d1968ca0f276e79cede1d40) ; livraison [V145](LIVRAISON_BLOC1_V145_2026-12-20_1740.md).
+- **Tests :** l'exécution GitHub Actions [#5](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50651801645) est terminée avec succès ; l'exécution [#6](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50651930253), qui inclut maintenant `save_workforce_reservation_integrity.test.js`, était en attente au dernier contrôle pour la régression supplémentaire de doublon dans une même équipe. Aucun PASS n'est revendiqué pour cette extension avant la fin de #6.
+- **Render :** auto-déploiement actif sur `develop/bloc1-v136`. Le commit 80b01e7 a été confirmé LIVE, puis Render a commencé le déploiement du commit workflow 93867c5 ; le dernier HEAD n'est donc pas encore déclaré LIVE. Le site HTTPS n'a pas pu être lu par le vérificateur externe. Aucun test navigateur/iPhone réel n'est revendiqué.
+- **Prochaine action :** contrôler l'exécution #4, corriger toute régression, puis confirmer le statut LIVE du HEAD final Render. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V145](LIVRAISON_BLOC1_V145_2026-12-20_1740.md).
+
+
+
+### Complément de validation V145 — 17h44
+
+- **Tests :** GitHub Actions [exécution #8](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50652033962), commit `8301f950bdf4d371b25fe5654d79234a9c5a0373`, terminée avec succès. Le job `legacy-rest-regressions` et l'étape `Run focused Bloc 1 regression tests` sont `completed / success`. Le jeu de tests inclut désormais `save_workforce_reservation_integrity.test.js`, dont les cas couvrent aussi les doublons d'identifiants de mission et les répétitions d'un résident dans une même équipe.
+- **Render :** déploiement `dep-dck0bf4amepc73fuhtpg` confirmé `live` sur le commit `8301f950bdf4d371b25fe5654d79234a9c5a0373`, identique au HEAD de `develop/bloc1-v136` au contrôle final. L'URL HTTPS reste accessible via le service, mais son contenu n'a pas pu être lu par le vérificateur web ; aucun test de rendu navigateur/iPhone n'est revendiqué.
+- **Cumul et delta inchangés :** 79,46 %, +0 point ; aucune tâche du classeur n'est clôturée par ces tests seuls.
+
+
+## Relevé horaire — 20 décembre 2026, 18h17 (Europe/Paris)
+
+- **Cumul : 79,46 %** — référence V86 : (329 terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié ; le correctif et ses tests ne clôturent pas automatiquement une tâche.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Barre des statuts : 77,23 % vert #00D65A ; 4,46 % bleu #008CFF ; 18,31 % jaune #FFE600. Orange #FF7900 difficulté ; rose #FF35A8 critique. Aucun pointillé de delta.
+- **Par bloc :** non calculé ; aucune correspondance explicite et vérifiable des lignes V86 vers les blocs n'est disponible.
+- **Chantier livré :** V146 renforce auditWorkforceIntegrity pour détecter les identifiants animaux dupliqués, les références animales absentes, les désaccords mission.animalId / animal.missionId et les réservations animales orphelines. Les sauvegardes historiques sans réservation animale restent compatibles. Aucun coefficient ni règle validée modifié.
+- **Commits :** moteur 2bca5272b7dab6960ae3be08cdc33ce7e1415ded ; tests 9d3dbe6a4b8071a221c229c1ce0753ccbe68c9c6 ; workflow 506317a0e24e0a164569798b66604f6110784a84.
+- **Tests :** 5 tests dédiés ajoutés et inclus dans le workflow GitHub Actions Bloc 1. Résultat du workflow sur le HEAD courant en attente au moment de ce relevé ; aucun PASS revendiqué.
+- **Render :** auto-deploy configuré sur develop/bloc1-v136. Le dernier déploiement LIVE précédemment vérifié était b8aba2f ; le déploiement des commits V146 est à confirmer après cette publication.
+- **Prochaine action :** vérifier CI et Render sur le HEAD publié, puis couvrir la libération/retour d'animaux à la fin des missions.
+- **Preuve :** [Livraison V146](LIVRAISON_BLOC1_V146_2026-12-20_1817.md).
+
+
+## Relevé horaire — 20 décembre 2026, 18h41 (Europe/Paris)
+
+- **Cumul : 79,46 %** — classeur de référence V86 : (329 terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié ; aucune tâche n'est clôturée par le seul ajout d'un correctif ou de tests. Aucun segment pointillé de delta n'est donc ajouté.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Barre des statuts : 77,23 % vert #00D65A ; 4,46 % bleu #008CFF ; 18,31 % jaune #FFE600. Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Par bloc :** non calculé. Le classeur V86 ne permet pas une ventilation vérifiable des lignes de tâches par bloc.
+- **Chantier livré :** V148 sécurise le lancement d'expédition joueur : la route est validée avant débit des provisions ; une réservation animale refusée annule la mission, libère les éclaireurs et rembourse les rations.
+- **Commits :** code UI `c6c381f5e7b4a158733dc00a178a28e78f2a852a` ; test `b0c9804c1c5f6e27f98de492fde348223bc9da13` ; workflow `fdef9a6da9dfa571da4f702175bc255ece55bada`.
+- **Tests :** GitHub Actions [exécution #13](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50658136806), terminée avec succès ; l'étape de tests ciblés est réussie. La régression V147 est également validée par [l'exécution #12](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50656639307).
+- **Render :** déploiement `dep-dck168qi4fis73ftrahg` confirmé **LIVE** sur le commit `fdef9a6da9dfa571da4f702175bc255ece55bada`. L'ouverture HTTP externe du tableau de bord a échoué ; le statut LIVE et le commit déployé sont établis par l'API Render, mais le contenu servi n'a pas été vérifié par lecture HTTP. Aucun test navigateur/iPhone n'est revendiqué.
+- **Prochaine action :** poursuivre l'audit du retour de mission et des sauvegardes joueur/IA, sans changer les règles validées. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V148](LIVRAISON_BLOC1_V148_2026-12-20_1841.md).
+
+
+## Relevé horaire — 20 décembre 2026, 19h04 (Europe/Paris)
+
+- **Cumul : 79,46 %** — référence V86 : (329 tâches terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé. Le test d'intégration confirme le raccordement technique mais ne clôture pas à lui seul une tâche du registre.
+- **Histogramme :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Ventilation par bloc non publiée, faute de correspondance vérifiable dans le classeur.
+- **Chantier réellement livré :** test d'intégration couvrant l'absence d'un membre en mission sur la production alimentaire réelle, la suspension d'un chantier lorsque moins de deux bâtisseurs restent actifs, sa reprise au retour du bâtisseur, et le raccordement des boucles joueur/IA au résultat mensuel.
+- **Commits :** test `51cb85f28a764fce69874d0b05f8306e4f2e5e46` ; workflow `ab44bffe49fc1569a1cd71c535e6848b22021d5c`.
+- **Tests :** GitHub Actions [exécution #14](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50660542042) terminée avec succès : **30/30 PASS, 0 échec**. Les trois nouveaux tests d'intégration sont les tests 12, 13 et 14. Aucun test navigateur/iPhone réel.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy sur `develop/bloc1-v136`. Déploiement `dep-dck1gs6nj1oc73ftl7k0` confirmé **LIVE** sur `ab44bffe49fc1569a1cd71c535e6848b22021d5c`, identique au HEAD de branche. La lecture HTTP du contenu servi n'a pas été confirmée.
+- **Prochaine action :** poursuivre la validation multi-cycle du retour de mission et des effets santé/fatigue/soins/animaux, sans modifier les règles validées. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V149](LIVRAISON_BLOC1_V149_2026-12-20_1904.md).
+
+
+## Relevé horaire — 20 décembre 2026, 19h09 (Europe/Paris)
+
+- **Cumul : 79,46 %** — référence V86 : (329 tâches terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé. Le scénario décennal est une validation technique et ne clôture pas à lui seul une tâche du registre.
+- **Histogramme :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Ventilation par bloc non publiée, faute de correspondance vérifiable dans le classeur.
+- **Chantier livré :** simulation déterministe de dix années sur chacune des trois civilisations, avec production, consommation, météo, fatigue, santé, soins, animaux, constructions, missions, découvertes partagées, croissance conditionnelle et sauvegardes annuelles.
+- **Résultats :** bleus 27 missions lancées/27 retours, 4 soins, 12 mois de chantier avancés ; noirs 27/27, 6 soins, 12 mois de chantier ; village des filles 27/27, 7 soins, 12 mois de chantier. **0 pénurie alimentaire** pour chacune des trois civilisations sur les 120 mois. 10 sauvegardes annuelles sérialisées et relues par civilisation (30 au total).
+- **Tests :** GitHub Actions [exécution #18](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661064148) : **31/31 PASS, 0 échec**, scénario décennal explicitement PASS. Exécution #19 [succès](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50661072487) après correction du libellé de métriques.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy sur `develop/bloc1-v136`. Déploiements de test et de suivi déclenchés automatiquement ; statut final du dernier commit à recontrôler après publication du présent tableau de bord.
+- **Prochaine action :** analyser démographie, équilibre saisonnier des ressources, blessures/maladies, adoption/indisponibilité des animaux, diplomatie et événements différés. Ne modifier le moteur que si un défaut reproductible est démontré. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V150](LIVRAISON_BLOC1_V150_2026-12-20_1909.md).
