@@ -1,4 +1,4 @@
-name: Bloc 1 — régressions affectations et repos # ten-year simulation validation
+name: Bloc 1 — régressions affectations et repos # ten-year simulation validation (final label)
 
 on:
   push:
