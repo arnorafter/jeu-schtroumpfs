@@ -460,3 +460,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement `dep-dck3qrq35qos73cmufkg` confirmé LIVE sur le HEAD `ea6e0adbdd192d24d41b3f1d783447b9ce919c60`. La lecture HTTP indépendante du contenu HTTPS a échoué sur une résolution DNS ; le SHA et le statut Render sont confirmés, mais pas la lecture du contenu de page.
 - **Prochaine action :** contrôler les autres chemins de progression et de contribution des projets communs pour assurer une protection identique des réserves dans toute la boucle joueur/IA. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V170](./LIVRAISON_BLOC1_V170_2026-12-20_2140.md).
+
+
+## Relevé horaire — 20 décembre 2026, 22h31 (Europe/Paris) — V171
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86 : 329 terminées, 19 en cours, 78 à faire, 426 tâches.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Les tests ajoutés ne sont pas assimilés à des tâches clôturées.
+- **Barre par statut :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Cumul pondéré : 79,46 %.
+- **Par bloc :** non calculable de façon fiable depuis V86, faute de correspondance explicite et vérifiée des tâches vers Bloc 1 / Bloc 2.
+- **Chantier commencé et tests ajoutés :** couverture de la reprise d'un projet commun après pause de réserve et de l'idempotence d'une étape dans le même mois. Le moteur V170 n'est pas modifié.
+- **Commit tests :** `eccf81ddb86296ebeba18c9283a42836bfe7690d`.
+- **CI :** GitHub Actions [exécution #105](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50682745283) — statut **queued** à 22h31 ; résultat non encore disponible, aucun PASS revendiqué.
+- **Render :** service `jeu-schtroumpfs`, static site, auto-deploy actif sur `develop/bloc1-v136`. Dernier déploiement observé avant la mise à jour de ce tableau : LIVE sur `062fedc266b688ee98883d2932d1f82c618f0e70`. Le déploiement du nouveau tableau de bord doit être contrôlé après son commit.
+- **Prochaine action :** contrôler CI #105, puis auditer la persistance et la reprise des projets en pause dans les sauvegardes. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V171](./LIVRAISON_BLOC1_V171_2026-12-20_2231.md).
