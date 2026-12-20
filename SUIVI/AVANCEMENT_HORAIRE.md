@@ -365,3 +365,19 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Les tests incluent les réserves de bois avant lancement des missions IA, en complément des tests d'affectation automnale et de protection météo.
 - Render : `dep-dck302samepc73803e5g` confirmé **LIVE** sur le même SHA que le HEAD de branche.
 - Cumul officiel 79,46 %, delta +0 point ; aucune tâche du classeur n'est clôturée par ces tests.
+
+
+## Relevé horaire — 20 décembre 2026, 20h45 (Europe/Paris) — V165
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86 : 329 terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Correctif IA :** report du lancement de nouvelles expéditions sous la réserve de bois déjà utilisée pour l'allocation locale : bleus/filles `max(30, population × 2,5)` (37,5 pour 15 habitants), noirs `max(18, population × 1,2)` (18 pour 15 habitants). La réserve de fibres, les coûts et les missions déjà en cours restent inchangés.
+- **Comparaison appariée :** 12 graines × 3 civilisations × 120 mois = 4 320 mois-village, 2 160 tempêtes, diplomatie active.
+- **Mois à bois nul :** 421 avant → **317 après** (-104, soit -24,7 %). Bleus 119 → 73 ; noirs 0 → 0 ; filles 302 → 244.
+- **Expéditions :** lancées 555 → 439 ; revenues 545 → 430 ; mois-habitants en expédition 4 912 → 4 016. L'IA continue à lancer des missions lorsque le stock repasse au-dessus du seuil.
+- **Économie :** production de bois 8 030,08 → 8 325,42 (+295,34) ; entretien identique 7 035,96 ; pertes météo 3 743 → 3 741 ; constructions 288 dans les deux modes. 0 pénurie alimentaire et 0 mois à fibres nulles.
+- **Analyse :** le report conserve davantage de capacité de travail locale chez les bleus et les filles pendant les périodes de faible bois. La baisse des ruptures vient surtout de la production locale accrue, pas d'une modification des pertes météo. Le résultat reste limité au scénario extrême apparié ; 317 mois à bois nul subsistent.
+- **Tests :** GitHub Actions [exécution #86](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671330211), **56/56 PASS, 0 échec**.
+- **Correctif moteur :** `5602dec9348271ced053211fa21c894d8fb524ab`; tests ciblés et comparaison inclus dans le HEAD `0d22a645514d703f37a6e9ac8941564ea49ac7d7`.
+- **Preuve détaillée :** [Livraison V165](./LIVRAISON_BLOC1_V165_2026-12-20_2045.md).
+- **Prochaine action :** comparer le report des expéditions sous météo moins extrême et mesurer le compromis exploration / construction / réserves. Bloc 2 reste fermé.
