@@ -106,3 +106,10 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Prochaine action :** contrôler l'exécution #4, corriger toute régression, puis confirmer le statut LIVE du HEAD final Render. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V145](LIVRAISON_BLOC1_V145_2026-12-20_1740.md).
 
+
+
+### Complément de validation V145 — 17h44
+
+- **Tests :** GitHub Actions [exécution #8](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50652033962), commit `8301f950bdf4d371b25fe5654d79234a9c5a0373`, terminée avec succès. Le job `legacy-rest-regressions` et l'étape `Run focused Bloc 1 regression tests` sont `completed / success`. Le jeu de tests inclut désormais `save_workforce_reservation_integrity.test.js`, dont les cas couvrent aussi les doublons d'identifiants de mission et les répétitions d'un résident dans une même équipe.
+- **Render :** déploiement `dep-dck0bf4amepc73fuhtpg` confirmé `live` sur le commit `8301f950bdf4d371b25fe5654d79234a9c5a0373`, identique au HEAD de `develop/bloc1-v136` au contrôle final. L'URL HTTPS reste accessible via le service, mais son contenu n'a pas pu être lu par le vérificateur web ; aucun test de rendu navigateur/iPhone n'est revendiqué.
+- **Cumul et delta inchangés :** 79,46 %, +0 point ; aucune tâche du classeur n'est clôturée par ces tests seuls.
