@@ -397,3 +397,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** tableau de bord confirmé LIVE sur le HEAD documentaire `1232d31f5c3edee5b06fa2c4c7b0a0ceaaf34f3e`, incluant le moteur V165 et les tests.
 - **Preuve détaillée :** [Livraison V166](./LIVRAISON_BLOC1_V166_2026-12-20_2048.md).
 - **Prochaine action :** poursuivre avec d'autres graines et une météo intermédiaire, puis mesurer l'effet des reports sur les découvertes de carte et les projets communs. Bloc 2 reste fermé.
+
+
+## Relevé horaire — 20 décembre 2026, 20h50 (Europe/Paris) — V167
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié.
+- **Simulation météo intermédiaire :** 12 graines × 3 civilisations × 120 mois = 4 320 mois-village, 1 440 tempêtes (une tous les trois mois), report des expéditions V165 et garde automnale actifs.
+- **Résultats :** 41 mois-village à bois nul (bleus 3, noirs 0, filles 38), 0 mois à fibres nulles, 0 pénurie alimentaire.
+- **Expéditions et exploration :** 539 lancées, 530 revenues, 4 466 mois-habitants en expédition, 180 découvertes supplémentaires de nœuds connus et 72 contacts diplomatiques cumulés.
+- **Ressources :** production de bois 8 241,26 ; entretien 7 039,92 ; pertes météo 2 548 ; bois donné en troc 212, reçu 428.
+- **Comparaison des fréquences :** une tempête tous les 4 mois (V166) : 0 rupture de bois ; tous les 3 mois (V167) : 41 ; tous les 2 mois (V165) : 317 après report. La fragilité reste surtout chez les filles, puis les bleus.
+- **Analyse :** le report conserve l'exploration sous météo intermédiaire, sans pénurie alimentaire ni de fibres. Les ruptures de bois restent limitées dans ce scénario, mais ne sont pas totalement supprimées. Aucun seuil, coût ou coefficient n'a été modifié.
+- **Tests :** GitHub Actions [exécution #88](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50671788065), **58/58 PASS, 0 échec**.
+- **Preuve détaillée :** [Livraison V167](./LIVRAISON_BLOC1_V167_2026-12-20_2050.md).
+- **Prochaine action :** poursuivre l'analyse des ruptures par saison et suivre construction, découvertes de carte et échanges sur d'autres graines. Bloc 2 reste fermé.
