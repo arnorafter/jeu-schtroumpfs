@@ -230,6 +230,54 @@
     });
     return {issues};
   }
+  // Validate shared projects and their infrastructure before accepting a persisted world.
+  function auditSharedProjectIntegrity(state){
+    const issues=[];
+    const world=state?.sharedWorld;
+    if(world==null)return {issues};
+    if(typeof world!=='object'||Array.isArray(world))return {issues:[{code:'invalid_shared_world'}]};
+    const projects=world.sharedProjects===undefined?[]:world.sharedProjects;
+    const infrastructure=world.infrastructure===undefined?[]:world.infrastructure;
+    if(!Array.isArray(projects))issues.push({code:'invalid_shared_projects'});
+    if(!Array.isArray(infrastructure))issues.push({code:'invalid_shared_infrastructure'});
+    if(!Array.isArray(projects)||!Array.isArray(infrastructure))return {issues};
+    const projectIds=new Map();
+    projects.forEach((project,index)=>{
+      if(!project||typeof project!=='object'||Array.isArray(project)){issues.push({code:'invalid_shared_project',index});return;}
+      if(project.id==null||String(project.id).trim()===''){issues.push({code:'missing_shared_project_identity',index});return;}
+      const id=String(project.id);
+      if(projectIds.has(id))issues.push({code:'duplicate_shared_project_identity',projectId:id,index,firstIndex:projectIds.get(id)});
+      else projectIds.set(id,index);
+      if(!Object.prototype.hasOwnProperty.call(SHARED_PROJECT_TYPES,project.type))issues.push({code:'invalid_shared_project_type',projectId:id,type:project.type});
+      if(!project.playerFaction||!project.partnerFaction||project.playerFaction===project.partnerFaction)issues.push({code:'invalid_shared_project_participants',projectId:id});
+      const required=Number(project.required),progress=Number(project.progress);
+      if(!Number.isInteger(required)||required<1||!Number.isInteger(progress)||progress<0||progress>required)issues.push({code:'invalid_shared_project_progress',projectId:id,progress:project.progress,required:project.required});
+      if(!['active','paused','completed'].includes(project.status))issues.push({code:'invalid_shared_project_status',projectId:id,status:project.status});
+      if(project.status==='completed'&&Number.isInteger(required)&&Number.isInteger(progress)&&progress<required)issues.push({code:'completed_shared_project_incomplete',projectId:id,progress,required});
+      if(project.status!=='completed'&&Number.isInteger(required)&&Number.isInteger(progress)&&progress>=required)issues.push({code:'uncompleted_shared_project_at_limit',projectId:id,progress,required});
+    });
+    const infrastructureIds=new Map(), logicalInfrastructure=new Map();
+    infrastructure.forEach((item,index)=>{
+      if(!item||typeof item!=='object'||Array.isArray(item)){issues.push({code:'invalid_shared_infrastructure_item',index});return;}
+      if(item.id!=null){
+        const id=String(item.id);
+        if(infrastructureIds.has(id))issues.push({code:'duplicate_shared_infrastructure_identity',infrastructureId:id,index,firstIndex:infrastructureIds.get(id)});
+        else infrastructureIds.set(id,index);
+      }
+      const partners=Array.isArray(item.partners)?item.partners.map(String).sort():[];
+      if(item.type&&partners.length>=2){
+        const key=String(item.type)+'|'+partners.join('|');
+        if(logicalInfrastructure.has(key))issues.push({code:'duplicate_shared_infrastructure',type:item.type,partners,index,firstIndex:logicalInfrastructure.get(key)});
+        else logicalInfrastructure.set(key,index);
+      }
+    });
+    projects.forEach(project=>{
+      if(!project||project.status!=='completed'||!project.type||!project.playerFaction||!project.partnerFaction)return;
+      const matches=infrastructure.some(item=>item&&item.type===project.type&&Array.isArray(item.partners)&&item.partners.includes(project.playerFaction)&&item.partners.includes(project.partnerFaction));
+      if(!matches)issues.push({code:'completed_shared_project_missing_infrastructure',projectId:String(project.id),type:project.type,partners:[project.playerFaction,project.partnerFaction]});
+    });
+    return {issues};
+  }
   function serializeSaveState(state){
     if(!state||typeof state!=='object'||Array.isArray(state))return {ok:false,reason:'invalid_state'};
     try{
@@ -242,6 +290,8 @@
       if(snapshot.ai!==undefined&&!Array.isArray(snapshot.ai))return {ok:false,reason:'invalid_ai'};
       const workforce=auditWorkforceIntegrity(snapshot);
       if(workforce.issues.length)return {ok:false,reason:'invalid_workforce_reservations',issues:workforce.issues};
+      const shared=auditSharedProjectIntegrity(snapshot);
+      if(shared.issues.length)return {ok:false,reason:'invalid_shared_project_integrity',issues:shared.issues};
       for(let i=0;i<(snapshot.ai||[]).length;i++){
         const aiWorkforce=auditWorkforceIntegrity(snapshot.ai[i]||{});
         if(aiWorkforce.issues.length)return {ok:false,reason:'invalid_ai_workforce_reservations',factionIndex:i,issues:aiWorkforce.issues};
@@ -264,6 +314,8 @@
       if(!Array.isArray(state.missions))state.missions=[];
       const workforce=auditWorkforceIntegrity(state);
       if(workforce.issues.length)return {ok:false,reason:'invalid_workforce_reservations',issues:workforce.issues};
+      const shared=auditSharedProjectIntegrity(state);
+      if(shared.issues.length)return {ok:false,reason:'invalid_shared_project_integrity',issues:shared.issues};
       for(let i=0;i<(state.ai||[]).length;i++){
         const aiWorkforce=auditWorkforceIntegrity(state.ai[i]||{});
         if(aiWorkforce.issues.length)return {ok:false,reason:'invalid_ai_workforce_reservations',factionIndex:i,issues:aiWorkforce.issues};
@@ -1097,7 +1149,7 @@
     return {ok:true,accepted:true,give,giveAmount,receive,receiveAmount,relation:rival.relation,ratio};
   }
 
-  const api={auditWorkforceIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
