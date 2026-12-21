@@ -593,3 +593,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** Static Site `jeu-schtroumpfs`, auto-deploy sur commit actif. Déploiement `dep-dck7bvfgffes739ofsfg` confirmé `live` sur `d5eb34b562bb7a232a2058cf240a8e56ca5787dc`. Lecture indépendante du contenu HTTPS non obtenue ; aucun test navigateur/iPhone revendiqué.
 - **Prochaine action :** isoler dans les tests existants le scénario de réinitialisation/restauration d'un village participant, puis corriger et exécuter la non-régression avant une nouvelle livraison moteur. Bloc 2 reste fermé.
 - **Preuve :** [Livraison V177](./LIVRAISON_BLOC1_V177_2026-12-21_0240.md).
+
+
+## Relevé horaire — 21 décembre 2026, 03h40 (Europe/Paris) — V178
+
+- **Cumul officiel : 79,46 %** — classeur V86 : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré `(329 + 19 × 0,5) / 426`.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Le nouveau test ne clôture pas de tâche.
+- **Histogramme :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Par bloc :** non calculable de façon fiable depuis V86, faute de correspondance explicite et vérifiée des tâches vers Bloc 1 / Bloc 2.
+- **Chantier réalisé :** ajout d'un test déterministe dans `save_shared_project_lifecycle.test.js` : un projet mis en pause pour participant absent conserve son motif après sérialisation/relecture, reprend au retour du village, ne débite qu'une étape et ne progresse pas deux fois au même mois. Le moteur n'a pas été modifié.
+- **Commit :** test [8dd0798](https://github.com/arnorafter/jeu-schtroumpfs/commit/8dd0798e7754a1a3c1a80806fb87ffeed2908f60).
+- **Tests :** aucune nouvelle exécution Actions n'est visible pour le commit V178 au moment du relevé. Dernière preuve antérieure : [workflow #123 — 81/81 PASS](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50702476373), sur le commit précédent. Le nouveau test reste à exécuter ; aucun résultat n'est extrapolé.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif. Le déploiement `dep-dck93de0tbcc739edaj0` du commit V178 était `build_in_progress` au contrôle. Vérification du statut LIVE et du SHA final à effectuer après les commits de suivi. Aucun test navigateur/iPhone revendiqué.
+- **Prochaine action :** obtenir l'exécution CI du nouveau scénario, puis contrôler le statut LIVE du dernier HEAD et poursuivre la restauration/réinitialisation des villages. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V178](./LIVRAISON_BLOC1_V178_2026-12-21_0340.md).
