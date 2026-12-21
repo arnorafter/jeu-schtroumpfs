@@ -10,6 +10,7 @@ on:
       - 'weather_forced_rest_fatigue.test.js'
       - 'save_workforce_reservation_integrity.test.js'
       - 'save_animal_reservation_integrity.test.js'
+      - 'save_mission_reservation_migration.test.js'
       - 'animal_mission_lifecycle.test.js'
       - 'player_expedition_launch_contract.test.js'
       - 'mission_economy_construction_integration.test.js'
@@ -64,6 +65,7 @@ jobs:
           legacy_job_rest_health_recovery.test.js
           save_workforce_reservation_integrity.test.js
           save_animal_reservation_integrity.test.js
+          save_mission_reservation_migration.test.js
           animal_mission_lifecycle.test.js
           player_expedition_launch_contract.test.js
           mission_economy_construction_integration.test.js
