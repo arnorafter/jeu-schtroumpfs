@@ -13,8 +13,8 @@ Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 - **Chantier réellement livré :** assertion de non-régression dans `seasonal_stress_resilience.test.js` : les six stocks (nourriture, bois, fibres, pierre, médicaments, outils) sont identiques avant sauvegarde et après restauration, pour chaque faction et chaque graine.
 - **Couverture :** 4 graines × 3 factions = 12 états sauvegardés ; 6 ressources comparées par état.
 - **Commit :** test [2f5ad82](https://github.com/arnorafter/jeu-schtroumpfs/commit/2f5ad82dfdf79327c84cae32dd006ae4cf985374).
-- **Tests :** exécution GitHub Actions non encore visible au moment du relevé ; aucun PASS revendiqué.
-- **Render :** auto-deploy activé sur `develop/bloc1-v136`. Le déploiement du nouveau HEAD reste à vérifier après publication des documents ; aucun LIVE anticipé.
+- **Tests :** GitHub Actions [#149](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50772279275) : **117/117 PASS, 0 échec**, checkout du commit test exact `2f5ad82` ; le journal confirme le nouveau scénario.
+- **Render :** auto-deploy actif. Test `2f5ad82` LIVE (`dep-dckf86cs728c73crc5l0`), livraison `3cdbb94` LIVE (`dep-dckf8b0n74is73a27aog`). HEAD visuel `1208d1f` en `build_in_progress` (`dep-dckf8bst0k6s73ehofgg`) au dernier contrôle ; pas encore déclaré LIVE.
 - **Preuve :** [Livraison V196](LIVRAISON_BLOC1_V196_2026-12-21_1040.md).
 - **Prochaine action :** confirmer la CI, puis tester la conservation des réservations et des stocks lors d'une sauvegarde au milieu d'une mission et de sa reprise. Bloc 1 prioritaire ; Bloc 2 fermé.
 
@@ -912,3 +912,13 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Prochaine action :** poursuivre les invariants de stocks et d'entretien sur plusieurs années, puis vérifier les effets sur la démographie et la production. Bloc 1 prioritaire ; Bloc 2 fermé.
 - **Preuve :** [Livraison V195](LIVRAISON_BLOC1_V195_2026-12-21_0944.md).
 
+
+
+## Complément V196 — validation CI (21 décembre 2026, 10h40 Europe/Paris)
+
+- GitHub Actions [#149](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50772279275) : **117 tests, 117 PASS, 0 échec**. Le job a bien checkouté le SHA `2f5ad82dfdf79327c84cae32dd006ae4cf985374` et exécuté la suite complète Bloc 1.
+- Le scénario saisonnier existant rapporte 1 440 mois-village, 720 mois de tempête, 0 mois de pénurie alimentaire et 14 mois à stock de bois nul sur ce profil extrême ; ces valeurs sont des mesures de simulation, pas des tâches clôturées.
+- La nouvelle assertion vérifie la conservation des six stocks après restauration pour les 12 états sauvegardés (4 graines × 3 factions). Aucun changement moteur, coefficient ou règle validée.
+- Cumul 79,56 % ; delta +0 point ; 331 terminées, 19 en cours, 78 à faire sur 428 tâches V86. Aucun statut du classeur modifié ; ventilation par bloc non calculable avec preuve.
+- Render : commit test `2f5ad82` LIVE ; commit de livraison `3cdbb94` LIVE ; HEAD visuel `1208d1f` en build au contrôle. Vérifier le déploiement final après publication du présent complément.
+- Preuve : [Livraison V196](LIVRAISON_BLOC1_V196_2026-12-21_1040.md). Bloc 1 prioritaire ; Bloc 2 fermé.
