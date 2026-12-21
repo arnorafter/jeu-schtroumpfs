@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 07h46 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 08h08 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -721,3 +721,20 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit moteur `1e107b1` et le tableau de bord `3079287` ont été confirmés **LIVE** avant cette correction finale. Le commit résultant de la présente mise à jour déclenche un nouveau déploiement Render, à vérifier après publication. Lecture indépendante du contenu HTTPS non confirmée ; aucun test navigateur/iPhone revendiqué.
 - **Prochaine action :** poursuivre l'intégrité de la restauration de mission : réservations habitants/animaux, retour, fatigue, disponibilité mensuelle et compatibilité des anciennes sauvegardes. Bloc 1 reste prioritaire ; Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V186](LIVRAISON_BLOC1_V186_2026-12-21_0746.md).
+
+
+## Relevé horaire — 21 décembre 2026, 08h08 (Europe/Paris) — V187
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total ; pondération (329 + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Les tests de migration et de cohérence ne clôturent pas automatiquement une tâche.
+- **Histogramme :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). #FF7900 = difficulté ; #FF35A8 = critique. Aucun pointillé de delta acquis.
+- **Ventilation par bloc :** non calculable depuis le classeur V86 avec une correspondance explicite et vérifiable des tâches vers les blocs.
+- **Défaut corrigé :** les anciennes sauvegardes pouvaient conserver une réservation de mission sur un seul côté du lien (équipe sans `person.missionId`, habitant avec `missionId` absent de `mission.team`, mission avec `animalId` sans `animal.missionId`, ou l'inverse). L'audit strict vérifie désormais la concordance dans les deux sens, détecte un animal réservé mais marqué disponible, et rejette une mission qui référence un animal absent.
+- **Migration compatible :** `parseSaveState` répare uniquement les liens unilatéraux non ambigus, pour le village joueur comme pour chaque faction IA. Les conflits, identifiants de mission dupliqués, animaux ambigus ou réservations contradictoires restent refusés. `serializeSaveState` reste strict et n'enregistre pas d'état incohérent.
+- **Test de cycle réel :** une expédition active avec habitant et écureuil compagnon est sérialisée, rechargée, puis menée à son retour. Le test confirme la conservation des deux réservations, leur libération une seule fois, le calcul de fatigue du compagnon et l'absence de réservation résiduelle.
+- **Commits moteur :** migration principale `138c2642853026c4c4c3d138cd68ddbbba28c7be` ; migration des factions IA `fbc6b5cc17471c32697ec81c4885135e7dcf42ca` ; rejet des références d'animal absentes `1cc810400ed9b5182aeeb74c80c00a5dac0d5170`.
+- **Commits de tests :** cas de migration `e935781a35c2d2aa0c1fcef878844d2d07c64280` ; cas IA `a96f80823c4681ec7e708084e8fbf44c41d22881` ; collection animale absente `13fa42aac7c647d2e45866b9b88964adaa206627` ; aller-retour sauvegarde/mission/animal `3224d96133da6cd6a9012c5ed07864d4af7a808a`.
+- **Tests :** GitHub Actions [exécution #134](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50748423486) terminée `success` : **96/96 PASS, 0 échec**. Workflow ciblé [#13](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50748423623) terminé `success` : **22/22 PASS, 0 échec**, incluant le test de cycle sauvegarde/rechargement/retour.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit HEAD `3224d96133da6cd6a9012c5ed07864d4af7a808a` est confirmé **LIVE** (déploiement `dep-dckd00on74is739vgcr0`). La lecture indépendante du contenu HTTPS n'est pas revendiquée ; aucun test navigateur/iPhone n'a été effectué.
+- **Prochaine action :** poursuivre la validation multi-cycle de la santé, fatigue, repos, soins et production après retour de mission, puis tester la reprise des missions joueur et IA après plusieurs sauvegardes. Bloc 1 reste prioritaire ; Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V187](LIVRAISON_BLOC1_V187_2026-12-21_0808.md).
