@@ -373,6 +373,7 @@
       if(!state.pendingEvent&&state.eventQueue.length)state.pendingEvent=state.eventQueue.shift();
       if(!Array.isArray(state.missions))state.missions=[];
       migrateLegacyMissionReservations(state);
+      (state.ai||[]).forEach(faction=>migrateLegacyMissionReservations(faction||{}));
       const workforce=auditWorkforceIntegrity(state);
       if(workforce.issues.length)return {ok:false,reason:'invalid_workforce_reservations',issues:workforce.issues};
       const shared=auditSharedProjectIntegrity(state);
