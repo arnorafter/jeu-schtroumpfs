@@ -615,3 +615,16 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Le déploiement Render du commit de test `8dd0798e7754a1a3c1a80806fb87ffeed2908f60` a été effectué, puis remplacé par le dernier commit de suivi. Le dernier commit GitHub de cette livraison, `da6cb07cb36296d848cb98d33fc98892055f1fed`, est confirmé **LIVE** par Render : `dep-dck93juo40vs73895qi0`.
 - La tentative de lecture indépendante de `https://jeu-schtroumpfs.onrender.com/SUIVI/` a échoué côté résolution DNS de l'environnement de vérification. Le statut LIVE et le SHA sont prouvés par l'API Render ; le contenu HTML servi n'est pas confirmé indépendamment.
 - Le cumul reste 79,46 %, delta +0 point, 329/19/78 tâches. Aucun statut du classeur n'a été changé. Aucun test navigateur/iPhone réel.
+
+
+## Relevé horaire — V179 · 04h40 (Europe/Paris)
+
+- **Cumul : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total ; calcul `(329 + 19 × 0,5) / 426`.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Le test ajouté ne vaut pas clôture de tâche.
+- **Histogramme cumulatif :** 77,23 % réalisé (#00D65A) ; 4,46 % en cours (#008CFF) ; 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire. **Par bloc :** non calculable avec preuve, faute de correspondance explicite entre lignes du classeur et blocs de pilotage.
+- **Chantier commencé :** test déterministe `monthly_duplicate_identity.test.js` : deux personnes portant le même identifiant et affectées au jardinage ne doivent compter qu'une fois dans la production mensuelle ; vérification de `activeJobCounts`, production alimentaire, drapeau `identityConflict` et gain d'expérience.
+- **GitHub :** test [e076973](https://github.com/arnorafter/jeu-schtroumpfs/commit/e0769736cfc4dcce06bf564443bb3fed10aa8025) ; note de livraison [V179](LIVRAISON_BLOC1_V179_2026-12-21_0440.md) publiée par [37b3746](https://github.com/arnorafter/jeu-schtroumpfs/commit/37b3746874ce3bc8ddaddc85d08f625a84873d9e).
+- **Tests :** aucune exécution GitHub Actions n'était encore associée au commit de test au moment du premier contrôle ; V179 n'est donc pas déclaré PASS. Dernière preuve antérieure : [V178, #124 — 82/82 PASS](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50715940115).
+- **Render :** service Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit de test `e0769736cfc4dcce06bf564443bb3fed10aa8025` a été détecté, déploiement `dep-dck9velbedkc73c1m1tg` en `build_in_progress` au contrôle. Dernier LIVE confirmé avant V179 : `0efcadb0c1d4f4cbc839f5a3109c2f83aecbbcae`, déploiement `dep-dck93t1nl9ls739nmgng`. Pas de nouveau SHA LIVE revendiqué avant vérification terminale ; contenu HTTPS non relu indépendamment.
+- **Prochaine action :** contrôler la CI et le déploiement V179, puis couvrir les interactions mensuelles entre missions, fatigue/repos et production. Bloc 1 uniquement ; Bloc 2 reste fermé.
