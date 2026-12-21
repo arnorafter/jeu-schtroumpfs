@@ -1,8 +1,22 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 09h40 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 09h44 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
+
+## Relevé horaire V195 — 21 décembre 2026, 09h44 (Europe/Paris)
+
+- **Cumul : 79,56 %** — registre détaillé V86 : 331 terminées, 19 en cours, 78 à faire, 428 lignes.
+- **Delta horaire : +0 point** — aucun statut du classeur modifié. La ligne 105 reste « À faire ».
+- **Histogramme :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Orange #FF7900 difficulté ; rose #FF35A8 critique. Aucun pointillé de delta.
+- **Par bloc :** non calculable avec preuve, faute de correspondance explicite des tâches vers les blocs.
+- **Chantier réellement livré :** contrôle de la comptabilité mensuelle du bois et des fibres dans `seasonal_stress_resilience.test.js`. Chaque mois, pour chaque faction, le test compare le stock réel à stock initial + production − entretien, avec les plafonds existants.
+- **Périmètre simulé :** 4 graines × 3 factions × 120 mois = 1 440 mois-village ; 720 mois de tempête.
+- **Commit :** test [941b3ea](https://github.com/arnorafter/jeu-schtroumpfs/commit/941b3ea010f3a47c097349e1f9e570d0c6ac89f0).
+- **Tests :** GitHub Actions [#148 — 117/117 PASS, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50762607504). Aucun changement moteur, coefficient ou règle validée.
+- **Render :** LIVE sur le commit `941b3ea010f3a47c097349e1f9e570d0c6ac89f0`, déploiement `dep-dcked2gm7kps73am2l00`. Le contenu HTTPS n'a pas pu être relu indépendamment ; aucun test navigateur/iPhone revendiqué.
+- **Prochaine action :** poursuivre les invariants de stocks et d'entretien sur plusieurs années, puis vérifier les effets sur la démographie et la production. Bloc 1 prioritaire ; Bloc 2 fermé.
+- **Preuve :** [Livraison V195](LIVRAISON_BLOC1_V195_2026-12-21_0944.md).
 
 ## Rectification V194 — référence du classeur V86 (21 décembre 2026, 09h40 Europe/Paris)
 
@@ -861,4 +875,20 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **CI :** la dernière preuve antérieure reste GitHub Actions #147, 117/117 PASS ; aucun nouveau workflow n'a été exécuté dans ce cycle.
 - **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif. Avant ce relevé, Render confirmait LIVE sur `a23494fb353e9490bffc51dabd8618b03116637b`. Le nouveau commit de suivi doit être contrôlé après publication. L'ouverture HTTP indépendante du tableau de bord n'a pas été accessible ; aucun rendu navigateur/iPhone n'est revendiqué.
 - **Prochaine action :** reprendre le chantier technique de robustesse des ressources et de l'entretien sur plusieurs années, avec un test déterministe reproductible avant toute modification moteur. Bloc 1 uniquement ; Bloc 2 fermé.
+
+
+
+## Relevé horaire V195 — 21 décembre 2026, 09h44 (Europe/Paris)
+
+- **Cumul : 79,56 %** — registre détaillé V86 : 331 terminées, 19 en cours, 78 à faire, 428 lignes.
+- **Delta horaire : +0 point** — aucun statut du classeur modifié. La ligne 105 reste « À faire ».
+- **Histogramme :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Orange #FF7900 difficulté ; rose #FF35A8 critique. Aucun pointillé de delta.
+- **Par bloc :** non calculable avec preuve, faute de correspondance explicite des tâches vers les blocs.
+- **Chantier réellement livré :** contrôle de la comptabilité mensuelle du bois et des fibres dans `seasonal_stress_resilience.test.js`. Chaque mois, pour chaque faction, le test compare le stock réel à stock initial + production − entretien, avec les plafonds existants.
+- **Périmètre simulé :** 4 graines × 3 factions × 120 mois = 1 440 mois-village ; 720 mois de tempête.
+- **Commit :** test [941b3ea](https://github.com/arnorafter/jeu-schtroumpfs/commit/941b3ea010f3a47c097349e1f9e570d0c6ac89f0).
+- **Tests :** GitHub Actions [#148 — 117/117 PASS, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50762607504). Aucun changement moteur, coefficient ou règle validée.
+- **Render :** LIVE sur le commit `941b3ea010f3a47c097349e1f9e570d0c6ac89f0`, déploiement `dep-dcked2gm7kps73am2l00`. Le contenu HTTPS n'a pas pu être relu indépendamment ; aucun test navigateur/iPhone revendiqué.
+- **Prochaine action :** poursuivre les invariants de stocks et d'entretien sur plusieurs années, puis vérifier les effets sur la démographie et la production. Bloc 1 prioritaire ; Bloc 2 fermé.
+- **Preuve :** [Livraison V195](LIVRAISON_BLOC1_V195_2026-12-21_0944.md).
 
