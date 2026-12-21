@@ -1,9 +1,21 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 08h12 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 08h31 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
+
+## Livraison V190 — développement autonome des bâtiments IA (21 décembre 2026, 08h31)
+
+- Les villages IA savent désormais démarrer et terminer un atelier, une infirmerie, une tour de guet ou une maison selon leurs besoins et leurs ressources.
+- Coûts et durées inchangés par rapport au joueur : atelier 8 bois/4 pierres, 3 mois, 1 bâtisseur ; infirmerie 7 bois/3 fibres, 3 mois, 1 bâtisseur ; tour de guet 6 bois/5 pierres, 2 mois, 1 bâtisseur ; maison 8 bois/4 fibres, 2 mois, 2 bâtisseurs.
+- Les chantiers sont uniques, réservent les matériaux au lancement et s'arrêtent si le nombre de bâtisseurs actifs requis n'est pas atteint. Les ateliers IA affectent ensuite un artisan pour produire les outils avec les rendements déjà existants.
+- La priorité de garde est conservée. Aucun coût, durée, seuil de travail ou coefficient validé n'a été changé.
+- GitHub Actions [exécution #144 — 105/105 PASS, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50751838650). Workflow complémentaire [monthly identity #19 — success](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50751838213).
+- Render LIVE sur le commit moteur `a1a8c749016a05a1d3ac005dd5f01ae6829510b0`, déploiement `dep-dckdb80473hc73dus7p0`.
+- Cumul officiel : **79,46 %**, 329 terminées, 19 en cours, 78 à faire sur 426 ; **delta +0 point**. Pas de tâche du classeur clôturée sans correspondance vérifiable.
+- Preuve : [LIVRAISON_BLOC1_V190_2026-12-21_0831.md](./LIVRAISON_BLOC1_V190_2026-12-21_0831.md).
+- Prochaine action : simulation pluriannuelle des trois factions pour mesurer la construction autonome, l'entretien des bâtiments, les besoins médicaux, la sécurité, l'atelier et les réserves. Bloc 1 uniquement ; Bloc 2 fermé.
 
 ## Livraison V151 — cycle diplomatique (20 décembre 2026, 19h12)
 
