@@ -125,6 +125,12 @@ test('multi-seed seasonal stress simulation preserves state invariants under fre
       const loaded=E.parseSaveState(saved.serialized);
       assert.equal(loaded.ok,true,`${actor.faction} final stress restore seed ${seed}`);
       assert.deepEqual(E.auditWorkforceIntegrity(loaded.state).issues,[]);
+      const resourceSnapshot=state=>Object.fromEntries(['food','wood','fibres','stone','med','tools'].map(key=>[key,state[key]]));
+      assert.deepEqual(
+        resourceSnapshot(loaded.state),
+        resourceSnapshot(actor),
+        `${actor.faction} resource stocks must survive final save/restore for seed ${seed}`
+      );
     }
   }
   assert.equal(metrics.villageMonths,4*3*120);
