@@ -1,3 +1,18 @@
+## État courant — V201 · 21 décembre 2026, 13h40 (Europe/Paris)
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré (329 + 19 × 0,5) / 426.
+- **Delta horaire : +0 point** — aucun statut du classeur n'a été modifié.
+- **Barre de statuts :** 77,23 % réalisé (#00D65A) · 4,46 % en cours (#008CFF) · 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Progression par bloc :** non calculable avec preuve, faute de correspondance explicite non ambiguë dans le classeur de référence.
+- **Travail réellement livré :** correction de l'identité numérique zéro dans `engine.js`. Les contrôles `id || personId` / `if (!id)` perdaient `id: 0` ; ils utilisent désormais une vérification nullish afin de préserver zéro et de détecter la collision `0` / `"0"`. Deux tests déterministes couvrent l'affectation manuelle et la déduplication mensuelle.
+- **Commits :** moteur [53192da](https://github.com/arnorafter/jeu-schtroumpfs/commit/53192da696f0f498772ccafb0064c3d381a68349) ; tests [7a63a80](https://github.com/arnorafter/jeu-schtroumpfs/commit/7a63a809752b66f4c4f552da6bfcbecd00feef74) ; note [V201](LIVRAISON_BLOC1_V201_2026-12-21_1340.md).
+- **Tests terminés :** GitHub Actions Bloc 1 #154 : **120/120 PASS, 0 échec** ; identité mensuelle #24 : **27/27 PASS, 0 échec**. Les journaux de jobs confirment les totaux et les nouveaux sous-tests.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit de test `7a63a809752b66f4c4f552da6bfcbecd00feef74` est LIVE (déploiement `dep-dckhslpj1cos73fmgvgg`). Les commits de suivi et d'index doivent être vérifiés après publication.
+- **Prochaine action :** poursuivre l'audit des identifiants zéro/chaînes dans les migrations de sauvegarde et les réservations de mission, puis tester le retour vers repos/soins/production sans double affectation. Bloc 1 prioritaire ; Bloc 2 fermé.
+- **Limites :** aucun test navigateur/iPhone réel ni lecture indépendante du contenu HTTPS revendiqué. Le classeur n'a pas été modifié.
+
+---
+
 ## État courant — V200 · 21 décembre 2026, 12h40 (Europe/Paris)
 
 - **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré (329 + 19 × 0,5) / 426.
@@ -985,3 +1000,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** Static Site `jeu-schtroumpfs` sur `develop/bloc1-v136`. Le déploiement `dep-dckg5fgu01pc73f9ir60` est `live` sur `1e67b517afa730e849114e653184177288d78918`. Le nouveau commit documentaire V198 sera vérifié après publication.
 - **Prochaine action :** poursuivre l'audit des migrations de réservations mission et des identifiants dans les sauvegardes IA, sans modifier les règles validées. Bloc 1 uniquement ; Bloc 2 fermé.
 - **Preuve :** [Livraison V198](LIVRAISON_BLOC1_V198_2026-12-21_1143.md).
+
+## Relevé horaire V201 — 21 décembre 2026, 13h40 (Europe/Paris)
+
+- Cumul pondéré V86 : **79,46 %** ; 329 terminées, 19 en cours, 78 à faire sur 426.
+- Delta de ce cycle : **+0 point** ; aucune tâche du classeur n'a été clôturée.
+- Barre de statuts : 77,23 % réalisé (#00D65A), 4,46 % en cours (#008CFF), 18,31 % à faire (#FFE600) ; orange #FF7900 difficulté, rose #FF35A8 critique ; aucun pointillé de delta.
+- Par bloc : non calculable avec preuve.
+- Correctif : préservation de l'identifiant résident numérique `0` dans la normalisation mensuelle et détection du doublon `0` / `"0"` lors d'une affectation manuelle.
+- Commits : moteur `53192da696f0f498772ccafb0064c3d381a68349`, tests `7a63a809752b66f4c4f552da6bfcbecd00feef74`, note `1bad899d2eacc994393c6e566bc16ef1ec65c1c6`.
+- Tests : Bloc 1 #154 **120/120 PASS** ; monthly identity #24 **27/27 PASS** ; zéro échec.
+- Render : commit test `7a63a809752b66f4c4f552da6bfcbecd00feef74` LIVE, déploiement `dep-dckhslpj1cos73fmgvgg`. Le relevé horaire et l'index déclenchent un déploiement distinct à confirmer.
+- Aucune validation navigateur/iPhone ; aucun statut de tâche changé ; Bloc 2 fermé.
+- Preuve : [Livraison V201](LIVRAISON_BLOC1_V201_2026-12-21_1340.md).
+
