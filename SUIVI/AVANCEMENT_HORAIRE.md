@@ -5,12 +5,12 @@
 - **Barre cumulée :** 77,23 % réalisé (#00D65A) · 4,46 % en cours (#008CFF) · 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
 - **Progression par bloc :** non calculable avec preuve, faute de correspondance explicite non ambiguë dans le classeur.
 - **Travail réellement livré :** correction ciblée des identifiants `0` dans l'audit et la migration des réservations d'animaux, les diagnostics de réservation orpheline et la création de résidents. Les sélections d'identifiants utilisent désormais la sémantique nullish ; une collision entre `0` et un identifiant déjà utilisé reçoit un suffixe.
-- **Tests ajoutés :** 3 cas dans `monthly_duplicate_identity.test.js` (audit d'une réservation animal `id: 0`, migration legacy `animalId: 0`, création d'un résident `id: 0` en collision). **Non exécutés / non confirmés PASS** dans ce cycle ; ne pas assimiler ces tests à une validation CI.
+- **Tests :** GitHub Actions mensuelle #26, commit testé `b6a018f`, **30/30 PASS, 0 échec** ; les trois cas V202 d'audit, migration et création de résident sont inclus. Un quatrième test (diagnostic orphelin avec `animalId: 0`) a été ajouté ensuite dans `9558d31` et n'est pas encore couvert par cette exécution. Le complément moteur `11fd5c5` n'est pas couvert non plus.
 - **Commits :** moteur [786cc03](https://github.com/arnorafter/jeu-schtroumpfs/commit/786cc03ecbf95844c289b9b9f5664e621bbea9f4) et [11fd5c5](https://github.com/arnorafter/jeu-schtroumpfs/commit/11fd5c57869ddf96e00026d9d52914f78d4c6177) ; tests [b6a018f](https://github.com/arnorafter/jeu-schtroumpfs/commit/b6a018f0d7909b7e4b1aba43c03b050665859c82) ; livraison [V202](../LIVRAISON_BLOC1_V202_2026-12-21_1440.md).
-- **Dernière preuve CI antérieure :** Bloc 1 #154, 120/120 PASS ; identités #24, 27/27 PASS. Ces exécutions précèdent les commits V202 et ne valident donc pas les nouveaux cas. Aucune exécution Actions liée aux commits V202 n'a été retournée dans ce cycle.
-- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit moteur `786cc03` a été vu LIVE ; les commits ultérieurs doivent être vérifiés après auto-déploiement. La lecture indépendante de HTTPS n'a pas abouti ; aucun test navigateur/iPhone revendiqué.
+- **CI :** [exécution mensuelle #26](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50813564039) terminée success, 30/30 PASS, 0 échec, checkout du commit test exact `b6a018f`. Le run ne couvre pas le quatrième test ni le dernier complément moteur. Les preuves Bloc 1 #154 (120/120) et identités #24 (27/27) restent les dernières validations complètes antérieures.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit moteur `786cc03` a été vu LIVE ; le dernier commit de suivi et d'index reste à vérifier après auto-déploiement. La lecture indépendante de HTTPS n'a pas abouti ; aucun test navigateur/iPhone revendiqué.
 - **Tâches du classeur :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Aucun changement de statut ; aucun point de progression acquis.
-- **Prochaine action :** obtenir une exécution reproductible des 3 nouveaux tests et vérifier le dernier SHA Render LIVE, puis continuer l'audit des réservations IA et du cycle mission → retour → repos/soins → production. Bloc 1 prioritaire ; Bloc 2 fermé.
+- **Prochaine action :** exécuter le quatrième test et le complément moteur postérieurs au run #26, vérifier le dernier SHA Render LIVE, puis continuer l'audit des réservations IA et du cycle mission → retour → repos/soins → production. Bloc 1 prioritaire ; Bloc 2 fermé.
 - **Preuve détaillée :** [Livraison V202](../LIVRAISON_BLOC1_V202_2026-12-21_1440.md).
 
 ---
@@ -1040,8 +1040,8 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Barre de statuts : 77,23 % réalisé (#00D65A), 4,46 % en cours (#008CFF), 18,31 % à faire (#FFE600) ; orange #FF7900 difficulté, rose #FF35A8 critique ; aucun pointillé de delta.
 - Par bloc : non calculable avec preuve.
 - Correctif : prise en charge des identifiants animaux et résidents égaux à zéro dans les audits de réservations, la migration des anciennes sauvegardes et la création d'habitants. Aucune règle ou valeur d'équilibrage modifiée.
-- Tests ajoutés : 3 cas déterministes dans `monthly_duplicate_identity.test.js`. Ils restent à exécuter ; aucun PASS n'est revendiqué.
-- Commits : moteur `786cc03`, `11fd5c5` ; tests `b6a018f` ; livraison `232a035`.
-- Render : auto-deploy actif ; `786cc03` LIVE lors du contrôle intermédiaire. Les commits ultérieurs et le relevé doivent être confirmés après publication.
+- Tests : GitHub Actions #26 sur `b6a018f` = **30/30 PASS, 0 échec**, incluant les trois premiers cas V202. Le quatrième test ajouté dans `9558d31` reste à exécuter ; le correctif `11fd5c5` est postérieur au SHA testé.
+- Commits : moteur `786cc03`, `11fd5c5` ; tests `b6a018f`, `9558d31` ; livraison `232a035`, complément de preuve `8e6ce9d`.
+- Render : auto-deploy actif ; le commit de code `786cc03` a été LIVE au contrôle intermédiaire. Les commits ultérieurs et le relevé doivent être confirmés après publication.
 - Tâches : 329 terminées, 19 en cours, 78 à faire, 426 au total. Aucun statut du classeur modifié.
 - Prochaine action : exécuter et vérifier les nouveaux tests, puis confirmer le commit final LIVE et poursuivre les contrôles de réservations IA. Bloc 2 fermé.
