@@ -559,12 +559,23 @@
     }
     return [];
   }
+  // Runtime defense: malformed legacy mission teams must not apply effects twice.
+  // Persisted duplicates are rejected by auditWorkforceIntegrity; this helper keeps
+  // already-loaded runtime state idempotent while retaining valid resident indexes.
+  function missionTeamIndexes(mission,actor){
+    const people=Array.isArray(actor?.people)?actor.people:[];
+    const seen=new Set();
+    return (Array.isArray(mission?.team)?mission.team:[]).filter(index=>{
+      if(!Number.isInteger(index)||index<0||index>=people.length||seen.has(index))return false;
+      seen.add(index);return true;
+    });
+  }
   function resolveExpeditionDecision(mission, actor, choiceId){
     const option=expeditionDecisionOptions(mission,actor).find(x=>x.id===choiceId);
     if(!option) return {ok:false,reason:'choice_unavailable'};
     if(option.med && (actor.med||0)<option.med) return {ok:false,reason:'insufficient_medicine'};
     if(option.med) actor.med=Math.max(0,(actor.med||0)-option.med);
-    const members=(mission.team||[]).map(i=>actor.people?.[i]).filter(Boolean);
+    const members=missionTeamIndexes(mission,actor).map(i=>actor.people[i]);
     members.forEach(p=>{
       p.fatigue=clamp((p.fatigue||0)+(option.fatigue||0),0,100);
       if(option.health){p.health=clamp((p.health??100)-option.health,0,100);p.injuryMonths=Math.max(p.injuryMonths||0,2);p.healthStatus='injured';}
@@ -880,9 +891,10 @@
     if(actor.missionCooldown>0)actor.missionCooldown--;
     let completed=[];
     (actor.missions||[]).slice().forEach(m=>{
+      const teamIndexes=missionTeamIndexes(m,actor);
       if(m.pendingDecision){const choice=chooseAIExpeditionDecision(m,actor);if(choice)resolveExpeditionDecision(m,actor,choice);}
       else {
-        const members=(m.team||[]).map(i=>actor.people?.[i]).filter(Boolean);
+        const members=teamIndexes.map(i=>actor.people[i]);
         const skill=members.length?members.reduce((n,p)=>n+(p.skill||1),0)/members.length:1;
         const fatigue=members.length?members.reduce((n,p)=>n+(p.fatigue||0),0)/members.length:0;
         const weather=context.weather||'calm';
@@ -898,7 +910,7 @@
         actor.knownNodes=[...new Set([...(actor.knownNodes||[]),...(m.route?.nodes||[]),m.nodeId])];
         if(context.sharedWorld){const worldResult=updateSharedWorldDiscovery(context.sharedWorld,actor.faction,m.route?.nodes||[m.nodeId],context.year||1,context.monthIndex||0);actor.lastWorldDiscoveries=worldResult;actor.knownRivals=[...(context.sharedWorld.sightingsBy?.[actor.faction]||[])];actor.contactedRivals=[...(context.sharedWorld.contactsBy?.[actor.faction]||[])];}
         // Le compagnon et les éclaireurs rentrent; leur fatigue est individuelle.
-        (m.team||[]).forEach(i=>{const p=actor.people?.[i];if(p){delete p.missionId;p.fatigue=clamp((p.fatigue||0)-3,0,100);p.skill=clamp((p.skill||1)+.05,1,5);}});
+        teamIndexes.forEach(i=>{const p=actor.people?.[i];if(p){delete p.missionId;p.fatigue=clamp((p.fatigue||0)-3,0,100);p.skill=clamp((p.skill||1)+.05,1,5);}});
         if(m.animalId)releaseAnimalFromMission(actor,m.animalId);
         const offer=animalEncounter(actor,m.nodeId,random);
         if(offer&&(actor.food||0)>=(actor.pop||0)*1.2+2){const adopted=adoptAnimal(actor,offer);if(adopted.ok)actor.lastAIAction=`Expédition revenue : ${result.gain} ${result.resource||'ressources'} et rencontre avec un ${offer.name.toLowerCase()} accueilli.`;else actor.lastAIAction=`Expédition revenue : ${result.gain} ${result.resource||'ressources'}.`;}
