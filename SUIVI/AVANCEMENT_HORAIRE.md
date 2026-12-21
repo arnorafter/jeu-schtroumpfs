@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 02h40 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 05h40 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -628,3 +628,16 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Tests :** aucune exécution GitHub Actions n'était encore associée au commit de test au moment du premier contrôle ; V179 n'est donc pas déclaré PASS. Dernière preuve antérieure : [V178, #124 — 82/82 PASS](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50715940115).
 - **Render :** service Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit de test `e0769736cfc4dcce06bf564443bb3fed10aa8025` a été détecté, déploiement `dep-dck9velbedkc73c1m1tg` en `build_in_progress` au contrôle. Dernier LIVE confirmé avant V179 : `0efcadb0c1d4f4cbc839f5a3109c2f83aecbbcae`, déploiement `dep-dck93t1nl9ls739nmgng`. Pas de nouveau SHA LIVE revendiqué avant vérification terminale ; contenu HTTPS non relu indépendamment.
 - **Prochaine action :** contrôler la CI et le déploiement V179, puis couvrir les interactions mensuelles entre missions, fatigue/repos et production. Bloc 1 uniquement ; Bloc 2 reste fermé.
+
+
+## Relevé horaire — 21 décembre 2026, 05h40 (Europe/Paris)
+
+- **Cumul pondéré : 79,46 %** — classeur V86 retrouvé dans la Bibliothèque, 426 tâches.
+- **Répartition :** 329 terminées (77,23 %, vert #00D65A), 19 en cours (4,46 %, bleu #008CFF), 78 à faire (18,31 %, jaune #FFE600). Difficulté #FF7900 ; critique #FF35A8.
+- **Delta : +0 point.** Aucun statut de tâche modifié ; aucun pointillé de delta.
+- **Par bloc :** non calculable de façon fiable sans correspondance explicite des lignes du classeur vers les blocs.
+- **Chantier réalisé :** ajout du workflow ciblé `.github/workflows/monthly-identity.yml` (Node.js 20) pour exécuter `node --test monthly_duplicate_identity.test.js` sur les changements moteur/test/workflow et sur demande manuelle.
+- **Commit workflow :** [c55f1da](https://github.com/arnorafter/jeu-schtroumpfs/commit/c55f1da4380e6450fb47165dc934cb577f0725fc). Le test source existe à la racine du dépôt. Aucune exécution Actions n'a été retournée pour ce SHA à 05h40 : aucun PASS revendiqué.
+- **Render :** service Static Site auto-déployé ; LIVE confirmé sur le commit précédent `2d1d952da9f22e9e07ac80f083d02e3db98c8c3a`, déploiement `dep-dck9vkne40os73f4vvig`. Le nouveau commit n'est pas encore confirmé LIVE. Contenu HTTPS non relu indépendamment.
+- **Prochaine action :** confirmer l'exécution du workflow ciblé, puis poursuivre les contrôles de production/affectations individuelles.
+- **Preuve :** [Livraison V180](LIVRAISON_BLOC1_V180_2026-12-21_0540.md).
