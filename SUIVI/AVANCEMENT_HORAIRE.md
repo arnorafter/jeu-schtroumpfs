@@ -1,8 +1,22 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 09h00 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 09h40 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
+
+## Rectification V194 — référence du classeur V86 (21 décembre 2026, 09h40 Europe/Paris)
+
+- **Source vérifiée :** fichier original de la Bibliothèque `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx`, onglet `Avancement détaillé`, 428 lignes de tâches (lignes 2 à 429).
+- **Comptage exact des statuts dans ces 428 lignes :** 331 « Terminé », 19 « En cours », 78 « À faire ». La ligne 105, « Tester sauvegarde, reprise et stabilité », est toujours **À faire** dans le classeur original.
+- **Correction de V193 :** la clôture de la ligne 105 n'est pas répercutée dans le classeur de référence et ne peut donc pas être comptée. Le total 332/19/77 et les 79,79 % publiés dans V193 sont retirés de l'état courant ; le rapport V193 est conservé comme historique, sans écrasement.
+- **Cumul recalculé depuis le registre détaillé :** `(331 + 19 × 0,5) / 428 = 79,56 %`. Répartition : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Delta horaire : +0 point** — aucune tâche du classeur n'a été changée pendant ce cycle. Le +0,10 point par rapport aux 79,46 % du tableau de bord V86 provient uniquement du recalage sur les 428 lignes détaillées au lieu des 426 agrégées ; ce n'est pas une nouvelle clôture.
+- **Par bloc :** non calculable avec preuve, car les lignes du classeur ne fournissent pas de correspondance explicite et non ambiguë avec les blocs de pilotage.
+- **Travail du cycle :** correction du tableau de bord de suivi pour qu'il reflète le registre réel, sans modifier le classeur original ni les règles du jeu. Aucun changement moteur ni test nouveau revendiqué.
+- **GitHub :** branche `develop/bloc1-v136`. Avant ce relevé, le dernier commit était `a23494fb353e9490bffc51dabd8618b03116637b`.
+- **CI :** la dernière preuve antérieure reste GitHub Actions #147, 117/117 PASS ; aucun nouveau workflow n'a été exécuté dans ce cycle.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif. Avant ce relevé, Render confirmait LIVE sur `a23494fb353e9490bffc51dabd8618b03116637b`. Le nouveau commit de suivi doit être contrôlé après publication. L'ouverture HTTP indépendante du tableau de bord n'a pas été accessible ; aucun rendu navigateur/iPhone n'est revendiqué.
+- **Prochaine action :** reprendre le chantier technique de robustesse des ressources et de l'entretien sur plusieurs années, avec un test déterministe reproductible avant toute modification moteur. Bloc 1 uniquement ; Bloc 2 fermé.
 
 ## Livraison V193 — clôture de la sauvegarde et reprise (21 décembre 2026, 09h00 Europe/Paris)
 
@@ -63,18 +77,18 @@ Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
 ## Avancement global
 
-**79,79 % — registre détaillé V86 réconcilié après V193** — delta : **+0,23 point** depuis le recomptage ligne par ligne; une tâche clôturée.
+**79,56 % — registre détaillé V86, 428 tâches** — delta horaire : **+0 point**. Le recalage de +0,10 point par rapport au tableau de bord agrégé (426 tâches) vient des deux lignes supplémentaires du registre détaillé, pas d'une tâche nouvellement clôturée.
 
-Barre segmentée par statut : **77,57 % réalisé** (#00D65A) · **4,44 % en cours** (#008CFF) · **17,99 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré compte les tâches en cours à 50 %.
+Barre segmentée par statut : **77,34 % réalisé** (#00D65A) · **4,44 % en cours** (#008CFF) · **18,22 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré compte les tâches en cours à 50 %.
 
-| Registre de référence V86 | Nombre |
+| Registre de référence V86 — onglet Avancement détaillé | Nombre |
 |---|---:|
-| Tâches terminées | 332 |
+| Tâches terminées | 331 |
 | Tâches en cours | 19 |
-| Tâches à faire | 77 |
+| Tâches à faire | 78 |
 | Total | 428 |
 
-Les pourcentages par bloc ne sont pas publiés : la correspondance explicite des lignes vers les blocs n'est pas vérifiable.
+La ligne 105 (« Tester sauvegarde, reprise et stabilité ») reste « À faire » dans le classeur original. La clôture annoncée en V193 n'est donc pas intégrée au cumul courant. Les pourcentages par bloc ne sont pas publiés : la correspondance explicite des lignes vers les blocs n'est pas vérifiable.
 
 ## Dernière livraison technique
 
@@ -832,3 +846,19 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Commits :** simulation [2cf19f0](https://github.com/arnorafter/jeu-schtroumpfs/commit/2cf19f098b081680d83114551e10ad2aa193ccfb), workflow simulation [6d20076](https://github.com/arnorafter/jeu-schtroumpfs/commit/6d20076a8ffa6e2e1b02804198aa24881ad8b0a2), test boucle UI [9fff47f](https://github.com/arnorafter/jeu-schtroumpfs/commit/9fff47f780eaa2b07aa818d1b3a93558d5b398ba), workflow [e94a284](https://github.com/arnorafter/jeu-schtroumpfs/commit/e94a284d532924922546d33228cb63492e2b46ae).
 - **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif ; dernier commit contrôlé avant ce relevé `c56802c` LIVE. Le déploiement du présent relevé doit être vérifié après publication.
 - **Prochaine action :** poursuivre la simulation longue sur réserves, entretien, population et météo, puis traiter les éventuelles régressions. Bloc 2 fermé.
+
+
+## Rectification V194 — référence du classeur V86 (21 décembre 2026, 09h40 Europe/Paris)
+
+- **Source vérifiée :** fichier original de la Bibliothèque `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx`, onglet `Avancement détaillé`, 428 lignes de tâches (lignes 2 à 429).
+- **Comptage exact des statuts dans ces 428 lignes :** 331 « Terminé », 19 « En cours », 78 « À faire ». La ligne 105, « Tester sauvegarde, reprise et stabilité », est toujours **À faire** dans le classeur original.
+- **Correction de V193 :** la clôture de la ligne 105 n'est pas répercutée dans le classeur de référence et ne peut donc pas être comptée. Le total 332/19/77 et les 79,79 % publiés dans V193 sont retirés de l'état courant ; le rapport V193 est conservé comme historique, sans écrasement.
+- **Cumul recalculé depuis le registre détaillé :** `(331 + 19 × 0,5) / 428 = 79,56 %`. Répartition : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Delta horaire : +0 point** — aucune tâche du classeur n'a été changée pendant ce cycle. Le +0,10 point par rapport aux 79,46 % du tableau de bord V86 provient uniquement du recalage sur les 428 lignes détaillées au lieu des 426 agrégées ; ce n'est pas une nouvelle clôture.
+- **Par bloc :** non calculable avec preuve, car les lignes du classeur ne fournissent pas de correspondance explicite et non ambiguë avec les blocs de pilotage.
+- **Travail du cycle :** correction du tableau de bord de suivi pour qu'il reflète le registre réel, sans modifier le classeur original ni les règles du jeu. Aucun changement moteur ni test nouveau revendiqué.
+- **GitHub :** branche `develop/bloc1-v136`. Avant ce relevé, le dernier commit était `a23494fb353e9490bffc51dabd8618b03116637b`.
+- **CI :** la dernière preuve antérieure reste GitHub Actions #147, 117/117 PASS ; aucun nouveau workflow n'a été exécuté dans ce cycle.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif. Avant ce relevé, Render confirmait LIVE sur `a23494fb353e9490bffc51dabd8618b03116637b`. Le nouveau commit de suivi doit être contrôlé après publication. L'ouverture HTTP indépendante du tableau de bord n'a pas été accessible ; aucun rendu navigateur/iPhone n'est revendiqué.
+- **Prochaine action :** reprendre le chantier technique de robustesse des ressources et de l'entretien sur plusieurs années, avec un test déterministe reproductible avant toute modification moteur. Bloc 1 uniquement ; Bloc 2 fermé.
+
