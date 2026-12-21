@@ -572,6 +572,8 @@
     take(gardenerTarget,'gardener');
     take(gathererTarget,'gatherer');
     if(builderTarget)take(builderTarget,'builder');
+    // Staff a constructed workshop before optional guard/warehouse duties so AI tools can actually be produced.
+    if((actor.buildings?.workshop||0)>0&&(Number(actor.tools)||0)<40)take(1,'artisan');
     if((actor.security??50)<75)take(1,'guard');
     else if((actor.buildings?.warehouse||0)>0)take(1,'steward');
     // Autumn is known before AI workforce allocation. When blue/girls timber
@@ -587,8 +589,6 @@
       if(guardCandidate)guardCandidate.job='guard';
     }
     if((actor.buildings?.kitchen||0)>0)take(1,'cook');
-    // Once an AI settlement has an atelier, staff it to convert real monthly service into tools.
-    if((actor.buildings?.workshop||0)>0&&(Number(actor.tools)||0)<40)take(1,'artisan');
     // In calm months, healer staffing still responds to aggregate health as before.
     if(!reserveHealer&&(actor.health??100)<85)take(1,'healer');
     const jobs={};people.filter(p=>!p.missionId).forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
