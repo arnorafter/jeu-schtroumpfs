@@ -937,3 +937,11 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Aucune clôture de tâche et aucune modification du classeur.
 - **Prochaine action :** attendre le résultat du workflow #151, puis vérifier les sauvegardes IA et les migrations d'identité sur les trois factions avant tout nouveau correctif. Bloc 1 uniquement ; Bloc 2 fermé.
 - **Preuve :** [Livraison V197](LIVRAISON_BLOC1_V197_2026-12-21_1140.md).
+
+
+## Complément V197 — résultat CI (21 décembre 2026, 11h40 Europe/Paris)
+
+- GitHub Actions [#151](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50782656905) : **119 tests, 119 PASS, 0 échec**, exécution terminée avec succès. Le workflow a inclus les deux nouveaux cas d'identifiants mixtes ainsi que la suite ciblée Bloc 1.
+- Le résultat de test ne clôt aucune tâche du classeur : cumul toujours 79,46 % ; delta +0 point ; 329 terminées, 19 en cours, 78 à faire sur 426.
+- Le code testé est au commit `4a753043ecbb82f8120ea1bd64bd675d1bafd035`. Render a confirmé LIVE sur ce commit de code (déploiement `dep-dckg4jhnl9ls739rs8e0`).
+- Le commit documentaire qui met à jour ce relevé et le tableau de bord visuel déclenche un nouveau déploiement Render ; celui-ci sera vérifié séparément après publication.
