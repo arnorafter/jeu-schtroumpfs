@@ -180,9 +180,10 @@
     const ids=new Map();
     people.forEach((person,index)=>{
       const id=person?.id||person?.personId;
-      if(!id)return;
-      if(ids.has(id))issues.push({code:'duplicate_person_identity',personId:id,index,firstIndex:ids.get(id)});
-      else ids.set(id,index);
+      if(id==null||id==='')return;
+      const identity=String(id);
+      if(ids.has(identity))issues.push({code:'duplicate_person_identity',personId:id,index,firstIndex:ids.get(identity)});
+      else ids.set(identity,index);
     });
     const missionById=new Map();
     missions.forEach((mission,index)=>{
@@ -197,9 +198,10 @@
     const animalIds=new Map();
     animals.forEach((animal,index)=>{
       const id=animal?.id||animal?.animalId;
-      if(!id)return;
-      if(animalIds.has(id))issues.push({code:'duplicate_animal_identity',animalId:id,index,firstIndex:animalIds.get(id)});
-      else animalIds.set(id,index);
+      if(id==null||id==='')return;
+      const identity=String(id);
+      if(animalIds.has(identity))issues.push({code:'duplicate_animal_identity',animalId:id,index,firstIndex:animalIds.get(identity)});
+      else animalIds.set(identity,index);
     });
     missions.forEach(mission=>{
       if(!mission||mission.id==null)return;
@@ -433,7 +435,7 @@
     if(population>=capacity)return {ok:false,reason:'housing_full',capacity,population};
     const base=String(resident.id||`${actor.faction||'village'}-new-${Number(actor.monthIndex)||0}`);
     let id=base, suffix=2;
-    const ids=new Set(actor.people.map(p=>p.id||p.personId).filter(Boolean));
+    const ids=new Set(actor.people.map(p=>p.id||p.personId).filter(id=>id!=null&&id!=='').map(String));
     while(ids.has(id))id=`${base}-${suffix++}`;
     const person={
       id,name:resident.name||`Nouvel habitant ${actor.people.length+1}`,
