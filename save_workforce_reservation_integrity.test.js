@@ -10,3 +10,17 @@ test('save parser rejects orphan reservations and animal double booking',()=>{co
 test('AI faction reservation corruption is rejected with its faction index',()=>{const state={people:[],missions:[],animals:[],ai:[{faction:'black',people:[{id:'b1',missionId:'AI-M'},{id:'b1',missionId:'AI-M'}],missions:[{id:'AI-M',team:[0,1]}],animals:[]}]};const result=E.parseSaveState(JSON.stringify(state));assert.equal(result.ok,false);assert.equal(result.reason,'invalid_ai_workforce_reservations');assert.equal(result.factionIndex,0);});
 test('failed reservation validation never overwrites the last valid browser save',()=>{const storage={value:JSON.stringify(validState()),getItem(){return this.value;},setItem(k,v){this.value=v;}};const corrupt={people:[{id:'p1',missionId:'M1'}],missions:[],animals:[]};const before=storage.value;const result=E.writeSaveToStorage(storage,corrupt);assert.equal(result.ok,false);assert.equal(result.reason,'invalid_workforce_reservations');assert.equal(storage.value,before);});
 test('legacy saves without active reservations remain compatible',()=>{const legacy={faction:'girls',people:[{name:'Ancien habitant',job:'rest'}],missions:[],ai:[]};const result=E.parseSaveState(JSON.stringify(legacy));assert.equal(result.ok,true);});
+test('save validation treats numeric and string resident ids as the same identity',()=>{
+ const state={people:[{id:7},{id:'7'}],missions:[],animals:[]};
+ const result=E.serializeSaveState(state);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,'invalid_workforce_reservations');
+ assert.ok(result.issues.some(x=>x.code==='duplicate_person_identity'&&x.firstIndex===0&&x.index===1));
+});
+test('save validation treats numeric and string animal ids as the same identity',()=>{
+ const state={people:[],missions:[],animals:[{id:12},{animalId:'12'}]};
+ const result=E.serializeSaveState(state);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,'invalid_workforce_reservations');
+ assert.ok(result.issues.some(x=>x.code==='duplicate_animal_identity'&&x.firstIndex===0&&x.index===1));
+});
