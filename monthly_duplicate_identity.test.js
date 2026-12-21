@@ -112,3 +112,34 @@ test('monthly identity normalization preserves numeric zero before duplicate gro
   assert.equal(actor.people[0].identityConflict,false);
   assert.equal(actor.people[1].identityConflict,true);
 });
+
+
+test('workforce audit accepts a mission reservation for animal identity zero',()=>{
+  const state={
+    people:[],
+    animals:[{id:0,missionId:'mission-zero',available:false}],
+    missions:[{id:'mission-zero',team:[],animalId:0}]
+  };
+  const result=E.auditWorkforceIntegrity(state);
+  assert.deepEqual(result.issues,[]);
+});
+
+test('legacy mission migration restores an animal reservation with identity zero',()=>{
+  const state={
+    people:[],
+    animals:[{id:0,available:true}],
+    missions:[{id:'mission-zero',team:[],animalId:0}]
+  };
+  const result=E.parseSaveState(JSON.stringify(state));
+  assert.equal(result.ok,true);
+  assert.equal(result.state.animals[0].missionId,'mission-zero');
+  assert.equal(result.state.animals[0].available,false);
+});
+
+test('resident creation keeps zero-valued identity distinct from an existing zero identity',()=>{
+  const actor={faction:'blue',monthIndex:6,pop:1,houses:1,people:[{id:0,job:'rest'}]};
+  const result=E.addResident(actor,{id:0,name:'Nouvel habitant'});
+  assert.equal(result.ok,true);
+  assert.equal(result.person.id,'0-2');
+  assert.equal(actor.people.length,2);
+});
