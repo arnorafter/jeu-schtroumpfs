@@ -579,3 +579,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** déploiement `dep-dck7b97rm9kc739pgnn0` confirmé **LIVE** sur le commit `f475542b28c39891979634a8c89806952a2c8490`. L'ouverture indépendante du contenu HTTPS n'a pas abouti ; aucun test navigateur/iPhone réel n'est revendiqué.
 - **Prochaine action :** poursuivre les scénarios de réinitialisation et de retour d'un village, la compatibilité des sauvegardes historiques et l'absence de double réservation entre missions, affectations mensuelles et projets partagés. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V176](./LIVRAISON_BLOC1_V176_2026-12-21_0142.md).
+
+
+## Relevé horaire — 21 décembre 2026, 02h40 (Europe/Paris) — V177
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total ; calcul pondéré (329 + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Aucun pointillé de delta n'est ajouté.
+- **Histogramme :** 77,23 % réalisé (vert #00D65A) ; 4,46 % en cours (bleu #008CFF) ; 18,31 % à faire (jaune #FFE600). Orange #FF7900 réservé aux difficultés ; rose #FF35A8 aux critiques.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. **Par bloc :** non calculable de façon vérifiable depuis V86, faute de correspondance explicite des lignes vers les blocs.
+- **Chantier de ce cycle :** synchronisation append-only du relevé détaillé et du tableau de bord visuel ; note de livraison V177 ajoutée. Aucun correctif moteur livré pendant ce cycle et aucune tâche du classeur clôturée.
+- **GitHub :** branche `develop/bloc1-v136`. Dernier commit attesté par le déploiement Render : `d5eb34b562bb7a232a2058cf240a8e56ca5787dc`.
+- **Tests :** GitHub Actions #123 sur le commit V176 `f475542b28c39891979634a8c89806952a2c8490` : `completed / success`. Aucun nouveau test moteur exécuté pendant ce cycle.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy sur commit actif. Déploiement `dep-dck7bvfgffes739ofsfg` confirmé `live` sur `d5eb34b562bb7a232a2058cf240a8e56ca5787dc`. Lecture indépendante du contenu HTTPS non obtenue ; aucun test navigateur/iPhone revendiqué.
+- **Prochaine action :** isoler dans les tests existants le scénario de réinitialisation/restauration d'un village participant, puis corriger et exécuter la non-régression avant une nouvelle livraison moteur. Bloc 2 reste fermé.
+- **Preuve :** [Livraison V177](./LIVRAISON_BLOC1_V177_2026-12-21_0240.md).
