@@ -1,3 +1,17 @@
+## État courant — V200 · 21 décembre 2026, 12h40 (Europe/Paris)
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré (329 + 19 × 0,5) / 426.
+- **Delta horaire : +0 point** — aucun statut du classeur n'a été modifié.
+- **Barre cumulée :** 77,23 % réalisé (#00D65A) · 4,46 % en cours (#008CFF) · 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Progression par bloc :** non calculable avec preuve, faute de correspondance explicite non ambiguë dans le classeur.
+- **Travail livré :** correction de `assignPerson()` pour comparer les identifiants de résidents après normalisation et bloquer le doublon numérique/texte (7 / "7") lors d'une affectation manuelle. Test ajouté : refus `duplicate_identity`, métiers inchangés.
+- **Commits :** moteur [5260b6c](https://github.com/arnorafter/jeu-schtroumpfs/commit/5260b6c02d81a33cc8dc6a109046cd2009e1f063) ; test [a0a97c4](https://github.com/arnorafter/jeu-schtroumpfs/commit/a0a97c41a2551ab338b3fe92567037943f668936) ; livraison [V200](LIVRAISON_BLOC1_V200_2026-12-21_1240.md).
+- **Tests terminés :** GitHub Actions Bloc 1 #153 : **120/120 PASS, 0 échec** ; identité mensuelle #22 : **25/25 PASS, 0 échec**. Journaux des deux jobs consultés.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Les déploiements du correctif et du test ont été remplacés par les commits de suivi. Le dernier commit visuel doit être confirmé LIVE après publication de ce relevé. Pas de test navigateur/iPhone ni de lecture indépendante HTTPS revendiqués.
+- **Prochaine action :** contrôler le dernier SHA Render LIVE, puis étendre l'audit aux chemins de restauration et d'affectation de mission. Bloc 1 prioritaire ; Bloc 2 fermé.
+
+---
+
 ## État courant — V199 · 21 décembre 2026, 12h40 (Europe/Paris)
 
 - **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches. Calcul pondéré : (329 + 19 × 0,5) / 426.
