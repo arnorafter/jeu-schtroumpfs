@@ -78,7 +78,7 @@ test('AI artisans are assigned to an existing workshop and produce tools through
   const jobs=E.allocateAI(a);
   assert.equal(jobs.artisan,1);
   const result=E.monthly(a,0,'black',jobs,true);
-  assert.ok(result.toolsProd>0);
+  assert.ok(result.toolProd>0);
   assert.ok(a.tools>0);
   assert.equal(result.services.workshop,1);
 });
