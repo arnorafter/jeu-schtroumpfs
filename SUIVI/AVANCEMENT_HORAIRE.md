@@ -698,3 +698,12 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Tests :** workflow ciblé [#5](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50744940046) en cours ; suite Bloc 1 [#125](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50744929227) en cours. Aucun PASS revendiqué avant leur conclusion.
 - **Render :** Static Site `jeu-schtroumpfs`, branche `develop/bloc1-v136`, auto-deploy actif. Au contrôle, déploiement moteur `51445a1` = `build_in_progress`, déploiement test `669a731` = `queued`. Dernier LIVE confirmé avant ces changements : `5d1de605142a4c0a040cc9d4f2bc1558474dc3f5`. Le nouveau HEAD n'est pas déclaré LIVE. Lecture indépendante du contenu HTTPS non établie.
 - **Prochaine action :** contrôler les deux workflows et les déploiements Render, puis poursuivre les scénarios de réservation, retour de mission et affectations mensuelles. Bloc 1 prioritaire ; Bloc 2 fermé.
+
+
+### Complément de validation V185 — contrôle 07h42
+
+- GitHub Actions [exécution #5](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50744940046), commit `669a7319972c07853d29b5a36833c15a07b257f5` : `monthly-identity` completed / success. Les trois scénarios de `monthly_duplicate_identity.test.js` passent (3/3).
+- Suite Bloc 1 [exécution #125](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50744929227), commit moteur `51445a142cfa973f2a62dd1a7ba81eeb651a1c62` : job `legacy-rest-regressions` completed / success. Le workflow confirme le succès de l'étape de régression ciblée ; aucun nombre de tests n'est inféré.
+- Render : commit de relevé `158ccdf5db92a0dee42431519aae1baacf8fb97e` confirmé LIVE ; commit visuel `649dbce45a0f0363c27230f365bdd4e91e939abc` encore `build_in_progress` au contrôle. Le HEAD visuel n'est pas déclaré LIVE. Ouverture HTTPS indépendante non accessible au vérificateur.
+- Cumul 79,46 %, delta +0 point, 329 terminées, 19 en cours, 78 à faire sur 426 tâches V86. Aucun statut modifié. Progression par bloc non calculable avec preuve.
+- Preuve : [Complément V185](LIVRAISON_BLOC1_V185_2026-12-21_0742.md).
