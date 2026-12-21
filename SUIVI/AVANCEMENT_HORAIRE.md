@@ -685,3 +685,16 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Cumul 79,46 %, delta +0 point, 329 terminées, 19 en cours, 78 à faire sur 426 tâches V86. Aucun statut de tâche modifié ; ventilation par bloc non calculable avec preuve.
 - Preuve : [Livraison V183](LIVRAISON_BLOC1_V183_2026-12-21_0642.md). Aucun test navigateur/iPhone revendiqué ; lecture HTTPS indépendante non obtenue.
 
+
+
+## Relevé horaire — 21 décembre 2026, 07h40 (Europe/Paris)
+
+- **Cumul : 79,46 %** — classeur de référence retrouvé dans la Bibliothèque : `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx`, 426 tâches.
+- **Delta : +0 point** — aucune tâche du classeur n'a été reclassée pendant ce cycle. Le correctif et les tests ne sont pas assimilés à une clôture de tâche.
+- **Histogramme :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé : aucun nouveau point de progression pondérée n'est acquis.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. **Par bloc :** non calculable avec preuve, car le classeur ne relie pas explicitement toutes les lignes aux blocs de pilotage.
+- **Chantier réellement réalisé :** correction de `monthly()` : si des fiches de même identifiant sont dupliquées et qu'au moins une porte un `missionId`, toutes les copies sont mises en conflit et exclues de la main-d'œuvre. Les doublons non liés à une mission conservent le comportement canonique précédent (première fiche conservée). Cela ferme l'asymétrie où l'ordre des fiches pouvait laisser la copie active contourner une réservation de mission.
+- **Commits :** moteur [51445a1](https://github.com/arnorafter/jeu-schtroumpfs/commit/51445a142cfa973f2a62dd1a7ba81eeb651a1c62) ; test ordre inversé [669a731](https://github.com/arnorafter/jeu-schtroumpfs/commit/669a7319972c07853d29b5a36833c15a07b257f5) ; livraison [V184](LIVRAISON_BLOC1_V184_2026-12-21_0740.md).
+- **Tests :** workflow ciblé [#5](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50744940046) en cours ; suite Bloc 1 [#125](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50744929227) en cours. Aucun PASS revendiqué avant leur conclusion.
+- **Render :** Static Site `jeu-schtroumpfs`, branche `develop/bloc1-v136`, auto-deploy actif. Au contrôle, déploiement moteur `51445a1` = `build_in_progress`, déploiement test `669a731` = `queued`. Dernier LIVE confirmé avant ces changements : `5d1de605142a4c0a040cc9d4f2bc1558474dc3f5`. Le nouveau HEAD n'est pas déclaré LIVE. Lecture indépendante du contenu HTTPS non établie.
+- **Prochaine action :** contrôler les deux workflows et les déploiements Render, puis poursuivre les scénarios de réservation, retour de mission et affectations mensuelles. Bloc 1 prioritaire ; Bloc 2 fermé.
