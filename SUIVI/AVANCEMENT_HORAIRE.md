@@ -565,3 +565,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - GitHub Actions [exécution #121](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50696079316) : **completed / success — 80 tests, 80 PASS, 0 échec**. Le journal confirme `# tests 80`, `# pass 80`, `# fail 0`.
 - Le test de validation des factions des projets partagés est exécuté avec le lot complet de régressions Bloc 1.
 - Le déploiement du dernier commit de tableau de bord est toujours en cours au contrôle ; le statut LIVE du HEAD final sera vérifié via l'API Render. L'ouverture externe de l'URL HTTPS n'a pas renvoyé le contenu, aucun test navigateur/iPhone n'est revendiqué.
+
+
+## Relevé horaire — 21 décembre 2026, 01h42 (Europe/Paris) — V176
+
+- **Cumul officiel : 79,46 %** — classeur V86 : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré `(329 + 19 × 0,5) / 426`.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. La correction moteur et son test ne constituent pas une clôture de tâche.
+- **Histogramme :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta, aucun nouveau point de tâche acquis.
+- **Par bloc :** non calculable de façon fiable depuis V86 : les tâches du registre n'ont pas d'affectation explicite et vérifiable à Bloc 1 / Bloc 2.
+- **Chantier livré dans le code :** protection contre les doublons d'acteurs portant la même faction dans `advanceSharedProjects`. Le projet partagé est mis en pause avec `participant_ambiguous` sans débit ni progression ; il reprend lorsque chaque faction participante est représentée de façon unique. Réserves, coûts et coefficients inchangés.
+- **Commits :** moteur [1418829](https://github.com/arnorafter/jeu-schtroumpfs/commit/1418829896e1ecb1a799e248b5f9eb7621075109) ; test [f475542](https://github.com/arnorafter/jeu-schtroumpfs/commit/f475542b28c39891979634a8c89806952a2c8490).
+- **Tests :** GitHub Actions [exécution #123](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50702476373) — **completed / success, 81/81 PASS, 0 échec**. Le journal du job confirme `# tests 81`, `# pass 81`, `# fail 0`.
+- **Render :** déploiement `dep-dck7b97rm9kc739pgnn0` confirmé **LIVE** sur le commit `f475542b28c39891979634a8c89806952a2c8490`. L'ouverture indépendante du contenu HTTPS n'a pas abouti ; aucun test navigateur/iPhone réel n'est revendiqué.
+- **Prochaine action :** poursuivre les scénarios de réinitialisation et de retour d'un village, la compatibilité des sauvegardes historiques et l'absence de double réservation entre missions, affectations mensuelles et projets partagés. Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V176](./LIVRAISON_BLOC1_V176_2026-12-21_0142.md).
