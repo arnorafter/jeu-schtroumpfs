@@ -24,3 +24,11 @@ test('save validation treats numeric and string animal ids as the same identity'
  assert.equal(result.reason,'invalid_workforce_reservations');
  assert.ok(result.issues.some(x=>x.code==='duplicate_animal_identity'&&x.firstIndex===0&&x.index===1));
 });
+
+test('resident creation avoids an id collision across numeric and string forms',()=>{
+ const actor={faction:'blue',houses:2,pop:1,monthIndex:0,people:[{id:7}]};
+ const result=E.addResident(actor,{id:'7'});
+ assert.equal(result.ok,true);
+ assert.equal(result.person.id,'7-2');
+ assert.equal(new Set(actor.people.map(p=>String(p.id||p.personId))).size,2);
+});
