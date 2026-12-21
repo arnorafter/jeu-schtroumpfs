@@ -143,3 +143,15 @@ test('resident creation keeps zero-valued identity distinct from an existing zer
   assert.equal(result.person.id,'0-2');
   assert.equal(actor.people.length,2);
 });
+
+
+test('orphan reservation diagnostics retain an animal identity of zero',()=>{
+  const result=E.auditWorkforceIntegrity({
+    people:[],
+    animals:[{id:0,missionId:'missing-mission',available:false}],
+    missions:[]
+  });
+  assert.equal(result.issues.length,1);
+  assert.equal(result.issues[0].code,'orphan_animal_reservation');
+  assert.equal(result.issues[0].animalId,0);
+});
