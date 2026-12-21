@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 00h40 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 02h40 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
