@@ -155,3 +155,24 @@ test('orphan reservation diagnostics retain an animal identity of zero',()=>{
   assert.equal(result.issues[0].code,'orphan_animal_reservation');
   assert.equal(result.issues[0].animalId,0);
 });
+
+
+test('legacy AI mission migration preserves a zero-valued animal identity',()=>{
+  const state={
+    people:[],
+    missions:[],
+    animals:[],
+    ai:[{
+      faction:'black',
+      people:[],
+      missions:[{id:'ai-mission-zero',team:[],animalId:0}],
+      animals:[{id:0,available:true}]
+    }]
+  };
+  const parsed=E.parseSaveState(JSON.stringify(state));
+  assert.equal(parsed.ok,true);
+  assert.equal(parsed.state.ai[0].animals[0].id,0);
+  assert.equal(parsed.state.ai[0].animals[0].missionId,'ai-mission-zero');
+  assert.equal(parsed.state.ai[0].animals[0].available,false);
+  assert.deepEqual(E.auditWorkforceIntegrity(parsed.state.ai[0]).issues,[]);
+});
