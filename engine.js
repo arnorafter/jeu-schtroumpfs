@@ -220,7 +220,7 @@
         if(reservedAnimals.has(animalId)&&reservedAnimals.get(animalId)!==missionId){
           issues.push({code:'double_animal_assignment',animalId,missions:[reservedAnimals.get(animalId),missionId]});
         }else reservedAnimals.set(animalId,missionId);
-        if(Array.isArray(state?.animals)&&!animalIds.has(animalId))issues.push({code:'orphan_animal_reservation',animalId,missionId});
+        if(!animalIds.has(animalId))issues.push({code:'orphan_animal_reservation',animalId,missionId});
         const animalIndex=animalIds.get(animalId);
         const animal=animalIndex===undefined?null:animals[animalIndex];
         if(animal&&animal.missionId==null)issues.push({code:'missing_animal_reservation_link',animalId,missionId});
