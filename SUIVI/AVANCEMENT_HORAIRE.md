@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 05h41 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 07h46 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -707,3 +707,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Render : commit de relevé `158ccdf5db92a0dee42431519aae1baacf8fb97e` confirmé LIVE ; commit visuel `649dbce45a0f0363c27230f365bdd4e91e939abc` encore `build_in_progress` au contrôle. Le HEAD visuel n'est pas déclaré LIVE. Ouverture HTTPS indépendante non accessible au vérificateur.
 - Cumul 79,46 %, delta +0 point, 329 terminées, 19 en cours, 78 à faire sur 426 tâches V86. Aucun statut modifié. Progression par bloc non calculable avec preuve.
 - Preuve : [Complément V185](LIVRAISON_BLOC1_V185_2026-12-21_0742.md).
+
+
+## Relevé horaire — 21 décembre 2026, 07h46 (Europe/Paris) — V186
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86 retrouvé dans la Bibliothèque : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total ; pondération (329 + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Les tests de cohérence ne clôturent pas automatiquement une tâche.
+- **Histogramme :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). #FF7900 = difficulté ; #FF35A8 = critique. Aucun pointillé de delta acquis, car delta nul.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire. Progression par bloc non calculable : aucune correspondance explicite et vérifiable des tâches vers les blocs n'est disponible dans V86.
+- **Chantier réellement livré :** idempotence des équipes de mission. Une équipe runtime contenant deux fois le même index d'habitant ne doit plus appliquer deux fois les effets d'une décision ni le bonus de retour. Le helper `missionTeamIndexes` déduplique les indices entiers valides dans `resolveExpeditionDecision` et `advanceAIMissions`. Le contrôle de sauvegarde existant continue de refuser les équipes persistées malformées.
+- **Commits :** tests `92e97ae5e5cce26cb321f6625f358fce1a41b6d2` ; moteur `1e107b1e46ad65902405d2fc9b3e5bccc9d9cb40` ; workflow ciblé `7b1e3737c74f6e511236188b6960ba646acd2a95` ; rapport V186 `a32f41f44ac1834154aa8efcd18ca2c4ef15fd21`.
+- **Tests :** GitHub Actions [exécution #127](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50745478960) terminée `success` : **84/84 PASS, 0 échec**. Les deux tests nouveaux sont #14 (effet de décision une seule fois) et #15 (bonus de retour une seule fois). Le workflow ciblé #7, qui exécute aussi les tests d'identité mensuelle, est encore en cours au relevé ; non compté comme preuve additionnelle.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit moteur `1e107b1` est confirmé **LIVE**. Le commit de workflow `7b1e373` et le rapport V186 sont en build/en attente au moment de ce relevé ; le dernier commit visuel sera vérifié après publication du présent tableau de bord. Lecture indépendante du contenu HTTPS non confirmée ; aucun test navigateur/iPhone revendiqué.
+- **Prochaine action :** poursuivre l'intégrité de la restauration de mission : réservations habitants/animaux, retour, fatigue, disponibilité mensuelle et compatibilité des anciennes sauvegardes. Bloc 1 reste prioritaire ; Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V186](LIVRAISON_BLOC1_V186_2026-12-21_0746.md).
