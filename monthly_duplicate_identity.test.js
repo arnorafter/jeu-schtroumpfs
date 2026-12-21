@@ -24,7 +24,7 @@ test('monthly production counts a duplicated resident identity only once',()=>{
   const result=E.monthly(actor,0,'blue',{});
 
   assert.equal(result.activeJobCounts.gardener,1);
-  assert.equal(result.foodProd,5);
+  assert.equal(result.foodProd,4.25); // one gardener × legacy skill factor 0.85 × spring yield 5
   assert.equal(actor.people[0].identityConflict,false);
   assert.equal(actor.people[1].identityConflict,true);
   assert.equal(actor.people[0].skill,1.01);
