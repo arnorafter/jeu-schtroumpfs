@@ -1,0 +1,27 @@
+name: Bloc 1 — monthly identity regression
+
+on:
+  push:
+    branches:
+      - develop/bloc1-v136
+    paths:
+      - "engine.js"
+      - "monthly_duplicate_identity.test.js"
+      - ".github/workflows/monthly-identity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monthly-identity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run monthly duplicate identity regression
+        run: node --test monthly_duplicate_identity.test.js
