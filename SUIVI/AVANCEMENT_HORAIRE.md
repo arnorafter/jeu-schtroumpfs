@@ -676,3 +676,12 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** Static Site `jeu-schtroumpfs`, branche `develop/bloc1-v136`, auto-deploy sur commit. Le nouveau SHA LIVE est à confirmer après les commits de suivi. Dernier LIVE confirmé avant V182 : `fef42ee7658722333c7e180972e68166db59ebc1`. Contenu HTTPS non revendiqué comme vérifié.
 - **Prochaine action :** contrôler le workflow CI puis vérifier le commit LIVE Render ; poursuivre les scénarios mission/production et sauvegarde. Bloc 2 reste fermé.
 
+
+
+### Complément de validation V182 — 21 décembre 2026, 06h42
+
+- GitHub Actions [exécution #3 — 50737066224](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50737066224) : `completed / success`. Les deux tests de `monthly_duplicate_identity.test.js` passent, y compris le scénario d'un résident canonique en mission et d'une fiche dupliquée exclue de la production.
+- Render : commit du test `574ad3a781f9fc9695f4ad966afd6a8db0dd22cf` confirmé LIVE (déploiement `dep-dckbnnm7bikc73fvcdu0`) ; commit du relevé `6c0e915fe475d724ef7dee0e7ee5312fdf8ca949` confirmé LIVE (`dep-dckbns5flo6c73bb1m30`). Le dernier commit visuel `61dbd3bed4c7c9ed511510ae67c07697789665a4` était encore `build_in_progress` au contrôle.
+- Cumul 79,46 %, delta +0 point, 329 terminées, 19 en cours, 78 à faire sur 426 tâches V86. Aucun statut de tâche modifié ; ventilation par bloc non calculable avec preuve.
+- Preuve : [Livraison V183](LIVRAISON_BLOC1_V183_2026-12-21_0642.md). Aucun test navigateur/iPhone revendiqué ; lecture HTTPS indépendante non obtenue.
+
