@@ -107,3 +107,34 @@ test('a shared project pauses without debiting either village when a faction has
   assert.deepEqual({wood:blue.wood,fibres:blue.fibres},{wood:29,fibres:19});
   assert.deepEqual({wood:girls.wood,fibres:girls.fibres},{wood:29,fibres:19});
 });
+
+
+test('participant-missing pause survives save/load and resumes exactly once when the village returns',()=>{
+  const world={sharedProjects:[project('SP-missing-roundtrip','active',{progress:1,lastProgressMonth:1})],infrastructure:[]};
+  const blue=actor('blue',30,20),girls=actor('girls',30,20);
+  const paused=E.advanceSharedProjects(world,[blue],2);
+  assert.deepEqual(paused.paused,['SP-missing-roundtrip']);
+  assert.equal(world.sharedProjects[0].pauseReason,'participant_missing');
+
+  const source=state();
+  source.sharedWorld={sharedProjects:world.sharedProjects,infrastructure:[]};
+  const encoded=E.serializeSaveState(source);
+  assert.equal(encoded.ok,true);
+  const decoded=E.parseSaveState(encoded.serialized);
+  assert.equal(decoded.ok,true);
+  assert.equal(decoded.state.sharedWorld.sharedProjects[0].status,'paused');
+  assert.equal(decoded.state.sharedWorld.sharedProjects[0].pauseReason,'participant_missing');
+
+  const before={blue:{wood:blue.wood,fibres:blue.fibres},girls:{wood:girls.wood,fibres:girls.fibres}};
+  const resumed=E.advanceSharedProjects(decoded.state.sharedWorld,[blue,girls],3);
+  assert.deepEqual(resumed.advanced,[{id:'SP-missing-roundtrip',progress:2,type:'bridge'}]);
+  assert.equal(decoded.state.sharedWorld.sharedProjects[0].status,'active');
+  assert.equal(decoded.state.sharedWorld.sharedProjects[0].pauseReason,undefined);
+  assert.deepEqual({wood:blue.wood,fibres:blue.fibres},{wood:before.blue.wood-1,fibres:before.blue.fibres-1});
+  assert.deepEqual({wood:girls.wood,fibres:girls.fibres},{wood:before.girls.wood-1,fibres:before.girls.fibres-1});
+
+  const repeated=E.advanceSharedProjects(decoded.state.sharedWorld,[blue,girls],3);
+  assert.deepEqual(repeated.advanced,[]);
+  assert.deepEqual({wood:blue.wood,fibres:blue.fibres},{wood:before.blue.wood-1,fibres:before.blue.fibres-1});
+  assert.deepEqual({wood:girls.wood,fibres:girls.fibres},{wood:before.girls.wood-1,fibres:before.girls.fibres-1});
+});
