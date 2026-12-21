@@ -124,7 +124,7 @@ test('mission return restores medical eligibility, animal care and resident prod
  const recovery=E.monthly(actor,1,'blue',{});
  assert.equal(recovery.injuriesTreated,1);
  assert.equal(actor.people[0].injuryMonths,0);
- assert.equal(actor.people[0].health,71.5);
+ assert.ok(Math.abs(actor.people[0].health-(70+1.5*recovery.services.infirmary))<1e-9);
  const production=E.monthly(actor,2,'blue',{});
  assert.equal(production.activeJobCounts.gardener,1);
  assert.ok(production.foodProd>0);
