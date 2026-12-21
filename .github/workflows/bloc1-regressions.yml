@@ -41,6 +41,7 @@ on:
       - 'seasonal_autumn_guard_matched_extreme_24seeds.test.js'
       - 'mission_low_timber_deferral_contract.test.js'
       - 'ai_specialized_building_development.test.js'
+      - 'ai_construction_month_loop_wiring.test.js'
       - 'three_faction_autonomous_building_simulation.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
@@ -98,4 +99,5 @@ jobs:
           seasonal_autumn_guard_matched_extreme_24seeds.test.js
           mission_low_timber_deferral_contract.test.js
           ai_specialized_building_development.test.js
+          ai_construction_month_loop_wiring.test.js
           three_faction_autonomous_building_simulation.test.js
