@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 08h08 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 08h10 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -738,3 +738,19 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit HEAD `3224d96133da6cd6a9012c5ed07864d4af7a808a` est confirmé **LIVE** (déploiement `dep-dckd00on74is739vgcr0`). La lecture indépendante du contenu HTTPS n'est pas revendiquée ; aucun test navigateur/iPhone n'a été effectué.
 - **Prochaine action :** poursuivre la validation multi-cycle de la santé, fatigue, repos, soins et production après retour de mission, puis tester la reprise des missions joueur et IA après plusieurs sauvegardes. Bloc 1 reste prioritaire ; Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V187](LIVRAISON_BLOC1_V187_2026-12-21_0808.md).
+
+
+## Relevé horaire — 21 décembre 2026, 08h10 (Europe/Paris) — V188
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total ; pondération (329 + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. V188 est une validation d'intégration et ne clôture pas de tâche du registre.
+- **Histogramme :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). #FF7900 = difficulté ; #FF35A8 = critique.
+- **Chantier validé :** cycle santé/fatigue/soins/animaux/production autour du retour d'expédition. Pendant l'absence, l'habitant n'est pas traité par l'infirmerie ; son état de blessure continue son évolution mensuelle et sa fatigue de mission progresse. Au retour, le lien de mission est libéré et la fatigue de retour appliquée une seule fois.
+- **Après le retour :** l'animal compagnon redevient éligible aux soins ; le test vérifie l'alimentation, la confiance et la baisse de fatigue. L'habitant blessé redevient éligible à l'infirmerie au mois suivant. La guérison mesurée est proportionnelle à la couverture réelle du service (`1,5 × services.infirmary`), et non à une couverture supposée de 100 %. Au cycle suivant, l'habitant reprend son poste de jardinier et produit de la nourriture.
+- **Aucun changement moteur :** V188 est un test d'intégration déterministe. Aucun coût, seuil, coefficient, rendement, durée de guérison ou règle de repos n'a été modifié.
+- **Tests :** GitHub Actions [exécution #136](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50748854056) terminée `success` : **97/97 PASS, 0 échec**. Workflow ciblé [#15](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50748854133) terminé `success` : **23/23 PASS, 0 échec**. Le nouveau test apparaît comme test 17 dans la suite générale et test 9 dans la suite ciblée.
+- **Commit de test :** `c8167d3cbd3a33b37a13337334a33ea1cac3b073`.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit de test `c8167d3` est confirmé LIVE. Le rapport et le tableau de bord V188 seront publiés dans un commit documentaire distinct puis leur déploiement sera vérifié.
+- **Progression par bloc :** non calculable depuis V86, faute de correspondance explicite et vérifiable des tâches vers les blocs.
+- **Prochaine action :** poursuivre les scénarios multi-mois après mission, notamment fatigue élevée, blessure persistante, soins différés, animaux indisponibles et sauvegarde intermédiaire avant retour. Bloc 1 reste prioritaire ; Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V188](LIVRAISON_BLOC1_V188_2026-12-21_0810.md).
