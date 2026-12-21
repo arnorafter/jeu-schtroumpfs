@@ -11,6 +11,10 @@ on:
       - 'save_workforce_reservation_integrity.test.js'
       - 'save_animal_reservation_integrity.test.js'
       - 'save_mission_reservation_migration.test.js'
+      - 'save_persistent_storage.test.js'
+      - 'save_persistent_storage_ui.test.js'
+      - 'index.html'
+      - 'sw.js'
       - 'animal_mission_lifecycle.test.js'
       - 'player_expedition_launch_contract.test.js'
       - 'mission_economy_construction_integration.test.js'
@@ -69,6 +73,8 @@ jobs:
           save_workforce_reservation_integrity.test.js
           save_animal_reservation_integrity.test.js
           save_mission_reservation_migration.test.js
+          save_persistent_storage.test.js
+          save_persistent_storage_ui.test.js
           animal_mission_lifecycle.test.js
           player_expedition_launch_contract.test.js
           mission_economy_construction_integration.test.js
