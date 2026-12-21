@@ -1,3 +1,19 @@
+## État courant — V203 · 21 décembre 2026, 20h59 (Europe/Paris)
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré (329 + 19 × 0,5) / 426.
+- **Delta de clôture : +0 point** — aucun statut du classeur n'a été modifié.
+- **Barre cumulée :** 77,23 % réalisé (#00D65A) · 4,46 % en cours (#008CFF) · 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Progression par bloc :** non calculable avec preuve, faute de correspondance explicite non ambiguë dans le classeur.
+- **Chantier réellement réalisé :** ajout d'un scénario dans `monthly_duplicate_identity.test.js` couvrant la migration legacy d'une réservation d'animal `id: 0` au sein d'une faction IA. Le test vérifie la conservation de zéro, le rétablissement du lien mission, l'indisponibilité de l'animal et l'absence d'incohérence après migration. Aucun code moteur, coefficient ou règle validée modifié.
+- **Commit test :** [c0cf85b](https://github.com/arnorafter/jeu-schtroumpfs/commit/c0cf85bc3ce72f7279351f3140b7f09144b1efaa).
+- **CI :** [GitHub Actions #29](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50886346867) terminée success sur le commit exact ; journal Node : **32/32 PASS, 0 échec**.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit de suivi `50400d0` est LIVE ; le dernier commit visuel `17dcfd1` était en `build_in_progress` au contrôle de 20h59. Aucun test navigateur/iPhone revendiqué.
+- **Livraison :** [V203](../LIVRAISON_BLOC1_V203_2026-12-21_2058.md).
+- **Tâches du classeur :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Aucun changement de statut ; aucun point de progression acquis.
+- **Prochaine action :** confirmer le dernier SHA Render du tableau de bord, puis poursuivre les scénarios de sauvegarde/reprise des missions IA sans double affectation. Bloc 1 prioritaire ; Bloc 2 fermé.
+
+---
+
 ## État courant — V203 · 21 décembre 2026, 20h58 (Europe/Paris)
 
 - **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré (329 + 19 × 0,5) / 426.
