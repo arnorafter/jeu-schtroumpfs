@@ -1,3 +1,17 @@
+## État courant — V199 · 21 décembre 2026, 12h40 (Europe/Paris)
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches. Calcul pondéré : (329 + 19 × 0,5) / 426.
+- **Delta horaire : +0 point** — aucun statut du classeur n'a été modifié. Le correctif et les tests ne sont pas assimilés à une clôture de tâche.
+- **Barre cumulée :** 77,23 % réalisé (#00D65A) · 4,46 % en cours (#008CFF) · 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Progression par bloc :** non calculable avec preuve, car le classeur ne fournit pas de correspondance explicite non ambiguë vers les blocs.
+- **Travail réellement livré :** correction de `assignPerson()` : comparaison normalisée des identifiants de résidents, pour empêcher qu'un doublon numérique/texte (7 / "7") contourne le garde-fou d'affectation manuelle. Test déterministe ajouté : affectation refusée, métiers inchangés.
+- **Commits :** moteur [5260b6c](https://github.com/arnorafter/jeu-schtroumpfs/commit/5260b6c02d81a33cc8dc6a109046cd2009e1f063) ; test [a0a97c4](https://github.com/arnorafter/jeu-schtroumpfs/commit/a0a97c41a2551ab338b3fe92567037943f668936) ; note [V199](LIVRAISON_BLOC1_V199_2026-12-21_1240.md).
+- **Tests :** Bloc 1 #153 [en cours](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50792687662) ; identité mensuelle #22 [en attente](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50792698466). Aucun PASS revendiqué avant achèvement.
+- **Render :** commit moteur `5260b6c` LIVE (`dep-dckh0ggn74is73a4m2k0`) ; commit test `a0a97c4` en build (`dep-dckh0hlt4t2c7394l4p0`). Site configuré en auto-deploy sur `develop/bloc1-v136`. Lecture indépendante du contenu HTTPS et test navigateur/iPhone non réalisés.
+- **Prochaine action :** confirmer les deux workflows et le déploiement du commit test, puis poursuivre les contrôles d'identité/réservation lors des affectations et restaurations. Bloc 1 prioritaire ; Bloc 2 fermé.
+
+---
+
 # La Forêt Schtroumpfante — tableau de bord
 
 Dernier relevé : **21 décembre 2026 — 10h40 (Europe/Paris)**  
