@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 08h10 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 08h12 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -754,3 +754,20 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Progression par bloc :** non calculable depuis V86, faute de correspondance explicite et vérifiable des tâches vers les blocs.
 - **Prochaine action :** poursuivre les scénarios multi-mois après mission, notamment fatigue élevée, blessure persistante, soins différés, animaux indisponibles et sauvegarde intermédiaire avant retour. Bloc 1 reste prioritaire ; Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V188](LIVRAISON_BLOC1_V188_2026-12-21_0810.md).
+
+
+## Relevé horaire — 21 décembre 2026, 08h12 (Europe/Paris) — V189
+
+- **Cumul officiel : 79,46 %** — référence V86 : 329 tâches terminées, 19 en cours, 78 à faire, 426 au total ; pondération (329 + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. V189 est une validation d'intégration et ne clôture pas de tâche du registre.
+- **Histogramme :** 329/426 = 77,23 % réalisé (#00D65A) ; 19/426 = 4,46 % en cours (#008CFF) ; 78/426 = 18,31 % à faire (#FFE600). #FF7900 = difficulté ; #FF35A8 = critique.
+- **Chantier validé :** sauvegarde intermédiaire au milieu d'une mission, puis retour avec un compagnon animal épuisé. Le mois passé en mission n'alimente ni ne soigne le compagnon et ne débite pas la nourriture du village pour lui.
+- **Sauvegarde/rechargement :** l'état de blessure et de fatigue de l'habitant, ainsi que l'identité et la réservation de l'animal, sont conservés sans double réservation.
+- **Retour :** l'animal reçoit la fatigue de retour prévue et reste indisponible lorsqu'il dépasse le seuil ; les soins du village le ramènent ensuite sous le seuil et rétablissent sa disponibilité. L'habitant blessé est traité après son retour et reprend la production après la récupération requise.
+- **Aucun changement moteur :** V189 est un test d'intégration déterministe. Aucun coût, seuil, coefficient, durée de soin, règle de fatigue ou règle de disponibilité n'a été modifié.
+- **Tests :** GitHub Actions [exécution #137](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50749121890) terminée `success` : **98/98 PASS, 0 échec**. Workflow ciblé [#16](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50749121924) terminé `success` : **24/24 PASS, 0 échec**.
+- **Commit de test :** `6b97502e147bdca1894ce198f42cc0d4f3549e09`.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit de test `6b97502` est confirmé LIVE. Le rapport et le tableau de bord V189 seront publiés dans un commit documentaire distinct puis leur déploiement sera vérifié.
+- **Progression par bloc :** non calculable depuis V86, faute de correspondance explicite et vérifiable des tâches vers les blocs.
+- **Prochaine action :** poursuivre la validation des missions joueur et IA après plusieurs sauvegardes, avec blessures longues, fatigue proche du seuil et animaux qui restent indisponibles après les soins. Bloc 1 reste prioritaire ; Bloc 2 reste fermé.
+- **Preuve détaillée :** [Livraison V189](LIVRAISON_BLOC1_V189_2026-12-21_0812.md).
