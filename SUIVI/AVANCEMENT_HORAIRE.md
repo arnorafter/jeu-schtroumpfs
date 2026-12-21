@@ -607,3 +607,11 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif. Le déploiement `dep-dck93de0tbcc739edaj0` du commit V178 était `build_in_progress` au contrôle. Vérification du statut LIVE et du SHA final à effectuer après les commits de suivi. Aucun test navigateur/iPhone revendiqué.
 - **Prochaine action :** obtenir l'exécution CI du nouveau scénario, puis contrôler le statut LIVE du dernier HEAD et poursuivre la restauration/réinitialisation des villages. Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V178](./LIVRAISON_BLOC1_V178_2026-12-21_0340.md).
+
+
+### Complément de validation V178 — 21 décembre 2026, 03h42
+
+- GitHub Actions [exécution #124](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50715940115) : **completed / success — 82/82 PASS, 0 échec**. Le journal du job confirme `# tests 82`, `# pass 82`, `# fail 0`. Le nouveau scénario de pause `participant_missing` après sauvegarde/relecture est donc exécuté dans le lot complet Bloc 1.
+- Le déploiement Render du commit de test `8dd0798e7754a1a3c1a80806fb87ffeed2908f60` a été effectué, puis remplacé par le dernier commit de suivi. Le dernier commit GitHub de cette livraison, `da6cb07cb36296d848cb98d33fc98892055f1fed`, est confirmé **LIVE** par Render : `dep-dck93juo40vs73895qi0`.
+- La tentative de lecture indépendante de `https://jeu-schtroumpfs.onrender.com/SUIVI/` a échoué côté résolution DNS de l'environnement de vérification. Le statut LIVE et le SHA sont prouvés par l'API Render ; le contenu HTML servi n'est pas confirmé indépendamment.
+- Le cumul reste 79,46 %, delta +0 point, 329/19/78 tâches. Aucun statut du classeur n'a été changé. Aucun test navigateur/iPhone réel.
