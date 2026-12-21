@@ -12,7 +12,7 @@ Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 - **Production d'outils après construction des ateliers :** 6,75 pour la faction bleue, 6,49 pour la noire et 6,47 pour les Amazones sur les 36 mois simulés.
 - Deux tests complémentaires contrôlent la boucle mensuelle de l'interface : démarrage/avancement des bâtiments après l'économie, nombre réel de bâtisseurs, journalisation des pauses et achèvements.
 - GitHub Actions [exécution #145](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50753392497) : **106/106 PASS, 0 échec**.
-- Render LIVE sur le commit `e94a284d532924922546d33228cb63492e2b46ae`, déploiement `dep-dckdgdeo40vs738bovo0`.
+- Le commit de tests `e94a284d532924922546d33228cb63492e2b46ae` a été publié sur Render. Après publication des documents, le déploiement final `dep-dckdh2235qos73csfh4g` est confirmé **LIVE** sur le commit `1ef2229e9e6084a0dafd4dbe0c0e38187721477d`.
 - Cumul officiel : **79,46 %**, 329 terminées, 19 en cours, 78 à faire sur 426 ; **delta +0 point**. Aucun paramètre validé modifié ; aucune tâche du classeur clôturée sans correspondance vérifiable.
 - Preuve : [LIVRAISON_BLOC1_V191_2026-12-21_0842.md](./LIVRAISON_BLOC1_V191_2026-12-21_0842.md).
 - Prochaine action : prolonger les simulations pour contrôler l'entretien des bâtiments, les réserves de bois/fibres/pierres, le renouvellement des habitants et la résilience aux saisons difficiles. Bloc 1 uniquement ; Bloc 2 fermé.
