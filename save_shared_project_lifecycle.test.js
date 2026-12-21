@@ -87,3 +87,23 @@ test('a project paused for a missing participant resumes when both villages retu
   assert.equal(blue.wood,before.blue.wood-1);
   assert.equal(girls.wood,before.girls.wood-1);
 });
+
+
+test('a shared project pauses without debiting either village when a faction has duplicate actor records, then resumes when unique',()=>{
+  const world={sharedProjects:[project('SP-ambiguous', 'active', {progress:1,lastProgressMonth:1})],infrastructure:[]};
+  const blue=actor('blue',30,20),duplicateBlue=actor('blue',50,40),girls=actor('girls',30,20);
+  const ambiguous=E.advanceSharedProjects(world,[blue,duplicateBlue,girls],2);
+  assert.deepEqual(ambiguous.advanced,[]);
+  assert.deepEqual(ambiguous.paused,['SP-ambiguous']);
+  assert.equal(world.sharedProjects[0].status,'paused');
+  assert.equal(world.sharedProjects[0].pauseReason,'participant_ambiguous');
+  assert.deepEqual({wood:blue.wood,fibres:blue.fibres},{wood:30,fibres:20});
+  assert.deepEqual({wood:duplicateBlue.wood,fibres:duplicateBlue.fibres},{wood:50,fibres:40});
+  assert.deepEqual({wood:girls.wood,fibres:girls.fibres},{wood:30,fibres:20});
+  const resumed=E.advanceSharedProjects(world,[blue,girls],3);
+  assert.deepEqual(resumed.advanced,[{id:'SP-ambiguous',progress:2,type:'bridge'}]);
+  assert.equal(world.sharedProjects[0].status,'active');
+  assert.equal(world.sharedProjects[0].pauseReason,undefined);
+  assert.deepEqual({wood:blue.wood,fibres:blue.fibres},{wood:29,fibres:19});
+  assert.deepEqual({wood:girls.wood,fibres:girls.fibres},{wood:29,fibres:19});
+});
