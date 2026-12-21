@@ -138,7 +138,7 @@
         else if(Number(patient.injuryMonths)>0){patient.injuryMonths=Math.max(0,Number(patient.injuryMonths)-2);injuriesTreated=1;}
         patient.lastTreatmentMonth=actor.monthIndex??null;
         if(patient.illnessMonths===0&&patient.injuryMonths===0&&patient.healthStatus!=='food_stress')patient.healthStatus='recovering';
-        treatedPersonId=patient.id||patient.personId||null;peopleTreated=1;
+        treatedPersonId=patient.id??patient.personId??null;peopleTreated=1;
       }
       actor.people.forEach(p=>{
         if(healthShortage>0){p.health=clamp((p.health??100)-3,0,100);p.healthStatus='food_stress';}
