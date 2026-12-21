@@ -30,3 +30,30 @@ test('monthly production counts a duplicated resident identity only once',()=>{
   assert.equal(actor.people[0].skill,1.01);
   assert.equal(actor.people[1].skill,1);
 });
+
+test('a duplicate identity cannot replace a resident who is away on mission',()=>{
+  const actor={
+    faction:'blue',
+    pop:2,
+    food:0,
+    wood:0,
+    fibres:0,
+    med:0,
+    tools:0,
+    morale:70,
+    health:100,
+    fatigue:0,
+    buildings:{},
+    people:[
+      {id:'mission-duplicate',job:'gardener',missionId:'expedition-1',skill:1,health:100,fatigue:0},
+      {id:'mission-duplicate',job:'gardener',skill:1,health:100,fatigue:0}
+    ]
+  };
+
+  const result=E.monthly(actor,0,'blue',{});
+
+  assert.equal(result.activeJobCounts.gardener,0);
+  assert.equal(result.foodProd,0);
+  assert.equal(actor.people[0].identityConflict,false);
+  assert.equal(actor.people[1].identityConflict,true);
+});
