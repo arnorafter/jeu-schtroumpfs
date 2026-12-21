@@ -572,10 +572,10 @@
     take(gardenerTarget,'gardener');
     take(gathererTarget,'gatherer');
     if(builderTarget)take(builderTarget,'builder');
-    // Staff a constructed workshop before optional guard/warehouse duties so AI tools can actually be produced.
-    if((actor.buildings?.workshop||0)>0&&(Number(actor.tools)||0)<40)take(1,'artisan');
     if((actor.security??50)<75)take(1,'guard');
     else if((actor.buildings?.warehouse||0)>0)take(1,'steward');
+    // Keep established guard priority; then staff a built workshop when the tools ledger exists and needs replenishment.
+    if(Object.prototype.hasOwnProperty.call(actor,'tools')&&(actor.buildings?.workshop||0)>0&&(Number(actor.tools)||0)<40)take(1,'artisan');
     // Autumn is known before AI workforce allocation. When blue/girls timber
     // is below its existing safety threshold and food is secure, move one
     // gatherer to guard so the coming seasonal storms are less damaging.
