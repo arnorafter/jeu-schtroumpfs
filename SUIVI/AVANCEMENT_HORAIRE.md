@@ -1,8 +1,23 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 08h42 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 09h00 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
+
+## Livraison V193 — clôture de la sauvegarde et reprise (21 décembre 2026, 09h00 Europe/Paris)
+
+- **Tâche clôturée : ligne 105 — « Tester sauvegarde, reprise et stabilité ».** Elle passe de « À faire » à « Terminé » après raccordement des tests de stockage au vrai contrat du prototype web.
+- Diagnostic : deux tests présents dans le dépôt attendaient une API `requestPersistentStorage` absente du moteur publié et un cache PWA v65, alors que le code réel utilise `writeSaveToStorage` / `readSaveFromStorage` et le cache v40. Ces tests obsolètes n'étaient pas dans le workflow principal.
+- Correctif : tests réécrits sur le contrat actuel ; contrôle des écritures/lectures, état complet, sauvegarde précédente préservée en cas d'erreur, erreurs quota/sécurité, boutons Enregistrer/Charger et ressources PWA.
+- Les contrôles existants de réservations d'habitants et d'animaux, missions, projets communs et cycles de mission restent dans la même suite.
+- GitHub Actions [exécution #147](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50755806095) : **117/117 PASS, 0 échec**.
+- Commits : test moteur `0e64c4a`, test interface `08c5d6f`, workflow `6ad6a08`.
+- **Réconciliation du registre :** l'onglet « Avancement détaillé » du classeur V86 contient 428 lignes de tâches, alors que son tableau de bord n'en comptait que 426 et omettait deux tâches déjà terminées. Avant clôture : 331 terminées, 19 en cours, 78 à faire. Après clôture : **332 terminées, 19 en cours, 77 à faire sur 428**.
+- Avancement pondéré corrigé : **79,79 %** = (332 + 19 × 0,5) / 428. Delta depuis le recomptage détaillé : **+0,23 point**, une tâche clôturée.
+- Le rapport V134 annonçant 333/18/77 est conservé comme déclaration distincte, car son registre ligne par ligne n'est pas disponible pour justifier les changements.
+- Les tests physiques iPhone/ordinateur restent ouverts ; aucun test navigateur ou appareil réel n'est revendiqué.
+- Preuve : [LIVRAISON_BLOC1_V193_2026-12-21_0900.md](./LIVRAISON_BLOC1_V193_2026-12-21_0900.md).
+- Prochaine priorité : réconcilier la source web V86 avec la livraison V134 sans fusion aveugle, puis traiter les tâches actives de développement une par une. Bloc 1 uniquement ; Bloc 2 fermé.
 
 ## Complément de validation V192 — 21 décembre 2026, 08h44 (Europe/Paris)
 
@@ -48,16 +63,16 @@ Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
 ## Avancement global
 
-**79,46 % — référence de suivi V86** — delta horaire : **+0 point**. Aucun statut du classeur n'est modifié par la seule preuve technique.
+**79,79 % — registre détaillé V86 réconcilié après V193** — delta : **+0,23 point** depuis le recomptage ligne par ligne; une tâche clôturée.
 
-Barre segmentée par statut : **77,23 % réalisé** (#00D65A) · **4,46 % en cours** (#008CFF) · **18,31 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré compte les tâches en cours à 50 %.
+Barre segmentée par statut : **77,57 % réalisé** (#00D65A) · **4,44 % en cours** (#008CFF) · **17,99 % à faire** (#FFE600). Orange #FF7900 = difficulté · Rose #FF35A8 = critique. Le cumul pondéré compte les tâches en cours à 50 %.
 
 | Registre de référence V86 | Nombre |
 |---|---:|
-| Tâches terminées | 329 |
+| Tâches terminées | 332 |
 | Tâches en cours | 19 |
-| Tâches à faire | 78 |
-| Total | 426 |
+| Tâches à faire | 77 |
+| Total | 428 |
 
 Les pourcentages par bloc ne sont pas publiés : la correspondance explicite des lignes vers les blocs n'est pas vérifiable.
 
