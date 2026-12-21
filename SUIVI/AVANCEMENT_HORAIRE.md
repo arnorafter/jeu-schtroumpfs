@@ -4,6 +4,15 @@ Dernier relevé : **21 décembre 2026 — 08h42 (Europe/Paris)**
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
+## Complément de validation V192 — 21 décembre 2026, 08h44 (Europe/Paris)
+
+- GitHub Actions [#145](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50753392497) : **106/106 PASS, 0 échec** ; [#146](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50753402743) : **108/108 PASS, 0 échec**.
+- Render : déploiement précédent `dep-dckdhc7e40os73f731kg` LIVE sur `c56802cc579709733cc3db1d5fdacc8ff055de25` au contrôle. Le nouveau relevé documentaire déclenche son propre auto-déploiement, à vérifier.
+- Cumul V86 : **79,46 %** — 329 terminées, 19 en cours, 78 à faire sur 426 ; **delta +0 point**. Histogramme : 77,23 % vert, 4,46 % bleu, 18,31 % jaune. Aucun statut de tâche modifié ; ventilation par bloc non calculable.
+- Aucun test navigateur/iPhone réel. L'ouverture HTTPS indépendante n'a pas abouti ; le statut Render et le SHA sont les preuves de déploiement disponibles.
+- Prochaine action : étendre les simulations aux réserves, à l'entretien des bâtiments, au renouvellement des habitants et à la météo saisonnière. Bloc 1 uniquement ; Bloc 2 fermé.
+- Preuve : [LIVRAISON_BLOC1_V192_2026-12-21_0844.md](./LIVRAISON_BLOC1_V192_2026-12-21_0844.md).
+
 
 ## Livraison V191 — simulation autonome des trois factions (21 décembre 2026, 08h42)
 
@@ -795,3 +804,16 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Progression par bloc :** non calculable depuis V86, faute de correspondance explicite et vérifiable des tâches vers les blocs.
 - **Prochaine action :** poursuivre la validation des missions joueur et IA après plusieurs sauvegardes, avec blessures longues, fatigue proche du seuil et animaux qui restent indisponibles après les soins. Bloc 1 reste prioritaire ; Bloc 2 reste fermé.
 - **Preuve détaillée :** [Livraison V189](LIVRAISON_BLOC1_V189_2026-12-21_0812.md).
+
+
+## Relevé horaire complémentaire — 21 décembre 2026, 08h44 (Europe/Paris)
+
+- **Cumul : 79,46 %** — référence V86 : (329 + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut de tâche modifié.
+- **Histogramme :** 77,23 % réalisé (#00D65A) · 4,46 % en cours (#008CFF) · 18,31 % à faire (#FFE600). Aucun nouveau pointillé ; orange #FF7900 difficulté ; rose #FF35A8 critique.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. **Par bloc :** non calculable depuis V86.
+- **Travail livré :** simulation de 36 mois sur trois factions, plus deux tests de contrat de raccordement de la boucle mensuelle de construction IA. Chaque faction a construit une infirmerie, un atelier et une tour de guet ; huit mois de chantier avancés par faction ; aucune pénurie alimentaire ni stock négatif dans ce scénario. Production d'outils observée : bleus 6,75 ; noirs 6,49 ; Amazones 6,47.
+- **Tests reproductibles :** GitHub Actions #145 = 106/106 PASS ; #146 = 108/108 PASS ; 0 échec dans les deux workflows.
+- **Commits :** simulation [2cf19f0](https://github.com/arnorafter/jeu-schtroumpfs/commit/2cf19f098b081680d83114551e10ad2aa193ccfb), workflow simulation [6d20076](https://github.com/arnorafter/jeu-schtroumpfs/commit/6d20076a8ffa6e2e1b02804198aa24881ad8b0a2), test boucle UI [9fff47f](https://github.com/arnorafter/jeu-schtroumpfs/commit/9fff47f780eaa2b07aa818d1b3a93558d5b398ba), workflow [e94a284](https://github.com/arnorafter/jeu-schtroumpfs/commit/e94a284d532924922546d33228cb63492e2b46ae).
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif ; dernier commit contrôlé avant ce relevé `c56802c` LIVE. Le déploiement du présent relevé doit être vérifié après publication.
+- **Prochaine action :** poursuivre la simulation longue sur réserves, entretien, population et météo, puis traiter les éventuelles régressions. Bloc 2 fermé.
