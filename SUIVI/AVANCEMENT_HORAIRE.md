@@ -945,3 +945,15 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Le résultat de test ne clôt aucune tâche du classeur : cumul toujours 79,46 % ; delta +0 point ; 329 terminées, 19 en cours, 78 à faire sur 426.
 - Le code testé est au commit `4a753043ecbb82f8120ea1bd64bd675d1bafd035`. Render a confirmé LIVE sur ce commit de code (déploiement `dep-dckg4jhnl9ls739rs8e0`).
 - Le commit documentaire qui met à jour ce relevé et le tableau de bord visuel déclenche un nouveau déploiement Render ; celui-ci sera vérifié séparément après publication.
+
+
+## Relevé horaire V198 — 21 décembre 2026, 11h43 (Europe/Paris)
+
+- **Cumul officiel V86 : 79,46 %** — 426 tâches, 329 terminées, 19 en cours, 78 à faire. Calcul pondéré : (329 + 19 × 0,5) / 426. Répartition brute : 77,23 % réalisé (#00D65A), 4,46 % en cours (#008CFF), 18,31 % à faire (#FFE600) ; difficulté #FF7900 ; critique #FF35A8.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Les tests ajoutés ne sont pas assimilés à des tâches terminées. Ventilation par bloc toujours non calculable avec preuve explicite.
+- **Travail complémentaire :** test de non-régression de `addResident` : un habitant existant avec identifiant numérique `7` ne doit pas permettre la création d'un second habitant avec identifiant textuel `"7"`. La fonction attribue un identifiant distinct `7-2`.
+- **Tests :** GitHub Actions [#152](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50782965642) terminée `success` : **120 tests, 120 PASS, 0 échec**. Le job a checkouté le commit `1e67b517afa730e849114e653184177288d78918`.
+- **Commits :** correctif moteur `e4db605` ; tests sauvegarde et création habitant `1e67b51`.
+- **Render :** Static Site `jeu-schtroumpfs` sur `develop/bloc1-v136`. Le déploiement `dep-dckg5fgu01pc73f9ir60` est `live` sur `1e67b517afa730e849114e653184177288d78918`. Le nouveau commit documentaire V198 sera vérifié après publication.
+- **Prochaine action :** poursuivre l'audit des migrations de réservations mission et des identifiants dans les sauvegardes IA, sans modifier les règles validées. Bloc 1 uniquement ; Bloc 2 fermé.
+- **Preuve :** [Livraison V198](LIVRAISON_BLOC1_V198_2026-12-21_1143.md).
