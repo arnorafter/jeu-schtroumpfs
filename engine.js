@@ -212,7 +212,8 @@
           issues.push({code:'double_mission_assignment',personIndex:memberIndex,missions:[reservedByPerson.get(memberIndex),missionId],duplicateWithinMission:reservedByPerson.get(memberIndex)===missionId});
         }else reservedByPerson.set(memberIndex,missionId);
         const personMission=people[memberIndex]?.missionId;
-        if(personMission!=null&&String(personMission)!==missionId)issues.push({code:'mission_id_mismatch',personIndex:memberIndex,personMissionId:String(personMission),missionId});
+        if(personMission==null)issues.push({code:'missing_person_reservation_link',personIndex:memberIndex,missionId});
+        else if(String(personMission)!==missionId)issues.push({code:'mission_id_mismatch',personIndex:memberIndex,personMissionId:String(personMission),missionId});
       });
       if(mission.animalId!=null){
         const animalId=String(mission.animalId);
@@ -222,7 +223,9 @@
         if(Array.isArray(state?.animals)&&!animalIds.has(animalId))issues.push({code:'orphan_animal_reservation',animalId,missionId});
         const animalIndex=animalIds.get(animalId);
         const animal=animalIndex===undefined?null:animals[animalIndex];
-        if(animal?.missionId!=null&&String(animal.missionId)!==missionId)issues.push({code:'animal_mission_id_mismatch',animalId,animalMissionId:String(animal.missionId),missionId});
+        if(animal&&animal.missionId==null)issues.push({code:'missing_animal_reservation_link',animalId,missionId});
+        else if(animal?.missionId!=null&&String(animal.missionId)!==missionId)issues.push({code:'animal_mission_id_mismatch',animalId,animalMissionId:String(animal.missionId),missionId});
+        if(animal?.available===true)issues.push({code:'reserved_animal_available',animalId,missionId});
       }
     });
     animals.forEach((animal,index)=>{
@@ -242,6 +245,50 @@
       else if(reservedByPerson.get(index)!==missionId)issues.push({code:'mission_id_mismatch',personIndex:index,personMissionId:missionId,missionId:reservedByPerson.get(index)});
     });
     return {issues};
+  }
+  // Repair only unambiguous one-sided reservation links from older save formats.
+  // Conflicting links are deliberately left untouched so the integrity audit rejects them.
+  function migrateLegacyMissionReservations(state){
+    const people=Array.isArray(state?.people)?state.people:[];
+    const animals=Array.isArray(state?.animals)?state.animals:[];
+    const missions=Array.isArray(state?.missions)?state.missions:[];
+    const counts=new Map();
+    missions.forEach(m=>{if(m?.id!=null){const id=String(m.id);counts.set(id,(counts.get(id)||0)+1);}});
+    const byId=new Map();
+    missions.forEach(m=>{if(m?.id!=null&&counts.get(String(m.id))===1)byId.set(String(m.id),m);});
+    missions.forEach(m=>{
+      if(!m||m.id==null||byId.get(String(m.id))!==m)return;
+      if(!Array.isArray(m.team))m.team=[];
+      m.team.forEach(index=>{
+        if(!Number.isInteger(index)||index<0||index>=people.length)return;
+        const person=people[index];
+        if(person&&person.missionId==null)person.missionId=String(m.id);
+      });
+    });
+    people.forEach((person,index)=>{
+      if(person?.missionId==null)return;
+      const mission=byId.get(String(person.missionId));
+      if(!mission)return;
+      if(!Array.isArray(mission.team))mission.team=[];
+      if(!mission.team.includes(index))mission.team.push(index);
+    });
+    missions.forEach(m=>{
+      if(!m||m.id==null||m.animalId==null||byId.get(String(m.id))!==m)return;
+      const id=String(m.animalId);
+      const matches=animals.filter(a=>a&&String(a.id||a.animalId)===id);
+      if(matches.length!==1)return;
+      const animal=matches[0];
+      if(animal.missionId==null)animal.missionId=String(m.id);
+      if(String(animal.missionId)===String(m.id))animal.available=false;
+    });
+    animals.forEach(animal=>{
+      if(animal?.missionId==null)return;
+      const mission=byId.get(String(animal.missionId));
+      const id=animal.id||animal.animalId;
+      if(!mission||id==null)return;
+      if(mission.animalId==null&&!missions.some(other=>other&&other!==mission&&String(other.animalId)===String(id)))mission.animalId=String(id);
+      if(String(mission.animalId)===String(id))animal.available=false;
+    });
   }
   // Validate shared projects and their infrastructure before accepting a persisted world.
   function auditSharedProjectIntegrity(state){
@@ -325,6 +372,7 @@
       if(!Array.isArray(state.eventQueue))state.eventQueue=[];
       if(!state.pendingEvent&&state.eventQueue.length)state.pendingEvent=state.eventQueue.shift();
       if(!Array.isArray(state.missions))state.missions=[];
+      migrateLegacyMissionReservations(state);
       const workforce=auditWorkforceIntegrity(state);
       if(workforce.issues.length)return {ok:false,reason:'invalid_workforce_reservations',issues:workforce.issues};
       const shared=auditSharedProjectIntegrity(state);
