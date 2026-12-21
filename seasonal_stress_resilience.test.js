@@ -58,7 +58,14 @@ test('multi-seed seasonal stress simulation preserves state invariants under fre
         actor.monthIndex=monthIndex+1;actor.year=year;
         const factionStats=metrics.byFaction[actor.faction];
         const jobs=E.allocateAI(actor);
+        const stocksBeforeMonthly={wood:actor.wood,fibres:actor.fibres};
         const economy=E.monthly(actor,month,actor.faction,jobs,true);
+        const woodCap=120+20*(actor.buildings.warehouse||0);
+        const fibreCap=120+20*(actor.buildings.warehouse||0);
+        const expectedWood=Math.min(woodCap,Math.max(0,stocksBeforeMonthly.wood+economy.woodProd-economy.upkeep.wood));
+        const expectedFibres=Math.min(fibreCap,Math.max(0,stocksBeforeMonthly.fibres+economy.fibreProd-economy.upkeep.fibres));
+        assert.ok(Math.abs(actor.wood-expectedWood)<1e-9, `${actor.faction} monthly wood production/upkeep accounting at month ${monthIndex+1}`);
+        assert.ok(Math.abs(actor.fibres-expectedFibres)<1e-9, `${actor.faction} monthly fibre production/upkeep accounting at month ${monthIndex+1}`);
         factionStats.woodProduction+=economy.woodProd;
         factionStats.woodMaintenance+=economy.upkeep.wood;
         assert.ok(economy);
