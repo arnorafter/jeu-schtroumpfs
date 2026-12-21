@@ -38,3 +38,31 @@ test('release clears both sides and leaves a valid save state',()=>{
  assert.equal(released.missionId,null);assert.equal(a.missions[0].animalId,null);
  assert.deepEqual(E.auditWorkforceIntegrity(a).issues,[]);
 });
+
+
+test('duplicate resident index receives only one expedition decision effect',()=>{
+ const a={people:[{id:'P1',missionId:'M1',fatigue:20,health:100}],med:0};
+ const mission={id:'M1',team:[0,0],remaining:2,pendingDecision:{incident:'detour'}};
+ const result=E.resolveExpeditionDecision(mission,a,'press_on');
+ assert.equal(result.ok,true);
+ assert.equal(result.teamSize,1);
+ assert.equal(a.people[0].fatigue,27);
+ assert.equal(mission.remaining,1);
+});
+
+test('duplicate resident index receives only one expedition return bonus',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:0,wood:0,fibres:0,
+  people:[{id:'P1',missionId:'M1',fatigue:20,skill:1,health:100}],
+  animals:[],
+  missions:[{id:'M1',team:[0,0],remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:0,discovered:true}}
+ };
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(actor.people[0].missionId,undefined);
+ assert.equal(actor.people[0].fatigue,17);
+ assert.equal(actor.people[0].skill,1.05);
+ assert.equal(actor.expeditionsReturned,1);
+ assert.equal(result.completed.length,1);
+});
