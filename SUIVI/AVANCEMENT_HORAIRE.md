@@ -655,3 +655,10 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** commit précédent du tableau de bord `0d827646cb3b1109ac0b0f9804157d10530b6810` confirmé LIVE (`dep-dckarn4t0k6s73ef2esg`). Le correctif `cab97b2` est en build_in_progress ; pas encore LIVE confirmé.
 - **Prochaine action :** confirmer CI et Render après le correctif, puis continuer les scénarios d'affectation mensuelle.
 - **Preuve :** [Livraison V181](LIVRAISON_BLOC1_V181_2026-12-21_0541.md).
+
+
+### Complément de vérification V181 — 05h42
+
+- Le correctif `cab97b2` a déclenché GitHub Actions [exécution #2](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50729831525), terminée avec succès : **1/1 PASS, 0 échec**. Le journal confirme `node --test monthly_duplicate_identity.test.js` et le scénario de production mensuelle avec identité dupliquée.
+- Le déploiement Render du commit correctif `cab97b2` est confirmé **LIVE** : `dep-dckarqqi4fis7383aod0`. Le tableau de bord V181 est ensuite en cours de déploiement ; son dernier SHA n'est pas encore confirmé LIVE à cet instant.
+- Cette validation corrige le statut du test uniquement ; le delta du classeur reste +0 point.
