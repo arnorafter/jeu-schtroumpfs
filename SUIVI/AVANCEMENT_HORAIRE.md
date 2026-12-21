@@ -1,4 +1,21 @@
-## État courant — V201 · 21 décembre 2026, 13h40 (Europe/Paris)
+## État courant — V202 · 21 décembre 2026, 14h40 (Europe/Paris)
+
+- **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré (329 + 19 × 0,5) / 426.
+- **Delta horaire : +0 point** — aucun statut du classeur n'a été modifié.
+- **Barre cumulée :** 77,23 % réalisé (#00D65A) · 4,46 % en cours (#008CFF) · 18,31 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Progression par bloc :** non calculable avec preuve, faute de correspondance explicite non ambiguë dans le classeur.
+- **Travail réellement livré :** correction ciblée des identifiants `0` dans l'audit et la migration des réservations d'animaux, les diagnostics de réservation orpheline et la création de résidents. Les sélections d'identifiants utilisent désormais la sémantique nullish ; une collision entre `0` et un identifiant déjà utilisé reçoit un suffixe.
+- **Tests ajoutés :** 3 cas dans `monthly_duplicate_identity.test.js` (audit d'une réservation animal `id: 0`, migration legacy `animalId: 0`, création d'un résident `id: 0` en collision). **Non exécutés / non confirmés PASS** dans ce cycle ; ne pas assimiler ces tests à une validation CI.
+- **Commits :** moteur [786cc03](https://github.com/arnorafter/jeu-schtroumpfs/commit/786cc03ecbf95844c289b9b9f5664e621bbea9f4) et [11fd5c5](https://github.com/arnorafter/jeu-schtroumpfs/commit/11fd5c57869ddf96e00026d9d52914f78d4c6177) ; tests [b6a018f](https://github.com/arnorafter/jeu-schtroumpfs/commit/b6a018f0d7909b7e4b1aba43c03b050665859c82) ; livraison [V202](../LIVRAISON_BLOC1_V202_2026-12-21_1440.md).
+- **Dernière preuve CI antérieure :** Bloc 1 #154, 120/120 PASS ; identités #24, 27/27 PASS. Ces exécutions précèdent les commits V202 et ne valident donc pas les nouveaux cas. Aucune exécution Actions liée aux commits V202 n'a été retournée dans ce cycle.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Le commit moteur `786cc03` a été vu LIVE ; les commits ultérieurs doivent être vérifiés après auto-déploiement. La lecture indépendante de HTTPS n'a pas abouti ; aucun test navigateur/iPhone revendiqué.
+- **Tâches du classeur :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Aucun changement de statut ; aucun point de progression acquis.
+- **Prochaine action :** obtenir une exécution reproductible des 3 nouveaux tests et vérifier le dernier SHA Render LIVE, puis continuer l'audit des réservations IA et du cycle mission → retour → repos/soins → production. Bloc 1 prioritaire ; Bloc 2 fermé.
+- **Preuve détaillée :** [Livraison V202](../LIVRAISON_BLOC1_V202_2026-12-21_1440.md).
+
+---
+
+
 
 - **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré (329 + 19 × 0,5) / 426.
 - **Delta horaire : +0 point** — aucun statut du classeur n'a été modifié.
@@ -1014,3 +1031,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Aucune validation navigateur/iPhone ; aucun statut de tâche changé ; Bloc 2 fermé.
 - Preuve : [Livraison V201](LIVRAISON_BLOC1_V201_2026-12-21_1340.md).
 
+
+
+## Relevé horaire V202 — 21 décembre 2026, 14h40 (Europe/Paris)
+
+- Cumul pondéré V86 : **79,46 %** ; 329 terminées, 19 en cours, 78 à faire sur 426.
+- Delta de ce cycle : **+0 point** ; aucune tâche du classeur n'a été clôturée.
+- Barre de statuts : 77,23 % réalisé (#00D65A), 4,46 % en cours (#008CFF), 18,31 % à faire (#FFE600) ; orange #FF7900 difficulté, rose #FF35A8 critique ; aucun pointillé de delta.
+- Par bloc : non calculable avec preuve.
+- Correctif : prise en charge des identifiants animaux et résidents égaux à zéro dans les audits de réservations, la migration des anciennes sauvegardes et la création d'habitants. Aucune règle ou valeur d'équilibrage modifiée.
+- Tests ajoutés : 3 cas déterministes dans `monthly_duplicate_identity.test.js`. Ils restent à exécuter ; aucun PASS n'est revendiqué.
+- Commits : moteur `786cc03`, `11fd5c5` ; tests `b6a018f` ; livraison `232a035`.
+- Render : auto-deploy actif ; `786cc03` LIVE lors du contrôle intermédiaire. Les commits ultérieurs et le relevé doivent être confirmés après publication.
+- Tâches : 329 terminées, 19 en cours, 78 à faire, 426 au total. Aucun statut du classeur modifié.
+- Prochaine action : exécuter et vérifier les nouveaux tests, puis confirmer le commit final LIVE et poursuivre les contrôles de réservations IA. Bloc 2 fermé.
