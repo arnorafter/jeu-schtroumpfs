@@ -66,3 +66,27 @@ test('duplicate resident index receives only one expedition return bonus',()=>{
  assert.equal(actor.expeditionsReturned,1);
  assert.equal(result.completed.length,1);
 });
+
+test('active expedition and animal companion survive save/load and release exactly once on return',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:0,wood:0,fibres:0,
+  people:[{id:'P1',missionId:'M1',fatigue:20,skill:1,health:100}],
+  animals:[{id:'A1',species:'squirrel',health:100,trust:60,fatigue:15,available:false,missionId:'M1'}],
+  missions:[{id:'M1',team:[0],animalId:'A1',remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:0,discovered:true}}
+ };
+ const saved=E.serializeSaveState(actor);
+ assert.equal(saved.ok,true);
+ const loaded=E.parseSaveState(saved.serialized);
+ assert.equal(loaded.ok,true);
+ assert.deepEqual(E.auditWorkforceIntegrity(loaded.state).issues,[]);
+ const result=E.advanceAIMissions(loaded.state,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(result.completed.length,1);
+ assert.equal(loaded.state.people[0].missionId,undefined);
+ assert.equal(loaded.state.animals[0].missionId,null);
+ assert.equal(loaded.state.animals[0].available,true);
+ assert.equal(loaded.state.animals[0].fatigue,27);
+ assert.equal(loaded.state.missions.length,0);
+ assert.deepEqual(E.auditWorkforceIntegrity(loaded.state).issues,[]);
+});
