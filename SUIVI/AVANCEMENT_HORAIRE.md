@@ -1,6 +1,6 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 05h40 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 05h41 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
@@ -641,3 +641,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - **Render :** service Static Site auto-déployé ; LIVE confirmé sur le commit précédent `2d1d952da9f22e9e07ac80f083d02e3db98c8c3a`, déploiement `dep-dck9vkne40os73f4vvig`. Le nouveau commit n'est pas encore confirmé LIVE. Contenu HTTPS non relu indépendamment.
 - **Prochaine action :** confirmer l'exécution du workflow ciblé, puis poursuivre les contrôles de production/affectations individuelles.
 - **Preuve :** [Livraison V180](LIVRAISON_BLOC1_V180_2026-12-21_0540.md).
+
+
+## Relevé horaire — 21 décembre 2026, 05h41 (Europe/Paris)
+
+- **Cumul pondéré : 79,46 %** — classeur V86, 426 tâches : 329 terminées, 19 en cours, 78 à faire.
+- **Répartition :** 77,23 % réalisé (#00D65A), 4,46 % en cours (#008CFF), 18,31 % à faire (#FFE600) ; difficulté #FF7900 ; critique #FF35A8.
+- **Delta : +0 point.** Aucune tâche du classeur clôturée ; aucun pointillé de delta.
+- **Par bloc :** non calculable de façon fiable sans correspondance explicite des lignes vers les blocs.
+- **Chantier réalisé :** le workflow V180 a exposé une assertion de test erronée (5 attendu, 4,25 réel). Le moteur applique le facteur de compétence 0,85 au résident sans compétence spécialisée ; le test a été corrigé pour attendre 4,25, sans toucher aux règles ni coefficients du moteur.
+- **Commit correctif :** [cab97b2](https://github.com/arnorafter/jeu-schtroumpfs/commit/cab97b2b197174db2d7b34a6d4357b366e0bde69).
+- **Tests :** première exécution [#1](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50729767873) en échec sur l'assertion de rendement. À 05h41, aucune exécution associée au correctif n'est encore remontée ; aucun PASS revendiqué.
+- **Render :** commit précédent du tableau de bord `0d827646cb3b1109ac0b0f9804157d10530b6810` confirmé LIVE (`dep-dckarn4t0k6s73ef2esg`). Le correctif `cab97b2` est en build_in_progress ; pas encore LIVE confirmé.
+- **Prochaine action :** confirmer CI et Render après le correctif, puis continuer les scénarios d'affectation mensuelle.
+- **Preuve :** [Livraison V181](LIVRAISON_BLOC1_V181_2026-12-21_0541.md).
