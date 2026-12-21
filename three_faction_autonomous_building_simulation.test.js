@@ -1,0 +1,93 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const E = require('./engine.js');
+
+function seeded(seed) {
+  let value = seed >>> 0;
+  return () => {
+    value = (value * 1664525 + 1013904223) >>> 0;
+    return value / 4294967296;
+  };
+}
+
+function aiVillage(faction, index) {
+  const people = Array.from({length:20}, (_, i) => ({
+    id: `${faction}-resident-${i+1}`,
+    name: `Habitant ${i+1}`,
+    job: 'rest',
+    role: 'ordinary',
+    health: 100,
+    fatigue: 0,
+    skill: 2,
+    skills: {},
+    traits: []
+  }));
+  people[0].health = 68;
+  people[0].injuryMonths = 5;
+  people[0].healthStatus = 'injured';
+  const actor = {
+    faction, name: faction, aiIndex:index, pop:20, houses:12,
+    food:300, wood:120, fibres:70, stone:50, med:20, tools:0,
+    knowledge:0, health:100, morale:75, security:30, fatigue:0,
+    buildings:{garden:1,kitchen:1,warehouse:1},
+    people, animals:[], missions:[], construction:null,
+    monthIndex:0, year:1, events:[], eventQueue:[], pendingEvent:null
+  };
+  E.initializeAIFaction(actor, 99173+index, index);
+  return actor;
+}
+
+test('three AI factions autonomously develop specialist buildings over three years', () => {
+  const factions = ['blue','black','girls'];
+  const actors = factions.map(aiVillage);
+  const randoms = actors.map((_,i)=>seeded(5101+i*113));
+  const stats = Object.fromEntries(factions.map(f=>[f,{
+    started:{workshop:0,infirmary:0,watch:0,house:0},
+    completed:{workshop:0,infirmary:0,watch:0,house:0},
+    constructionMonths:0,toolProduction:0,foodShortageMonths:0
+  }]));
+
+  for (let monthIndex=0; monthIndex<36; monthIndex++) {
+    const month=monthIndex%12;
+    const year=Math.floor(monthIndex/12)+1;
+    actors.forEach((actor,i)=>{
+      const faction=factions[i], random=randoms[i];
+      actor.monthIndex=monthIndex+1;
+      actor.year=year;
+
+      const jobs=E.allocateAI(actor);
+      const result=E.monthly(actor,month,faction,jobs,true);
+      if(result.healthShortage>0)stats[faction].foodShortageMonths++;
+      stats[faction].toolProduction+=result.toolProd||0;
+      E.careAnimals(actor);
+      E.applyWeatherImpact(actor,month%11===4?'storm':month%7===2?'rain':'calm',random);
+
+      if(actor.construction){
+        const progress=E.advanceAIConstruction(actor,result.activeJobCounts.builder||0);
+        if(progress.advanced)stats[faction].constructionMonths++;
+        if(progress.completed)stats[faction].completed[progress.id]++;
+      } else {
+        const started=E.startAIConstruction(actor);
+        if(started.started)stats[faction].started[started.id]++;
+      }
+
+      assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[],`${faction} workforce integrity at month ${monthIndex+1}`);
+      assert.ok(actor.people.every(p=>Number.isFinite(p.health)&&p.health>=0&&p.health<=100),`${faction} resident health bounds`);
+      assert.ok(actor.people.every(p=>Number.isFinite(p.fatigue)&&p.fatigue>=0&&p.fatigue<=100),`${faction} resident fatigue bounds`);
+      assert.ok(actor.food>=0&&actor.wood>=0&&actor.stone>=0&&actor.fibres>=0, `${faction} resources never negative`);
+      assert.ok(actor.people.filter(p=>p.job!=='rest'&&!p.missionId).length<=Math.floor(actor.pop*.6),`${faction} respects the 60% workforce cap`);
+    });
+  }
+
+  actors.forEach((actor,i)=>{
+    const faction=factions[i], s=stats[faction];
+    assert.ok(s.completed.infirmary>=1,`${faction} should complete its medically-triggered infirmary: ${JSON.stringify(s)}`);
+    assert.ok(s.completed.workshop>=1,`${faction} should complete a workshop: ${JSON.stringify(s)}`);
+    assert.ok(s.completed.watch>=1,`${faction} should complete a watchtower: ${JSON.stringify(s)}`);
+    assert.ok(s.toolProduction>0,`${faction} workshop should feed the tool economy`);
+    assert.equal(actor.buildings.infirmary,1);
+    assert.equal(actor.buildings.workshop,1);
+    assert.equal(actor.buildings.watch,1);
+  });
+  console.log('THREE-FACTION AUTONOMOUS BUILDING METRICS',JSON.stringify(stats));
+});
