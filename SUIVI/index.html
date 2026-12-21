@@ -16,6 +16,26 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </style>
 </head>
 <body><main>
+<section class="panel">
+  <p class="muted">DERNIER RELEVÉ • 21 DÉCEMBRE 2026 • 13H40 (EUROPE/PARIS) • V201</p>
+  <h2>Correction des identifiants résidents à valeur zéro</h2>
+  <div class="big">79,46 %</div>
+  <p class="muted">Cumul pondéré du classeur V86 — 426 tâches · delta horaire <strong>+0 point</strong></p>
+  <div class="stats">
+    <div class="stat"><strong class="green">329</strong><span>Terminées</span></div>
+    <div class="stat"><strong class="blue">19</strong><span>En cours</span></div>
+    <div class="stat"><strong class="yellow">78</strong><span>À faire</span></div>
+  </div>
+  <div class="bar"><div class="done"></div><div class="active"></div><div class="todo"></div></div>
+  <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,23 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,46 % en cours</span><span><i class="dot" style="background:#FFE600"></i>18,31 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
+  <p><strong>Par bloc :</strong> non calculable avec preuve, faute de correspondance explicite non ambiguë dans le classeur. Aucun pointillé de delta : aucune tâche n'a été clôturée.</p>
+  <p><strong>Travail livré :</strong> correction de <code>engine.js</code> pour préserver l'identifiant <code>0</code> et détecter le doublon numérique/texte <code>0</code> / <code>"0"</code>. Deux tests déterministes couvrent l'affectation manuelle et la déduplication mensuelle.</p>
+  <p><strong>Commits :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/53192da696f0f498772ccafb0064c3d381a68349">moteur 53192da</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/7a63a809752b66f4c4f552da6bfcbecd00feef74">tests 7a63a80</a>.</p>
+  <p><strong>CI :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50802819266">Bloc 1 #154 — 120/120 PASS</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50802825092">identités #24 — 27/27 PASS</a> ; 0 échec. Journaux consultés.</p>
+  <p><strong>Render :</strong> commit de test <code>7a63a809752b66f4c4f552da6bfcbecd00feef74</code> LIVE (<code>dep-dckhslpj1cos73fmgvgg</code>). Le présent commit de tableau de bord doit être confirmé LIVE après auto-déploiement. Aucun test navigateur/iPhone ni lecture indépendante HTTPS revendiqués.</p>
+  <p><a href="./LIVRAISON_BLOC1_V201_2026-12-21_1340.md">Livraison V201 — preuve détaillée</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
+  <p><strong>Prochaine action :</strong> contrôler les identifiants dans les migrations de sauvegarde et réservations de mission, puis tester mission → repos/soins → production sans double affectation. Bloc 1 prioritaire ; Bloc 2 fermé.</p>
+</section>
 <p class="muted">TABLEAU DE BORD • 21 DÉCEMBRE 2026 • DERNIER RELEVÉ 12H40</p>
 <h1>La Forêt Schtroumpfante</h1>
 <p class="muted">Bloc 1 — Personnages et économie · branche develop/bloc1-v136</p>
