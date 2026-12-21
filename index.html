@@ -124,15 +124,19 @@ function monthlyEconomy(actor, faction, month, isAI=false){
   return result;
 }
 function advanceAIConstruction(actor,monthResult){
-  if(!actor.construction){
-    if(actor.pop>=actor.houses*2 && actor.wood>=8 && actor.fibres>=4 && actor.food>30){
-      actor.wood-=8;actor.fibres-=4;
-      actor.construction={id:'house',name:'Maison champignon',remaining:2,total:2};
-    }
-    return;
-  }
   const builders=monthResult?.activeJobCounts?.builder||0;
-  window.SmurfEngine.advanceHouseConstruction(actor,builders);
+  if(!actor.construction){
+    const started=window.SmurfEngine.startAIConstruction(actor);
+    if(started.started){actor.log=actor.log||[];actor.log.unshift(`Début du chantier : ${started.name}. Matériaux réservés (${started.duration} mois).`);}
+    return started;
+  }
+  const result=window.SmurfEngine.advanceAIConstruction(actor,builders);
+  actor.log=actor.log||[];
+  if(!result.advanced&&result.reason==='builders_required')actor.log.unshift(`Chantier ${actor.construction.name} suspendu : ${result.required} bâtisseur(s) actif(s) requis.`);
+  else if(result.advanced&&!result.completed)actor.log.unshift(`Chantier ${actor.construction.name} : ${actor.construction.total-result.remaining}/${actor.construction.total}.`);
+  else if(result.completed)actor.log.unshift(`${result.name} terminé dans ${actor.name||'le village'}.`);
+  actor.log=actor.log.slice(0,20);
+  return result;
 }
 function nextMonth(){
  if(state.pendingEvent||(state.eventQueue||[]).length)return popup('Décision en attente','Résous les événements en attente avant de terminer un nouveau mois.');
