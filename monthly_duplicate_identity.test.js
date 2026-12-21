@@ -176,3 +176,29 @@ test('legacy AI mission migration preserves a zero-valued animal identity',()=>{
   assert.equal(parsed.state.ai[0].animals[0].available,false);
   assert.deepEqual(E.auditWorkforceIntegrity(parsed.state.ai[0]).issues,[]);
 });
+
+
+test('monthly treatment reports a zero-valued resident identity without losing it',()=>{
+  const actor={
+    faction:'blue',
+    pop:1,
+    food:10,
+    wood:0,
+    fibres:0,
+    med:1,
+    tools:0,
+    morale:70,
+    health:100,
+    fatigue:0,
+    buildings:{infirmary:1},
+    people:[
+      {id:0,job:'healer',skill:1,health:80,fatigue:0,illnessMonths:2}
+    ]
+  };
+
+  const result=E.monthly(actor,0,'blue',{});
+
+  assert.equal(result.peopleTreated,1);
+  assert.equal(result.treatedPersonId,0);
+  assert.equal(actor.people[0].illnessMonths,0);
+});
