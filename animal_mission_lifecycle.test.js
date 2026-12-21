@@ -130,3 +130,53 @@ test('mission return restores medical eligibility, animal care and resident prod
  assert.ok(production.foodProd>0);
  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
 });
+
+test('mid-mission save preserves injury and exhausted companion until post-return care',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:4,houses:2,food:100,wood:20,fibres:20,med:10,tools:0,
+  morale:70,security:50,buildings:{infirmary:1},
+  people:[
+   {id:'P1',name:'Éclaireur',job:'gardener',missionId:'M1',fatigue:80,health:70,injuryMonths:3,healthStatus:'injured',skill:1},
+   {id:'P2',name:'Soigneur',job:'healer',fatigue:80,health:100,skill:1},
+   {id:'P3',name:'Repos 1',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P4',name:'Repos 2',job:'rest',fatigue:0,health:100,skill:1}
+  ],
+  animals:[{id:'A1',species:'squirrel',health:90,trust:60,fatigue:80,available:false,missionId:'M1'}],
+  missions:[{id:'M1',team:[0],animalId:'A1',remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:0,discovered:true}}
+ };
+ E.monthly(actor,0,'blue',{});
+ const foodBeforeCare=actor.food;
+ const awayCare=E.careAnimals(actor);
+ assert.equal(awayCare.fed,0);
+ assert.equal(actor.animals[0].fatigue,80);
+ assert.equal(actor.food,foodBeforeCare);
+ const saved=E.serializeSaveState(actor);
+ assert.equal(saved.ok,true);
+ const loaded=E.parseSaveState(saved.serialized);
+ assert.equal(loaded.ok,true);
+ const restored=loaded.state;
+ assert.equal(restored.people[0].injuryMonths,2);
+ assert.equal(restored.people[0].fatigue,84);
+ assert.equal(restored.animals[0].fatigue,80);
+ assert.equal(restored.animals[0].missionId,'M1');
+ assert.equal(restored.animals[0].available,false);
+ assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
+ E.advanceAIMissions(restored,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(restored.people[0].missionId,undefined);
+ assert.equal(restored.animals[0].missionId,null);
+ assert.equal(restored.animals[0].fatigue,92);
+ assert.equal(restored.animals[0].available,false);
+ const returnCare=E.careAnimals(restored);
+ assert.equal(returnCare.fed,1);
+ assert.equal(restored.animals[0].fatigue,82);
+ assert.equal(restored.animals[0].available,true);
+ const recovery=E.monthly(restored,1,'blue',{});
+ assert.equal(recovery.injuriesTreated,1);
+ assert.equal(restored.people[0].injuryMonths,0);
+ const production=E.monthly(restored,2,'blue',{});
+ assert.equal(production.activeJobCounts.gardener,1);
+ assert.ok(production.foodProd>0);
+ assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
+});
