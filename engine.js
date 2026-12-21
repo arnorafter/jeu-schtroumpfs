@@ -483,6 +483,50 @@
     return {advanced:true,completed:false,remaining:actor.construction.remaining};
   }
 
+  const AI_BUILDING_PLANS={
+    workshop:{name:'Atelier',wood:8,stone:4,fibres:0,duration:3,builders:1},
+    infirmary:{name:'Infirmerie',wood:7,stone:0,fibres:3,duration:3,builders:1},
+    watch:{name:'Tour de guet',wood:6,stone:5,fibres:0,duration:2,builders:1},
+    house:{name:'Maison champignon',wood:8,stone:0,fibres:4,duration:2,builders:2}
+  };
+  function startAIConstruction(actor){
+    if(!actor||typeof actor!=='object')return {started:false,reason:'invalid_actor'};
+    if(actor.construction)return {started:false,reason:'construction_active'};
+    const pop=Math.max(0,Number(actor.pop)||0), houses=Math.max(0,Number(actor.houses)||0);
+    const people=Array.isArray(actor.people)?actor.people:[];
+    const medicalNeed=(Number(actor.health??100)<85)||people.some(p=>
+      Number(p.health??100)<75||Number(p.illnessMonths)>0||Number(p.injuryMonths)>0);
+    const candidates=[];
+    if(!(actor.buildings?.infirmary>0)&&medicalNeed)candidates.push('infirmary');
+    if(!(actor.buildings?.workshop>0)&&(Number(actor.tools)||0)<8)candidates.push('workshop');
+    if(!(actor.buildings?.watch>0)&&(Number(actor.security??50)<40))candidates.push('watch');
+    if(pop>=houses*2&&Number(actor.food||0)>30)candidates.push('house');
+    for(const id of candidates){
+      const plan=AI_BUILDING_PLANS[id];
+      if(!plan||Object.entries({wood:plan.wood,stone:plan.stone,fibres:plan.fibres})
+        .some(([key,cost])=>(Number(actor[key])||0)<cost))continue;
+      actor.wood=Math.max(0,(Number(actor.wood)||0)-plan.wood);
+      actor.stone=Math.max(0,(Number(actor.stone)||0)-plan.stone);
+      actor.fibres=Math.max(0,(Number(actor.fibres)||0)-plan.fibres);
+      actor.construction={id,name:plan.name,remaining:plan.duration,total:plan.duration};
+      return {started:true,id,name:plan.name,cost:{wood:plan.wood,stone:plan.stone,fibres:plan.fibres},duration:plan.duration,builders:plan.builders};
+    }
+    return {started:false,reason:candidates.length?'resources':'no_need'};
+  }
+  function advanceAIConstruction(actor,activeBuilders=0){
+    const c=actor?.construction;
+    if(!c)return {advanced:false,completed:false,reason:'no_construction'};
+    const plan=AI_BUILDING_PLANS[c.id];
+    if(!plan)return {advanced:false,completed:false,reason:'unknown_building'};
+    const builders=Math.max(0,Number(activeBuilders)||0);
+    if(builders<plan.builders)return {advanced:false,completed:false,reason:'builders_required',required:plan.builders,activeBuilders:builders,remaining:c.remaining};
+    c.remaining=Math.max(0,(Number(c.remaining)||0)-1);
+    if(c.remaining>0)return {advanced:true,completed:false,remaining:c.remaining,id:c.id};
+    if(c.id==='house')actor.houses=(Number(actor.houses)||0)+1;
+    else {actor.buildings=actor.buildings||{};actor.buildings[c.id]=1;}
+    actor.construction=null;
+    return {advanced:true,completed:true,id:c.id,name:plan.name};
+  }
   function allocateAI(actor){
     const people=actor.people||(actor.people=[]);
     const pool=people.filter(p=>!p.missionId&&!p.identityConflict);
@@ -543,6 +587,8 @@
       if(guardCandidate)guardCandidate.job='guard';
     }
     if((actor.buildings?.kitchen||0)>0)take(1,'cook');
+    // Once an AI settlement has an atelier, staff it to convert real monthly service into tools.
+    if((actor.buildings?.workshop||0)>0&&(Number(actor.tools)||0)<40)take(1,'artisan');
     // In calm months, healer staffing still responds to aggregate health as before.
     if(!reserveHealer&&(actor.health??100)<85)take(1,'healer');
     const jobs={};people.filter(p=>!p.missionId).forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
@@ -1233,7 +1279,7 @@
     return {ok:true,accepted:true,give,giveAmount,receive,receiveAmount,relation:rival.relation,ratio};
   }
 
-  const api={auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
