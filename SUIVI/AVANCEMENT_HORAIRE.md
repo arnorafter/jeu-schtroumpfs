@@ -1,5 +1,25 @@
 # La Forêt Schtroumpfante — tableau de bord
 
+Dernier relevé : **21 décembre 2026 — 10h40 (Europe/Paris)**  
+Branche : `develop/bloc1-v136`  
+Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
+
+## État courant — V196
+
+- **Cumul : 79,56 %** — registre détaillé V86 : 331 terminées, 19 en cours, 78 à faire, 428 lignes.
+- **Delta horaire : +0 point** — aucun statut du classeur modifié.
+- **Histogramme :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Par bloc :** non calculable avec preuve, faute de correspondance explicite des tâches vers les blocs.
+- **Chantier réellement livré :** assertion de non-régression dans `seasonal_stress_resilience.test.js` : les six stocks (nourriture, bois, fibres, pierre, médicaments, outils) sont identiques avant sauvegarde et après restauration, pour chaque faction et chaque graine.
+- **Couverture :** 4 graines × 3 factions = 12 états sauvegardés ; 6 ressources comparées par état.
+- **Commit :** test [2f5ad82](https://github.com/arnorafter/jeu-schtroumpfs/commit/2f5ad82dfdf79327c84cae32dd006ae4cf985374).
+- **Tests :** exécution GitHub Actions non encore visible au moment du relevé ; aucun PASS revendiqué.
+- **Render :** auto-deploy activé sur `develop/bloc1-v136`. Le déploiement du nouveau HEAD reste à vérifier après publication des documents ; aucun LIVE anticipé.
+- **Preuve :** [Livraison V196](LIVRAISON_BLOC1_V196_2026-12-21_1040.md).
+- **Prochaine action :** confirmer la CI, puis tester la conservation des réservations et des stocks lors d'une sauvegarde au milieu d'une mission et de sa reprise. Bloc 1 prioritaire ; Bloc 2 fermé.
+
+---
+
 Dernier relevé : **21 décembre 2026 — 09h44 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
