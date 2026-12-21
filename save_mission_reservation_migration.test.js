@@ -75,3 +75,20 @@ test('serialization refuses a one-sided reservation until it is normalized',()=>
  assert.equal(serialized.ok,false);
  assert.equal(serialized.reason,'invalid_workforce_reservations');
 });
+
+test('legacy parser migrates one-sided reservations in AI factions too',()=>{
+ const state={people:[],missions:[],animals:[],ai:[{
+  faction:'black',
+  people:[{id:'ai-p1',missionId:null}],
+  missions:[{id:'AI-M1',team:[0]}],
+  animals:[{id:'AI-A1',available:true}],
+  extra:1
+ }]};
+ state.ai[0].missions[0].animalId='AI-A1';
+ const parsed=E.parseSaveState(JSON.stringify(state));
+ assert.equal(parsed.ok,true);
+ assert.equal(parsed.state.ai[0].people[0].missionId,'AI-M1');
+ assert.equal(parsed.state.ai[0].animals[0].missionId,'AI-M1');
+ assert.equal(parsed.state.ai[0].animals[0].available,false);
+ assert.deepEqual(E.auditWorkforceIntegrity(parsed.state.ai[0]).issues,[]);
+});
