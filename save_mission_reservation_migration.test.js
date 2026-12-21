@@ -92,3 +92,9 @@ test('legacy parser migrates one-sided reservations in AI factions too',()=>{
  assert.equal(parsed.state.ai[0].animals[0].available,false);
  assert.deepEqual(E.auditWorkforceIntegrity(parsed.state.ai[0]).issues,[]);
 });
+
+test('audit rejects a mission animal when the save has no animal collection',()=>{
+ const state={people:[],missions:[{id:'M1',team:[],animalId:'A1'}]};
+ const result=E.auditWorkforceIntegrity(state);
+ assert.ok(result.issues.some(x=>x.code==='orphan_animal_reservation'&&x.animalId==='A1'));
+});
