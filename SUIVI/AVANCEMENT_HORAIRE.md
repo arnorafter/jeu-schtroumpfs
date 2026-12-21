@@ -1,9 +1,21 @@
 # La Forêt Schtroumpfante — tableau de bord
 
-Dernier relevé : **21 décembre 2026 — 08h31 (Europe/Paris)**  
+Dernier relevé : **21 décembre 2026 — 08h42 (Europe/Paris)**  
 Branche : `develop/bloc1-v136`  
 Projet : Bloc 1 — Personnages et économie. Bloc 2 fermé.
 
+
+## Livraison V191 — simulation autonome des trois factions (21 décembre 2026, 08h42)
+
+- **Simulation déterministe de 36 mois par faction** : bleue, noire et Amazones. La boucle teste l'affectation IA, l'économie mensuelle, les chantiers spécialisés et les contraintes de main-d'œuvre.
+- **Résultat par faction :** 1 infirmerie, 1 atelier et 1 tour de guet construits ; 8 mois de chantier avancés ; aucune pénurie alimentaire ; aucun stock négatif ; respect du plafond de 60 % de travailleurs actifs.
+- **Production d'outils après construction des ateliers :** 6,75 pour la faction bleue, 6,49 pour la noire et 6,47 pour les Amazones sur les 36 mois simulés.
+- Deux tests complémentaires contrôlent la boucle mensuelle de l'interface : démarrage/avancement des bâtiments après l'économie, nombre réel de bâtisseurs, journalisation des pauses et achèvements.
+- GitHub Actions [exécution #145](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50753392497) : **106/106 PASS, 0 échec**.
+- Render LIVE sur le commit `e94a284d532924922546d33228cb63492e2b46ae`, déploiement `dep-dckdgdeo40vs738bovo0`.
+- Cumul officiel : **79,46 %**, 329 terminées, 19 en cours, 78 à faire sur 426 ; **delta +0 point**. Aucun paramètre validé modifié ; aucune tâche du classeur clôturée sans correspondance vérifiable.
+- Preuve : [LIVRAISON_BLOC1_V191_2026-12-21_0842.md](./LIVRAISON_BLOC1_V191_2026-12-21_0842.md).
+- Prochaine action : prolonger les simulations pour contrôler l'entretien des bâtiments, les réserves de bois/fibres/pierres, le renouvellement des habitants et la résilience aux saisons difficiles. Bloc 1 uniquement ; Bloc 2 fermé.
 
 ## Livraison V190 — développement autonome des bâtiments IA (21 décembre 2026, 08h31)
 
