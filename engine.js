@@ -179,7 +179,7 @@
     const missions=Array.isArray(state?.missions)?state.missions:[];
     const ids=new Map();
     people.forEach((person,index)=>{
-      const id=person?.id||person?.personId;
+      const id=person?.id??person?.personId;
       if(id==null||id==='')return;
       const identity=String(id);
       if(ids.has(identity))issues.push({code:'duplicate_person_identity',personId:id,index,firstIndex:ids.get(identity)});
@@ -197,7 +197,7 @@
     const animals=Array.isArray(state?.animals)?state.animals:[];
     const animalIds=new Map();
     animals.forEach((animal,index)=>{
-      const id=animal?.id||animal?.animalId;
+      const id=animal?.id??animal?.animalId;
       if(id==null||id==='')return;
       const identity=String(id);
       if(animalIds.has(identity))issues.push({code:'duplicate_animal_identity',animalId:id,index,firstIndex:animalIds.get(identity)});
@@ -234,9 +234,10 @@
       if(animal?.missionId==null)return;
       const missionId=String(animal.missionId);
       if(!missionById.has(missionId))issues.push({code:'orphan_animal_reservation',animalIndex:index,animalId:animal.id||animal.animalId||null,missionId});
-      else if(animal.id||animal.animalId){
+      else if(animal.id!=null||animal.animalId!=null){
+        const animalIdentity=animal.id??animal.animalId;
         const matchingMission=missions.find(m=>m&&String(m.id)===missionId);
-        if(String(matchingMission?.animalId)!==String(animal.id||animal.animalId))issues.push({code:'animal_mission_id_mismatch',animalIndex:index,animalId:String(animal.id||animal.animalId),animalMissionId:missionId,missionAnimalId:matchingMission?.animalId==null?null:String(matchingMission.animalId)});
+        if(String(matchingMission?.animalId)!==String(animalIdentity))issues.push({code:'animal_mission_id_mismatch',animalIndex:index,animalId:String(animalIdentity),animalMissionId:missionId,missionAnimalId:matchingMission?.animalId==null?null:String(matchingMission.animalId)});
       }
     });
     people.forEach((person,index)=>{
@@ -277,7 +278,7 @@
     missions.forEach(m=>{
       if(!m||m.id==null||m.animalId==null||byId.get(String(m.id))!==m)return;
       const id=String(m.animalId);
-      const matches=animals.filter(a=>a&&String(a.id||a.animalId)===id);
+      const matches=animals.filter(a=>a&&String(a.id??a.animalId)===id);
       if(matches.length!==1)return;
       const animal=matches[0];
       if(animal.missionId==null)animal.missionId=String(m.id);
@@ -286,7 +287,7 @@
     animals.forEach(animal=>{
       if(animal?.missionId==null)return;
       const mission=byId.get(String(animal.missionId));
-      const id=animal.id||animal.animalId;
+      const id=animal.id??animal.animalId;
       if(!mission||id==null)return;
       if(mission.animalId==null&&!missions.some(other=>other&&other!==mission&&String(other.animalId)===String(id)))mission.animalId=String(id);
       if(String(mission.animalId)===String(id))animal.available=false;
@@ -433,9 +434,9 @@
     const capacity=Math.max(0,Number(actor.houses||0)*2);
     const population=Math.max(Number(actor.pop)||0,actor.people.length);
     if(population>=capacity)return {ok:false,reason:'housing_full',capacity,population};
-    const base=String(resident.id||`${actor.faction||'village'}-new-${Number(actor.monthIndex)||0}`);
+    const base=String(resident.id??`${actor.faction||'village'}-new-${Number(actor.monthIndex)||0}`);
     let id=base, suffix=2;
-    const ids=new Set(actor.people.map(p=>p.id||p.personId).filter(id=>id!=null&&id!=='').map(String));
+    const ids=new Set(actor.people.map(p=>p.id??p.personId).filter(id=>id!=null&&id!=='').map(String));
     while(ids.has(id))id=`${base}-${suffix++}`;
     const person={
       id,name:resident.name||`Nouvel habitant ${actor.people.length+1}`,
