@@ -49,8 +49,21 @@
     const activeJobCounts=Object.fromEntries(keys.map(k=>[k,0]));
     let healthShortage=0;
     if(Array.isArray(actor.people)){
-      const seenIds=new Set();
-      actor.people.forEach((p,i)=>{if(!p.id)p.id=p.personId||`${actor.faction||'village'}-${i+1}`;p.health=clamp(Number(p.health??actor.health??100),0,100);p.fatigue=clamp(Number(p.fatigue)||0,0,100);if(seenIds.has(p.id)){p.identityConflict=true;}else{seenIds.add(p.id);p.identityConflict=false;}});
+      const identityGroups=new Map();
+      actor.people.forEach((p,i)=>{
+        if(!p.id)p.id=p.personId||`${actor.faction||'village'}-${i+1}`;
+        p.health=clamp(Number(p.health??actor.health??100),0,100);
+        p.fatigue=clamp(Number(p.fatigue)||0,0,100);
+        const id=String(p.id);
+        if(!identityGroups.has(id))identityGroups.set(id,[]);
+        identityGroups.get(id).push(p);
+      });
+      // If duplicate records disagree about mission availability, quarantine every
+      // copy. Otherwise keep the first non-mission record as the canonical resident.
+      identityGroups.forEach(group=>{
+        const ambiguousMission=group.length>1&&group.some(p=>!!p.missionId);
+        group.forEach((p,index)=>{p.identityConflict=ambiguousMission||(index>0);});
+      });
       const available=actor.people.filter(p=>!p.missionId&&!p.identityConflict);
       const candidates=available.filter(p=>effectiveJob(p)!=='rest'&&canWork(p,effectiveJob(p))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));
       // A village can sustain active work for at most 60% of its residents in one month.
