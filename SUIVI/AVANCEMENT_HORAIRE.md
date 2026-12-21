@@ -1,3 +1,20 @@
+## État courant — V204 · 21 décembre 2026, 21h02 (Europe/Paris)
+
+- **Cumul pondéré vérifié : 79,56 %** — classeur V86, onglet `Avancement détaillé` : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul `(331 + 19 × 0,5) / 428`.
+- **Réconciliation :** l'onglet `Tableau de bord` du même classeur conserve 426 tâches / 79,46 %. Le détail des 428 lignes de tâches est la base de ce relevé ; l'écart de deux tâches est signalé, pas masqué.
+- **Delta horaire : +0 point** — aucun statut du classeur modifié. Pas de pointillé de delta : aucune nouvelle tâche clôturée.
+- **Barre cumulée :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Progression par bloc :** non calculable avec preuve, car les tâches du classeur ne possèdent pas de correspondance explicite et non ambiguë avec les blocs de pilotage.
+- **Chantier réellement réalisé :** correction dans `engine.js` du retour de l'identifiant du résident soigné : `||` remplacé par `??` afin de préserver `id: 0`. Test ciblé ajouté dans `monthly_duplicate_identity.test.js` : un soigneur résident `id: 0` est traité et `treatedPersonId` conserve exactement la valeur numérique zéro. Aucun coefficient, règle ou seuil modifié.
+- **Commits :** moteur [3b0bafa](https://github.com/arnorafter/jeu-schtroumpfs/commit/3b0bafa9abb91da9530a4e39e86f5263d161b70b) · test [3efd570](https://github.com/arnorafter/jeu-schtroumpfs/commit/3efd5707f5d77bae1cca5a5fb33fe284127bf322).
+- **Tests :** workflow mensuel [#31 — 33/33 PASS](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50886990671) sur le commit test exact ; suite Bloc 1 [#157 — 120/120 PASS](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50886982044) ; workflow mensuel moteur [#30](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50886981813) terminé success. Aucun échec signalé.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. **LIVE confirmé** sur `3efd5707f5d77bae1cca5a5fb33fe284127bf322`, déploiement `dep-dckobihrf1qc73c940rg`. Aucun test navigateur/iPhone réel revendiqué.
+- **Livraison :** [V204](../LIVRAISON_BLOC1_V204_2026-12-21_2102.md).
+- **Tâches :** 331 terminées, 19 en cours, 78 à faire, 428 au total. Aucun changement de statut ; aucun point acquis.
+- **Prochaine action :** poursuivre l'audit des retours de soins et des identifiants zéro dans les autres parcours de sauvegarde/restauration, sans changer les règles validées. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
 ## État courant — V203 · 21 décembre 2026, 20h59 (Europe/Paris)
 
 - **Cumul officiel : 79,46 %** — classeur de référence V86, onglet « Tableau de bord » : 329 terminées, 19 en cours, 78 à faire, 426 tâches ; calcul pondéré (329 + 19 × 0,5) / 426.
