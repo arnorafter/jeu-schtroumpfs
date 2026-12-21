@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--green:#00D65A;--blue:#008CFF;--yellow:#FFE600;--orange:#FF7900;--pink:#FF35A8;--bg:#101820;--panel:#192633;--muted:#a9bac8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f8fb;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:900px;margin:auto;padding:28px 18px 56px}h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.15rem;margin:26px 0 10px}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid #2b3d4c;border-radius:16px;padding:18px;margin:16px 0}
-.big{font-size:2.6rem;font-weight:800;color:var(--green);letter-spacing:-.04em}.bar{height:18px;background:#334352;border-radius:99px;overflow:hidden;display:flex;margin:12px 0 8px}.done{background:var(--green);width:77.23%}.active{background:var(--blue);width:4.46%}.todo{background:var(--yellow);flex:1}
+.big{font-size:2.6rem;font-weight:800;color:var(--green);letter-spacing:-.04em}.bar{height:18px;background:#334352;border-radius:99px;overflow:hidden;display:flex;margin:12px 0 8px}.done{background:var(--green);width:77.34%}.active{background:var(--blue);width:4.44%}.todo{background:var(--yellow);flex:1}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#223342;border-radius:12px;padding:12px}.stat strong{font-size:1.5rem;display:block}.green{color:var(--green)}.blue{color:var(--blue)}.yellow{color:var(--yellow)}.orange{color:var(--orange)}.pink{color:var(--pink)}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid #344655;font-size:.92rem}a{color:#7dc1ff}code{overflow-wrap:anywhere}.note{border-left:4px solid var(--orange);padding:10px 12px;background:#2c2a22;border-radius:6px;color:#ffe9c9}
@@ -17,34 +17,35 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </head>
 <body><main>
 <section class="panel">
-  <p class="muted">DERNIER RELEVÉ • 21 DÉCEMBRE 2026 • 14H40 (EUROPE/PARIS) • V202</p>
-  <h2>Identifiants zéro — réservations d'animaux et sauvegardes</h2>
-  <div class="big">79,46 %</div>
-  <p class="muted">Cumul pondéré du classeur V86 — 426 tâches · delta horaire <strong>+0 point</strong></p>
+  <p class="muted">DERNIER RELEVÉ • 21 DÉCEMBRE 2026 • 21H02 (EUROPE/PARIS) • V204</p>
+  <h2>Soins — conservation de l'identifiant résident zéro</h2>
+  <div class="big">79,56 %</div>
+  <p class="muted">Cumul pondéré du détail du classeur V86 — 428 tâches · delta horaire <strong>+0 point</strong></p>
   <div class="stats">
-    <div class="stat"><strong class="green">329</strong><span>Terminées</span></div>
+    <div class="stat"><strong class="green">331</strong><span>Terminées</span></div>
     <div class="stat"><strong class="blue">19</strong><span>En cours</span></div>
     <div class="stat"><strong class="yellow">78</strong><span>À faire</span></div>
   </div>
   <div class="bar"><div class="done"></div><div class="active"></div><div class="todo"></div></div>
-  <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,23 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,46 % en cours</span><span><i class="dot" style="background:#FFE600"></i>18,31 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
-  <p><strong>Par bloc :</strong> non calculable avec preuve, faute de correspondance explicite non ambiguë dans le classeur. Aucun pointillé de delta : aucune tâche n'a été clôturée.</p>
-  <p><strong>Travail livré :</strong> correction des identifiants <code>0</code> dans les audits et migrations de réservations d'animaux, diagnostics d'orphelins et création de résidents. Aucun coefficient ni règle validée modifié.</p>
-  <p><strong>Commits :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/786cc03ecbf95844c289b9b9f5664e621bbea9f4">moteur 786cc03</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/11fd5c57869ddf96e00026d9d52914f78d4c6177">complément 11fd5c5</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/b6a018f0d7909b7e4b1aba43c03b050665859c82">tests b6a018f</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/9558d3102e1519daab5271e506a42104adb0bab0">test diagnostic 9558d31</a>.</p>
-  <p><strong>Tests :</strong> GitHub Actions mensuelle <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50813788453">#28 — 31/31 PASS, 0 échec</a> sur le commit exact <code>9558d31</code>, incluant les quatre cas V202 et le complément moteur <code>11fd5c5</code>. Le journal Node confirme 31 tests, 31 pass, 0 fail.</p>
-  <p><strong>Render :</strong> auto-deploy actif sur <code>develop/bloc1-v136</code>. Dernier commit confirmé <strong>LIVE</strong> : <code>fc355fe00a3048a23f92cbd82ab6c409f0731738</code> (<code>dep-dckiqeqi4fis73888qsg</code>). Les derniers commits de suivi sont en auto-déploiement ; ne pas les considérer LIVE avant confirmation du SHA. La lecture HTTPS indépendante a échoué ; aucun test navigateur/iPhone revendiqué.</p>
-  <p><a href="../LIVRAISON_BLOC1_V202_2026-12-21_1440.md">Livraison V202 — preuve détaillée</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
-  <p><strong>Prochaine action :</strong> obtenir l'exécution reproductible des nouveaux tests, vérifier le dernier SHA LIVE, puis continuer l'audit des réservations IA et du cycle mission → retour → repos/soins → production. Bloc 1 prioritaire ; Bloc 2 fermé.</p>
+  <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,34 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,44 % en cours</span><span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
+  <p><strong>Réconciliation :</strong> l'onglet « Avancement détaillé » contient 428 tâches (331 / 19 / 78). L'onglet « Tableau de bord » affiche encore 426 et 79,46 % ; le détail prévaut ici. Par bloc : non calculable sans correspondance explicite des tâches vers les blocs. Aucun pointillé de delta : aucune tâche n'a été clôturée.</p>
+  <p><strong>Travail livré :</strong> `monthly()` renvoie désormais `id: 0` pour le résident soigné au lieu de perdre cette valeur avec `||`. Le nouveau test vérifie le soin et le retour exact de l'identifiant. Aucun coefficient ni règle validée modifié.</p>
+  <p><strong>Commits :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/3b0bafa9abb91da9530a4e39e86f5263d161b70b">moteur 3b0bafa</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/3efd5707f5d77bae1cca5a5fb33fe284127bf322">test 3efd570</a>.</p>
+  <p><strong>Tests :</strong> GitHub Actions <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50886990671">#31 — 33/33 PASS</a> et suite Bloc 1 <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50886982044">#157 — 120/120 PASS</a>, 0 échec.</p>
+  <p><strong>Render :</strong> <span class="green">LIVE confirmé</span> sur <code>3efd5707f5d77bae1cca5a5fb33fe284127bf322</code> (déploiement <code>dep-dckobihrf1qc73c940rg</code>). Aucun test navigateur/iPhone réel revendiqué.</p>
+  <p><a href="../LIVRAISON_BLOC1_V204_2026-12-21_2102.md">Livraison V204 — preuve détaillée</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
+  <p><strong>Prochaine action :</strong> auditer les autres parcours de soins et de restauration des sauvegardes pour les identifiants zéro. Bloc 1 prioritaire ; Bloc 2 fermé.</p>
 </section>
-<p class="muted">TABLEAU DE BORD • 21 DÉCEMBRE 2026 • DERNIER RELEVÉ 14H40</p>
+<p class="muted">TABLEAU DE BORD • 21 DÉCEMBRE 2026 • DERNIER RELEVÉ 21H02</p>
 <h1>La Forêt Schtroumpfante</h1>
 <p class="muted">Bloc 1 — Personnages et économie · branche develop/bloc1-v136</p>
 <section class="panel">
-<div class="muted">Avancement pondéré calculé depuis le tableau de bord du classeur V86 (426 tâches)</div><div class="big">79,46 %</div>
-<div class="bar" role="img" aria-label="77,23 % des tâches terminées, 4,46 % en cours, 18,31 % à faire; avancement pondéré 79,46 %"><div class="done"></div><div class="active"></div><div class="todo"></div></div>
+<div class="muted">Avancement pondéré calculé depuis l'onglet « Avancement détaillé » du classeur V86 (428 tâches)</div><div class="big">79,56 %</div>
+<div class="bar" role="img" aria-label="77,34 % des tâches terminées, 4,44 % en cours, 18,22 % à faire; avancement pondéré 79,56 %"><div class="done"></div><div class="active"></div><div class="todo"></div></div>
 <div class="legend"><span><i class="dot" style="background:var(--green)"></i>Réalisé</span><span><i class="dot" style="background:var(--blue)"></i>En cours</span><span><i class="dot" style="background:var(--yellow)"></i>À faire</span><span><i class="dot" style="background:var(--orange)"></i>Difficulté</span><span><i class="dot" style="background:var(--pink)"></i>Critique</span></div>
-<p><strong>Delta horaire : <span class="blue">+0 point</span></strong> — aucune tâche du classeur n'a été clôturée pendant ce cycle.</p>
-<div class="stats"><div class="stat"><strong class="green">329</strong><span class="muted">Terminées</span></div><div class="stat"><strong class="blue">19</strong><span class="muted">En cours</span></div><div class="stat"><strong class="yellow">78</strong><span class="muted">À faire</span></div></div>
+<p><strong>Delta horaire : <span class="blue">+0 point</span></strong> — aucun statut de tâche n'a été modifié pendant ce cycle.</p>
+<div class="stats"><div class="stat"><strong class="green">331</strong><span class="muted">Terminées</span></div><div class="stat"><strong class="blue">19</strong><span class="muted">En cours</span></div><div class="stat"><strong class="yellow">78</strong><span class="muted">À faire</span></div></div>
+<p>Le détail du classeur contient 428 tâches ; son onglet Tableau de bord affiche encore 426. La base du relevé est le détail. Ventilation par bloc non calculable avec preuve.</p>
 </section>
 <section class="panel"><h2>Validation finale — V200 · 12h40</h2>
 <p><strong class="green">Les deux suites de non-régression sont terminées avec succès.</strong></p>
