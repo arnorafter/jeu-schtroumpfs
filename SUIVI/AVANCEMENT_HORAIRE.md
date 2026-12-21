@@ -662,3 +662,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Le correctif `cab97b2` a déclenché GitHub Actions [exécution #2](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50729831525), terminée avec succès : **1/1 PASS, 0 échec**. Le journal confirme `node --test monthly_duplicate_identity.test.js` et le scénario de production mensuelle avec identité dupliquée.
 - Le déploiement Render du commit correctif `cab97b2` est confirmé **LIVE** : `dep-dckarqqi4fis7383aod0`. Le tableau de bord V181 est ensuite en cours de déploiement ; son dernier SHA n'est pas encore confirmé LIVE à cet instant.
 - Cette validation corrige le statut du test uniquement ; le delta du classeur reste +0 point.
+
+
+## Relevé horaire — 21 décembre 2026, 06h40 (Europe/Paris)
+
+- **Cumul : 79,46 %** — référence V86 : (329 tâches terminées + 19 × 0,5) / 426.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé. Le nouveau test ne clôture pas automatiquement une tâche.
+- **Histogramme :** 329/426 = 77,23 % réalisé (vert #00D65A) ; 19/426 = 4,46 % en cours (bleu #008CFF) ; 78/426 = 18,31 % à faire (jaune #FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique. Aucun pointillé de delta.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Progression par bloc non calculable avec les correspondances actuellement vérifiables.
+- **Chantier réalisé :** ajout d'un scénario à `monthly_duplicate_identity.test.js` : un résident déjà en mission ne peut pas être remplacé dans la production mensuelle par une deuxième fiche portant le même identifiant. Le test exige zéro jardinier actif et zéro production alimentaire, et vérifie le marquage du doublon. Aucun changement de moteur, règle ou coefficient.
+- **Commit test :** [574ad3a](https://github.com/arnorafter/jeu-schtroumpfs/commit/574ad3a781f9fc9695f4ad966afd6a8db0dd22cf). **Livraison :** [V182](LIVRAISON_BLOC1_V182_2026-12-21_0640.md).
+- **Tests :** le workflow ciblé est configuré pour se déclencher sur le push. Aucun run n'est encore remonté pour ce commit au relevé ; résultat en attente, aucun PASS revendiqué.
+- **Render :** Static Site `jeu-schtroumpfs`, branche `develop/bloc1-v136`, auto-deploy sur commit. Le nouveau SHA LIVE est à confirmer après les commits de suivi. Dernier LIVE confirmé avant V182 : `fef42ee7658722333c7e180972e68166db59ebc1`. Contenu HTTPS non revendiqué comme vérifié.
+- **Prochaine action :** contrôler le workflow CI puis vérifier le commit LIVE Render ; poursuivre les scénarios mission/production et sauvegarde. Bloc 2 reste fermé.
+
