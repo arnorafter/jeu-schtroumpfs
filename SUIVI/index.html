@@ -16,7 +16,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </style>
 </head>
 <body><main>
-<p class="muted">TABLEAU DE BORD • 21 DÉCEMBRE 2026 • DERNIER RELEVÉ 11H43</p>
+<p class="muted">TABLEAU DE BORD • 21 DÉCEMBRE 2026 • DERNIER RELEVÉ 12H40</p>
 <h1>La Forêt Schtroumpfante</h1>
 <p class="muted">Bloc 1 — Personnages et économie · branche develop/bloc1-v136</p>
 <section class="panel">
@@ -25,6 +25,15 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 <div class="legend"><span><i class="dot" style="background:var(--green)"></i>Réalisé</span><span><i class="dot" style="background:var(--blue)"></i>En cours</span><span><i class="dot" style="background:var(--yellow)"></i>À faire</span><span><i class="dot" style="background:var(--orange)"></i>Difficulté</span><span><i class="dot" style="background:var(--pink)"></i>Critique</span></div>
 <p><strong>Delta horaire : <span class="blue">+0 point</span></strong> — aucune tâche du classeur n'a été clôturée pendant ce cycle.</p>
 <div class="stats"><div class="stat"><strong class="green">329</strong><span class="muted">Terminées</span></div><div class="stat"><strong class="blue">19</strong><span class="muted">En cours</span></div><div class="stat"><strong class="yellow">78</strong><span class="muted">À faire</span></div></div>
+</section>
+<section class="panel"><h2>Dernière livraison — V199 · 12h40</h2>
+<p><strong class="blue">Le contrôle d'affectation manuelle bloque maintenant aussi les doublons d'identité numérique/texte.</strong></p>
+<p>Correction de <code>assignPerson()</code> : les identifiants sont comparés sous forme normalisée, comme dans la production mensuelle et la validation des sauvegardes. Le test vérifie que l'affectation est refusée et qu'aucun métier n'est modifié pour les deux fiches en conflit.</p>
+<p>Commits : moteur <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/5260b6c02d81a33cc8dc6a109046cd2009e1f063">5260b6c</a> · test <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/a0a97c41a2551ab338b3fe92567037943f668936">a0a97c4</a>.</p>
+<p>CI Bloc 1 <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50792687662">#153 — en cours</a> ; CI identité <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50792698466">#22 — en attente</a>. Aucun PASS revendiqué à ce stade.</p>
+<p>Classeur V86 : 426 tâches, 329 terminées, 19 en cours, 78 à faire ; cumul pondéré 79,46 %, delta +0 point. Aucune tâche clôturée ; ventilation par bloc non calculable avec preuve.</p>
+<p>Render : correctif moteur <span class="green">LIVE</span> sur <code>5260b6c02d81a33cc8dc6a109046cd2009e1f063</code> (<code>dep-dckh0ggn74is73a4m2k0</code>) ; commit du test <code>a0a97c4</code> en build (<code>dep-dckh0hlt4t2c7394l4p0</code>). Pas de test navigateur/iPhone revendiqué.</p>
+<p><a href="./LIVRAISON_BLOC1_V199_2026-12-21_1240.md">Preuve détaillée V199</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
 </section>
 <section class="panel"><h2>Dernière livraison — V198 · 11h43</h2>
 <p><strong class="blue">La création d'un habitant évite maintenant explicitement les collisions entre identifiants numériques et textuels.</strong></p>
