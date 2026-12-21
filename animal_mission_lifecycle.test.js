@@ -90,3 +90,43 @@ test('active expedition and animal companion survive save/load and release exact
  assert.equal(loaded.state.missions.length,0);
  assert.deepEqual(E.auditWorkforceIntegrity(loaded.state).issues,[]);
 });
+
+test('mission return restores medical eligibility, animal care and resident production over two months',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:4,houses:2,food:100,wood:20,fibres:20,med:10,tools:0,
+  morale:70,security:50,buildings:{infirmary:1},
+  people:[
+   {id:'P1',name:'Éclaireur',job:'gardener',missionId:'M1',fatigue:80,health:70,injuryMonths:3,healthStatus:'injured',skill:1},
+   {id:'P2',name:'Soigneur',job:'healer',fatigue:80,health:100,skill:1},
+   {id:'P3',name:'Repos 1',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P4',name:'Repos 2',job:'rest',fatigue:0,health:100,skill:1}
+  ],
+  animals:[{id:'A1',species:'squirrel',health:90,trust:60,fatigue:20,available:false,missionId:'M1'}],
+  missions:[{id:'M1',team:[0],animalId:'A1',remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:0,discovered:true}}
+ };
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+ const awayMonth=E.monthly(actor,0,'blue',{});
+ assert.equal(awayMonth.peopleTreated,0);
+ assert.equal(actor.people[0].missionId,'M1');
+ assert.equal(actor.people[0].injuryMonths,2);
+ assert.equal(actor.people[0].fatigue,84);
+ const returned=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(returned.completed.length,1);
+ assert.equal(actor.people[0].missionId,undefined);
+ assert.equal(actor.people[0].fatigue,81);
+ assert.equal(actor.animals[0].missionId,null);
+ const care=E.careAnimals(actor);
+ assert.equal(care.fed,1);
+ assert.equal(actor.animals[0].fatigue,22);
+ assert.equal(actor.animals[0].trust,62);
+ const recovery=E.monthly(actor,1,'blue',{});
+ assert.equal(recovery.injuriesTreated,1);
+ assert.equal(actor.people[0].injuryMonths,0);
+ assert.equal(actor.people[0].health,71.5);
+ const production=E.monthly(actor,2,'blue',{});
+ assert.equal(production.activeJobCounts.gardener,1);
+ assert.ok(production.foodProd>0);
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
