@@ -922,3 +922,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Cumul 79,56 % ; delta +0 point ; 331 terminées, 19 en cours, 78 à faire sur 428 tâches V86. Aucun statut du classeur modifié ; ventilation par bloc non calculable avec preuve.
 - Render : commit test `2f5ad82` LIVE ; commit de livraison `3cdbb94` LIVE ; HEAD visuel `1208d1f` en build au contrôle. Vérifier le déploiement final après publication du présent complément.
 - Preuve : [Livraison V196](LIVRAISON_BLOC1_V196_2026-12-21_1040.md). Bloc 1 prioritaire ; Bloc 2 fermé.
+
+
+## Relevé horaire V197 — 21 décembre 2026, 11h40 (Europe/Paris)
+
+- **Référence du classeur :** `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx`, onglet `Tableau de bord` : **426 tâches**, 329 terminées, 19 en cours, 78 à faire ; avancement pondéré **79,46 %**. Cette valeur provient du tableau de bord du fichier V86 consulté dans la Bibliothèque. Les 428 / 331 / 19 / 78 et 79,56 % repris dans les relevés V194–V196 ne correspondent pas aux totaux affichés par le classeur de référence ; ils ne sont pas retenus pour l'état courant. Les relevés antérieurs restent conservés comme historique.
+- **Calcul :** (329 + 19 × 0,5) / 426 = 79,46 %. Répartition brute : 77,23 % réalisé (#00D65A), 4,46 % en cours (#008CFF), 18,31 % à faire (#FFE600). #FF7900 difficulté ; #FF35A8 critique.
+- **Delta horaire : +0 point.** Aucune tâche du classeur n'a été changée. Le code et les tests ne sont pas assimilés à une clôture de tâche.
+- **Par bloc :** non calculable avec preuve : le tableau de bord V86 ne fournit pas de correspondance explicite entre ses 426 tâches et le découpage opérationnel Bloc 1 / Bloc 2. Aucun pourcentage par bloc n'est inventé.
+- **Chantier réalisé :** durcissement de l'identité persistée des habitants et animaux. `auditWorkforceIntegrity` normalise les identifiants en chaînes avant détection de doublons ; `addResident` applique la même normalisation lors de la génération d'un nouvel identifiant. Cela empêche que l'identifiant numérique `7` et l'identifiant texte `"7"` soient acceptés comme deux personnes distinctes (idem pour les animaux). Aucun seuil, coefficient ou règle de gameplay modifié.
+- **Tests ajoutés :** deux cas ciblés dans `save_workforce_reservation_integrity.test.js` couvrant les collisions nombre/chaîne pour habitants et animaux. GitHub Actions #151 (workflow Bloc 1) est en cours au moment de ce relevé ; aucun résultat PASS n'est revendiqué tant que l'exécution n'est pas terminée.
+- **Commits :** moteur `e4db60505247ff4298d328cca3fac8a746d6fb52` ; tests `4a753043ecbb82f8120ea1bd64bd675d1bafd035`.
+- **Render :** Static Site `jeu-schtroumpfs`, branche `develop/bloc1-v136`, auto-deploy actif. Le déploiement `dep-dckg4jhnl9ls739rs8e0` est `live` sur le commit `4a753043ecbb82f8120ea1bd64bd675d1bafd035`. L'ouverture HTTPS indépendante de `/SUIVI/` a échoué dans l'outil de consultation ; aucun rendu navigateur/iPhone n'est revendiqué.
+- **Tâches :** 329 terminées, 19 en cours, 78 à faire, 426 au total. Aucune clôture de tâche et aucune modification du classeur.
+- **Prochaine action :** attendre le résultat du workflow #151, puis vérifier les sauvegardes IA et les migrations d'identité sur les trois factions avant tout nouveau correctif. Bloc 1 uniquement ; Bloc 2 fermé.
+- **Preuve :** [Livraison V197](LIVRAISON_BLOC1_V197_2026-12-21_1140.md).
