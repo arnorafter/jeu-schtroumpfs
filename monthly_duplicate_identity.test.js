@@ -72,3 +72,15 @@ test('an active duplicate cannot bypass a mission reservation when record order 
   assert.equal(actor.people[0].identityConflict,true);
   assert.equal(actor.people[1].identityConflict,true);
 });
+
+test('manual assignment rejects numeric/string duplicate resident identities',()=>{
+  const actor={monthIndex:4,people:[
+    {id:7,job:'rest',health:100,fatigue:0},
+    {id:'7',job:'rest',health:100,fatigue:0}
+  ]};
+  const result=E.assignPerson(actor,0,'gardener');
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,'duplicate_identity');
+  assert.equal(actor.people[0].job,'rest');
+  assert.equal(actor.people[1].job,'rest');
+});
