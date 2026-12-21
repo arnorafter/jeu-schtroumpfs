@@ -233,7 +233,7 @@
     animals.forEach((animal,index)=>{
       if(animal?.missionId==null)return;
       const missionId=String(animal.missionId);
-      if(!missionById.has(missionId))issues.push({code:'orphan_animal_reservation',animalIndex:index,animalId:animal.id||animal.animalId||null,missionId});
+      if(!missionById.has(missionId))issues.push({code:'orphan_animal_reservation',animalIndex:index,animalId:animal.id??animal.animalId??null,missionId});
       else if(animal.id!=null||animal.animalId!=null){
         const animalIdentity=animal.id??animal.animalId;
         const matchingMission=missions.find(m=>m&&String(m.id)===missionId);
