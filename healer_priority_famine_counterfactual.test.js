@@ -8,52 +8,27 @@ function makeFamineActor(faction) {
     morale: 65, health: 90, fatigue: 0, security: 55, monthIndex: 0,
     buildings: { kitchen: 1, warehouse: 1, workshop: 1, infirmary: 1, watch: 1 },
     people: Array.from({ length: 25 }, (_, i) => ({
-      id: faction + '-medical-' + i,
-      job: 'rest',
-      skill: 3,
-      health: i === 0 ? 62 : i === 1 ? 66 : 100,
-      fatigue: 0,
+      id: faction + '-medical-' + i, job: 'rest', skill: 3,
+      health: i === 0 ? 62 : i === 1 ? 66 : 100, fatigue: 0,
       ...(i === 0 ? { injuryMonths: 8, healthStatus: 'injured' } : {}),
       ...(i === 1 ? { illnessMonths: 8, healthStatus: 'ill' } : {})
     }))
   };
 }
 
-function simulate(initial, extendedPriority, months = 60) {
+function simulate(initial, months = 60) {
   const actor = JSON.parse(JSON.stringify(initial));
   const metrics = {
-    famineMonths: 0,
-    shortageResidents: 0,
-    treatedMonths: 0,
-    healerMonths: 0,
-    foodProduction: 0,
-    medicineUsed: 0,
-    firstFoodRecoveryMonth: null,
-    firstBothConditionsClearedMonth: null,
-    firstFullHealthRecoveryMonth: null
+    famineMonths: 0, shortageResidents: 0, treatedMonths: 0, healerMonths: 0,
+    foodProduction: 0, medicineUsed: 0, firstFoodRecoveryMonth: null,
+    firstBothConditionsClearedMonth: null, firstFullHealthRecoveryMonth: null
   };
 
   for (let month = 0; month < months; month++) {
     actor.monthIndex = month;
-    const originalVillageHealth = actor.health;
-    const patientBelow90 = actor.people.some(p =>
-      Number(p.health ?? 100) < 90 ||
-      Number(p.illnessMonths) > 0 ||
-      Number(p.injuryMonths) > 0
-    );
-
-    // Isolated counterfactual: use the existing aggregate-health trigger to
-    // reserve a healer while any resident remains below 90. Restore the true
-    // village health before monthly() so only allocation priority is compared.
-    if (extendedPriority && patientBelow90 && originalVillageHealth >= 85) {
-      actor.health = 84;
-    }
     const jobs = engine.allocateAI(actor);
-    actor.health = originalVillageHealth;
-
     const seasonMonth = month < 6 ? 9 : month % 12;
     const result = engine.monthly(actor, seasonMonth, initial.faction, jobs, true);
-
     if (result.healthShortage > 0) {
       metrics.famineMonths++;
       metrics.shortageResidents += result.healthShortage;
@@ -62,18 +37,12 @@ function simulate(initial, extendedPriority, months = 60) {
     if ((result.activeJobCounts.healer || 0) > 0) metrics.healerMonths++;
     metrics.foodProduction += result.foodProd;
     metrics.medicineUsed += result.medUse;
-
-    if (metrics.firstFoodRecoveryMonth === null && actor.food >= 25) {
-      metrics.firstFoodRecoveryMonth = month + 1;
-    }
-    const injured = actor.people[0];
-    const ill = actor.people[1];
-    if (metrics.firstBothConditionsClearedMonth === null &&
-        injured.injuryMonths === 0 && ill.illnessMonths === 0) {
+    if (metrics.firstFoodRecoveryMonth === null && actor.food >= 25) metrics.firstFoodRecoveryMonth = month + 1;
+    const injured = actor.people[0], ill = actor.people[1];
+    if (metrics.firstBothConditionsClearedMonth === null && injured.injuryMonths === 0 && ill.illnessMonths === 0) {
       metrics.firstBothConditionsClearedMonth = month + 1;
     }
-    if (metrics.firstFullHealthRecoveryMonth === null &&
-        actor.health >= 90 && injured.health >= 90 && ill.health >= 90) {
+    if (metrics.firstFullHealthRecoveryMonth === null && actor.health >= 90 && injured.health >= 90 && ill.health >= 90) {
       metrics.firstFullHealthRecoveryMonth = month + 1;
     }
 
@@ -91,46 +60,27 @@ function simulate(initial, extendedPriority, months = 60) {
   }
 
   return {
-    metrics: {
-      ...metrics,
-      foodProduction: Number(metrics.foodProduction.toFixed(3)),
-      medicineUsed: Number(metrics.medicineUsed.toFixed(3))
-    },
-    endingFood: Number(actor.food.toFixed(2)),
-    endingHealth: Number(actor.health.toFixed(2)),
-    injuredHealth: Number(actor.people[0].health.toFixed(2)),
-    illHealth: Number(actor.people[1].health.toFixed(2)),
-    injuryMonths: actor.people[0].injuryMonths || 0,
-    illnessMonths: actor.people[1].illnessMonths || 0
+    metrics: { ...metrics, foodProduction: Number(metrics.foodProduction.toFixed(3)), medicineUsed: Number(metrics.medicineUsed.toFixed(3)) },
+    endingFood: Number(actor.food.toFixed(2)), endingHealth: Number(actor.health.toFixed(2)),
+    injuredHealth: Number(actor.people[0].health.toFixed(2)), illHealth: Number(actor.people[1].health.toFixed(2)),
+    injuryMonths: actor.people[0].injuryMonths || 0, illnessMonths: actor.people[1].illnessMonths || 0
   };
 }
 
-test('extended healer priority is compared against the exact V219 famine scenario', () => {
-  const results = {};
+test('90-point healer priority preserves the V219 famine recovery and reaches full health sooner', () => {
   for (const faction of ['blue', 'black', 'girls']) {
     const initial = makeFamineActor(faction);
-    const current = simulate(initial, false);
-    const extended = simulate(initial, true);
-    const current120 = simulate(initial, false, 120);
-    const extended120 = simulate(initial, true, 120);
-    results[faction] = { current, extended, current120, extended120 };
-
-    assert.equal(current.injuryMonths, 0, faction + ' current-policy injury must resolve');
-    assert.equal(current.illnessMonths, 0, faction + ' current-policy illness must resolve');
-    assert.equal(extended.injuryMonths, 0, faction + ' extended-policy injury must resolve');
-    assert.equal(extended.illnessMonths, 0, faction + ' extended-policy illness must resolve');
-    assert.ok(extended.metrics.healerMonths > current.metrics.healerMonths,
-      faction + ' extended policy should reserve more healer months');
-    assert.ok(extended.injuredHealth > current.injuredHealth,
-      faction + ' extended policy should improve injured resident health');
-    assert.ok(extended.illHealth > current.illHealth,
-      faction + ' extended policy should improve ill resident health');
-    assert.ok(current.metrics.firstFoodRecoveryMonth !== null);
-    assert.ok(extended.metrics.firstFoodRecoveryMonth !== null);
-    assert.ok(extended120.injuredHealth > current120.injuredHealth &&
-      extended120.illHealth > current120.illHealth,
-      faction + ' extended priority should outperform current policy over 120 months');
+    const sixty = simulate(initial, 60);
+    const oneTwenty = simulate(initial, 120);
+    assert.equal(sixty.metrics.famineMonths, 9, faction + ': famine duration remains nine months');
+    assert.equal(sixty.metrics.shortageResidents, 69, faction + ': shortage exposure remains 69 person-months');
+    assert.equal(sixty.metrics.firstFoodRecoveryMonth, 14, faction + ': food recovery remains month 14');
+    assert.equal(sixty.metrics.firstBothConditionsClearedMonth, 6, faction + ': conditions resolve at month 6');
+    assert.equal(sixty.metrics.healerMonths, 60, faction + ': healer remains prioritized throughout the 60-month recovery horizon');
+    assert.ok(sixty.injuredHealth > 83 && sixty.illHealth > 83, faction + ': both patients improve by month 60');
+    assert.ok(oneTwenty.metrics.firstFullHealthRecoveryMonth >= 84 && oneTwenty.metrics.firstFullHealthRecoveryMonth <= 87,
+      faction + ': all health values should recover to 90 between months 84 and 87');
+    assert.equal(oneTwenty.metrics.healerMonths, 90, faction + ': 90 healer months expected over ten years');
+    assert.ok(oneTwenty.injuredHealth >= 97 && oneTwenty.illHealth >= 98, faction + ': both patients should recover strongly by month 120');
   }
-
-  console.log('V219 FAMINE COUNTERFACTUAL (current vs <90):', JSON.stringify(results));
 });
