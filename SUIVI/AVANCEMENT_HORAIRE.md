@@ -1,3 +1,17 @@
+## État courant — V208 · 22 décembre 2026 — 08h03 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 79,46 % ; écart non réconcilié.
+- **Delta : +0 point** — aucun statut du classeur modifié ; aucune clôture artificielle.
+- **Correctif V208 — interface joueur :** le retour d'une expédition joueur utilisait encore `if(m.animalId)` avant de libérer l'animal. Un compagnon dont l'identifiant vaut numériquement zéro restait donc réservé après le retour. Le contrôle utilise maintenant `m.animalId != null`, comme le moteur IA corrigé en V207.
+- **Test ajouté :** contrat d'interface vérifiant explicitement le cas d'identifiant zéro dans `finishMission(m)`.
+- **Commits :** interface [281b754](https://github.com/arnorafter/jeu-schtroumpfs/commit/281b754bf46215afd41613d4a0f34e7d33a42c84) · test [754cbbf](https://github.com/arnorafter/jeu-schtroumpfs/commit/754cbbf10f0a4381d08e5c07634834139fdac224).
+- **CI V208 :** workflows pas encore visibles dans le relevé Actions à 08h03 ; aucune validation PASS annoncée pour ce SHA.
+- **Render :** déploiement moteur `281b754` en cours ; commit test `754cbbf` en file d'attente. Dernier tableau visuel LIVE vérifié : V207.
+- **Tâches :** 331 / 19 / 78 sur 428 (détail V86). Progression par bloc non calculable avec correspondance explicite dans le classeur.
+- **Prochaine action :** attendre la validation du test V208 et du déploiement ; poursuivre l'audit des autres chemins de réservation et de retour, Bloc 1 uniquement.
+
+---
+
 ## État courant — V207 · 22 décembre 2026 — 07h56 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428. Le tableau de bord du classeur reste à 426 tâches / 79,46 % ; écart non résolu.
