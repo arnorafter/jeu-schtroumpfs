@@ -122,3 +122,47 @@ test('50-year seasonal AI workforce and companion-care cycle preserves invariant
   assert.deepEqual(Object.keys(metrics),factions);
   console.log('50-YEAR SEASONAL AI METRICS',JSON.stringify(metrics));
 });
+
+
+test('four-year low-reserve seasonal economy reports faction shortages without breaking stock and workforce invariants',()=>{
+  const metrics={};
+  for(const faction of ['blue','black','girls']){
+    const actor={
+      faction,pop:10,food:20,wood:5,fibres:3,stone:10,med:0,tools:0,
+      morale:70,health:100,fatigue:0,security:45,monthIndex:0,
+      buildings:{infirmary:1,watch:1},
+      people:Array.from({length:10},(_,i)=>({
+        id:faction+'-lean-'+i,job:'rest',skill:2+(i%2),health:100,fatigue:0
+      })),
+      animals:[
+        {id:faction+'-lean-squirrel',species:'squirrel',health:80,trust:55,fatigue:20,available:true},
+        {id:faction+'-lean-rabbit',species:'rabbit',health:80,trust:55,fatigue:20,available:true}
+      ]
+    };
+    const bySeason={spring:0,summer:0,autumn:0,winter:0};
+    const seasons=['spring','summer','autumn','winter'];
+    let careShortageMonths=0,foodShortageMonths=0;
+    for(let month=0;month<48;month++){
+      actor.monthIndex=month;
+      const season=seasons[month%12<3?0:month%12<6?1:month%12<9?2:3];
+      const jobs=engine.allocateAI(actor);
+      const result=engine.monthly(actor,month%12,faction,jobs,true);
+      if(result.healthShortage>0){foodShortageMonths++;bySeason[season]++;}
+      const care=engine.careAnimals(actor);
+      if(care.shortage>0)careShortageMonths++;
+      const active=Object.values(result.activeJobCounts).reduce((sum,n)=>sum+n,0);
+      assert.ok(active<=Math.floor(actor.pop*.6),faction+' lean workforce cap exceeded in month '+month);
+      assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[]);
+      for(const person of actor.people){
+        assert.ok(person.health>=0&&person.health<=100);
+        assert.ok(person.fatigue>=0&&person.fatigue<=100);
+      }
+      for(const key of ['food','wood','fibres','med','tools']){
+        assert.ok(Number.isFinite(actor[key])&&actor[key]>=0,faction+' lean '+key+' invalid in month '+month);
+      }
+    }
+    metrics[faction]={months:48,foodShortageMonths,careShortageMonths,foodShortagesBySeason:bySeason,endingFood:Number(actor.food.toFixed(2)),endingWood:Number(actor.wood.toFixed(2)),endingHealth:Number(actor.health.toFixed(2))};
+  }
+  console.log('FOUR-YEAR LOW-RESERVE ECONOMY METRICS',JSON.stringify(metrics));
+  assert.deepEqual(Object.keys(metrics),['blue','black','girls']);
+});
