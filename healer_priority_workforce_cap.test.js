@@ -29,10 +29,10 @@ function settlement() {
 test('medical reservation takes the only remaining slot without exceeding the 60% cap', () => {
   const actor = settlement();
   const jobs = E.allocateAI(actor);
-  const active = Object.values(jobs).reduce((sum, count) => sum + count, 0);
+  const activeWorkers = actor.people.filter(p => p.missionId || p.job !== 'rest').length;
 
   assert.equal(jobs.healer, 1, 'the remaining workforce slot must go to the healer');
-  assert.equal(active, 1, 'five mission workers plus one village worker must respect the six-person cap');
+  assert.equal(activeWorkers, 6, 'five mission workers plus one village worker must respect the six-person cap');
   assert.equal(actor.people.filter(p => !p.missionId && p.job === 'healer').length, 1);
   assert.equal(actor.people.filter(p => !p.missionId && p.job === 'gardener').length, 0);
   assert.equal(actor.people.filter(p => !p.missionId && p.job === 'gatherer').length, 0);
