@@ -120,4 +120,5 @@ test('50-year seasonal AI workforce and companion-care cycle preserves invariant
     metrics[faction]={months:600,monthsWithFoodShortage,monthsWithCareShortage,maxActive};
   }
   assert.deepEqual(Object.keys(metrics),factions);
+  console.log('50-YEAR SEASONAL AI METRICS',JSON.stringify(metrics));
 });
