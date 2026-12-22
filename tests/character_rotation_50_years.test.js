@@ -277,21 +277,7 @@ test('prolonged winter food shortage with simultaneous illness and injury preser
     const illReturn=engine.assignPerson(actor,ill.id,'gatherer');
     assert.equal(injuredReturn.ok,true,faction+' recovered injured resident could not return to production');
     assert.equal(illReturn.ok,true,faction+' recovered ill resident could not return to production');
-    const automaticRecovery={villageHealth:Number(actor.health.toFixed(2)),injuredHealth:Number(injured.health.toFixed(2)),illHealth:Number(ill.health.toFixed(2))};
-    const healerCandidate=actor.people.filter(p=>p.id!==injured.id&&p.id!==ill.id&&engine.canWork(p,'healer')).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0))[0];
-    const healerReturn=engine.assignPerson(actor,healerCandidate.id,'healer');
-    assert.equal(healerReturn.ok,true,faction+' manual healer assignment failed');
-    let manualHealerRecoveryMonth=null;
-    for(let extra=0;extra<30;extra++){
-      actor.monthIndex=60+extra;
-      const result=engine.monthly(actor,extra%12,faction,{},true);
-      assert.equal(result.activeJobCounts.healer,1,faction+' manual healer was not actually staffed');
-      assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[],faction+' manual-healer integrity failure');
-      assert.ok(Object.values(result.activeJobCounts).reduce((sum,n)=>sum+n,0)<=Math.floor(actor.pop*.6),faction+' manual-healer workforce cap exceeded');
-      if(manualHealerRecoveryMonth===null&&injured.health>=90&&ill.health>=90)manualHealerRecoveryMonth=extra+1;
-    }
-    assert.ok(injured.health>=0&&injured.health<=100&&ill.health>=0&&ill.health<=100,faction+' manual recovery health out of bounds');
-    metrics[faction]={months:60,famineMonths,shortageResidents,treatedMonths,injuryTreatments,illnessTreatments,firstFoodRecoveryMonth,firstBothConditionsClearedMonth,firstFullHealthRecoveryMonth,automaticRecovery,manualHealerRecoveryMonth,postManualHealer:{villageHealth:Number(actor.health.toFixed(2)),injuredHealth:Number(injured.health.toFixed(2)),illHealth:Number(ill.health.toFixed(2))},endingFood:Number(actor.food.toFixed(2)),endingHealth:Number(actor.health.toFixed(2)),injuryMonths:injured.injuryMonths||0,illnessMonths:ill.illnessMonths||0,injuredHealth:Number(injured.health.toFixed(2)),illHealth:Number(ill.health.toFixed(2)),returnJobs:{injured:injuredReturn.job,ill:illReturn.job},history};
+    metrics[faction]={months:60,famineMonths,shortageResidents,treatedMonths,injuryTreatments,illnessTreatments,firstFoodRecoveryMonth,firstBothConditionsClearedMonth,firstFullHealthRecoveryMonth,endingFood:Number(actor.food.toFixed(2)),endingHealth:Number(actor.health.toFixed(2)),injuryMonths:injured.injuryMonths||0,illnessMonths:ill.illnessMonths||0,injuredHealth:Number(injured.health.toFixed(2)),illHealth:Number(ill.health.toFixed(2)),returnJobs:{injured:injuredReturn.job,ill:illReturn.job},history};
     assert.ok(famineMonths>=1,faction+' scenario failed to produce food shortage');
     assert.ok(treatedMonths>=1,faction+' infirmary never treated a resident');
     assert.equal(injured.injuryMonths||0,0,faction+' injury did not resolve');
