@@ -289,7 +289,7 @@
       const mission=byId.get(String(animal.missionId));
       const id=animal.id??animal.animalId;
       if(!mission||id==null)return;
-      if(mission.animalId==null&&!missions.some(other=>other&&other!==mission&&String(other.animalId)===String(id)))mission.animalId=String(id);
+      if(mission.animalId==null&&!missions.some(other=>other&&other!==mission&&String(other.animalId)===String(id)))mission.animalId=id;
       if(String(mission.animalId)===String(id))animal.available=false;
     });
   }
