@@ -1,3 +1,20 @@
+## État courant — V210 · 22 décembre 2026 — 14h10 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — vérifié dans `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx`, onglet `Avancement détaillé`, lignes 2 à 429 : 331 `Terminé`, 19 `En cours`, 78 `À faire`, soit 428 tâches ; calcul `(331 + 19 × 0,5) / 428`.
+- **Réconciliation :** le tableau de bord du même classeur reste à 426 tâches et 329 terminées / 79,46 %. L'écart de deux tâches et de deux clôtures est conservé comme anomalie du tableau de bord ; le détail des 428 lignes est la référence de ce relevé. Aucun chiffre n'est transféré entre les onglets.
+- **Delta horaire : +0 point** — aucun statut du classeur n'a été changé. Aucun pointillé de delta : aucun nouvel achèvement de tâche globale n'est prouvé.
+- **Barre cumulée :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Progression par bloc :** non calculable avec preuve, car le classeur ne donne pas une correspondance explicite et non ambiguë des tâches vers les blocs.
+- **Chantier réalisé :** correction de `assignPerson()` dans `engine.js`. Un résident avec `id: 0` est maintenant retrouvé lorsque le sélecteur d'interface transmet `"0"`. Le chemin d'index numérique reste inchangé et les identités qui entrent en collision après normalisation restent refusées sans mutation.
+- **Tests ajoutés :** affectation réussie via l'identifiant texte `"0"`, mois d'affectation conservé ; refus d'une collision `0` / `"0"`.
+- **Commits :** moteur [90e59b7](https://github.com/arnorafter/jeu-schtroumpfs/commit/90e59b71029fa451d773b4f567508ced6b9db4cc) · tests [c22293a](https://github.com/arnorafter/jeu-schtroumpfs/commit/c22293ac70d41f1c6a4123f61c6a22b6d9b5d3f3) · tableau visuel [750eaa9](https://github.com/arnorafter/jeu-schtroumpfs/commit/750eaa9cd8f033915865a22fa77519036264cdaf) · livraison [V210](../LIVRAISON_BLOC1_V210_2026-12-22_1410.md).
+- **CI :** [monthly identity #51065377436](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51065377436) terminée SUCCESS ; journal Node consulté : **39/39 PASS, 0 échec, 0 annulé**.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy sur `develop/bloc1-v136`. Correctif et test V210 confirmés **LIVE** sur `c22293ac70d41f1c6a4123f61c6a22b6d9b5d3f3`, déploiement `dep-dcl7ceajc0ss73erglh0`. La mise à jour documentaire du tableau visuel et de cette livraison déclenche le déploiement suivant ; il sera vérifié avant de déclarer le dashboard à jour.
+- **Tâches :** 331 terminées, 19 en cours, 78 à faire, 428 au total. Aucun changement de statut.
+- **Prochaine action :** tester le cycle affectation → expédition → retour → réaffectation, en vérifiant la libération des réservations, l'affectabilité au mois de retour et le plafond de main-d'œuvre sans double comptage. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
 ## État courant — V209 · 22 décembre 2026 — 08h08 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — détail V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 79,46 % ; écart non réconcilié.
