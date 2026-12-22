@@ -377,14 +377,14 @@ test('three-month expedition preserves resident and animal reservations across m
   assert.equal(actor.animals[0].fatigue,50);
   assert.equal(actor.animals[0].missionId,'M-long');
   assert.equal(actor.animals[0].available,false);
-  actor.missions[0].remaining=3-month;
+  actor.missions[0].remaining=2-month;
   const saved=E.serializeSaveState(actor);
   assert.equal(saved.ok,true);
   const loaded=E.parseSaveState(saved.serialized);
   assert.equal(loaded.ok,true);
   const restored=loaded.state;
   assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
-  assert.equal(restored.missions[0].remaining,3-month);
+  assert.equal(restored.missions[0].remaining,2-month);
   assert.equal(restored.people[0].missionId,'M-long');
   assert.equal(restored.animals[0].missionId,'M-long');
   if(month<2){
