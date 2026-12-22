@@ -1,17 +1,3 @@
-<section class="panel">
-  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 17H45 (EUROPE/PARIS) • V220</p>
-  <h2>Diagnostic précis du seuil de réservation du soigneur</h2>
-  <div class="big">79,56 %</div>
-  <p class="muted">Registre détaillé V86 — 428 tâches · delta horaire <strong>+0 point</strong></p>
-  <div class="stats"><div class="stat"><strong class="green">331</strong><span>Terminées</span></div><div class="stat"><strong class="blue">19</strong><span>En cours</span></div><div class="stat"><strong class="yellow">78</strong><span>À faire</span></div></div>
-  <p><strong>Cause identifiée dans <code>allocateAI()</code> :</strong> le besoin médical est déclenché si la santé du village est sous 85, ou si un habitant a une santé strictement sous 75, une maladie active ou une blessure active. À 75 exactement, sans affection et avec santé du village à 85 ou plus, le soigneur n'est plus réservé.</p>
-  <p><strong>Point important :</strong> le moteur peut encore considérer un habitant comme éligible au traitement sous 90, alors que l'allocation IA a déjà libéré le poste de soigneur. Les deux seuils ne remplissent donc pas la même fonction.</p>
-  <p><strong>Test de frontière ajouté :</strong> santé 74,99 / 75 et cas maladie ou blessure à 75. Le test <code>healer_priority_threshold.test.js</code> est intégré au workflow Bloc 1. GitHub Actions Bloc 1 #181 : <strong>132/132 PASS, 0 échec</strong> (run <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51113206511">51113206511</a>).</p>
-  <p><strong>Règles :</strong> aucun seuil ni coefficient modifié ; aucune correction moteur appliquée. Le diagnostic V219 reste la mesure de référence : affections résolues au mois 6, santé finale des patients 78,51 à 79,90 après 60 mois.</p>
-  <p><strong>Livraison :</strong> <a href="../LIVRAISON_BLOC1_V220_2026-12-22_1745.md">rapport V220</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/7c9be1d3ae8f719cb70a7b22c64beab790276818">commit du test et du workflow</a>.</p>
-  <p><strong>Avancement :</strong> 331 / 19 / 78 sur 428, 79,56 %, delta +0. L'onglet Tableau de bord du classeur reste à 426 / 329 / 79,46 % ; écart non réconcilié. Bloc 1 uniquement ; Bloc 2 fermé.</p>
-</section>
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -30,6 +16,23 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </style>
 </head>
 <body><main>
+<section class="panel">
+  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 22H42 (EUROPE/PARIS) • V224</p>
+  <h2>Priorité du soigneur lorsque le plafond de main-d’œuvre est presque atteint</h2>
+  <div class="big">79,56 %</div>
+  <p class="muted">Classeur V86 — onglet Avancement détaillé · 428 tâches · delta de clôture <strong>+0 point</strong></p>
+  <div class="stats"><div class="stat"><strong class="green">331</strong><span>Terminées</span></div><div class="stat"><strong class="blue">19</strong><span>En cours</span></div><div class="stat"><strong class="yellow">78</strong><span>À faire</span></div></div>
+  <div class="bar"><div class="done"></div><div class="active"></div><div class="todo"></div></div>
+  <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,34 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,44 % en cours</span><span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
+  <p><strong>Test V224 :</strong> cinq habitants sur dix sont déjà en mission ; un seul poste de village reste disponible sous le plafond de 60 %. Le test vérifie que le soigneur reçoit ce poste avant les métiers secondaires, que six travailleurs actifs au total ne sont pas dépassés et que l'audit des réservations reste propre.</p>
+  <p><strong>Résultat :</strong> test de non-régression ajouté ; aucun changement moteur, seuil, coefficient ou règle de jeu. Aucun statut du classeur n'a été modifié ; aucun point de progression acquis.</p>
+  <p><strong>CI Bloc 1 #193 :</strong> <strong class="green">136/136 PASS, 0 échec</strong> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51177214778">run 51177214778</a>.</p>
+  <p><strong>Commits :</strong> test validé <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/2a877e54c3529532980991f508849dd02dfa4fc0">2a877e5</a> · <a href="../LIVRAISON_BLOC1_V224_2026-12-22_2242.md">livraison V224</a> · <a href="./AVANCEMENT_HORAIRE.md">historique horaire</a>.</p>
+  <p><strong>Render :</strong> commit de code/test <code>2a877e54c3529532980991f508849dd02dfa4fc0</code> confirmé <span class="green">LIVE</span>. Le commit documentaire V224 doit encore être confirmé après auto-déploiement. L'accès indépendant au contenu HTTPS n'a pas été obtenu ; aucun test navigateur/iPhone revendiqué.</p>
+  <p><strong>Écart du classeur :</strong> le détail contient 428 tâches / 331 terminées / 19 en cours / 78 à faire (79,56 %). L'onglet Tableau de bord conserve 426 / 329 / 19 / 78 (79,46 %). Écart conservé, aucun transfert de chiffre. Progression par bloc non calculable avec preuve explicite.</p>
+  <p><strong>Prochaine action :</strong> tester l'allocation médicale avec missions, fatigue et indisponibilité combinées, sans modifier les règles validées. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+</section>
+
 <section class="panel">
   <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 17H27 (EUROPE/PARIS) • V219</p>
   <h2>Famine prolongée, blessure et maladie simultanées — récupération sur cinq ans</h2>
@@ -77,7 +80,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 
 
 
-<p class="muted">TABLEAU DE BORD • 22 DÉCEMBRE 2026 • DERNIER RELEVÉ 16H45 • V216</p>
+<p class="muted">TABLEAU DE BORD • 22 DÉCEMBRE 2026 • DERNIER RELEVÉ 22H42 • V224</p>
 <h1>La Forêt Schtroumpfante</h1>
 <p class="muted">Bloc 1 — Personnages et économie · branche develop/bloc1-v136</p>
 <section class="panel">
