@@ -1,4 +1,13 @@
-## État courant — V218 · 22 décembre 2026 — 16h52 (Europe/Paris)
+## État courant — V219 · 22 décembre 2026 — 17h27 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
+- **Delta : +0 point** — aucun statut du classeur modifié. Barre : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600).
+- **Travail V219 :** crise sanitaire de 60 mois pour les trois factions : six tours consécutifs en hiver avec nourriture initiale nulle, 25 habitants, un blessé et un malade, puis reprise sur calendrier saisonnier normal.
+- **Résultats :** 9 mois avec pénurie alimentaire et 69 personnes-mois touchées par faction. Les deux affections sont résolues au mois 6 ; la nourriture atteint au moins la population au mois 14. La santé du village revient à 100. Santé individuelle finale : bleue 78,51 / 78,89 ; noire 79,29 / 79,90 ; Amazones 78,51 / 78,89. Les deux habitants peuvent reprendre un poste productif.
+- **Constat à surveiller :** le soigneur n'est plus réservé après disparition des affections et remontée des patients au-dessus de 75 de santé ; leur santé individuelle reste sous 80 après cinq ans. Seuil actuel observé dans l'allocation IA : santé individuelle sous 75 ou affection active (ou santé village sous 85). Aucune règle ou seuil modifié.
+- **CI :** [monthly identity #51109372649](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51109372649) = **51/51 PASS**, 0 échec. Commit final du test [7a597a3](https://github.com/arnorafter/jeu-schtroumpfs/commit/7a597a3c77ce0ccb1d4591c694d8e3940ee362d3). Livraison : [V219](../LIVRAISON_BLOC1_V219_2026-12-22_1727.md).
+- **Render :** commit exact 7a597a3c77ce0ccb1d4591c694d8e3940ee362d3 confirmé LIVE, déploiement dep-dcla9h3tqb8s7395u0r0.
+- **Prochaine action :** isoler la règle de réservation du soigneur et mesurer les options de rétablissement des patients entre 75 et 90, sans modifier le seuil existant sans validation. Bloc 1 uniquement ; Bloc 2 fermé.
 
 - **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
 - **Delta : +0 point** — aucun statut du classeur modifié. Barre : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600).
@@ -1288,4 +1297,16 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Livraison V218 : LIVRAISON_BLOC1_V218_2026-12-22_1652.md ; commit documentaire 1439c8f036c89a94975d0e938af66711801cf1dd.
 - Avancement V86 : 79,56 %, 331 / 19 / 78 sur 428 ; delta +0. Aucun statut du classeur changé. Aucune règle ou coefficient modifié.
 - Render : commit documentaire 667d452b1da50e587e8b2e539dcaac2f4e50539f confirmé LIVE ; aucun test navigateur/iPhone revendiqué.
+- Bloc 1 uniquement ; Bloc 2 fermé.
+
+## Relevé horaire V219 — 22 décembre 2026, 17h27 (Europe/Paris)
+
+- Test de famine prolongée et soins simultanés : 25 habitants, départ à zéro nourriture, 6 médicaments, un résident blessé et un malade ; six tours d'hiver forcés puis 54 mois saisonniers normaux ; trois factions.
+- Mesures par faction : 9 mois avec pénurie, 69 personnes-mois touchées ; traitements actifs 47 mois ; blessure et maladie résolues au mois 6 ; nourriture >= population au mois 14.
+- À 60 mois : nourriture bleue 94,46 / noire 94,71 / Amazones 94,46 ; santé village 100 pour les trois. Santé des deux patients : bleue 78,51 et 78,89 ; noire 79,29 et 79,90 ; Amazones 78,51 et 78,89.
+- Les deux patients sont réaffectables : blessé -> jardinier ; malade -> collecteur. Le seuil IA de réservation du soigneur cesse de s'appliquer après disparition des affections et remontée de la santé individuelle au-dessus de 75 ; ce constat est conservé sans modifier la règle.
+- CI #60 / run 51109372649 : 51/51 PASS, 0 échec ; commit test 7a597a3c77ce0ccb1d4591c694d8e3940ee362d3.
+- Livraison : LIVRAISON_BLOC1_V219_2026-12-22_1727.md ; commit documentaire 131549ff8222eac73aa0175aebed49f7e72651ff.
+- Avancement V86 : 79,56 %, 331 / 19 / 78 sur 428 ; delta +0. Aucun statut du classeur changé. Aucune règle ou coefficient modifié.
+- Render : commit test exact LIVE, déploiement dep-dcla9h3tqb8s7395u0r0 ; aucun test navigateur/iPhone revendiqué.
 - Bloc 1 uniquement ; Bloc 2 fermé.
