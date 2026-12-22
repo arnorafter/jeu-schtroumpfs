@@ -1,3 +1,23 @@
+
+
+## État courant — V211 · 22 décembre 2026 — 14h18 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — détail du classeur V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart conservé et documenté.
+- **Delta : +0 point** — aucun statut du classeur n'a été changé. Aucun pointillé de progression globale acquis.
+- **Barre :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600) ; orange #FF7900 difficulté, rose #FF35A8 critique.
+- **Travail V211 :** ajout d'un test de cycle expédition → retour → réaffectation. Il vérifie la suppression de la réservation résident au retour, la suppression de la mission, la réaffectation manuelle comme jardinier, le comptage unique dans le plafond de 60 % et l'absence d'anomalie à l'audit avant/après.
+- **Résultat :** comportement existant confirmé ; aucun défaut moteur observé sur ce scénario, aucun changement de règle ni de coefficient.
+- **Commit test :** [9ad0863](https://github.com/arnorafter/jeu-schtroumpfs/commit/9ad0863279e9c1d45bd42dd3ebb829bd573b2caa). **Livraison :** [V211](LIVRAISON_BLOC1_V211_2026-12-22_1418.md).
+- **CI :** [monthly identity #51067284282](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51067284282) = **40/40 PASS** ; [régressions affectations et repos #51067284120](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51067284120) = **127/127 PASS** ; 0 échec dans les deux suites.
+- **Render :** commit de test exact `9ad0863279e9c1d45bd42dd3ebb829bd573b2caa` confirmé **LIVE**, déploiement `dep-dcl7gq142hec739gg1c0`. La livraison et le relevé visuel déclenchent un déploiement documentaire distinct, à confirmer.
+- **Ventilation par bloc :** non calculable avec correspondance explicite et non ambiguë dans le classeur.
+- **Prochaine action :** couvrir le même cycle avec compagnon animal et sauvegarde/restauration pendant mission. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
+## Relevé horaire V211 — 22 décembre 2026, 14h18 (Europe/Paris)
+
+Cycle d'expédition, retour et réaffectation vérifié par un test automatisé dédié. 40/40 tests monthly identity et 127/127 régressions affectations/repos réussis. Aucun correctif moteur nécessaire sur ce scénario. Classeur inchangé : 79,56 %, delta +0. Commit de test `9ad0863` LIVE sur Render. Détails : [livraison V211](LIVRAISON_BLOC1_V211_2026-12-22_1418.md).
 ## État courant — V210 · 22 décembre 2026 — 14h10 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — vérifié dans `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx`, onglet `Avancement détaillé`, lignes 2 à 429 : 331 `Terminé`, 19 `En cours`, 78 `À faire`, soit 428 tâches ; calcul `(331 + 19 × 0,5) / 428`.
