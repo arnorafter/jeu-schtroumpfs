@@ -1331,3 +1331,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - L'étape `Run focused Bloc 1 regression tests` est completed/success. Les deux cas du test de frontière du soigneur sont inclus dans cette suite.
 - Aucune règle ou seuil modifié ; aucune tâche clôturée ; cumul et delta inchangés.
 - Le déploiement du dernier commit documentaire Render doit être confirmé après la publication de ce complément.
+
+
+## Relevé horaire V221 — 22 décembre 2026, 19h35 (Europe/Paris)
+
+- Comparatif contrefactuel sur 60 mois, trois factions, 25 habitants, une maladie et une blessure au départ, économie stabilisée.
+- Politique actuelle : 15 mois avec soigneur ; santé finale des patients 84,54 et 85,22.
+- Priorité expérimentale jusqu'à 90 : 32 mois avec soigneur ; santé finale 96,78 et 96,10. Gain de santé : +12,24 et +10,88 points.
+- Impact économique de ce scénario isolé : production alimentaire cumulée 1 768,46 vs 1 768,47 ; bois bleue/Amazones 122,392 vs 122,390 (noire 231,185 vs 231,181) ; consommation médicale 0,642 vs 1,413 ; nourriture finale identique à 89,44.
+- Limite : ce scénario ne reproduit pas la famine initiale de V219. Il ne valide pas un changement général de règle. Prochaine étape : comparaison appariée dans le scénario V219, mêmes événements et conditions pour les deux politiques.
+- Test ajouté : healer_priority_counterfactual.test.js ; workflow Bloc 1 étendu. GitHub Actions #182 / run 51137363342 : **133/133 PASS, 0 échec**.
+- Commits : test 2a6c44f26729bf8974c97bde1acde46c4ff4866b ; workflow 2cc9c9d343aadd1b8b39dd206a48ee49f144a1d6 ; rapport V221 fd737e41abf865acc22ded5e4a9f9c8418e62246 ; tableau de bord a2170e1b5958e3627ec597f416bdce51588221f8.
+- Render : commit test/workflow 2cc9c9d confirmé LIVE (dep-dclc4rbqqgbs73e621ig). Le commit documentaire du tableau de bord et du relevé horaire doit être contrôlé après son auto-déploiement.
+- Avancement V86 : 79,56 %, 331 terminées, 19 en cours, 78 à faire sur 428 ; delta +0. Aucun statut du classeur modifié. Écart de l'onglet Tableau de bord (426 / 329 / 79,46 %) non résolu.
+- Aucun changement moteur, règle, seuil ou coefficient. Bloc 1 uniquement ; Bloc 2 fermé. Aucun test navigateur/iPhone revendiqué.
+
