@@ -1012,7 +1012,7 @@
         if(context.sharedWorld){const worldResult=updateSharedWorldDiscovery(context.sharedWorld,actor.faction,m.route?.nodes||[m.nodeId],context.year||1,context.monthIndex||0);actor.lastWorldDiscoveries=worldResult;actor.knownRivals=[...(context.sharedWorld.sightingsBy?.[actor.faction]||[])];actor.contactedRivals=[...(context.sharedWorld.contactsBy?.[actor.faction]||[])];}
         // Le compagnon et les éclaireurs rentrent; leur fatigue est individuelle.
         teamIndexes.forEach(i=>{const p=actor.people?.[i];if(p){delete p.missionId;p.fatigue=clamp((p.fatigue||0)-3,0,100);p.skill=clamp((p.skill||1)+.05,1,5);}});
-        if(m.animalId)releaseAnimalFromMission(actor,m.animalId);
+        if(m.animalId!=null)releaseAnimalFromMission(actor,m.animalId);
         const offer=animalEncounter(actor,m.nodeId,random);
         if(offer&&(actor.food||0)>=(actor.pop||0)*1.2+2){const adopted=adoptAnimal(actor,offer);if(adopted.ok)actor.lastAIAction=`Expédition revenue : ${result.gain} ${result.resource||'ressources'} et rencontre avec un ${offer.name.toLowerCase()} accueilli.`;else actor.lastAIAction=`Expédition revenue : ${result.gain} ${result.resource||'ressources'}.`;}
         else actor.lastAIAction=`Expédition revenue de ${m.nodeId} : ${result.gain} ${result.resource||'ressources'} rapportées.`;
