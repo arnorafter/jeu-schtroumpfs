@@ -346,3 +346,78 @@ test('save-load expedition return allows resident and numeric-zero animal to be 
  assert.equal(secondLoad.state.animals[0].available,false);
  assert.deepEqual(E.auditWorkforceIntegrity(secondLoad.state).issues,[]);
 });
+
+
+test('three-month expedition preserves resident and animal reservations across monthly save-load cycles and defers care until return',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,monthIndex:0,pop:5,food:120,wood:40,fibres:20,med:10,tools:0,
+  morale:70,security:50,buildings:{infirmary:1},
+  people:[
+   {id:'P-long',name:'Éclaireur',job:'scout',missionId:'M-long',fatigue:50,health:70,injuryMonths:4,healthStatus:'injured',skill:2},
+   {id:'P-healer',name:'Soigneur',job:'healer',fatigue:0,health:100,skill:2},
+   {id:'P-rest-1',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P-rest-2',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P-rest-3',job:'rest',fatigue:0,health:100,skill:1}
+  ],
+  animals:[{id:'A-long',species:'squirrel',health:90,trust:60,fatigue:50,available:false,missionId:'M-long'}],
+  missions:[{id:'M-long',team:[0],animalId:'A-long',remaining:3,nodeId:'clearing',route:{nodes:['village','clearing']},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:0,discovered:true}}
+ };
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+ for(let month=0;month<3;month++){
+  actor.monthIndex=month;
+  const monthly=E.monthly(actor,month,'blue',{});
+  assert.equal(monthly.peopleTreated,0,'a resident away on expedition cannot receive village treatment');
+  assert.equal(actor.people[0].missionId,'M-long');
+  assert.equal(actor.people[0].injuryMonths,3-month);
+  assert.equal(actor.people[0].fatigue,54+month*4);
+  const animalCare=E.careAnimals(actor);
+  assert.equal(animalCare.fed,0,'the expedition companion is not fed by village animal care while away');
+  assert.equal(actor.animals[0].fatigue,50);
+  assert.equal(actor.animals[0].missionId,'M-long');
+  assert.equal(actor.animals[0].available,false);
+  const saved=E.serializeSaveState(actor);
+  assert.equal(saved.ok,true);
+  const loaded=E.parseSaveState(saved.serialized);
+  assert.equal(loaded.ok,true);
+  const restored=loaded.state;
+  assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
+  assert.equal(restored.missions[0].remaining,3-month);
+  assert.equal(restored.people[0].missionId,'M-long');
+  assert.equal(restored.animals[0].missionId,'M-long');
+  const advanced=E.advanceAIMissions(restored,{seed:7,monthIndex:month},()=>0.5);
+  if(month<2){
+   assert.equal(advanced.completed.length,0);
+   assert.equal(restored.missions.length,1);
+   assert.equal(restored.missions[0].remaining,2-month);
+   assert.equal(restored.people[0].missionId,'M-long');
+   assert.equal(restored.animals[0].missionId,'M-long');
+   assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
+  }else{
+   assert.equal(advanced.completed.length,1);
+   assert.equal(restored.missions.length,0);
+   assert.equal(restored.people[0].missionId,undefined);
+   assert.equal(restored.people[0].injuryMonths,1);
+   assert.equal(restored.people[0].fatigue,59);
+   assert.equal(restored.animals[0].missionId,null);
+   assert.equal(restored.animals[0].available,true);
+   assert.equal(restored.animals[0].fatigue,74);
+   const returnCare=E.careAnimals(restored);
+   assert.equal(returnCare.fed,1);
+   assert.equal(restored.animals[0].fatigue,64);
+   assert.equal(restored.animals[0].available,true);
+   const postReturn=E.monthly(restored,3,'blue',{});
+   assert.equal(postReturn.injuriesTreated,1);
+   assert.equal(restored.people[0].injuryMonths,0);
+   assert.equal(restored.people[0].missionId,undefined);
+   assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
+   const assigned=E.assignPerson(restored,'P-long','gardener');
+   assert.equal(assigned.ok,true);
+   const nextMonth=E.monthly(restored,4,'blue',{});
+   assert.equal(nextMonth.activeJobCounts.gardener,1);
+   assert.ok(nextMonth.activeJobCounts.gardener<=Math.floor(restored.pop*.6));
+   assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
+  }
+ }
+});
