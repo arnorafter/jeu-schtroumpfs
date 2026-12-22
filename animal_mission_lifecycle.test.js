@@ -386,7 +386,7 @@ test('three-month expedition preserves resident and animal reservations across m
   assert.equal(restored.missions[0].remaining,3-month);
   assert.equal(restored.people[0].missionId,'M-long');
   assert.equal(restored.animals[0].missionId,'M-long');
-  const advanced=E.advanceAIMissions(restored,{seed:7,monthIndex:month},()=>0.5);
+  const advanced=E.advanceAIMissions(restored,{seed:7,monthIndex:month},()=>0.999999);
   if(month<2){
    assert.equal(advanced.completed.length,0);
    assert.equal(restored.missions.length,1);
