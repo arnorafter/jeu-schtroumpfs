@@ -60,3 +60,64 @@ test('personality, health and illness modifiers remain bounded and deterministic
   assert.equal(engine.healthFactor(25),.7);
   assert.equal(engine.healthFactor(24),0);
 });
+
+
+test('50-year seasonal AI workforce and companion-care cycle preserves invariants for all three factions',()=>{
+  const factions=['blue','black','girls'];
+  const metrics={};
+  for(const faction of factions){
+    const actor={
+      faction,pop:15,food:260,wood:100,fibres:80,stone:40,med:40,tools:20,
+      morale:70,health:100,fatigue:0,security:55,monthIndex:0,
+      buildings:{kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1},
+      people:Array.from({length:15},(_,i)=>({
+        id:faction+'-resident-'+i,
+        name:'Habitant '+i,
+        job:'rest',
+        skill:2+(i%3),
+        health:100,
+        fatigue:(i%4)*5,
+        ...(i===3?{injuryMonths:3,healthStatus:'injured'}:{}),
+        ...(i===4?{illnessMonths:4,healthStatus:'ill'}:{})
+      })),
+      animals:[
+        {id:faction+'-squirrel',species:'squirrel',health:90,trust:65,fatigue:10,available:true},
+        {id:faction+'-rabbit',species:'rabbit',health:85,trust:60,fatigue:15,available:true}
+      ]
+    };
+    let monthsWithFoodShortage=0, monthsWithCareShortage=0, maxActive=0;
+    for(let month=0;month<600;month++){
+      actor.monthIndex=month;
+      const jobs=engine.allocateAI(actor);
+      const result=engine.monthly(actor,month%12,faction,jobs,true);
+      const care=engine.careAnimals(actor);
+      if(result.healthShortage>0)monthsWithFoodShortage++;
+      if(care.shortage>0)monthsWithCareShortage++;
+      const active=Object.values(result.activeJobCounts).reduce((sum,n)=>sum+n,0);
+      const missionWorkers=actor.people.filter(p=>p.missionId).length;
+      maxActive=Math.max(maxActive,active+missionWorkers);
+      assert.ok(active+missionWorkers<=Math.floor(actor.pop*.6),faction+' workforce cap exceeded in month '+month);
+      assert.equal(new Set(actor.people.map(p=>p.id)).size,actor.people.length);
+      assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[]);
+      for(const person of actor.people){
+        assert.ok(Number.isFinite(person.health)&&person.health>=0&&person.health<=100,faction+' resident health invalid in month '+month);
+        assert.ok(Number.isFinite(person.fatigue)&&person.fatigue>=0&&person.fatigue<=100,faction+' resident fatigue invalid in month '+month);
+        assert.ok((person.injuryMonths||0)>=0&&Number.isFinite(person.injuryMonths||0));
+        assert.ok((person.illnessMonths||0)>=0&&Number.isFinite(person.illnessMonths||0));
+      }
+      for(const key of ['food','wood','fibres','med','tools']){
+        assert.ok(Number.isFinite(actor[key])&&actor[key]>=0,faction+' '+key+' became invalid in month '+month);
+      }
+      assert.ok(actor.food<=90+30*(actor.buildings.warehouse||0)+15,'food exceeded warehouse capacity');
+      assert.ok(actor.wood<=120+20*(actor.buildings.warehouse||0),'wood exceeded warehouse capacity');
+      assert.ok(actor.fibres<=120+20*(actor.buildings.warehouse||0),'fibres exceeded warehouse capacity');
+      assert.ok(actor.med<=60+20*(actor.buildings.warehouse||0),'medicine exceeded warehouse capacity');
+      assert.ok(actor.tools<=40,'tools exceeded storage capacity');
+      if(month%12===10){
+        engine.applyWeatherImpact(actor,'storm',()=>0.999999);
+      }
+    }
+    metrics[faction]={months:600,monthsWithFoodShortage,monthsWithCareShortage,maxActive};
+  }
+  assert.deepEqual(Object.keys(metrics),factions);
+});
