@@ -180,3 +180,24 @@ test('mid-mission save preserves injury and exhausted companion until post-retur
  assert.ok(production.foodProd>0);
  assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
 });
+
+
+test('animal mission reservation accepts string form of a numeric saved identity',()=>{
+ const a={animals:[{id:0,health:100,trust:60,fatigue:0,available:true,missionId:null}],missions:[{id:'M0',team:[],animalId:null}]};
+ const assigned=E.assignAnimalToMission(a,'0','M0');
+ assert.equal(assigned.ok,true);
+ assert.equal(a.missions[0].animalId,0);
+ assert.equal(a.animals[0].missionId,'M0');
+ const released=E.releaseAnimalFromMission(a,'0');
+ assert.equal(released.missionId,null);
+ assert.equal(a.missions[0].animalId,null);
+});
+
+test('legacy animalId identity is preserved when a mission is assigned and released',()=>{
+ const a={animals:[{animalId:'legacy-A',health:100,trust:60,fatigue:0,available:true,missionId:null}],missions:[{id:'M-legacy',team:[],animalId:null}]};
+ const assigned=E.assignAnimalToMission(a,'legacy-A','M-legacy');
+ assert.equal(assigned.ok,true);
+ assert.equal(a.missions[0].animalId,'legacy-A');
+ assert.equal(E.releaseAnimalFromMission(a,'legacy-A').missionId,null);
+ assert.equal(a.missions[0].animalId,null);
+});
