@@ -782,22 +782,25 @@
     return {fed,shortage,cost:Number(cost.toFixed(2)),available:animals.filter(a=>a.available&&!a.missionId).length};
   }
   function assignAnimalToMission(actor,animalId,missionId){
-    const animal=(actor.animals||[]).find(a=>a.id===animalId);
+    const animals=actor.animals||[];
+    const animal=animals.find(a=>a&&String(a.id??a.animalId)===String(animalId));
     if(!animal||!animal.available||animal.missionId)return {ok:false,reason:'unavailable'};
     if(missionId==null||String(missionId).trim()==='')return {ok:false,reason:'invalid_mission'};
+    const animalIdentity=animal.id??animal.animalId;
     const missions=Array.isArray(actor.missions)?actor.missions:[];
     const mission=missions.find(m=>m&&String(m.id)===String(missionId));
     if(Array.isArray(actor.missions)&&!mission)return {ok:false,reason:'mission_not_found'};
-    if(missions.some(m=>m&&String(m.id)!==String(missionId)&&String(m.animalId)===String(animalId)))return {ok:false,reason:'animal_already_reserved'};
-    if(mission?.animalId!=null&&String(mission.animalId)!==String(animalId))return {ok:false,reason:'mission_has_animal'};
+    if(missions.some(m=>m&&String(m.id)!==String(missionId)&&m.animalId!=null&&String(m.animalId)===String(animalIdentity)))return {ok:false,reason:'animal_already_reserved'};
+    if(mission?.animalId!=null&&String(mission.animalId)!==String(animalIdentity))return {ok:false,reason:'mission_has_animal'};
     animal.missionId=String(missionId);animal.available=false;
-    if(mission)mission.animalId=animal.id;
+    if(mission)mission.animalId=animalIdentity;
     return {ok:true,animal,mission:mission||null};
   }
   function releaseAnimalFromMission(actor,animalId){
-    const animal=(actor.animals||[]).find(a=>a.id===animalId);if(!animal)return null;
+    const animal=(actor.animals||[]).find(a=>a&&String(a.id??a.animalId)===String(animalId));if(!animal)return null;
+    const animalIdentity=animal.id??animal.animalId;
     const missionId=animal.missionId==null?null:String(animal.missionId);
-    if(missionId!==null)(actor.missions||[]).forEach(m=>{if(m&&String(m.id)===missionId&&String(m.animalId)===String(animalId))m.animalId=null;});
+    if(missionId!==null)(actor.missions||[]).forEach(m=>{if(m&&String(m.id)===missionId&&m.animalId!=null&&String(m.animalId)===String(animalIdentity))m.animalId=null;});
     animal.missionId=null;animal.fatigue=clamp((animal.fatigue||0)+12,0,100);animal.available=animal.health>=35&&animal.trust>=25&&animal.fatigue<85;return animal;
   }
   function chooseAIAnimal(actor){
