@@ -26,3 +26,13 @@ test('player expedition rolls back a failed animal reservation',()=>{
  assert.ok(teamRollback>failure,'failed team reservations must be cleared');
  assert.ok(foodRefund>failure,'provisions must be refunded');
 });
+
+
+test('player mission return releases numeric zero animal identity',()=>{
+ const start=html.indexOf('function finishMission(m){');
+ const end=html.indexOf('function advanceMissions()',start);
+ assert.ok(start>=0&&end>start,'player mission return function must exist');
+ const finish=html.slice(start,end);
+ assert.match(finish,/if\(m\.animalId!=null\)\{const companion=window\.SmurfEngine\.releaseAnimalFromMission/);
+ assert.doesNotMatch(finish,/if\(m\.animalId\)\{/);
+});
