@@ -1,14 +1,18 @@
-## État courant — V213 · 22 décembre 2026 — 14h59 (Europe/Paris)
+## État courant — V214 · 22 décembre 2026 — 15h13 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — classeur V86, onglet `Avancement détaillé` : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
 - **Delta : +0 point** — aucun statut du classeur modifié. Barre : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600) ; orange #FF7900 difficulté, rose #FF35A8 critique.
-- **Travail V213 :** extension du scénario V212 : sauvegarde et restauration en cours d'expédition, retour et libération du résident et du compagnon, réaffectation du résident comme jardinier, réservation du résident et de l'animal dans une nouvelle mission, puis seconde sauvegarde/restauration de cette mission.
-- **Contrôle :** le compagnon d'identifiant numérique `0` peut être réaffecté via la valeur texte `"0"`. L'audit des réservations est vide avant et après les restaurations. Le résident est compté une seule fois dans le plafond de 60 %.
-- **Résultat moteur :** aucun défaut constaté sur ce scénario ; aucun correctif moteur, aucune règle ou coefficient modifié. Aucun statut de tâche clôturé. Progression par bloc non calculable avec correspondance prouvée.
-- **Commit test :** [ecca9f1](https://github.com/arnorafter/jeu-schtroumpfs/commit/ecca9f1ddf7b2d2b1252786bb42452f4986e9448). **Livraison :** [V213](../LIVRAISON_BLOC1_V213_2026-12-22_1459.md).
-- **CI :** [monthly identity #51075797895](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51075797895) = **42/42 PASS** ; [affectations et repos #51075797939](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51075797939) = **129/129 PASS** ; 0 échec.
-- **Render :** commit de test exact `ecca9f1ddf7b2d2b1252786bb42452f4986e9448` confirmé **LIVE**, déploiement `dep-dcl83u0n74is73cuur10`. Le déploiement documentaire V213 sera contrôlé séparément.
-- **Prochaine action :** poursuivre les tests de cohérence d'expédition au changement de mois : réservations, soins différés, fatigue, plafond de main-d'œuvre et sauvegarde/reprise après plusieurs mois. Bloc 1 uniquement ; Bloc 2 fermé.
+- **Travail V214 :** test d'intégration d'une expédition sur trois changements de mois, avec sauvegarde/restauration à chaque étape, réservation persistante de l'habitant et de son compagnon animal, absence de soins/nourrissage pendant l'absence, puis libération, soin animal, traitement différé de la blessure et reprise du jardinage au village.
+- **Résultat :** scénario réussi. Aucun défaut moteur constaté, aucun correctif moteur nécessaire. Règles, seuils et coefficients inchangés. Aucun statut de tâche clôturé ; progression par bloc non calculable avec correspondance prouvée.
+- **Commit test :** [503bace](https://github.com/arnorafter/jeu-schtroumpfs/commit/503bace8b23197f9fe256e404f2abdece2b21a59). **Livraison :** [V214](../LIVRAISON_BLOC1_V214_2026-12-22_1513.md).
+- **CI :** [monthly identity #51079030290](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51079030290) = **43/43 PASS** ; [affectations et repos #51079030524](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51079030524) = **130/130 PASS** ; 0 échec. Le test V214 apparaît et réussit dans les deux suites.
+- **Render :** commit de test exact `503bace8b23197f9fe256e404f2abdece2b21a59` confirmé **LIVE**, déploiement `dep-dcl8au60tbcc73evbn90`. Aucun test navigateur/iPhone réel revendiqué.
+- **Prochaine action :** poursuivre les tests de cohérence des personnages, de la récupération et de l'économie sur plusieurs saisons. Bloc 1 uniquement ; Bloc 2 fermé.
+
+## Relevé horaire V214 — 22 décembre 2026, 15h13 (Europe/Paris)
+
+Scénario de trois mois ajouté : réservations habitant/animal conservées à chaque sauvegarde, soins différés jusqu'au retour, animal nourri et récupéré après la mission, blessure traitée au village, puis reprise de production comme jardinier. CI : 43/43 et 130/130 PASS. Classeur inchangé : 79,56 %, delta +0. Commit `503bace` LIVE sur Render. Détails : [livraison V214](../LIVRAISON_BLOC1_V214_2026-12-22_1513.md).
+
 
 ---
 
