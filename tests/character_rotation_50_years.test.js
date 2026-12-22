@@ -273,7 +273,11 @@ test('prolonged winter food shortage with simultaneous illness and injury preser
       history.push({month:month+1,seasonMonth,food:Number(actor.food.toFixed(2)),shortage:result.healthShortage,health:Number(actor.health.toFixed(2)),injuryMonths:injured.injuryMonths||0,illnessMonths:ill.illnessMonths||0,injuredHealth:Number(injured.health.toFixed(2)),illHealth:Number(ill.health.toFixed(2)),healer:result.activeJobCounts.healer||0,treated:result.peopleTreated||0});
     }
     const injured=actor.people[0],ill=actor.people[1];
-    metrics[faction]={months:60,famineMonths,shortageResidents,treatedMonths,injuryTreatments,illnessTreatments,firstFoodRecoveryMonth,firstBothConditionsClearedMonth,firstFullHealthRecoveryMonth,endingFood:Number(actor.food.toFixed(2)),endingHealth:Number(actor.health.toFixed(2)),injuryMonths:injured.injuryMonths||0,illnessMonths:ill.illnessMonths||0,injuredHealth:Number(injured.health.toFixed(2)),illHealth:Number(ill.health.toFixed(2)),history};
+    const injuredReturn=engine.assignPerson(actor,injured.id,'gardener');
+    const illReturn=engine.assignPerson(actor,ill.id,'gatherer');
+    assert.equal(injuredReturn.ok,true,faction+' recovered injured resident could not return to production');
+    assert.equal(illReturn.ok,true,faction+' recovered ill resident could not return to production');
+    metrics[faction]={months:60,famineMonths,shortageResidents,treatedMonths,injuryTreatments,illnessTreatments,firstFoodRecoveryMonth,firstBothConditionsClearedMonth,firstFullHealthRecoveryMonth,endingFood:Number(actor.food.toFixed(2)),endingHealth:Number(actor.health.toFixed(2)),injuryMonths:injured.injuryMonths||0,illnessMonths:ill.illnessMonths||0,injuredHealth:Number(injured.health.toFixed(2)),illHealth:Number(ill.health.toFixed(2)),returnJobs:{injured:injuredReturn.job,ill:illReturn.job},history};
     assert.ok(famineMonths>=1,faction+' scenario failed to produce food shortage');
     assert.ok(treatedMonths>=1,faction+' infirmary never treated a resident');
     assert.equal(injured.injuryMonths||0,0,faction+' injury did not resolve');
