@@ -1,4 +1,4 @@
-## État courant — V224 · 22 décembre 2026 — 22h42 (Europe/Paris)
+## État courant — V224 · 22 décembre 2026 — 22h44 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — classeur de référence V86, onglet « Avancement détaillé » : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428.
 - **Delta de clôture : +0 point** — aucune tâche du classeur n'a été clôturée. Le test et le correctif de son scénario ne sont pas assimilés à une tâche terminée.
@@ -8,7 +8,7 @@
 - **Règles :** aucun changement moteur, seuil, coefficient ou règle de jeu. Le test valide le comportement V223 sans modifier le gameplay.
 - **CI Bloc 1 #193 :** 136/136 PASS, 0 échec — [run 51177214778](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51177214778).
 - **Commits :** test initial 99073d3 ; workflow 7811027 ; fixture corrigée dc5b0a5 ; test final validé 2a877e5 ; livraison V224 0fe21b4.
-- **Render :** commit de code/test 2a877e54c3529532980991f508849dd02dfa4fc0 confirmé LIVE, déploiement dep-dclet7ou01pc73dqp5p0. La mise à jour documentaire V224 doit encore être déployée et vérifiée.
+- **Render :** commit de code/test 2a877e54c3529532980991f508849dd02dfa4fc0 confirmé LIVE, déploiement dep-dclet7ou01pc73dqp5p0. Le relevé détaillé et le tableau visuel V224 ont été publiés ensemble dans le commit a298e4e, confirmé LIVE à 22h43 (déploiement dep-dcleu1m7bikc73asphag).
 - **Classeur :** l'onglet « Tableau de bord » affiche toujours 426 / 329 / 19 / 78 et 79,46 %, tandis que le détail affiche 428 / 331 / 19 / 78 et 79,56 %. Écart conservé et documenté ; aucun chiffre transféré ni statut modifié.
 - **Limite :** accès indépendant au contenu HTTPS non obtenu pendant ce cycle ; aucun test navigateur/iPhone revendiqué.
 - **Prochaine action :** poursuivre les scénarios d'allocation médicale sous contraintes combinées (missions, fatigue, indisponibilité, plafond), puis corriger uniquement une anomalie reproduite. Bloc 1 uniquement ; Bloc 2 fermé.
@@ -1398,3 +1398,10 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 
 Test de régression ajouté pour le cas limite où cinq habitants sur dix sont en mission et où un seul poste reste disponible sous le plafond de 60 %. La priorité médicale attribue ce poste au soigneur avant les métiers secondaires ; les réservations de mission et l'audit d'intégrité sont vérifiés. Aucun code moteur ni aucune règle modifiés. CI Bloc 1 #193 : **136/136 PASS**, 0 échec. Commit final du test `2a877e54c3529532980991f508849dd02dfa4fc0`. Render : même commit confirmé LIVE. Cumul du classeur V86 inchangé : 331 / 19 / 78 sur 428, 79,56 %, delta +0. Aucun statut de tâche clôturé. Livraison : [V224](../LIVRAISON_BLOC1_V224_2026-12-22_2242.md).
 
+
+
+---
+
+## Vérification de publication V224 — 22 décembre 2026, 22h44 (Europe/Paris)
+
+Le relevé détaillé et le tableau de bord visuel V224 sont publiés sur la branche. Le commit documentaire `a298e4e8683c055d352b966cedd22ec44573bc68` a été confirmé **LIVE** sur Render (déploiement `dep-dcleu1m7bikc73asphag`). Le commit de code/test `2a877e54c3529532980991f508849dd02dfa4fc0` reste l'objet de la validation CI 136/136. L'accès indépendant au contenu du site HTTPS reste indisponible dans cet environnement ; aucun test navigateur/iPhone revendiqué.
