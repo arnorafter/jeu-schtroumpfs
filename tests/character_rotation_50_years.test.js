@@ -124,6 +124,64 @@ test('50-year seasonal AI workforce and companion-care cycle preserves invariant
 });
 
 
+
+test('two-year severe reserve recovery under consecutive seasonal storms reports shortages and preserves faction invariants',()=>{
+  const metrics={};
+  for(const faction of ['blue','black','girls']){
+    const actor={
+      faction,pop:10,food:8,wood:2,fibres:1,stone:10,med:0,tools:0,
+      morale:70,health:100,fatigue:0,security:35,monthIndex:0,
+      buildings:{kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1},
+      people:Array.from({length:10},(_,i)=>({id:faction+'-shock-'+i,job:'rest',skill:2+(i%3),health:100,fatigue:0})),
+      animals:[
+        {id:faction+'-shock-squirrel',species:'squirrel',health:80,trust:55,fatigue:20,available:true},
+        {id:faction+'-shock-rabbit',species:'rabbit',health:80,trust:55,fatigue:20,available:true}
+      ]
+    };
+    let foodShortageMonths=0,careShortageMonths=0,stormWoodLoss=0,stormFibreLoss=0;
+    let firstStableMonth=null,lowestFood=actor.food,lowestHealth=actor.health;
+    const monthlyRows=[];
+    for(let month=0;month<24;month++){
+      actor.monthIndex=month;
+      const jobs=engine.allocateAI(actor);
+      const result=engine.monthly(actor,month%12,faction,jobs,true);
+      const care=engine.careAnimals(actor);
+      if(result.healthShortage>0)foodShortageMonths++;
+      if(care.shortage>0)careShortageMonths++;
+      // Four successive storms at the start of the test, then two consecutive
+      // autumn storms in each year: deterministic maximum stock-loss rolls.
+      const consecutiveShock=month<4;
+      const autumnShock=month%12===8||month%12===9;
+      if(consecutiveShock||autumnShock){
+        const impact=engine.applyWeatherImpact(actor,'storm',()=>0.999999);
+        stormWoodLoss+=impact.stockLoss.wood;
+        stormFibreLoss+=impact.stockLoss.fibres;
+      }
+      lowestFood=Math.min(lowestFood,actor.food);
+      lowestHealth=Math.min(lowestHealth,actor.health);
+      if(firstStableMonth===null&&actor.food>=10&&actor.health>=80&&actor.animals.every(a=>a.health>=50&&a.trust>=40))firstStableMonth=month+1;
+      const active=Object.values(result.activeJobCounts).reduce((sum,n)=>sum+n,0);
+      assert.ok(active<=Math.floor(actor.pop*.6),faction+' workforce cap exceeded in month '+month);
+      assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[]);
+      assert.equal(new Set(actor.people.map(p=>p.id)).size,actor.people.length);
+      for(const person of actor.people){
+        assert.ok(Number.isFinite(person.health)&&person.health>=0&&person.health<=100);
+        assert.ok(Number.isFinite(person.fatigue)&&person.fatigue>=0&&person.fatigue<=100);
+      }
+      for(const animal of actor.animals){
+        assert.ok(Number.isFinite(animal.health)&&animal.health>=0&&animal.health<=100);
+        assert.ok(Number.isFinite(animal.trust)&&animal.trust>=0&&animal.trust<=100);
+      }
+      for(const key of ['food','wood','fibres','med','tools'])assert.ok(Number.isFinite(actor[key])&&actor[key]>=0,faction+' '+key+' invalid in month '+month);
+      assert.ok(actor.food<=135&&actor.wood<=140&&actor.fibres<=140&&actor.med<=80&&actor.tools<=40);
+      monthlyRows.push({month:month+1,food:Number(actor.food.toFixed(2)),health:Number(actor.health.toFixed(2)),morale:Number(actor.morale.toFixed(2)),animalHealth:actor.animals.map(a=>Number(a.health.toFixed(2)))});
+    }
+    metrics[faction]={months:24,foodShortageMonths,careShortageMonths,stormWoodLoss,stormFibreLoss,lowestFood:Number(lowestFood.toFixed(2)),lowestHealth:Number(lowestHealth.toFixed(2)),endingFood:Number(actor.food.toFixed(2)),endingWood:Number(actor.wood.toFixed(2)),endingHealth:Number(actor.health.toFixed(2)),endingMorale:Number(actor.morale.toFixed(2)),endingAnimals:actor.animals.map(a=>({health:Number(a.health.toFixed(2)),trust:Number(a.trust.toFixed(2)),available:a.available})),firstStableMonth,monthlyRows};
+  }
+  console.log('TWO-YEAR SEVERE-RESERVE STORM RECOVERY METRICS',JSON.stringify(metrics));
+  assert.deepEqual(Object.keys(metrics),['blue','black','girls']);
+});
+
 test('four-year low-reserve seasonal economy reports faction shortages without breaking stock and workforce invariants',()=>{
   const metrics={};
   for(const faction of ['blue','black','girls']){
