@@ -227,6 +227,63 @@ test('four-year low-reserve seasonal economy reports faction shortages without b
 });
 
 
+
+test('prolonged winter food shortage with simultaneous illness and injury preserves care priority and recovery',()=>{
+  const metrics={};
+  for(const faction of ['blue','black','girls']){
+    const actor={
+      faction,pop:25,food:0,wood:20,fibres:20,stone:20,med:6,tools:4,
+      morale:65,health:90,fatigue:0,security:55,monthIndex:0,
+      buildings:{kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1},
+      people:Array.from({length:25},(_,i)=>({
+        id:faction+'-medical-'+i,job:'rest',skill:3,health:i===0?62:i===1?66:100,fatigue:0,
+        ...(i===0?{injuryMonths:8,healthStatus:'injured'}:{}),
+        ...(i===1?{illnessMonths:8,healthStatus:'ill'}:{})
+      }))
+    };
+    let famineMonths=0,shortageResidents=0,treatedMonths=0,injuryTreatments=0,illnessTreatments=0;
+    let firstFoodRecoveryMonth=null,firstBothConditionsClearedMonth=null;
+    const history=[];
+    for(let month=0;month<24;month++){
+      actor.monthIndex=month;
+      const jobs=engine.allocateAI(actor);
+      // First six turns deliberately hold the economy in winter to test a sustained
+      // seasonal food deficit; the remaining turns follow the normal calendar.
+      const seasonMonth=month<6?9:month%12;
+      const result=engine.monthly(actor,seasonMonth,faction,jobs,true);
+      if(result.healthShortage>0){famineMonths++;shortageResidents+=result.healthShortage;}
+      if(result.peopleTreated>0)treatedMonths++;
+      injuryTreatments+=result.injuriesTreated||0;
+      illnessTreatments+=result.illnessCasesTreated||0;
+      if(firstFoodRecoveryMonth===null&&actor.food>=25)firstFoodRecoveryMonth=month+1;
+      const injured=actor.people[0],ill=actor.people[1];
+      if(firstBothConditionsClearedMonth===null&&injured.injuryMonths===0&&ill.illnessMonths===0)firstBothConditionsClearedMonth=month+1;
+      const active=Object.values(result.activeJobCounts).reduce((sum,n)=>sum+n,0);
+      assert.ok(active<=Math.floor(actor.pop*.6),faction+' workforce cap exceeded in month '+month);
+      assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[],faction+' integrity failure in month '+month);
+      assert.ok(Number.isFinite(actor.food)&&actor.food>=0&&actor.food<=135);
+      assert.ok(Number.isFinite(actor.med)&&actor.med>=0&&actor.med<=80);
+      for(const person of actor.people){
+        assert.ok(person.health>=0&&person.health<=100,faction+' resident health invalid in month '+month);
+        assert.ok(person.fatigue>=0&&person.fatigue<=100,faction+' resident fatigue invalid in month '+month);
+        assert.ok((person.injuryMonths||0)>=0&&Number.isFinite(person.injuryMonths||0));
+        assert.ok((person.illnessMonths||0)>=0&&Number.isFinite(person.illnessMonths||0));
+      }
+      history.push({month:month+1,seasonMonth,food:Number(actor.food.toFixed(2)),shortage:result.healthShortage,health:Number(actor.health.toFixed(2)),injuryMonths:injured.injuryMonths||0,illnessMonths:ill.illnessMonths||0,injuredHealth:Number(injured.health.toFixed(2)),illHealth:Number(ill.health.toFixed(2)),healer:result.activeJobCounts.healer||0,treated:result.peopleTreated||0});
+    }
+    const injured=actor.people[0],ill=actor.people[1];
+    metrics[faction]={months:24,famineMonths,shortageResidents,treatedMonths,injuryTreatments,illnessTreatments,firstFoodRecoveryMonth,firstBothConditionsClearedMonth,endingFood:Number(actor.food.toFixed(2)),endingHealth:Number(actor.health.toFixed(2)),injuryMonths:injured.injuryMonths||0,illnessMonths:ill.illnessMonths||0,injuredHealth:Number(injured.health.toFixed(2)),illHealth:Number(ill.health.toFixed(2)),history};
+    assert.ok(famineMonths>=1,faction+' scenario failed to produce food shortage');
+    assert.ok(treatedMonths>=1,faction+' infirmary never treated a resident');
+    assert.equal(injured.injuryMonths||0,0,faction+' injury did not resolve');
+    assert.equal(ill.illnessMonths||0,0,faction+' illness did not resolve');
+    assert.ok(firstFoodRecoveryMonth!==null,faction+' food reserve never recovered to population level');
+  }
+  console.log('PROLONGED FOOD SHORTAGE + SIMULTANEOUS MEDICAL RECOVERY METRICS',JSON.stringify(metrics));
+  assert.deepEqual(Object.keys(metrics),['blue','black','girls']);
+});
+
+
 test('four-year emergency recovery survives consecutive autumn and winter storms from zero reserves',()=>{
   const metrics={};
   for(const faction of ['blue','black','girls']){
