@@ -202,3 +202,25 @@ test('monthly treatment reports a zero-valued resident identity without losing i
   assert.equal(result.treatedPersonId,0);
   assert.equal(actor.people[0].illnessMonths,0);
 });
+
+
+test('person assignment resolves a numeric resident identity passed as a string',()=>{
+  const actor={monthIndex:5,people:[{id:0,job:'rest',health:100,fatigue:0}]};
+  const result=E.assignPerson(actor,'0','gardener');
+  assert.equal(result.ok,true);
+  assert.equal(result.person.id,0);
+  assert.equal(result.job,'gardener');
+  assert.equal(actor.people[0].assignmentMonth,5);
+});
+
+test('person assignment still rejects identities that collide after normalization',()=>{
+  const actor={monthIndex:5,people:[
+    {id:0,job:'rest',health:100,fatigue:0},
+    {id:'0',job:'rest',health:100,fatigue:0}
+  ]};
+  const result=E.assignPerson(actor,'0','gardener');
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,'duplicate_identity');
+  assert.equal(actor.people[0].job,'rest');
+  assert.equal(actor.people[1].job,'rest');
+});
