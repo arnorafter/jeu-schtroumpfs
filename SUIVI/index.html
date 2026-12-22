@@ -1,3 +1,17 @@
+<section class="panel">
+  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 17H45 (EUROPE/PARIS) • V220</p>
+  <h2>Diagnostic précis du seuil de réservation du soigneur</h2>
+  <div class="big">79,56 %</div>
+  <p class="muted">Registre détaillé V86 — 428 tâches · delta horaire <strong>+0 point</strong></p>
+  <div class="stats"><div class="stat"><strong class="green">331</strong><span>Terminées</span></div><div class="stat"><strong class="blue">19</strong><span>En cours</span></div><div class="stat"><strong class="yellow">78</strong><span>À faire</span></div></div>
+  <p><strong>Cause identifiée dans <code>allocateAI()</code> :</strong> le besoin médical est déclenché si la santé du village est sous 85, ou si un habitant a une santé strictement sous 75, une maladie active ou une blessure active. À 75 exactement, sans affection et avec santé du village à 85 ou plus, le soigneur n'est plus réservé.</p>
+  <p><strong>Point important :</strong> le moteur peut encore considérer un habitant comme éligible au traitement sous 90, alors que l'allocation IA a déjà libéré le poste de soigneur. Les deux seuils ne remplissent donc pas la même fonction.</p>
+  <p><strong>Test de frontière ajouté :</strong> santé 74,99 / 75 et cas maladie ou blessure à 75. Le test <code>healer_priority_threshold.test.js</code> est intégré au workflow Bloc 1. Résultat CI du commit <code>7c9be1d</code> en attente de confirmation.</p>
+  <p><strong>Règles :</strong> aucun seuil ni coefficient modifié ; aucune correction moteur appliquée. Le diagnostic V219 reste la mesure de référence : affections résolues au mois 6, santé finale des patients 78,51 à 79,90 après 60 mois.</p>
+  <p><strong>Livraison :</strong> <a href="../LIVRAISON_BLOC1_V220_2026-12-22_1745.md">rapport V220</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/7c9be1d3ae8f719cb70a7b22c64beab790276818">commit du test et du workflow</a>.</p>
+  <p><strong>Avancement :</strong> 331 / 19 / 78 sur 428, 79,56 %, delta +0. L'onglet Tableau de bord du classeur reste à 426 / 329 / 79,46 % ; écart non réconcilié. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+</section>
+
 <!doctype html>
 <html lang="fr">
 <head>
