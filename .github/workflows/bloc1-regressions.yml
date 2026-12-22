@@ -21,6 +21,7 @@ on:
       - 'five_year_three_faction_simulation.test.js'
       - 'healer_priority_threshold.test.js'
       - 'healer_priority_counterfactual.test.js'
+      - 'healer_priority_famine_counterfactual.test.js'
       - 'three_faction_diplomacy_lifecycle.test.js'
       - 'ten_year_diplomacy_world_simulation.test.js'
       - 'multi_seed_diplomacy_reachability.test.js'
@@ -83,6 +84,7 @@ jobs:
           five_year_three_faction_simulation.test.js
           healer_priority_threshold.test.js
           healer_priority_counterfactual.test.js
+          healer_priority_famine_counterfactual.test.js
           three_faction_diplomacy_lifecycle.test.js
           ten_year_diplomacy_world_simulation.test.js
           multi_seed_diplomacy_reachability.test.js
