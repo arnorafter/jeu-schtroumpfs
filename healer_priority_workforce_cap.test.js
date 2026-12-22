@@ -37,4 +37,25 @@ test('medical reservation takes the only remaining slot without exceeding the 60
   assert.equal(actor.people.filter(p => !p.missionId && p.job === 'gardener').length, 0);
   assert.equal(actor.people.filter(p => !p.missionId && p.job === 'gatherer').length, 0);
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues, []);
+})
+
+test('mission-constrained medical priority skips an exhausted resident and assigns an eligible rested resident', () => {
+  const actor = settlement();
+  actor.people[0].fatigue = 95; // medically urgent, but cannot take any active job
+  actor.people[1].fatigue = 88; // eligible but nearly exhausted
+  actor.people[2].fatigue = 30; // best available healer candidate
+  actor.people[3].fatigue = 55;
+  actor.people[4].fatigue = 70;
+
+  const jobs = E.allocateAI(actor);
+  const healer = actor.people.find(p => !p.missionId && p.job === 'healer');
+  const activeWorkers = actor.people.filter(p => p.missionId || p.job !== 'rest').length;
+
+  assert.equal(jobs.healer, 1, 'medical need must reserve the remaining workforce slot');
+  assert.equal(healer.id, 'resident-3', 'the exhausted patient must not be assigned; the least-fatigued eligible resident takes care');
+  assert.equal(actor.people[0].job, 'rest');
+  assert.equal(activeWorkers, 6, 'mission workers plus the healer must remain under the 60% cap');
+  assert.equal(actor.people.filter(p => p.missionId).length, 5, 'mission reservations must remain intact');
+  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues, []);
 });
+;
