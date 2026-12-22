@@ -1310,3 +1310,16 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Avancement V86 : 79,56 %, 331 / 19 / 78 sur 428 ; delta +0. Aucun statut du classeur changé. Aucune règle ou coefficient modifié.
 - Render : commit test exact LIVE, déploiement dep-dcla9h3tqb8s7395u0r0 ; aucun test navigateur/iPhone revendiqué.
 - Bloc 1 uniquement ; Bloc 2 fermé.
+
+
+## Relevé horaire V220 — 22 décembre 2026, 17h45 (Europe/Paris)
+
+- Diagnostic de `allocateAI()` : la réservation du soigneur dépend de la santé du village < 85, ou d'un résident à santé < 75, malade ou blessé. À 75 exactement, sans affection et avec santé du village >= 85, le besoin médical devient faux.
+- Le seuil d'éligibilité au traitement est distinct : `monthly()` peut encore sélectionner un résident dont la santé est < 90, même si l'IA ne réserve plus de soigneur. Cette différence explique le maintien d'une santé individuelle sous 80 dans le scénario V219.
+- Ajout du test `healer_priority_threshold.test.js` : cas 74,99 ; cas 75 sans affection ; maladie/blessure à 75. Le workflow Bloc 1 a été étendu pour exécuter ce test.
+- Commits : test `c176a4a4bb25076fe171ca5bbd56be401c8a3957` ; workflow `7c9be1d3ae8f719cb70a7b22c64beab790276818` ; rapport V220 et mise à jour du tableau de bord publiés séparément.
+- CI sur le nouveau commit : en attente de confirmation au moment de ce relevé ; aucun PASS revendiqué pour le nouveau test.
+- Render : déploiement du commit test précédent confirmé LIVE ; déploiement du commit workflow et des documents V220 en cours de propagation au dernier contrôle.
+- Avancement : détail V86 331 terminées, 19 en cours, 78 à faire sur 428 ; 79,56 %, delta +0. Aucun statut changé. L'onglet Tableau de bord V86 reste à 426 / 329 / 79,46 % ; écart conservé et signalé.
+- Aucune règle, seuil ou coefficient modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun test navigateur/iPhone revendiqué.
+- Livraison : [V220](../LIVRAISON_BLOC1_V220_2026-12-22_1745.md).
