@@ -1,4 +1,25 @@
 
+## État courant — V212 · 22 décembre 2026 — 14h58 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — classeur V86, onglet `Avancement détaillé` : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul `(331 + 19 × 0,5) / 428`.
+- **Delta horaire : +0 point** — aucun statut du classeur modifié. Aucun pointillé de delta : aucune nouvelle clôture de tâche n’est prouvée.
+- **Barre cumulée :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Ventilation par bloc :** non calculable avec preuve, car le classeur ne relie pas explicitement et sans ambiguïté les tâches aux blocs.
+- **Chantier V212 :** ajout d’un test de non-régression pour une expédition IA avec compagnon animal dont l’identifiant vaut numériquement `0`. La sérialisation puis la restauration préservent le type et la valeur de l’identifiant, la réservation réciproque et l’indisponibilité ; le retour libère le compagnon et supprime la mission une seule fois. L’audit d’intégrité reste sans anomalie.
+- **Résultat moteur :** comportement existant confirmé ; aucun correctif moteur nécessaire. Aucun coefficient, seuil ou règle validée modifié. Le test ne vaut pas clôture d’une tâche du classeur.
+- **Commit test :** [56e1464](https://github.com/arnorafter/jeu-schtroumpfs/commit/56e1464f0d20d67be8d38b8ae24c58daeaa469a4). **Livraison :** [V212](../LIVRAISON_BLOC1_V212_2026-12-22_1458.md).
+- **CI :** [régressions affectations et repos #51075727329](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51075727329) = **128/128 PASS** ; [monthly identity #51075727880](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51075727880) = **41/41 PASS** ; 0 échec, 0 annulé, 0 ignoré. Le nouveau test apparaît dans les deux journaux.
+- **Render :** commit de test exact `56e1464f0d20d67be8d38b8ae24c58daeaa469a4` confirmé **LIVE**, déploiement `dep-dcl83p0n74is73cuuilg`. Les commits documentaires de V212 déclenchent un déploiement distinct, à confirmer.
+- **Tâches :** 331 terminées / 19 en cours / 78 à faire ; aucun statut modifié ce cycle.
+- **Prochaine action :** couvrir le parcours équivalent d’une expédition lancée par le joueur : réservation du compagnon, sauvegarde/reprise, retour et libération sans double affectation. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
+## Relevé horaire V212 — 22 décembre 2026, 14h58 (Europe/Paris)
+
+Test de sauvegarde/reprise d’une mission avec compagnon animal d’identifiant numérique zéro ajouté et exécuté dans les deux suites CI. La restauration conserve l’identifiant `0` et les réservations ; le retour libère correctement le compagnon. 128/128 et 41/41 tests PASS. Classeur inchangé : 79,56 %, delta +0 point. Commit `56e1464` LIVE sur Render. Détails : [livraison V212](../LIVRAISON_BLOC1_V212_2026-12-22_1458.md).
+
+
 
 ## État courant — V211 · 22 décembre 2026 — 14h18 (Europe/Paris)
 
