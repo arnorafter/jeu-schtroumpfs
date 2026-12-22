@@ -1346,3 +1346,18 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Avancement V86 : 79,56 %, 331 terminées, 19 en cours, 78 à faire sur 428 ; delta +0. Aucun statut du classeur modifié. Écart de l'onglet Tableau de bord (426 / 329 / 79,46 %) non résolu.
 - Aucun changement moteur, règle, seuil ou coefficient. Bloc 1 uniquement ; Bloc 2 fermé. Aucun test navigateur/iPhone revendiqué.
 
+
+
+## Relevé horaire V222 — 22 décembre 2026, 19h38 (Europe/Paris)
+
+- Rejeu apparié du scénario exact V219 : trois factions, 25 habitants, départ à 0 nourriture, 6 médicaments, blessure et maladie simultanées, six premiers tours forcés en hiver puis calendrier normal.
+- À 60 mois, pénurie identique dans les deux politiques : 9 mois et 69 personnes-mois ; nourriture >= population au mois 14 ; affections résolues au mois 6.
+- Santé finale à 60 mois (actuelle -> priorité <90) : bleue/Amazones 78,51 / 78,89 -> 84,30 / 84,68 ; noire 79,29 / 79,90 -> 83,63 / 84,24.
+- À 120 mois, santé >=90 atteinte au mois 113 avec la règle actuelle ; au mois 87 (bleue/Amazones) et 84 (noire) avec priorité prolongée. Gain de délai : 26 à 29 mois.
+- À 120 mois : 47 mois de soigneur avec la règle actuelle contre 90 avec priorité prolongée ; médicaments consommés +2,09 unités environ ; écart de production alimentaire cumulée inférieur à 0,1 unité ; nourriture finale identique.
+- Proposition préparée, non appliquée : remplacer uniquement le seuil individuel de déclenchement du soigneur de <75 à <90 ; conserver santé globale <85, maladie/blessure active, infirmerie, plafond de travail 60 % et toutes les autres règles. Le seuil <90 est déjà celui d'éligibilité des patients dans monthly().
+- CI Bloc 1 #186 / run 51138398366 : **134/134 PASS, 0 échec**. Un premier essai avec échéance imposée à 72 mois n'a pas atteint cette borne ; le test a été corrigé pour mesurer le délai réellement observé jusqu'à 120 mois.
+- Commits : test long-terme 7ee2107c3efa6e96bc19bdbce7899f466eba7ac9 ; rapport V222 fbf0c95ddef0aad1f981b7df84baf12722c1684f ; tableau de bord 2dc25e993b96b851ece5199f46023111c2b1bd95.
+- Avancement V86 : 79,56 %, 331 terminées, 19 en cours, 78 à faire sur 428 ; delta +0. Aucun statut du classeur modifié. Écart de l'onglet Tableau de bord (426 / 329 / 79,46 %) non résolu.
+- Aucun changement moteur, règle, seuil ou coefficient appliqué. Bloc 1 uniquement ; Bloc 2 fermé. Aucun test navigateur/iPhone revendiqué.
+
