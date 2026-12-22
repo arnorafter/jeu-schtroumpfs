@@ -1,3 +1,18 @@
+## État courant — V206 · 22 décembre 2026 — 07h52 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428. L'onglet « Tableau de bord » du même classeur reste à 426 tâches / 79,46 % ; écart de deux tâches conservé explicitement.
+- **Delta horaire : +0 point** — aucun statut du classeur n'a été modifié. Les corrections de code et tests ne sont pas assimilés à des tâches globales clôturées ; aucun pointillé de delta.
+- **Barre cumulée :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Orange #FF7900 = difficulté ; rose #FF35A8 = critique.
+- **Progression par bloc :** non calculable avec preuve, car le classeur ne relie pas explicitement et sans ambiguïté les tâches aux blocs.
+- **Chantier livré :** correction de `migrateLegacyMissionReservations()` : quand seule la fiche animal portait `missionId`, un identifiant numérique (notamment `0`) était converti en chaîne lors de la restauration de `mission.animalId`. Le moteur conserve maintenant le type original de l'identifiant tout en gardant les comparaisons normalisées. Test de régression ajouté pour vérifier `animal.id === 0`, `mission.animalId === 0` (type number), la réservation, l'indisponibilité et l'audit sans anomalie. Aucun coefficient, seuil ou règle de jeu modifié.
+- **Commits :** moteur [87639f5](https://github.com/arnorafter/jeu-schtroumpfs/commit/87639f5998a9a4853682333e572b68baf73119b7) · test [5188d92](https://github.com/arnorafter/jeu-schtroumpfs/commit/5188d929577665d9a0dfb15cdb678c627243ad05) · livraison [V206](../LIVRAISON_BLOC1_V206_2026-12-22_0750.md).
+- **Tests :** [monthly-identity — success](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994219817) et [legacy-rest-regressions — success](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994219838), tous deux sur le SHA exact `5188d929577665d9a0dfb15cdb678c627243ad05`. Les jobs Node.js sont terminés sans échec ; aucun nombre de tests n'est annoncé sans journal détaillé.
+- **Render :** Static Site `jeu-schtroumpfs`, auto-deploy actif sur `develop/bloc1-v136`. Render confirme **LIVE** sur le SHA exact `5188d929577665d9a0dfb15cdb678c627243ad05`, déploiement `dep-dcl1rigo1q8c738mnjlg`. Les commits documentaires de ce relevé déclenchent leurs propres déploiements ; leur SHA LIVE sera vérifié séparément. L'ouverture indépendante de l'URL HTTPS a échoué côté vérificateur ; aucun test navigateur/iPhone réel revendiqué.
+- **Tâches :** 331 terminées / 19 en cours / 78 à faire (détail V86) ; +0 clôture ce cycle.
+- **Prochaine action :** poursuivre l'audit des réservations/libérations d'animaux sur missions et sauvegardes joueur/IA, puis valider le cycle mission → retour → repos/soins → production sans double affectation. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
 ## État courant — V205 · 22 décembre 2026 — 07h50 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428. Le tableau de bord général du même classeur affiche encore 426 tâches / 79,46 % ; écart conservé explicitement.
