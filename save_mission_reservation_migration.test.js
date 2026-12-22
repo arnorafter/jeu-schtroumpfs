@@ -98,3 +98,14 @@ test('audit rejects a mission animal when the save has no animal collection',()=
  const result=E.auditWorkforceIntegrity(state);
  assert.ok(result.issues.some(x=>x.code==='orphan_animal_reservation'&&x.animalId==='A1'));
 });
+
+test('legacy migration preserves numeric zero when restoring an animal-side-only reservation',()=>{
+ const state={people:[],missions:[{id:'M-zero',team:[]}],animals:[{id:0,missionId:'M-zero',available:true}]};
+ const parsed=E.parseSaveState(JSON.stringify(state));
+ assert.equal(parsed.ok,true);
+ assert.equal(parsed.state.missions[0].animalId,0);
+ assert.equal(typeof parsed.state.missions[0].animalId,'number');
+ assert.equal(parsed.state.animals[0].missionId,'M-zero');
+ assert.equal(parsed.state.animals[0].available,false);
+ assert.deepEqual(E.auditWorkforceIntegrity(parsed.state).issues,[]);
+});
