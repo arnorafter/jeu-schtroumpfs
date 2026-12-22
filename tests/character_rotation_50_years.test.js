@@ -19,8 +19,10 @@ function village(){
 
 test('50-year individual fatigue and rotation simulation preserves monthly workforce invariants',()=>{
   const actor=village();
+  let observedRecovery=false;
   for(let month=0;month<600;month++){
     actor.monthIndex=month;
+    const fatigueBefore=new Map(actor.people.map(p=>[p.id,p.fatigue]));
     const result=engine.monthly(actor,month%12,'blue',{});
     const active=Object.values(result.activeJobCounts).reduce((sum,n)=>sum+n,0);
     assert.ok(active<=Math.floor(actor.pop*.6),`workforce cap exceeded at month ${month}: ${active}`);
@@ -28,10 +30,11 @@ test('50-year individual fatigue and rotation simulation preserves monthly workf
     for(const person of actor.people){
       assert.ok(person.fatigue>=0&&person.fatigue<=100,`fatigue out of bounds at month ${month} for ${person.id}`);
       assert.ok(person.health>=0&&person.health<=100,`health out of bounds at month ${month} for ${person.id}`);
+      if(fatigueBefore.get(person.id)>=50&&person.fatigue<fatigueBefore.get(person.id)) observedRecovery=true;
     }
     assert.equal(new Set(actor.people.map(p=>p.id)).size,15,'resident identities must remain unique');
   }
-  assert.ok(actor.people.some(p=>p.fatigue<50),'rest rotation must allow recovery over the long run');
+  assert.ok(observedRecovery,'rotation must produce measurable recovery for a resident previously at 50+ fatigue');
 });
 
 test('injury and health gates affect active work eligibility without changing validated thresholds',()=>{
