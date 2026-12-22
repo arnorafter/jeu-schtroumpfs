@@ -12,7 +12,8 @@ function village(){
       id:'resident-'+i,job,skill:3,health:100,fatigue:(i%5)*4,
       traits:i===0?['diligent']:i===1?['curious']:[],
       ...(i===2?{injuryMonths:3,healthStatus:'injured'}:{}),
-      ...(i===3?{illnessMonths:4,healthStatus:'ill'}:{})
+      ...(i===3?{illnessMonths:4,healthStatus:'ill'}:{}),
+      ...(i===14?{missionId:'mission-1'}:{})
     }))
   };
 }
@@ -25,7 +26,8 @@ test('50-year individual fatigue and rotation simulation preserves monthly workf
     const fatigueBefore=new Map(actor.people.map(p=>[p.id,p.fatigue]));
     const result=engine.monthly(actor,month%12,'blue',{});
     const active=Object.values(result.activeJobCounts).reduce((sum,n)=>sum+n,0);
-    assert.ok(active<=Math.floor(actor.pop*.6),`workforce cap exceeded at month ${month}: ${active}`);
+    const missionWorkers=actor.people.filter(p=>p.missionId).length;
+    assert.ok(active+missionWorkers<=Math.floor(actor.pop*.6),`workforce cap including expedition members exceeded at month ${month}: ${active}+${missionWorkers}`);
     assert.equal(actor.people.length,15);
     for(const person of actor.people){
       assert.ok(person.fatigue>=0&&person.fatigue<=100,`fatigue out of bounds at month ${month} for ${person.id}`);
