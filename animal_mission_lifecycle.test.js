@@ -240,7 +240,7 @@ test('expedition return completes the full release and reassignment cycle withou
  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
  const returned=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
  assert.equal(returned.completed.length,1);
- assert.equal(actor.people[0].missionId,null);
+ assert.equal(actor.people[0].missionId,undefined);
  assert.equal(actor.missions.length,0);
  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
  const reassigned=E.assignPerson(actor,'P-cycle','gardener');
