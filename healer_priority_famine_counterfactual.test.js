@@ -111,8 +111,9 @@ test('extended healer priority is compared against the exact V219 famine scenari
     const initial = makeFamineActor(faction);
     const current = simulate(initial, false);
     const extended = simulate(initial, true);
+    const current120 = simulate(initial, false, 120);
     const extended120 = simulate(initial, true, 120);
-    results[faction] = { current, extended, extended120 };
+    results[faction] = { current, extended, current120, extended120 };
 
     assert.equal(current.injuryMonths, 0, faction + ' current-policy injury must resolve');
     assert.equal(current.illnessMonths, 0, faction + ' current-policy illness must resolve');
@@ -126,9 +127,9 @@ test('extended healer priority is compared against the exact V219 famine scenari
       faction + ' extended policy should improve ill resident health');
     assert.ok(current.metrics.firstFoodRecoveryMonth !== null);
     assert.ok(extended.metrics.firstFoodRecoveryMonth !== null);
-    assert.ok(extended120.injuredHealth > extended.injuredHealth &&
-      extended120.illHealth > extended.illHealth,
-      faction + ' continued extended priority should keep improving both residents beyond month 60');
+    assert.ok(extended120.injuredHealth > current120.injuredHealth &&
+      extended120.illHealth > current120.illHealth,
+      faction + ' extended priority should outperform current policy over 120 months');
   }
 
   console.log('V219 FAMINE COUNTERFACTUAL (current vs <90):', JSON.stringify(results));
