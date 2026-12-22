@@ -17,8 +17,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </head>
 <body><main>
 <section class="panel">
-  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 07H50 (EUROPE/PARIS) • V205</p>
-  <h2>Identifiants d'animaux dans les missions</h2>
+  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 07H52 (EUROPE/PARIS) • V206</p>
+  <h2>Migration — conservation du type d'identifiant animal zéro</h2>
   <div class="big">79,56 %</div>
   <p class="muted">Cumul pondéré du détail du classeur V86 — 428 tâches · delta horaire <strong>+0 point</strong></p>
   <div class="stats">
@@ -28,15 +28,15 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
   </div>
   <div class="bar"><div class="done"></div><div class="active"></div><div class="todo"></div></div>
   <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,34 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,44 % en cours</span><span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
-  <p><strong>Réconciliation :</strong> le détail V86 contient 428 tâches (331 / 19 / 78), tandis que l'onglet Tableau de bord affiche 426 (329 / 19 / 78). Les deux chiffres restent visibles dans l'historique ; progression par bloc non calculable sans correspondance explicite. Aucun delta de tâche ce cycle.</p>
-  <p><strong>Travail livré :</strong> affectation/libération d'animaux compatible avec identifiants numériques transmis comme chaînes et anciennes sauvegardes utilisant <code>animalId</code> au lieu de <code>id</code>.</p>
-  <p><strong>Commits :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/f5f23fd036c44491a349531544dc36f118574b17">moteur f5f23fd</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/0d83793a6ecec703cf611f81c5dc4d3c738ed1da">tests 0d83793</a>.</p>
-  <p><strong>CI :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994094577">Bloc 1 #159</a> — en attente au relevé ; aucun PASS revendiqué.</p>
-  <p><strong>Render :</strong> moteur en build ; commit tests queued. Nouveau SHA LIVE non encore confirmé.</p>
-  <p><a href="./LIVRAISON_BLOC1_V205_2026-12-22_0750.md">Livraison V205 — preuve détaillée</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
-  <p><strong>Prochaine action :</strong> confirmer CI et Render, puis vérifier le parcours joueur mission → retour → soins/production. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+  <p><strong>Réconciliation :</strong> le détail V86 contient 428 tâches (331 / 19 / 78), tandis que l'onglet Tableau de bord affiche 426 (329 / 19 / 78). Les deux chiffres restent signalés ; progression par bloc non calculable sans correspondance explicite. Aucun delta de tâche ce cycle.</p>
+  <p><strong>Travail livré :</strong> la migration legacy restaure maintenant <code>mission.animalId</code> en conservant le type d'origine de l'identifiant animal. Un identifiant numérique <code>0</code> reste numérique au lieu de devenir <code>"0"</code>. Test ajouté sur réservation côté animal, indisponibilité et audit sans anomalie.</p>
+  <p><strong>Commits :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/87639f5998a9a4853682333e572b68baf73119b7">moteur 87639f5</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/5188d929577665d9a0dfb15cdb678c627243ad05">test 5188d92</a>.</p>
+  <p><strong>CI :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994219817">monthly-identity — success</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994219838">legacy-rest-regressions — success</a> sur le SHA exact du test.</p>
+  <p><strong>Render :</strong> <span class="green">LIVE confirmé</span> sur <code>5188d929577665d9a0dfb15cdb678c627243ad05</code> (déploiement <code>dep-dcl1rigo1q8c738mnjlg</code>). L'ouverture HTTPS indépendante n'est pas accessible au vérificateur ; aucun test navigateur/iPhone réel revendiqué.</p>
+  <p><a href="./LIVRAISON_BLOC1_V206_2026-12-22_0750.md">Livraison V206 — preuve détaillée</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
+  <p><strong>Prochaine action :</strong> poursuivre les contrôles de réservation/libération des animaux, puis le cycle mission → retour → repos/soins → production sans double affectation. Bloc 1 uniquement ; Bloc 2 fermé.</p>
 </section>
-<p class="muted">TABLEAU DE BORD • 21 DÉCEMBRE 2026 • DERNIER RELEVÉ 21H02</p>
+<p class="muted">TABLEAU DE BORD • 22 DÉCEMBRE 2026 • DERNIER RELEVÉ 07H52</p>
 <h1>La Forêt Schtroumpfante</h1>
 <p class="muted">Bloc 1 — Personnages et économie · branche develop/bloc1-v136</p>
 <section class="panel">
