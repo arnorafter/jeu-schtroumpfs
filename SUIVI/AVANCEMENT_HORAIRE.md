@@ -1,3 +1,23 @@
+## État courant — V213 · 22 décembre 2026 — 14h59 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — classeur V86, onglet `Avancement détaillé` : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
+- **Delta : +0 point** — aucun statut du classeur modifié. Barre : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600) ; orange #FF7900 difficulté, rose #FF35A8 critique.
+- **Travail V213 :** extension du scénario V212 : sauvegarde et restauration en cours d'expédition, retour et libération du résident et du compagnon, réaffectation du résident comme jardinier, réservation du résident et de l'animal dans une nouvelle mission, puis seconde sauvegarde/restauration de cette mission.
+- **Contrôle :** le compagnon d'identifiant numérique `0` peut être réaffecté via la valeur texte `"0"`. L'audit des réservations est vide avant et après les restaurations. Le résident est compté une seule fois dans le plafond de 60 %.
+- **Résultat moteur :** aucun défaut constaté sur ce scénario ; aucun correctif moteur, aucune règle ou coefficient modifié. Aucun statut de tâche clôturé. Progression par bloc non calculable avec correspondance prouvée.
+- **Commit test :** [ecca9f1](https://github.com/arnorafter/jeu-schtroumpfs/commit/ecca9f1ddf7b2d2b1252786bb42452f4986e9448). **Livraison :** [V213](../LIVRAISON_BLOC1_V213_2026-12-22_1459.md).
+- **CI :** [monthly identity #51075797895](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51075797895) = **42/42 PASS** ; [affectations et repos #51075797939](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51075797939) = **129/129 PASS** ; 0 échec.
+- **Render :** commit de test exact `ecca9f1ddf7b2d2b1252786bb42452f4986e9448` confirmé **LIVE**, déploiement `dep-dcl83u0n74is73cuur10`. Le déploiement documentaire V213 sera contrôlé séparément.
+- **Prochaine action :** poursuivre les tests de cohérence d'expédition au changement de mois : réservations, soins différés, fatigue, plafond de main-d'œuvre et sauvegarde/reprise après plusieurs mois. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
+## Relevé horaire V213 — 22 décembre 2026, 14h59 (Europe/Paris)
+
+Le cycle complet avec compagnon est testé : sauvegarde/reprise en mission, retour, réaffectation du résident et de l'animal dans une nouvelle mission, puis seconde sauvegarde/reprise. 42/42 et 129/129 tests PASS. Classeur inchangé : 79,56 %, delta +0. Commit de test `ecca9f1` LIVE sur Render. Détails : [livraison V213](../LIVRAISON_BLOC1_V213_2026-12-22_1459.md).
+
+---
+
 
 ## État courant — V212 · 22 décembre 2026 — 14h58 (Europe/Paris)
 
