@@ -17,8 +17,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </head>
 <body><main>
 <section class="panel">
-  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 14H59 (EUROPE/PARIS) • V213</p>
-  <h2>Nouvelle mission après sauvegarde et retour : résident et compagnon réaffectés</h2>
+  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 16H42 (EUROPE/PARIS) • V215</p>
+  <h2>Cycle saisonnier de 50 ans vérifié pour les trois factions</h2>
   <div class="big">79,56 %</div>
   <p class="muted">Cumul pondéré du détail du classeur V86 — 428 tâches · delta horaire <strong>+0 point</strong></p>
   <div class="stats">
@@ -27,24 +27,19 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
     <div class="stat"><strong class="yellow">78</strong><span>À faire</span></div>
   </div>
   <div class="bar"><div class="done"></div><div class="active"></div><div class="todo"></div></div>
-  <p class="legend">
-    <span><i class="dot" style="background:#00D65A"></i>77,34 % réalisé</span>
-    <span><i class="dot" style="background:#008CFF"></i>4,44 % en cours</span>
-    <span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span>
-    <span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span>
-  </p>
-  <p><strong>Test V213 :</strong> après sauvegarde/restauration d’une expédition, le retour libère le résident et le compagnon. Le résident est réaffecté comme jardinier, puis résident et compagnon sont réservés dans une nouvelle mission. Une seconde sauvegarde/restauration conserve les deux réservations ; l’animal d’identifiant numérique 0 est retrouvé avec la valeur texte « 0 ». Le plafond de main-d’œuvre et les audits restent conformes. Aucun correctif moteur ni changement de règle n’a été nécessaire.</p>
-  <p><strong>Commit du test :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/ecca9f1ddf7b2d2b1252786bb42452f4986e9448">ecca9f1</a>.</p>
-  <p><strong>CI :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51075797895">monthly identity #51075797895 — 42/42 PASS</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51075797939">affectations et repos #51075797939 — 129/129 PASS</a> · 0 échec.</p>
-  <p><strong>Réconciliation :</strong> détail V86 : 331 / 19 / 78 = 428 tâches, 79,56 % pondéré. Le tableau de bord du classeur affiche encore 426 et 329 terminées / 79,46 % ; écart documenté, sans correction aveugle. Ventilation par bloc non calculable avec correspondance prouvée. Aucun statut modifié, aucun delta acquis.</p>
-  <p><strong>Render :</strong> test V213 confirmé <span class="green">LIVE</span> sur `ecca9f1ddf7b2d2b1252786bb42452f4986e9448` (déploiement `dep-dcl83u0n74is73cuur10`). Les mises à jour documentaires de ce cycle déclenchent ensuite un nouveau déploiement. Aucun test navigateur/iPhone réel revendiqué.</p>
-  <p><a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a> · <a href="../LIVRAISON_BLOC1_V213_2026-12-22_1459.md">Livraison détaillée V213</a>.</p>
-  <p><strong>Prochaine action :</strong> poursuivre les tests d’expédition au changement de mois : réservations, soins différés, fatigue et plafond de main-d’œuvre après sauvegarde/reprise répétée. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+  <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,34 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,44 % en cours</span><span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
+  <p><strong>Test V215 :</strong> 50 ans / 600 mois simulés pour chacune des trois factions, soit 1 800 faction-mois. Allocation IA, production et consommation, soins des compagnons et tempêtes d'automne déterministes. Les invariants de main-d'œuvre (plafond 60 %), d'identité, de réservations, de santé, de fatigue, de blessures, de maladies et de stockage restent respectés.</p>
+  <p><strong>CI :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51099155463">monthly identity #51 — 47/47 PASS</a> · 0 échec. La suite inclut désormais explicitement le test d'endurance 50 ans.</p>
+  <p><strong>Commits :</strong> test <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/7656940bd783c2665669c0c86584df3f42c340b9">7656940</a> · workflow CI <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/848cf044149726a62f997e95628a26e5dfd55f9a">848cf04</a> · <a href="../LIVRAISON_BLOC1_V215_2026-12-22_1642.md">livraison V215</a>.</p>
+  <p><strong>Résultat :</strong> aucun défaut moteur constaté dans les invariants testés. Aucun changement de règle, seuil ou coefficient. Ce test ne prouve pas l'équilibre économique optimal de chaque faction.</p>
+  <p><strong>Render :</strong> commit exact <code>848cf044149726a62f997e95628a26e5dfd55f9a</code> confirmé <span class="green">LIVE</span> (déploiement <code>dep-dcl9kku0tbcc73f25c3g</code>).</p>
+  <p><strong>Réconciliation :</strong> 331 / 19 / 78 = 428 tâches, 79,56 % pondéré. Tableau de bord du classeur toujours à 426 / 329 / 79,46 %, écart non réconcilié. Aucun statut modifié ; ventilation par bloc non calculable avec preuve.</p>
+  <p><a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a> · Bloc 1 uniquement ; Bloc 2 fermé.</p>
 </section>
 
 
 
-<p class="muted">TABLEAU DE BORD • 22 DÉCEMBRE 2026 • DERNIER RELEVÉ 14H59 • V213</p>
+<p class="muted">TABLEAU DE BORD • 22 DÉCEMBRE 2026 • DERNIER RELEVÉ 16H42 • V215</p>
 <h1>La Forêt Schtroumpfante</h1>
 <p class="muted">Bloc 1 — Personnages et économie · branche develop/bloc1-v136</p>
 <section class="panel">
