@@ -19,7 +19,7 @@ function makeFamineActor(faction) {
   };
 }
 
-function simulate(initial, extendedPriority) {
+function simulate(initial, extendedPriority, months = 60) {
   const actor = JSON.parse(JSON.stringify(initial));
   const metrics = {
     famineMonths: 0,
@@ -29,10 +29,11 @@ function simulate(initial, extendedPriority) {
     foodProduction: 0,
     medicineUsed: 0,
     firstFoodRecoveryMonth: null,
-    firstBothConditionsClearedMonth: null
+    firstBothConditionsClearedMonth: null,
+    firstFullHealthRecoveryMonth: null
   };
 
-  for (let month = 0; month < 60; month++) {
+  for (let month = 0; month < months; month++) {
     actor.monthIndex = month;
     const originalVillageHealth = actor.health;
     const patientBelow90 = actor.people.some(p =>
@@ -71,6 +72,10 @@ function simulate(initial, extendedPriority) {
         injured.injuryMonths === 0 && ill.illnessMonths === 0) {
       metrics.firstBothConditionsClearedMonth = month + 1;
     }
+    if (metrics.firstFullHealthRecoveryMonth === null &&
+        actor.health >= 90 && injured.health >= 90 && ill.health >= 90) {
+      metrics.firstFullHealthRecoveryMonth = month + 1;
+    }
 
     const active = Object.values(result.activeJobCounts).reduce((sum, n) => sum + n, 0);
     assert.ok(active <= Math.floor(actor.pop * 0.6), initial.faction + ' workforce cap exceeded in month ' + month);
@@ -106,7 +111,8 @@ test('extended healer priority is compared against the exact V219 famine scenari
     const initial = makeFamineActor(faction);
     const current = simulate(initial, false);
     const extended = simulate(initial, true);
-    results[faction] = { current, extended };
+    const extended72 = simulate(initial, true, 72);
+    results[faction] = { current, extended, extended72 };
 
     assert.equal(current.injuryMonths, 0, faction + ' current-policy injury must resolve');
     assert.equal(current.illnessMonths, 0, faction + ' current-policy illness must resolve');
@@ -120,6 +126,10 @@ test('extended healer priority is compared against the exact V219 famine scenari
       faction + ' extended policy should improve ill resident health');
     assert.ok(current.metrics.firstFoodRecoveryMonth !== null);
     assert.ok(extended.metrics.firstFoodRecoveryMonth !== null);
+    assert.ok(extended72.injuredHealth >= 90 && extended72.illHealth >= 90,
+      faction + ' extended priority should restore both residents to at least 90 by month 72');
+    assert.ok(extended72.metrics.firstFullHealthRecoveryMonth !== null,
+      faction + ' extended priority should record the full-recovery month');
   }
 
   console.log('V219 FAMINE COUNTERFACTUAL (current vs <90):', JSON.stringify(results));
