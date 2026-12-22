@@ -1405,3 +1405,19 @@ Test de régression ajouté pour le cas limite où cinq habitants sur dix sont e
 ## Vérification de publication V224 — 22 décembre 2026, 22h44 (Europe/Paris)
 
 Le relevé détaillé et le tableau de bord visuel V224 sont publiés sur la branche. Le commit documentaire `a298e4e8683c055d352b966cedd22ec44573bc68` a été confirmé **LIVE** sur Render (déploiement `dep-dcleu1m7bikc73asphag`). Le commit de code/test `2a877e54c3529532980991f508849dd02dfa4fc0` reste l'objet de la validation CI 136/136. L'accès indépendant au contenu du site HTTPS reste indisponible dans cet environnement ; aucun test navigateur/iPhone revendiqué.
+---
+
+## Relevé horaire V225 — 22 décembre 2026, 22h57 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — classeur V86, onglet « Avancement détaillé » : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428.
+- **Delta de clôture : +0 point** — aucun statut du classeur modifié. Le nouveau test ne clôture pas une tâche de conception/développement du référentiel.
+- **Barre cumulée :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Légende de suivi : difficulté #FF7900, critique #FF35A8. Aucun segment pointillé : aucun nouveau point de progression acquis.
+- **Progression par bloc :** non calculable avec preuve, car les tâches du classeur ne sont pas explicitement rattachées à Bloc 1 / Bloc 2. Bloc 2 reste fermé.
+- **Chantier V225 réellement réalisé :** extension de `healer_priority_workforce_cap.test.js` pour combiner cinq missions réservées et fatigue individuelle. Le résident à 95 de fatigue est exclu du travail ; le résident éligible le moins fatigué reçoit l'unique poste de soigneur ; six travailleurs actifs maximum et intégrité des réservations vérifiés.
+- **Règles :** aucun changement moteur, seuil, coefficient ou règle de jeu. Aucun changement de code de production.
+- **CI Bloc 1 #194 :** **137/137 PASS, 0 échec** — [run 51180215135](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51180215135).
+- **Commit test :** [2af77b4b0a1d667b89b2434542dd0650cc946dee](https://github.com/arnorafter/jeu-schtroumpfs/commit/2af77b4b0a1d667b89b2434542dd0650cc946dee).
+- **Livraison :** [V225](../LIVRAISON_BLOC1_V225_2026-12-22_2257.md). Tableau de bord visuel : [SUIVI/index.html](./index.html).
+- **Render :** Static Site configuré sur `develop/bloc1-v136`, auto-déploiement activé. Vérification du dernier commit LIVE après les commits de livraison et de tableau de bord.
+- **Classeur :** l'onglet « Tableau de bord » reste à 426 / 329 / 19 / 78 et 79,46 %, tandis que « Avancement détaillé » donne 428 / 331 / 19 / 78 et 79,56 %. Écart conservé sans transfert ni écrasement.
+- **Prochaine action :** couvrir l'indisponibilité simultanée de plusieurs candidats au soin sous contrainte de missions et de plafond. Aucun test navigateur/iPhone revendiqué.
