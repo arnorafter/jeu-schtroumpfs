@@ -167,3 +167,54 @@ test('four-year low-reserve seasonal economy reports faction shortages without b
   console.log('FOUR-YEAR LOW-RESERVE ECONOMY METRICS',JSON.stringify(metrics));
   assert.deepEqual(Object.keys(metrics),['blue','black','girls']);
 });
+
+
+test('four-year emergency recovery survives consecutive autumn and winter storms from zero reserves',()=>{
+  const metrics={};
+  for(const faction of ['blue','black','girls']){
+    const actor={
+      faction,pop:10,food:0,wood:0,fibres:0,stone:0,med:0,tools:0,
+      morale:55,health:100,fatigue:0,security:40,monthIndex:0,
+      buildings:{infirmary:1,watch:1},
+      people:Array.from({length:10},(_,i)=>({
+        id:faction+'-emergency-'+i,job:'rest',skill:2+(i%2),health:100,fatigue:0,
+        ...(i===0?{injuryMonths:4,healthStatus:'injured'}:{}),
+        ...(i===1?{illnessMonths:4,healthStatus:'ill'}:{})
+      })),
+      animals:[
+        {id:faction+'-emergency-squirrel',species:'squirrel',health:75,trust:50,fatigue:25,available:true},
+        {id:faction+'-emergency-rabbit',species:'rabbit',health:75,trust:50,fatigue:25,available:true}
+      ]
+    };
+    let foodShortageMonths=0,careShortageMonths=0,stormMonths=0;
+    for(let month=0;month<48;month++){
+      actor.monthIndex=month;
+      const jobs=engine.allocateAI(actor);
+      const result=engine.monthly(actor,month%12,faction,jobs,true);
+      if(result.healthShortage>0)foodShortageMonths++;
+      const care=engine.careAnimals(actor);
+      if(care.shortage>0)careShortageMonths++;
+      if(month%12===9||month%12===10||month%12===11){
+        engine.applyWeatherImpact(actor,'storm',()=>0.999999);
+        stormMonths++;
+      }
+      assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[],faction+' integrity failure in month '+month);
+      assert.ok(Object.values(result.activeJobCounts).reduce((sum,n)=>sum+n,0)<=Math.floor(actor.pop*.6),faction+' workforce cap exceeded in month '+month);
+      for(const key of ['food','wood','fibres','med','tools']){
+        assert.ok(Number.isFinite(actor[key])&&actor[key]>=0,faction+' invalid '+key+' in month '+month);
+      }
+      assert.ok(actor.health>=0&&actor.health<=100,faction+' village health out of bounds');
+      for(const person of actor.people){
+        assert.ok(person.health>=0&&person.health<=100,faction+' resident health out of bounds');
+        assert.ok(person.fatigue>=0&&person.fatigue<=100,faction+' resident fatigue out of bounds');
+      }
+      for(const animal of actor.animals){
+        assert.ok(animal.health>=0&&animal.health<=100,faction+' animal health out of bounds');
+        assert.ok(animal.fatigue>=0&&animal.fatigue<=100,faction+' animal fatigue out of bounds');
+      }
+    }
+    metrics[faction]={months:48,stormMonths,foodShortageMonths,careShortageMonths,endingFood:Number(actor.food.toFixed(2)),endingHealth:Number(actor.health.toFixed(2))};
+  }
+  console.log('FOUR-YEAR EMERGENCY RECOVERY METRICS',JSON.stringify(metrics));
+  assert.deepEqual(Object.keys(metrics),['blue','black','girls']);
+});
