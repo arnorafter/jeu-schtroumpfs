@@ -36,3 +36,12 @@ test('player mission return releases numeric zero animal identity',()=>{
  assert.match(finish,/if\(m\.animalId!=null\)\{const companion=window\.SmurfEngine\.releaseAnimalFromMission/);
  assert.doesNotMatch(finish,/if\(m\.animalId\)\{/);
 });
+
+
+test('player companion selector matches numeric animal identities from string UI values',()=>{
+ const mapLine=html.split('\n').find(line=>line.includes("if(tab==='map')"));
+ const expeditionLine=html.split('\n').find(line=>line.includes('function expedition(){'));
+ assert.match(mapLine,/String\(a\.id\?\.\?a\.animalId\)===String\(selectedAnimalId\)/);
+ assert.match(mapLine,/String\(selectedAnimalId\)===String\(a\.id\?\.\?a\.animalId\)/);
+ assert.match(expeditionLine,/String\(a\.id\?\.\?a\.animalId\)===String\(selectedAnimalId\)/);
+});
