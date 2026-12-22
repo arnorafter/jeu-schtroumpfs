@@ -1,3 +1,17 @@
+## État courant — V209 · 22 décembre 2026 — 08h08 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — détail V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 79,46 % ; écart non réconcilié.
+- **Delta : +0 point** — aucun statut du classeur modifié.
+- **Correctif V209 — sélection du compagnon :** l'interface transmet l'identifiant animal via un attribut HTML, donc sous forme de chaîne. La sélection comparait cet identifiant en égalité stricte à la valeur du modèle. Pour un animal dont l'identifiant est numérique (par exemple 0), le compagnon ne pouvait pas être retrouvé/sélectionné. Les comparaisons de sélection, d'affichage du bouton et de départ d'expédition normalisent maintenant `id` / `animalId` en chaîne.
+- **Test ajouté :** contrat d'interface couvrant la normalisation des identifiants numériques dans la carte et au lancement.
+- **Commits :** interface [6f706a6](https://github.com/arnorafter/jeu-schtroumpfs/commit/6f706a6ea9597f14e6867795ab6e953de9241f07) · test [6257eee](https://github.com/arnorafter/jeu-schtroumpfs/commit/6257eee487521171a568ac11d7642a227a64a28b).
+- **CI V208 :** exécution Bloc 1 sur le commit de test précédent en cours au dernier relevé. **CI V209 :** en attente de déclenchement / visibilité ; aucun PASS revendiqué pour V209.
+- **Render :** moteur et test V208 déployés ou en cours de propagation ; V209 non confirmé LIVE au relevé.
+- **Tâches :** 331 / 19 / 78 sur 428 (détail V86). Progression par bloc non calculable avec correspondance explicite.
+- **Prochaine action :** valider V208/V209 en CI et Render, puis vérifier les autres identifiants hérités dans les interactions joueur. Bloc 1 uniquement.
+
+---
+
 ## État courant — V208 · 22 décembre 2026 — 08h03 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 79,46 % ; écart non réconcilié.
