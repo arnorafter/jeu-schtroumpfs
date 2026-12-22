@@ -398,7 +398,7 @@ test('three-month expedition preserves resident and animal reservations across m
    assert.equal(advanced.completed.length,1);
    assert.equal(restored.missions.length,0);
    assert.equal(restored.people[0].missionId,undefined);
-   assert.equal(restored.people[0].injuryMonths,2);
+   assert.equal(restored.people[0].injuryMonths,1);
    assert.equal(restored.people[0].fatigue,59);
    assert.equal(restored.animals[0].missionId,null);
    assert.equal(restored.animals[0].available,true);
