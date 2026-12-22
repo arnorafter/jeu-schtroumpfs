@@ -160,6 +160,7 @@ test('four-year low-reserve seasonal economy reports faction shortages without b
       for(const key of ['food','wood','fibres','med','tools']){
         assert.ok(Number.isFinite(actor[key])&&actor[key]>=0,faction+' lean '+key+' invalid in month '+month);
       }
+      if(month%12===10)engine.applyWeatherImpact(actor,'storm',()=>0.999999);
     }
     metrics[faction]={months:48,foodShortageMonths,careShortageMonths,foodShortagesBySeason:bySeason,endingFood:Number(actor.food.toFixed(2)),endingWood:Number(actor.wood.toFixed(2)),endingHealth:Number(actor.health.toFixed(2))};
   }
