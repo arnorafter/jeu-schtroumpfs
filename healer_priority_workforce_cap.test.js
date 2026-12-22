@@ -11,13 +11,18 @@ function settlement() {
   people[0].health = 89;
   // Five residents are already committed to missions: exactly one of the
   // six workforce slots allowed by the 60% cap remains available.
-  for (let i = 5; i < 10; i++) people[i].missionId = 'mission-' + i;
+  const missions = [];
+  for (let i = 5; i < 10; i++) {
+    const id = 'mission-' + i;
+    people[i].missionId = id;
+    missions.push({ id, team: [i] });
+  }
   return {
     faction: 'blue', pop: 10, houses: 5, food: 100, wood: 80,
     fibres: 40, stone: 20, med: 10, tools: 10, health: 100,
     morale: 80, security: 80, fatigue: 0,
     buildings: { infirmary: 1, garden: 1, warehouse: 1, workshop: 1 },
-    people, animals: [], missions: [], monthIndex: 1, year: 1
+    people, animals: [], missions, monthIndex: 1, year: 1
   };
 }
 
