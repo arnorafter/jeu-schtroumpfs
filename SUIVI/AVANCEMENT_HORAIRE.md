@@ -1,4 +1,12 @@
-## État courant — V217 · 22 décembre 2026 — 16h48 (Europe/Paris)
+## État courant — V218 · 22 décembre 2026 — 16h52 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
+- **Delta : +0 point** — aucun statut du classeur modifié. Barre : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600).
+- **Travail V218 :** scénario complémentaire de 24 mois pour les trois factions, départ à 8 nourriture / 2 bois / 1 fibre / 0 médicament / 0 outil, deux compagnons, quatre tempêtes consécutives au départ puis deux tempêtes consécutives à chaque automne.
+- **Résultats :** aucune pénurie alimentaire ni aucun mois sans soins animaux. Nourriture finale : bleue 62,15 ; noire 69,49 ; Amazones 68,44. Santé finale 100 pour les trois. Pertes cumulées dues aux tempêtes : bleue 20 bois / 12 fibres ; noire 23 / 15 ; Amazones 20 / 12. Les deux animaux de chaque faction terminent disponibles, santé et confiance à 100.
+- **CI :** [monthly identity #51100772829](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51100772829) = **50/50 PASS**, 0 échec. Commit du test [826f5b2](https://github.com/arnorafter/jeu-schtroumpfs/commit/826f5b24f9c7a2f51714388f0e40c24121508a36). Livraison : [V218](../LIVRAISON_BLOC1_V218_2026-12-22_1652.md).
+- **Render :** le commit documentaire [667d452](https://github.com/arnorafter/jeu-schtroumpfs/commit/667d452b1da50e587e8b2e539dcaac2f4e50539f) est LIVE ; il inclut le test V218 dans l'historique de la branche.
+- **Prochaine action :** poursuivre avec une crise prolongée associant manque de nourriture, blessures et maladies simultanées, puis mesurer les transitions de guérison et le retour à la production. Aucun équilibrage sans validation explicite. Bloc 1 uniquement ; Bloc 2 fermé.
 
 - **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
 - **Delta : +0 point** — aucun statut du classeur modifié. Barre : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600).
@@ -1270,3 +1278,14 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Render : auto-deploy actif ; dernier commit visuel précédemment vérifié LIVE `a6b867ecab44b3b1421e116da498b02fc287c5d1`. Les compléments de documentation postérieurs doivent encore être confirmés. HTTPS non lisible indépendamment ; aucun test navigateur/iPhone revendiqué.
 - Tâches : 329 terminées, 19 en cours, 78 à faire, 426 au total. Aucun statut du classeur modifié.
 - Prochaine action : exécuter et vérifier les nouveaux tests, puis confirmer le commit final LIVE et poursuivre les contrôles de réservations IA. Bloc 2 fermé.
+
+## Relevé horaire V218 — 22 décembre 2026, 16h52 (Europe/Paris)
+
+- Test comparatif 24 mois / trois factions : départ à 8 nourriture, 2 bois, 1 fibre, sans médicaments ni outils ; deux compagnons animaux ; quatre tempêtes consécutives au démarrage puis deux tempêtes consécutives chaque automne.
+- Résultats : 0/24 mois de pénurie alimentaire et 0/24 mois sans soins animaux pour chaque faction. Nourriture finale bleue 62,15, noire 69,49, Amazones 68,44 ; santé village 100. Animaux finaux : santé 100, confiance 100, disponibles.
+- Pertes météo cumulées : bleue 20 bois / 12 fibres ; noire 23 / 15 ; Amazones 20 / 12.
+- CI #56 / run 51100772829 : 50/50 PASS, 0 échec ; commit test 826f5b24f9c7a2f51714388f0e40c24121508a36.
+- Livraison V218 : LIVRAISON_BLOC1_V218_2026-12-22_1652.md ; commit documentaire 1439c8f036c89a94975d0e938af66711801cf1dd.
+- Avancement V86 : 79,56 %, 331 / 19 / 78 sur 428 ; delta +0. Aucun statut du classeur changé. Aucune règle ou coefficient modifié.
+- Render : commit documentaire 667d452b1da50e587e8b2e539dcaac2f4e50539f confirmé LIVE ; aucun test navigateur/iPhone revendiqué.
+- Bloc 1 uniquement ; Bloc 2 fermé.
