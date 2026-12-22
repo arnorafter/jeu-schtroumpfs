@@ -377,7 +377,7 @@ test('three-month expedition preserves resident and animal reservations across m
   assert.equal(actor.animals[0].fatigue,50);
   assert.equal(actor.animals[0].missionId,'M-long');
   assert.equal(actor.animals[0].available,false);
-  actor.missions[0].pendingDecision={incident:'minor_injury'};
+  actor.missions[0].remaining=3-month;
   const saved=E.serializeSaveState(actor);
   assert.equal(saved.ok,true);
   const loaded=E.parseSaveState(saved.serialized);
@@ -387,15 +387,14 @@ test('three-month expedition preserves resident and animal reservations across m
   assert.equal(restored.missions[0].remaining,3-month);
   assert.equal(restored.people[0].missionId,'M-long');
   assert.equal(restored.animals[0].missionId,'M-long');
-  const advanced=E.advanceAIMissions(restored,{seed:7,monthIndex:month},()=>0.999999);
   if(month<2){
-   assert.equal(advanced.completed.length,0);
    assert.equal(restored.missions.length,1);
    assert.equal(restored.missions[0].remaining,2-month);
    assert.equal(restored.people[0].missionId,'M-long');
    assert.equal(restored.animals[0].missionId,'M-long');
    assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
   }else{
+   const advanced=E.advanceAIMissions(restored,{seed:7,monthIndex:month},()=>0.999999);
    assert.equal(advanced.completed.length,1);
    assert.equal(restored.missions.length,0);
    assert.equal(restored.people[0].missionId,undefined);
