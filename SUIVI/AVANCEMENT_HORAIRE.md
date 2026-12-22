@@ -1361,3 +1361,17 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Avancement V86 : 79,56 %, 331 terminées, 19 en cours, 78 à faire sur 428 ; delta +0. Aucun statut du classeur modifié. Écart de l'onglet Tableau de bord (426 / 329 / 79,46 %) non résolu.
 - Aucun changement moteur, règle, seuil ou coefficient appliqué. Bloc 1 uniquement ; Bloc 2 fermé. Aucun test navigateur/iPhone revendiqué.
 
+
+
+## Relevé horaire V223 — 22 décembre 2026, 20h10 (Europe/Paris)
+
+- Modification moteur appliquée dans allocateAI() : réservation prioritaire du soigneur déclenchée si un résident a une santé strictement inférieure à 90 (au lieu de 75).
+- Conditions conservées : infirmerie requise ; santé globale <85 ou maladie/blessure active continuent de déclencher. Le plafond de travail de 60 % et l'ordre des autres métiers restent inchangés.
+- monthly() inchangé ; éligibilité au traitement <90 inchangée. Aucun autre seuil, coefficient, système de production ou règle de jeu modifié.
+- Tests mis à jour : seuils 74,99 / 75 / 89,99 / 90 ; affections actives à 90 ; santé globale <85 ; intégration 60 mois en économie stabilisée ; intégration V219 sur 60 et 120 mois pour les trois factions.
+- CI Bloc 1 #190 / run 51145235093 : **135/135 PASS, 0 échec**.
+- Commit moteur a3c523da12fc65fc59d50dd7bd94b2c014e920cc ; tests finaux 76039b4c24582b3ae1acabf3434ce4f8ae95343a, 70ca938daaf3dbef3beb3e68c5536a45a2eb90d4, 25d8c504874fc740de6a30d0101e1169a461f316 ; rapport V223 e921d87d6a6ceed556415100c841665a2eeaa765 ; dashboard 2265eb5e34202564c94ea407a866ebce4e79d76d.
+- Render : commit moteur/tests 25d8c50 confirmé LIVE ; mises à jour documentaires du tableau de bord et de l'historique déclenchent un nouveau déploiement.
+- Avancement V86 : 79,56 %, 331 terminées, 19 en cours, 78 à faire sur 428 ; delta +0. Aucun statut du classeur modifié. Écart de l'onglet Tableau de bord (426 / 329 / 79,46 %) non résolu.
+- Bloc 1 uniquement ; Bloc 2 fermé. Aucun test navigateur/iPhone revendiqué.
+
