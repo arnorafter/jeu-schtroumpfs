@@ -1,3 +1,11 @@
+## Confirmation de déploiement — V206 · 22 décembre 2026 — 07h52 (Europe/Paris)
+
+- Render a confirmé le commit du tableau de bord visuel `34f675613120705852abb70231b6ac6b88c5d07e` **LIVE**, déploiement `dep-dcl1s5jbc2fs73alsqcg`.
+- Ce déploiement contient le tableau V206 et le relevé détaillé V206 ; le code moteur/test correspondant reste identifié par le commit `5188d929577665d9a0dfb15cdb678c627243ad05`, déjà confirmé LIVE au cycle.
+- L'URL HTTPS a répondu inaccessible au vérificateur indépendant ; le statut LIVE est établi par Render et non par un contrôle visuel navigateur.
+
+---
+
 ## État courant — V206 · 22 décembre 2026 — 07h52 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428. L'onglet « Tableau de bord » du même classeur reste à 426 tâches / 79,46 % ; écart de deux tâches conservé explicitement.
