@@ -19,6 +19,7 @@ on:
       - 'player_expedition_launch_contract.test.js'
       - 'mission_economy_construction_integration.test.js'
       - 'five_year_three_faction_simulation.test.js'
+      - 'healer_priority_threshold.test.js'
       - 'three_faction_diplomacy_lifecycle.test.js'
       - 'ten_year_diplomacy_world_simulation.test.js'
       - 'multi_seed_diplomacy_reachability.test.js'
@@ -79,6 +80,7 @@ jobs:
           player_expedition_launch_contract.test.js
           mission_economy_construction_integration.test.js
           five_year_three_faction_simulation.test.js
+          healer_priority_threshold.test.js
           three_faction_diplomacy_lifecycle.test.js
           ten_year_diplomacy_world_simulation.test.js
           multi_seed_diplomacy_reachability.test.js
