@@ -282,3 +282,67 @@ test('numeric-zero animal companion reservation survives save/load and releases 
  assert.equal(restored.missions.length,0);
  assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
 });
+
+
+test('save-load expedition return allows resident and numeric-zero animal to be reassigned to a new mission',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,monthIndex:2,pop:5,food:80,wood:40,fibres:20,med:5,tools:0,
+  people:[
+   {id:'P-cycle-save',job:'rest',missionId:'M-save-cycle',fatigue:20,health:100,skill:2},
+   {id:'P2',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P3',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P4',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P5',job:'rest',fatigue:0,health:100,skill:1}
+  ],
+  animals:[{id:0,species:'squirrel',health:100,trust:60,fatigue:15,available:false,missionId:'M-save-cycle'}],
+  missions:[{id:'M-save-cycle',team:[0],animalId:0,remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:0,discovered:true}}
+ };
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+ const saved=E.serializeSaveState(actor);
+ assert.equal(saved.ok,true);
+ const loaded=E.parseSaveState(saved.serialized);
+ assert.equal(loaded.ok,true);
+ const restored=loaded.state;
+ assert.equal(restored.people[0].missionId,'M-save-cycle');
+ assert.equal(restored.animals[0].missionId,'M-save-cycle');
+ assert.equal(restored.animals[0].available,false);
+ assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
+
+ const returned=E.advanceAIMissions(restored,{seed:1,monthIndex:2},()=>0.5);
+ assert.equal(returned.completed.length,1);
+ assert.equal(restored.missions.length,0);
+ assert.equal(restored.people[0].missionId,undefined);
+ assert.equal(restored.animals[0].missionId,null);
+ assert.equal(restored.animals[0].available,true);
+ assert.equal(restored.animals[0].fatigue,27);
+ assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
+
+ const assigned=E.assignPerson(restored,'P-cycle-save','gardener');
+ assert.equal(assigned.ok,true);
+ assert.equal(restored.people[0].assignmentMonth,2);
+ const month=E.monthly(restored,2,'blue',{});
+ assert.equal(month.activeJobCounts.gardener,1);
+ assert.ok(month.activeJobCounts.gardener<=Math.floor(restored.pop*.6));
+
+ const nextMission={id:'M-next-cycle',team:[],animalId:null,remaining:3,nodeId:'meadow',route:{nodes:['village','meadow']},resource:'food'};
+ restored.missions.push(nextMission);
+ nextMission.team.push(0);
+ restored.people[0].missionId=nextMission.id;
+ const animalAssigned=E.assignAnimalToMission(restored,'0',nextMission.id);
+ assert.equal(animalAssigned.ok,true);
+ assert.equal(restored.animals[0].missionId,nextMission.id);
+ assert.equal(restored.animals[0].available,false);
+ assert.equal(nextMission.animalId,0);
+ assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
+
+ const secondSave=E.serializeSaveState(restored);
+ assert.equal(secondSave.ok,true);
+ const secondLoad=E.parseSaveState(secondSave.serialized);
+ assert.equal(secondLoad.ok,true);
+ assert.equal(secondLoad.state.people[0].missionId,'M-next-cycle');
+ assert.equal(secondLoad.state.animals[0].missionId,'M-next-cycle');
+ assert.equal(secondLoad.state.animals[0].available,false);
+ assert.deepEqual(E.auditWorkforceIntegrity(secondLoad.state).issues,[]);
+});
