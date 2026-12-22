@@ -1,3 +1,18 @@
+## État courant — V205 · 22 décembre 2026 — 07h50 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428. Le tableau de bord général du même classeur affiche encore 426 tâches / 79,46 % ; écart conservé explicitement.
+- **Delta : +0 point** — aucun statut du classeur n'a été clôturé dans ce cycle. Les correctifs et tests ne sont pas assimilés à des tâches terminées.
+- **Barre :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Orange #FF7900 difficulté ; rose #FF35A8 critique. Aucun pointillé de delta.
+- **Progression par bloc :** non calculable avec preuve, car le classeur ne relie pas explicitement et sans ambiguïté les tâches aux blocs.
+- **Chantier livré dans le code :** normalisation des identifiants d'animaux dans les affectations et libérations de mission. Le moteur accepte désormais une identité numérique stockée (ex. 0) lorsqu'elle arrive sous forme de chaîne depuis l'interface, et conserve aussi les anciens enregistrements qui utilisent `animalId` au lieu de `id`. La réservation et sa libération utilisent la même identité canonique ; aucune règle de jeu, aucun coefficient ni seuil validé n'a changé.
+- **Commits :** moteur [f5f23fd](https://github.com/arnorafter/jeu-schtroumpfs/commit/f5f23fd036c44491a349531544dc36f118574b17) ; tests [0d83793](https://github.com/arnorafter/jeu-schtroumpfs/commit/0d83793a6ecec703cf611f81c5dc4d3c738ed1da).
+- **Tests :** workflow Bloc 1 [#159](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994094577) déclenché sur le commit de tests exact ; au relevé, job en attente (queued), donc aucun PASS revendiqué.
+- **Render :** auto-déploiement du moteur [f5f23fd] en build_in_progress ; déploiement des tests [0d83793] queued. Le SHA LIVE demeure le précédent jusqu'à confirmation du nouveau déploiement.
+- **Tâches :** 331 terminées / 19 en cours / 78 à faire (détail V86) ; +0 clôture ce cycle.
+- **Prochaine action :** attendre et vérifier CI et Render ; si les tests passent, étendre les tests de bout en bout au parcours joueur mission → retour → soins/production et rapprocher les tâches détaillées du classeur avant toute clôture. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
 ## État courant — V204 · 21 décembre 2026, 21h02 (Europe/Paris)
 
 - **Cumul pondéré vérifié : 79,56 %** — classeur V86, onglet `Avancement détaillé` : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul `(331 + 19 × 0,5) / 428`.
