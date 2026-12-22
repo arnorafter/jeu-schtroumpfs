@@ -1,17 +1,18 @@
-## État courant — V214 · 22 décembre 2026 — 15h13 (Europe/Paris)
+## État courant — V215 · 22 décembre 2026 — 16h42 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — classeur V86, onglet `Avancement détaillé` : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
 - **Delta : +0 point** — aucun statut du classeur modifié. Barre : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600) ; orange #FF7900 difficulté, rose #FF35A8 critique.
-- **Travail V214 :** test d'intégration d'une expédition sur trois changements de mois, avec sauvegarde/restauration à chaque étape, réservation persistante de l'habitant et de son compagnon animal, absence de soins/nourrissage pendant l'absence, puis libération, soin animal, traitement différé de la blessure et reprise du jardinage au village.
-- **Résultat :** scénario réussi. Aucun défaut moteur constaté, aucun correctif moteur nécessaire. Règles, seuils et coefficients inchangés. Aucun statut de tâche clôturé ; progression par bloc non calculable avec correspondance prouvée.
-- **Commit test :** [503bace](https://github.com/arnorafter/jeu-schtroumpfs/commit/503bace8b23197f9fe256e404f2abdece2b21a59). **Livraison :** [V214](../LIVRAISON_BLOC1_V214_2026-12-22_1513.md).
-- **CI :** [monthly identity #51079030290](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51079030290) = **43/43 PASS** ; [affectations et repos #51079030524](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51079030524) = **130/130 PASS** ; 0 échec. Le test V214 apparaît et réussit dans les deux suites.
-- **Render :** commit de test exact `503bace8b23197f9fe256e404f2abdece2b21a59` confirmé **LIVE**, déploiement `dep-dcl8au60tbcc73evbn90`. Aucun test navigateur/iPhone réel revendiqué.
-- **Prochaine action :** poursuivre les tests de cohérence des personnages, de la récupération et de l'économie sur plusieurs saisons. Bloc 1 uniquement ; Bloc 2 fermé.
+- **Travail V215 :** test d'endurance saisonnier sur 50 ans / 600 mois pour chacune des trois factions (bleue, noire, Amazones), soit 1 800 faction-mois. Chaque cycle réalise allocation IA, économie mensuelle, soins des compagnons et tempête déterministe d'automne.
+- **Contrôles :** plafond de travail de 60 %, identités uniques, audit des réservations, bornes santé/fatigue/blessure/maladie, stocks non négatifs et capacités de stockage respectées.
+- **Résultat :** nouveau test PASS ; aucun défaut moteur constaté dans les invariants contrôlés. Aucun changement de code moteur, de règle, seuil ou coefficient de gameplay. La stabilité des invariants ne vaut pas validation de l'équilibre économique optimal.
+- **Commits :** test [7656940](https://github.com/arnorafter/jeu-schtroumpfs/commit/7656940bd783c2665669c0c86584df3f42c340b9), CI [848cf04](https://github.com/arnorafter/jeu-schtroumpfs/commit/848cf044149726a62f997e95628a26e5dfd55f9a). **Livraison :** [V215](../LIVRAISON_BLOC1_V215_2026-12-22_1642.md).
+- **CI :** [monthly identity #51099155463](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51099155463) = **47/47 PASS**, 0 échec. La suite exécute désormais explicitement le fichier de simulation 50 ans.
+- **Render :** commit exact `848cf044149726a62f997e95628a26e5dfd55f9a` confirmé **LIVE**, déploiement `dep-dcl9kku0tbcc73f25c3g`.
+- **Prochaine action :** analyser les résultats économiques saison par saison et comparer les trois factions sur des conditions identiques. Aucun ajustement de règle ou coefficient sans validation. Bloc 1 uniquement ; Bloc 2 fermé.
 
-## Relevé horaire V214 — 22 décembre 2026, 15h13 (Europe/Paris)
+## Relevé horaire V215 — 22 décembre 2026, 16h42 (Europe/Paris)
 
-Scénario de trois mois ajouté : réservations habitant/animal conservées à chaque sauvegarde, soins différés jusqu'au retour, animal nourri et récupéré après la mission, blessure traitée au village, puis reprise de production comme jardinier. CI : 43/43 et 130/130 PASS. Classeur inchangé : 79,56 %, delta +0. Commit `503bace` LIVE sur Render. Détails : [livraison V214](../LIVRAISON_BLOC1_V214_2026-12-22_1513.md).
+Test d'endurance de 50 ans exécuté pour les trois factions : 1 800 faction-mois. Allocation IA, économie, soins des compagnons, tempêtes d'automne et invariants de main-d'œuvre, santé, fatigue, identités et stocks contrôlés. 47/47 PASS. Classeur inchangé : 79,56 %, delta +0. Commit CI `848cf04` LIVE sur Render. Détails : [livraison V215](../LIVRAISON_BLOC1_V215_2026-12-22_1642.md).
 
 
 ---
