@@ -377,6 +377,7 @@ test('three-month expedition preserves resident and animal reservations across m
   assert.equal(actor.animals[0].fatigue,50);
   assert.equal(actor.animals[0].missionId,'M-long');
   assert.equal(actor.animals[0].available,false);
+  actor.missions[0].pendingDecision={incident:'minor_injury'};
   const saved=E.serializeSaveState(actor);
   assert.equal(saved.ok,true);
   const loaded=E.parseSaveState(saved.serialized);
@@ -398,14 +399,14 @@ test('three-month expedition preserves resident and animal reservations across m
    assert.equal(advanced.completed.length,1);
    assert.equal(restored.missions.length,0);
    assert.equal(restored.people[0].missionId,undefined);
-   assert.equal(restored.people[0].injuryMonths,1);
+   assert.equal(restored.people[0].injuryMonths,2);
    assert.equal(restored.people[0].fatigue,59);
    assert.equal(restored.animals[0].missionId,null);
    assert.equal(restored.animals[0].available,true);
-   assert.equal(restored.animals[0].fatigue,74);
+   assert.equal(restored.animals[0].fatigue,62);
    const returnCare=E.careAnimals(restored);
    assert.equal(returnCare.fed,1);
-   assert.equal(restored.animals[0].fatigue,64);
+   assert.equal(restored.animals[0].fatigue,52);
    assert.equal(restored.animals[0].available,true);
    const postReturn=E.monthly(restored,3,'blue',{});
    assert.equal(postReturn.injuriesTreated,1);
