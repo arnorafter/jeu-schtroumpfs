@@ -1,3 +1,19 @@
+## État courant — V207 · 22 décembre 2026 — 07h56 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428. Le tableau de bord du classeur reste à 426 tâches / 79,46 % ; écart non résolu.
+- **Delta : +0 point** — aucun statut du classeur n'a été modifié. Pas de pointillé de progression.
+- **Barre :** 77,34 % réalisées (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600).
+- **Correctif moteur V207 :** le retour d'une expédition IA appelait la libération de l'animal uniquement si `mission.animalId` était truthy. Un animal d'identifiant numérique `0` restait donc réservé après le retour : `missionId` non effacé, disponibilité non restaurée et fatigue non appliquée. Condition remplacée par `mission.animalId != null`, qui distingue l'absence de valeur du zéro valide.
+- **Test de régression ajouté :** scénario d'expédition IA terminée avec animal `id: 0`. Vérifie la libération, la disponibilité, la fatigue de retour, la suppression de mission et l'audit sans anomalie.
+- **Commits :** moteur [2ee887b](https://github.com/arnorafter/jeu-schtroumpfs/commit/2ee887ba170780f31f35c43e5132a7e00b7bcb2b) · test [419b6f4](https://github.com/arnorafter/jeu-schtroumpfs/commit/419b6f4be460cf54f30ef09b4721cfd88ee6d923).
+- **CI :** les deux workflows sur le SHA exact du test sont **queued** au relevé : [Bloc 1 #?](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994550273) · [monthly identity](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994550246). Aucun PASS annoncé avant fin.
+- **Render :** moteur V207 en déploiement `build_in_progress` sur `2ee887b` ; test `queued` sur `419b6f4`. Le tableau de bord V206 reste le dernier visuel LIVE vérifié ; ne pas le présenter comme V207.
+- **Tâches :** 331 / 19 / 78 sur 428 (détail V86) ; aucune clôture liée au code.
+- **Progression par bloc :** non calculable avec preuve, car le classeur ne relie pas les tâches à un bloc sans ambiguïté.
+- **Prochaine action :** contrôler CI et Render V207 ; poursuivre l'audit des autres chemins de retour/réservation animale, puis valider le cycle complet mission → retour → soins → production. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
 ## Confirmation de déploiement — V206 · 22 décembre 2026 — 07h52 (Europe/Paris)
 
 - Render a confirmé le commit du tableau de bord visuel `34f675613120705852abb70231b6ac6b88c5d07e` **LIVE**, déploiement `dep-dcl1s5jbc2fs73alsqcg`.
