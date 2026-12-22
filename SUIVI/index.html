@@ -17,8 +17,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </head>
 <body><main>
 <section class="panel">
-  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 14H10 (EUROPE/PARIS) • V210</p>
-  <h2>Affectations individuelles — identifiant numérique reconnu</h2>
+  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 14H18 (EUROPE/PARIS) • V211</p>
+  <h2>Cycle expédition → retour → réaffectation vérifié</h2>
   <div class="big">79,56 %</div>
   <p class="muted">Cumul pondéré du détail du classeur V86 — 428 tâches · delta horaire <strong>+0 point</strong></p>
   <div class="stats">
@@ -33,13 +33,13 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
     <span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span>
     <span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span>
   </p>
-  <p><strong>Correctif V210 :</strong> `assignPerson()` ne retrouvait pas un résident `id: 0` si l'interface transmettait `"0"`. Le moteur normalise maintenant les identifiants à la recherche. Les collisions après normalisation restent rejetées avant mutation.</p>
-  <p><strong>Commits :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/90e59b71029fa451d773b4f567508ced6b9db4cc">moteur 90e59b7</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/c22293ac70d41f1c6a4123f61c6a22b6d9b5d3f3">tests c22293a</a>.</p>
-  <p><strong>CI :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51065377436">monthly identity #51065377436 — 39/39 PASS, 0 échec</a>.</p>
+  <p><strong>Test V211 :</strong> le résident revient d'expédition, sa réservation est libérée et la mission supprimée ; il est ensuite réaffecté comme jardinier. Le calcul mensuel le compte une seule fois dans le plafond de 60 % et l'audit ne relève aucune réservation orpheline. Aucun défaut moteur constaté sur ce scénario, aucune règle modifiée.</p>
+  <p><strong>Commit du test :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/9ad0863279e9c1d45bd42dd3ebb829bd573b2caa">9ad0863</a>.</p>
+  <p><strong>CI :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51067284282">monthly identity #51067284282 — 40/40 PASS</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51067284120">affectations et repos #51067284120 — 127/127 PASS</a> · 0 échec.</p>
   <p><strong>Réconciliation :</strong> détail V86 : 331 / 19 / 78 = 428 tâches, 79,56 % pondéré. Le tableau de bord du classeur affiche encore 426 et 329 terminées / 79,46 % ; écart documenté, sans correction aveugle. Ventilation par bloc non calculable avec correspondance prouvée. Aucun statut modifié, aucun delta acquis.</p>
   <p><strong>Render :</strong> code et test V210 confirmés <span class="green">LIVE</span> sur `c22293ac70d41f1c6a4123f61c6a22b6d9b5d3f3` (déploiement `dep-dcl7ceajc0ss73erglh0`). Les mises à jour documentaires de ce cycle déclenchent ensuite un nouveau déploiement. Aucun test navigateur/iPhone réel revendiqué.</p>
-  <p><a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a> · <a href="../LIVRAISON_BLOC1_V210_2026-12-22_1410.md">Livraison détaillée V210</a>.</p>
-  <p><strong>Prochaine action :</strong> tester le cycle affectation → expédition → retour → réaffectation, avec contrôle des réservations et du plafond mensuel sans double comptage. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+  <p><a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a> · <a href="../LIVRAISON_BLOC1_V211_2026-12-22_1418.md">Livraison détaillée V211</a>.</p>
+  <p><strong>Prochaine action :</strong> tester le cycle avec compagnon animal et sauvegarde/restauration pendant mission, puis retour et nouvelle affectation. Bloc 1 uniquement ; Bloc 2 fermé.</p>
 </section>
 
 
