@@ -201,3 +201,22 @@ test('legacy animalId identity is preserved when a mission is assigned and relea
  assert.equal(E.releaseAnimalFromMission(a,'legacy-A').missionId,null);
  assert.equal(a.missions[0].animalId,null);
 });
+
+
+test('AI expedition return releases an animal companion whose identity is numeric zero',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:0,wood:0,fibres:0,
+  people:[{id:'P-zero',missionId:'M-zero',fatigue:20,skill:1,health:100}],
+  animals:[{id:0,species:'squirrel',health:100,trust:60,fatigue:15,available:false,missionId:'M-zero'}],
+  missions:[{id:'M-zero',team:[0],animalId:0,remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:0,discovered:true}}
+ };
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(result.completed.length,1);
+ assert.equal(actor.animals[0].missionId,null);
+ assert.equal(actor.animals[0].available,true);
+ assert.equal(actor.animals[0].fatigue,27);
+ assert.equal(actor.missions.length,0);
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
