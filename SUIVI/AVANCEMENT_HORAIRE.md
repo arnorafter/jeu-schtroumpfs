@@ -1,18 +1,16 @@
-## État courant — V215 · 22 décembre 2026 — 16h42 (Europe/Paris)
+## État courant — V216 · 22 décembre 2026 — 16h45 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — classeur V86, onglet `Avancement détaillé` : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
 - **Delta : +0 point** — aucun statut du classeur modifié. Barre : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600) ; orange #FF7900 difficulté, rose #FF35A8 critique.
-- **Travail V215 :** test d'endurance saisonnier sur 50 ans / 600 mois pour chacune des trois factions (bleue, noire, Amazones), soit 1 800 faction-mois. Chaque cycle réalise allocation IA, économie mensuelle, soins des compagnons et tempête déterministe d'automne.
-- **Contrôles :** plafond de travail de 60 %, identités uniques, audit des réservations, bornes santé/fatigue/blessure/maladie, stocks non négatifs et capacités de stockage respectées.
-- **Résultat :** nouveau test PASS ; aucun défaut moteur constaté dans les invariants contrôlés. Aucun changement de code moteur, de règle, seuil ou coefficient de gameplay. La stabilité des invariants ne vaut pas validation de l'équilibre économique optimal.
-- **Commits :** test [7656940](https://github.com/arnorafter/jeu-schtroumpfs/commit/7656940bd783c2665669c0c86584df3f42c340b9), CI [848cf04](https://github.com/arnorafter/jeu-schtroumpfs/commit/848cf044149726a62f997e95628a26e5dfd55f9a). **Livraison :** [V215](../LIVRAISON_BLOC1_V215_2026-12-22_1642.md).
-- **CI :** [monthly identity #51099155463](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51099155463) = **47/47 PASS**, 0 échec. La suite exécute désormais explicitement le fichier de simulation 50 ans.
-- **Render :** commit exact `848cf044149726a62f997e95628a26e5dfd55f9a` confirmé **LIVE**, déploiement `dep-dcl9kku0tbcc73f25c3g`.
-- **Prochaine action :** analyser les résultats économiques saison par saison et comparer les trois factions sur des conditions identiques. Aucun ajustement de règle ou coefficient sans validation. Bloc 1 uniquement ; Bloc 2 fermé.
+- **Travail V216 :** comparaison de l'économie sur 4 ans / 48 mois pour les trois factions avec mêmes réserves initiales basses, deux compagnons et tempêtes d'automne. L'allocation IA, l'économie mensuelle, les soins animaux et les contrôles d'intégrité sont exécutés chaque mois.
+- **Résultats :** aucune pénurie alimentaire ni aucun mois sans nourrissage dans ce scénario. Stocks finaux nourriture : bleue 74,51 ; noire 74,34 ; Amazones 74,51. Bois final : bleue 34,61 ; noire 64,98 ; Amazones 34,61. Santé village : 100 pour les trois. L'écart de bois noir est cohérent avec son bonus actuel de production ; constat descriptif, pas une demande de changement de règle.
+- **CI :** [monthly identity #51099898517](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51099898517) = **48/48 PASS**, 0 échec. Commit scénario [dfd8d49](https://github.com/arnorafter/jeu-schtroumpfs/commit/dfd8d498986de103adb12403a4c66d1efb002453). **Livraison :** [V216](../LIVRAISON_BLOC1_V216_2026-12-22_1645.md).
+- **Render :** commit exact `dfd8d498986de103adb12403a4c66d1efb002453` confirmé **LIVE**, déploiement `dep-dcl9m5k9v7es73a98gr0`.
+- **Prochaine action :** pousser le comparatif vers des réserves encore plus contraintes et des chocs météo successifs pour mesurer la récupération. Aucun équilibrage sans validation explicite. Bloc 1 uniquement ; Bloc 2 fermé.
 
-## Relevé horaire V215 — 22 décembre 2026, 16h42 (Europe/Paris)
+## Relevé horaire V216 — 22 décembre 2026, 16h45 (Europe/Paris)
 
-Test d'endurance de 50 ans exécuté pour les trois factions : 1 800 faction-mois. Allocation IA, économie, soins des compagnons, tempêtes d'automne et invariants de main-d'œuvre, santé, fatigue, identités et stocks contrôlés. 47/47 PASS. Classeur inchangé : 79,56 %, delta +0. Commit CI `848cf04` LIVE sur Render. Détails : [livraison V215](../LIVRAISON_BLOC1_V215_2026-12-22_1642.md).
+Scénario comparatif 4 ans / 48 mois pour les trois factions, départ à 20 nourriture, 5 bois, 3 fibres, deux compagnons et tempête à chaque automne. 0 pénurie alimentaire, 0 mois sans nourrissage, santé finale 100. Le bois noir termine à 64,98 contre 34,61 pour bleue/Amazones, cohérent avec son bonus de production. 48/48 PASS. Classeur inchangé : 79,56 %, delta +0. Commit `dfd8d49` LIVE. Détails : [livraison V216](../LIVRAISON_BLOC1_V216_2026-12-22_1645.md).
 
 
 ---
