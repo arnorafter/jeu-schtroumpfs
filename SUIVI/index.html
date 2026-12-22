@@ -17,20 +17,21 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </head>
 <body><main>
 <section class="panel">
-  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 07H56 (EUROPE/PARIS) • V207</p>
-  <h2>Retour d'expédition IA — libération de l'animal compagnon id 0</h2>
+  <p class="muted">DERNIER RELEVÉ • 22 DÉCEMBRE 2026 • 08H03 (EUROPE/PARIS) • V208</p>
+  <h2>Retour d'expédition joueur — libération du compagnon id 0</h2>
   <div class="big">79,56 %</div>
   <p class="muted">Cumul pondéré du détail du classeur V86 — 428 tâches · delta horaire <strong>+0 point</strong></p>
   <div class="stats"><div class="stat"><strong class="green">331</strong><span>Terminées</span></div><div class="stat"><strong class="blue">19</strong><span>En cours</span></div><div class="stat"><strong class="yellow">78</strong><span>À faire</span></div></div>
   <div class="bar"><div class="done"></div><div class="active"></div><div class="todo"></div></div>
-  <p><strong>Correctif V207 :</strong> au retour d'une expédition IA, le test de vérité `if(m.animalId)` empêchait de libérer l'animal lorsque son identifiant était le nombre 0. Le contrôle vérifie maintenant l'absence (`!= null`) sans rejeter zéro. La libération rétablit la disponibilité et applique la fatigue de retour.</p>
-  <p><strong>Commits :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/2ee887ba170780f31f35c43e5132a7e00b7bcb2b">moteur 2ee887b</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/419b6f4be460cf54f30ef09b4721cfd88ee6d923">test 419b6f4</a>.</p>
-  <p><strong>CI :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994550273">Bloc 1 #50994550273</a> et <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/50994550246">monthly identity #50994550246</a> en attente au relevé.</p>
-  <p><strong>Render :</strong> moteur V207 en build ; test queued. Dernier tableau visuel LIVE vérifié : V206. Pas encore de confirmation LIVE V207.</p>
-  <p><strong>Réconciliation :</strong> détail V86 428 tâches (331 / 19 / 78) contre tableau de bord 426 (329 / 19 / 78). Écart conservé. Progression par bloc non calculable sans correspondance explicite. Aucun delta de tâche.</p>
-  <p><a href="./AVANCEMENT_HORAIRE.md">Historique horaire</a> · <a href="../LIVRAISON_BLOC1_V207_2026-12-22_0756.md">Livraison V207</a>.</p>
-  <p><strong>Prochaine action :</strong> valider CI et Render, puis continuer le contrôle des retours de missions et de la reprise des soins et de la production. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+  <p><strong>Correctif V208 :</strong> le retour d'expédition du joueur utilisait encore `if(m.animalId)`. Un compagnon d'identifiant numérique 0 restait réservé. Le contrôle utilise maintenant `m.animalId != null`, cohérent avec le moteur IA corrigé en V207.</p>
+  <p><strong>Commits :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/281b754bf46215afd41613d4a0f34e7d33a42c84">interface 281b754</a> · <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/754cbbf10f0a4381d08e5c07634834139fdac224">test 754cbbf</a>.</p>
+  <p><strong>CI :</strong> workflows V208 pas encore apparus au dernier relevé ; aucun PASS revendiqué.</p>
+  <p><strong>Render :</strong> moteur V208 en build ; test queued. Dernier tableau visuel LIVE vérifié : V207.</p>
+  <p><strong>Réconciliation :</strong> détail V86 428 tâches (331 / 19 / 78) contre tableau de bord 426 (329 / 19 / 78). Écart conservé. Progression par bloc non calculable. Aucun delta de tâche.</p>
+  <p><a href="./AVANCEMENT_HORAIRE.md">Historique horaire</a> · <a href="../LIVRAISON_BLOC1_V208_2026-12-22_0803.md">Livraison V208</a>.</p>
+  <p><strong>Prochaine action :</strong> valider les tests et le déploiement, puis poursuivre les contrôles des réservations et retours de mission. Bloc 1 uniquement.</p>
 </section>
+
 
 <p class="muted">TABLEAU DE BORD • 22 DÉCEMBRE 2026 • DERNIER RELEVÉ 07H52</p>
 <h1>La Forêt Schtroumpfante</h1>
