@@ -220,3 +220,35 @@ test('AI expedition return releases an animal companion whose identity is numeri
  assert.equal(actor.missions.length,0);
  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
 });
+
+
+test('expedition return completes the full release and reassignment cycle without stale reservations',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:5,food:0,wood:0,fibres:0,med:0,tools:0,
+  people:[
+   {id:'P-cycle',job:'rest',missionId:'M-cycle',fatigue:40,health:100,skill:2},
+   {id:'P2',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P3',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P4',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P5',job:'rest',fatigue:0,health:100,skill:1}
+  ],
+  animals:[],
+  missions:[{id:'M-cycle',team:[0],remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:0,discovered:true}}
+ };
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+ const returned=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(returned.completed.length,1);
+ assert.equal(actor.people[0].missionId,undefined);
+ assert.equal(actor.missions.length,0);
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+ const reassigned=E.assignPerson(actor,'P-cycle','gardener');
+ assert.equal(reassigned.ok,true);
+ assert.equal(actor.people[0].job,'gardener');
+ assert.equal(actor.people[0].assignmentMonth,undefined);
+ const month=E.monthly(actor,1,'blue',{});
+ assert.equal(month.activeJobCounts.gardener,1);
+ assert.ok(month.activeJobCounts.gardener<=Math.floor(actor.pop*.6));
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
