@@ -1323,3 +1323,11 @@ Les relevés suivants doivent être ajoutés à la fin de ce tableau sans suppri
 - Avancement : détail V86 331 terminées, 19 en cours, 78 à faire sur 428 ; 79,56 %, delta +0. Aucun statut changé. L'onglet Tableau de bord V86 reste à 426 / 329 / 79,46 % ; écart conservé et signalé.
 - Aucune règle, seuil ou coefficient modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun test navigateur/iPhone revendiqué.
 - Livraison : [V220](../LIVRAISON_BLOC1_V220_2026-12-22_1745.md).
+
+
+### Complément de validation V220 — 22 décembre 2026
+
+- GitHub Actions Bloc 1 #181 ([run 51113206511](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51113206511)) terminé avec succès : **132/132 PASS, 0 échec**.
+- L'étape `Run focused Bloc 1 regression tests` est completed/success. Les deux cas du test de frontière du soigneur sont inclus dans cette suite.
+- Aucune règle ou seuil modifié ; aucune tâche clôturée ; cumul et delta inchangés.
+- Le déploiement du dernier commit documentaire Render doit être confirmé après la publication de ce complément.
