@@ -1,3 +1,16 @@
+## État courant — V217 · 22 décembre 2026 — 16h48 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — référence détaillée V86 : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
+- **Delta : +0 point** — aucun statut du classeur modifié. Barre : 77,34 % réalisé (#00D65A), 4,44 % en cours (#008CFF), 18,22 % à faire (#FFE600).
+- **Travail V217 :** scénario de crise de 48 mois pour les trois factions, départ à zéro en nourriture, bois, fibres, médicaments et outils, deux compagnons, un résident blessé et un malade ; trois tempêtes consécutives par an.
+- **Résultats :** bleue : 0 mois de pénurie alimentaire, 0 mois de manque de soins animaux, nourriture finale 70,70, santé 100 ; noire : 0 / 0, nourriture 74,26, santé 100 ; Amazones : 0 / 0, nourriture 70,70, santé 100. Les stocks, santés, fatigues, réservations et plafonds sont restés dans les bornes testées.
+- **CI :** [monthly identity #51100707438](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51100707438) = **49/49 PASS**, 0 échec. Commit scénario [7269235](https://github.com/arnorafter/jeu-schtroumpfs/commit/72692355615d32c44750d87f78cccad2c689612e).
+- **Render :** commit exact `72692355615d32c44750d87f78cccad2c689612e` confirmé **LIVE**, déploiement `dep-dcl9nqu7bikc73b3to60`.
+- **Livraison :** [V217](../LIVRAISON_BLOC1_V217_2026-12-22_1648.md).
+- **Prochaine action :** poursuivre les tests de récupération avec pénurie alimentaire prolongée, blessures et maladies simultanées, puis vérifier les transitions de guérison et le retour à la production. Aucun équilibrage sans validation explicite. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
 ## État courant — V216 · 22 décembre 2026 — 16h45 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — classeur V86, onglet `Avancement détaillé` : 331 terminées, 19 en cours, 78 à faire, 428 tâches. Le tableau de bord du classeur reste à 426 tâches / 329 terminées / 79,46 % ; écart non réconcilié.
