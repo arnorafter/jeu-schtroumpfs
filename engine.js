@@ -946,6 +946,7 @@
     return [...out];
   }
   function planAIMission(actor,context={},random=Math.random){
+    normalizePersonIdentityConflicts(actor);
     initializeAIFaction(actor,context.seed||1,actor.aiIndex||0);
     if((actor.missions||[]).length||actor.missionCooldown>0)return {launched:false,reason:'busy_or_cooldown'};
     if((actor.pop||0)<8||(actor.food||0)<24||(actor.health??100)<45)return {launched:false,reason:'village_needs'};
@@ -954,7 +955,7 @@
     // in the settlement so that food, maintenance and medical services survive the absence.
     const essentialJobs=new Set(['gardener','gatherer','builder','healer']);
     const available=(actor.people||[]).map((p,i)=>({...p,index:i}))
-      .filter(p=>!p.missionId&&p.fatigue<78&&canWork(p,'scout')&&!essentialJobs.has(p.job||'rest'))
+      .filter(p=>!p.missionId&&!p.identityConflict&&p.fatigue<78&&canWork(p,'scout')&&!essentialJobs.has(p.job||'rest'))
       .sort((a,b)=>((b.job==='scout'?1:0)-(a.job==='scout'?1:0))||((a.job==='rest'?0:1)-(b.job==='rest'?0:1))||(a.fatigue||0)-(b.fatigue||0)||(b.skill||1)-(a.skill||1));
     if(available.length<2)return {launched:false,reason:'no_safe_team'};
     const team=available.slice(0,2).map(p=>p.index), provisions=team.length*2;
