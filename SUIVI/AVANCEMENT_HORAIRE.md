@@ -1591,3 +1591,16 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Limites :** cette simulation isole l'effet des compétences dans le moteur mensuel ; elle ne constitue pas une campagne complète IA sur 50 ans ni une validation de l'équité globale. Les comparaisons multi-graines avec chaînes complètes, bâtiments, coûts et entretien restent ouvertes. Tests réels navigateur/iPhone non revendiqués. Bloc 1 uniquement ; Bloc 2 fermé.
 
 [Livraison V236](../LIVRAISON_BLOC1_V236_2026-12-23.md) · [Synthèse V91](./AVANCEMENT_V91.md).
+
+
+---
+
+## Validation V237 — extension multi-graines · 23 décembre 2026
+
+**Contrôle complémentaire sans changement de statut :** 12 graines appariées par faction, 600 cycles mensuels chacune, avec le véritable `allocateAI()` et `monthly()`. Chaque scénario spécialisé est comparé à son clone où seule la compétence métier est neutralisée au niveau 1. Total : 36 paires, 72 trajectoires de 50 ans, 43 200 mois-village.
+
+**Résultats moyens :** bleus **+1,18 %** (plage +1,12 à +1,23 %), noirs **+1,73 %** (stable à +1,73 %), filles **+1,36 %** (plage +1,28 à +1,44 %). Aucune pénurie alimentaire dans les scénarios testés. Intégrité des affectations, santé, fatigue et stocks contrôlés à chaque mois.
+
+**Preuve :** `ai_specialist_profiles_50_year_12_seed_simulation.test.js`, CI Bloc 1 **154/154 PASS, 0 échec** ([run 51312860436](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51312860436)). [Rapport V237](../VALIDATION_BLOC1_V237_MULTI_GRAINES_2026-12-23.md).
+
+**Avancement inchangé : 80,72 % (V91).** Aucun nouveau statut modifié. Les coûts détaillés, les réparations, les missions et l'équité globale joueur/IA restent à tester. Bloc 1 uniquement ; Bloc 2 fermé.
