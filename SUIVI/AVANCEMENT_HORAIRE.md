@@ -1495,3 +1495,21 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Limites :** run #75 = suite identité mensuelle 57 tests, pas la suite Bloc 1 complète. Aucun test navigateur/iPhone revendiqué. Bloc 1 uniquement ; Bloc 2 fermé.
 
 **Prochaine action :** couvrir la sauvegarde/reprise d'une expédition IA et vérifier que les identités, réservations, membres d'équipe et disponibilité des animaux restent cohérents après rechargement.
+
+---
+
+## Relevé horaire V231 — 23 décembre 2026, 09h09 (Europe/Paris)
+
+**Chantier livré :** synchronisation du contrôle des expéditions joueur avec la production et le cache PWA. Le service worker passe de v40 à v41 pour invalider les anciennes ressources. Le test de câblage de production des expéditions joueur, auparavant absent de la suite CI, a été corrigé pour correspondre au code réellement livré puis ajouté au workflow Bloc 1.
+
+**Preuve :** GitHub Actions Bloc 1 **145/145 PASS, 0 échec** ([run 51283133899](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51283133899)), incluant désormais `player_expedition_production_wiring.test.js`. Aucun changement aux règles d'expédition, ressources, seuils ou coefficients.
+
+**Commits :** test `15940a46071fe80daeb7d8aaec72cd71115daaa6` · cache PWA `20001f28c743110e2aae2772985e9cfbeaa0973b` · workflow CI `265ee33d62a789372bc81f302c945b37fdd158c1` · livraison V231 `6e63f7bf2e00c329d055ffe9034c6696e7749e86`.
+
+**Render :** le commit de code/workflow `265ee33d62a789372bc81f302c945b37fdd158c1` a été confirmé LIVE (déploiement `dep-dclo2tqlti0s73frhi30`). Les commits de documentation V231 déclenchent un nouveau déploiement ; leur statut sera vérifié séparément.
+
+**Classeur V86 :** 331 terminées / 19 en cours / 78 à faire sur 428 ; cumul 79,56 %, delta +0 point. Aucun statut modifié. Barre : 77,34 % réalisé, 4,44 % en cours, 18,22 % à faire. L'écart de l'onglet Tableau de bord (426 / 329 / 19 / 78, 79,46 %) reste préservé. Progression par bloc non calculable avec preuve explicite.
+
+**Limites :** la mise à jour du cache est publiée ; son activation côté navigateur suit le cycle normal du service worker. Aucun test navigateur/iPhone ni lecture indépendante du contenu HTTPS revendiqué. Bloc 1 uniquement ; Bloc 2 fermé.
+
+[Livraison V231](../LIVRAISON_BLOC1_V231_2026-12-23_0909.md).
