@@ -1,3 +1,19 @@
+## Validation V242 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **CI :** GitHub Actions run #227, commit testé `30a35f076b087a20943f0e0fd7ff0592eb18784b` : **158/158 PASS, 0 échec**, durée 31,2 s.
+- **Nouveaux tests exécutés :** rendement cultivé du potager pour les trois factions ; cueillette non amplifiée par le potager ; gain pratique identique à nombre de bâtisseurs égal.
+- **Simulation 50 ans :** 3 factions × 12 graines × 600 mois = 21 600 mois-village. 0 mois de pénurie alimentaire pour les trois factions. Bonus du potager actif sur 7 200 mois par faction.
+- **Production alimentaire cumulée :** Bleus 146 102,94 ; Noirs 146 310,61 ; Amazones 149 012,55.
+- **Production cultivée supplémentaire liée au potager :** Bleus 10 836,60 ; Noirs 10 823,68 ; Amazones 11 118,41.
+- **Connaissances cumulées :** Bleus 532,95 ; Noirs 38,61 ; Amazones 735,01. Le taux par bâtisseur est commun ; les différences proviennent du nombre de bâtisseurs effectivement affectés par l'IA. Le compteur est donc un indicateur d'activité de construction, pas encore une recherche technologique équilibrée.
+- **Render :** déploiement exact du commit testé confirmé LIVE : `dep-dclsm3lbedkc73ajivag`, site https://jeu-schtroumpfs.onrender.com. Pas de test manuel navigateur/iPhone revendiqué.
+- **Livrable :** [Validation CI et Render V242](VALIDATION_BLOC1_V242_CI_RENDER.md).
+- **Classeur :** aucun statut de tâche modifié ; pourcentage global inchangé. Pas de progression artificielle.
+- **Suite Bloc 1 :** concevoir une vraie recherche distincte du compteur de connaissances, analyser l'allocation des bâtisseurs, puis spécifier la dégradation/réparation. Bloc 2 reste fermé.
+
+---
+
 ## Livraison technique V241 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
