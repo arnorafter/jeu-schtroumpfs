@@ -1,3 +1,17 @@
+## Intégration V247 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **V246 — migration des sauvegardes :** la migration additive initialise à 100 la condition des bâtiments absents du champ de sauvegarde, pour le village joueur et chaque faction IA. Les valeurs de condition déjà présentes sont conservées.
+- **Tests V246 :** quatre tests ciblés couvrent les bâtiments joueur, les villages IA, la conservation des valeurs existantes et l'idempotence après sérialisation/rechargement.
+- **CI V246 :** GitHub Actions run #230, commit de workflow `5bbd88ff349e15eff4e65216ebf119c4d6750397` : job `legacy-rest-regressions` terminé avec succès. Aucun nombre de tests supplémentaire n'est revendiqué ici.
+- **V247 — nouvelles parties :** le village joueur et les deux villages IA reçoivent désormais immédiatement `buildingCondition` à 100 pour leurs bâtiments initiaux. Cela évite de dépendre d'un premier cycle sauvegarde/rechargement pour disposer du nouvel état.
+- **Fichiers modifiés :** `engine.js`, `building_condition_save_migration.test.js`, `.github/workflows/bloc1-regressions.yml`, `index.html`.
+- **Limite fonctionnelle :** aucune dégradation météo, réparation, coût, durée ou effet de seuil n'est activé. La condition est uniquement persistée et initialisée ; les règles de gameplay restent à spécifier/valider.
+- **Classeur :** inchangé ; aucun pourcentage de progression revendiqué.
+- **Déploiement :** l'auto-déploiement Render doit être vérifié après le commit V247 ; aucune mise en production n'est annoncée à ce stade.
+
+---
+
 ## Conception V245 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
