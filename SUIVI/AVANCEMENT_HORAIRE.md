@@ -1,3 +1,16 @@
+## Audit V244 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Maintenance existante confirmée :** le moteur déduit chaque mois des coûts en bois/fibres pour maisons, potager, cuisine, entrepôt, atelier, infirmerie et tour de guet.
+- **Usure absente :** aucun état de condition/durabilité des bâtiments, aucun dommage structurel météo et aucune fonction de réparation de bâtiment dans le moteur. Les tempêtes actuelles affectent les stocks, la fatigue et le moral, pas la condition des bâtiments.
+- **Distinction établie :** entretien courant (déjà actif) ≠ dégradation (absente) ≠ réparation (absente).
+- **Livrable :** [Audit V244 — usure et réparations des bâtiments](AUDIT_V244_USURE_REPARATION_BATIMENTS.md).
+- **Garde-fou :** aucune règle numérique ou mécanique inventée ; les seuils, effets, ressources et durées devront être définis avant l'implémentation. Aucune modification du moteur ni du déploiement.
+- **Classeur :** inchangé ; aucune tâche clôturée ni pourcentage supplémentaire revendiqué.
+- **Suite Bloc 1 :** spécifier la condition des bâtiments, les événements de dégradation, les seuils d'effet et la réparation par les résidents qualifiés ; ensuite seulement coder et simuler. Bloc 2 fermé.
+
+---
+
 ## Audit V243 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
