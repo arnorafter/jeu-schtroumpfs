@@ -1909,3 +1909,13 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Commits :** moteur `604d4fd2411f595b981445f5e6ebcbef2b0abb5b` ; tests `77886ed9b396983ea905bf4adc51ff76ca13a28a`.
 - **Validation :** code et test ajoutés ; exécution non confirmée. Publication à vérifier.
 - **Périmètre :** Bloc 1 uniquement ; pas de changement des seuils de ressources, coefficients ou règles économiques. Bloc 2 non commencé.
+
+
+## V264 — sélection de recherche orpheline · 23 décembre 2026
+
+- **Défaut détecté :** une sauvegarde pouvait déclarer un projet actif dont l'identifiant ne correspondait à aucun projet du registre. Le village se retrouvait alors avec une recherche sélectionnée mais inexécutable.
+- **Correction :** chargement et enregistrement refusent désormais une sélection active orpheline, pour le village du joueur comme pour les factions IA. Une sélection nulle reste autorisée.
+- **Tests ajoutés :** sélection absente du registre refusée au chargement (joueur et IA) et à l'enregistrement.
+- **Commits :** moteur `da4ddf56fddbb166b4220ea05148a85628c9c805` ; tests `6186fd4703c7939910d63f653176f58f026b0339`.
+- **Validation :** code et tests ajoutés ; exécution non confirmée. Publication à vérifier.
+- **Périmètre :** Bloc 1 uniquement ; aucun seuil, coefficient ou règle économique modifié. Bloc 2 non commencé.
