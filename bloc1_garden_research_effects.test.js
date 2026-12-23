@@ -50,3 +50,15 @@ test('all three factions gain practical knowledge from active builders at the sa
     assert.equal(actor.knowledge, 0.5, faction);
   }
 });
+
+test('garden bonus does not inflate food collected by gatherers', () => {
+  for (const faction of ['blue', 'black', 'girls']) {
+    const noGarden = settlement(faction, 0);
+    const withGarden = settlement(faction, 2);
+    const base = E.monthly(noGarden, 0, faction, { gatherer: 2 }, true);
+    const boosted = E.monthly(withGarden, 0, faction, { gatherer: 2 }, true);
+    assert.equal(base.foodProd, 2);
+    assert.equal(boosted.foodProd, 2);
+    assert.equal(boosted.gardenBonus, 1.2);
+  }
+});
