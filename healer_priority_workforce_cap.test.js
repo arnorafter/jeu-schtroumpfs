@@ -59,3 +59,19 @@ test('mission-constrained medical priority skips an exhausted resident and assig
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues, []);
 });
 ;
+
+test('a resident away on mission does not reserve a healer slot when nobody in the village needs care', () => {
+  const actor = settlement();
+  const patient = actor.people[0];
+  patient.health = 70;
+  patient.injuryMonths = 3;
+  patient.missionId = 'medical-patient-mission';
+  actor.missions.push({ id: 'medical-patient-mission', team: [0] });
+
+  const jobs = E.allocateAI(actor);
+
+  assert.equal(jobs.healer || 0, 0, 'a patient on mission cannot receive monthly infirmary treatment');
+  assert.equal(patient.job, 'rest', 'mission reservation remains untouched');
+  assert.equal(patient.missionId, 'medical-patient-mission');
+  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues, []);
+});
