@@ -1,3 +1,18 @@
+## Livraison technique V241 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Correction du potager :** le bonus de +10 % par niveau s'applique désormais uniquement à la récolte cultivée par les jardiniers. La cueillette reste indépendante du potager. La récolte cultivée est exposée séparément dans le résultat mensuel.
+- **Tests ciblés :** 3 tests couvrent les niveaux 0/1/2 pour les trois factions, la parité du gain de connaissances des trois factions, et l'absence de bonus sur la cueillette.
+- **Simulation longue renforcée :** 3 factions × 12 graines × 600 mois = 21 600 mois-village ; mesures cumulées de production, bonus du potager et connaissances ; contrôle du potager conservé. Cette simulation commence avec un potager de niveau 1 pour chaque faction.
+- **Correction du suivi de connaissances :** la métrique cumule maintenant les gains mensuels, au lieu de remplacer la valeur cumulée par le stock courant à chaque mois. L'assertion de connaissance positive s'applique aux trois factions.
+- **Commits :** moteur `67f73e3b6982e934ab20880747ade30e6abf4fd9` ; tests ciblés `7d11cba00ef788d2eedc25194167bc92d62c5fc6` ; récolte cultivée exposée `30e141351fa09ea61793746cb103efed99e22ef4` ; simulation longue `7ae024e6275a86ff1692102f1a9615aa3c562f01` ; rapport V241 `25e7a7f44721d2a4efcb667b4931731bbe85898d`.
+- **Preuve :** fichiers relus sur la branche. Aucun test Node exécuté dans cette session ; aucun PASS annoncé. Pas de nouveau déploiement Render ni test navigateur revendiqué.
+- **Avancement du classeur :** inchangé ; aucune tâche clôturée ni aucun pourcentage supplémentaire revendiqué.
+- **Prochaine action :** obtenir l'exécution effective de la campagne 50 ans, puis étudier l'IA de construction du potager, la recherche technologique et la dégradation/réparation.
+- **Livrable :** [Livraison technique V241](LIVRAISON_BLOC1_V241_CONTROLE_POTAGER.md).
+
+---
+
 ## Livraison technique V240 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
