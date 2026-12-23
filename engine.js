@@ -370,6 +370,9 @@
       if(snapshot.people!==undefined&&!Array.isArray(snapshot.people))return {ok:false,reason:'invalid_people'};
       if(snapshot.missions!==undefined&&!Array.isArray(snapshot.missions))return {ok:false,reason:'invalid_missions'};
       if(snapshot.ai!==undefined&&!Array.isArray(snapshot.ai))return {ok:false,reason:'invalid_ai'};
+      const invalidSavedResearch=ledger=>{if(ledger===undefined)return false;if(!ledger||typeof ledger!=='object'||Array.isArray(ledger)||!Array.isArray(ledger.projects)||(ledger.unlocks!==undefined&&!Array.isArray(ledger.unlocks))||(ledger.activeProjectId!==undefined&&ledger.activeProjectId!==null&&typeof ledger.activeProjectId!=='string'))return true;const ids=new Set();return ledger.projects.some(project=>{if(!project||typeof project!=='object'||Array.isArray(project)||typeof project.id!=='string'||!project.id.trim()||ids.has(project.id)||(project.progress!==undefined&&(typeof project.progress!=='number'||!Number.isFinite(project.progress)||project.progress<0)))return true;ids.add(project.id);return false;});};
+      if(invalidSavedResearch(snapshot.research))return {ok:false,reason:'invalid_research'};
+      if((snapshot.ai||[]).some(faction=>faction&&invalidSavedResearch(faction.research)))return {ok:false,reason:'invalid_ai_research'};
       const workforce=auditWorkforceIntegrity(snapshot);
       if(workforce.issues.length)return {ok:false,reason:'invalid_workforce_reservations',issues:workforce.issues};
       const shared=auditSharedProjectIntegrity(snapshot);
