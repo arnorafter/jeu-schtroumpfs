@@ -17,6 +17,7 @@ on:
       - 'sw.js'
       - 'animal_mission_lifecycle.test.js'
       - 'player_expedition_launch_contract.test.js'
+      - 'player_expedition_production_wiring.test.js'
       - 'mission_economy_construction_integration.test.js'
       - 'five_year_three_faction_simulation.test.js'
       - 'healer_priority_threshold.test.js'
@@ -81,6 +82,7 @@ jobs:
           save_persistent_storage_ui.test.js
           animal_mission_lifecycle.test.js
           player_expedition_launch_contract.test.js
+          player_expedition_production_wiring.test.js
           mission_economy_construction_integration.test.js
           five_year_three_faction_simulation.test.js
           healer_priority_threshold.test.js
