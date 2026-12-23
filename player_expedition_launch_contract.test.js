@@ -52,6 +52,6 @@ test('player expedition handler uses the engine-validated unique scout pool',()=
  const end=html.indexOf('function registerPlayerWorldDiscovery',start);
  assert.ok(start>=0&&end>start);
  const handler=html.slice(start,end);
- assert.match(handler,/SmurfEngine\\.availableExpeditionScouts\\(state\\)/);
- assert.doesNotMatch(handler,/state\\.people\\.map\\(\\(p,i\\)=>\\(\\{\\.\\.\\.p,index:i\\}\\)\\)\\.filter\\(p=>p\\.job==='scout'/);
+ assert.ok(handler.includes('window.SmurfEngine.availableExpeditionScouts(state)'));
+ assert.ok(!handler.includes("state.people.map((p,i)=>({...p,index:i})).filter(p=>p.job==='scout'"));
 });
