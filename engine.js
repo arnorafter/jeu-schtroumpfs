@@ -545,10 +545,10 @@
       const chosen=eligible.slice(0,n);
       chosen.forEach(p=>{p.job=job;pool.splice(pool.indexOf(p),1);});used+=chosen.length;
     };
-    const medicalNeed=(actor.health??100)<85||people.some(p=>(Number(p.health??100)<90)||(Number(p.illnessMonths)||0)>0||(Number(p.injuryMonths)||0)>0);
+    const medicalNeed=(actor.health??100)<85||people.some(p=>!p.missionId&&!p.identityConflict&&((Number(p.health??100)<90)||(Number(p.illnessMonths)||0)>0||(Number(p.injuryMonths)||0)>0));
     const hasInfirmary=(actor.buildings?.infirmary||0)>0;
-    // Reserve one workforce slot for care while any resident is below 90 health or has an active illness/injury. Without
-    // this reservation, food/building priorities could consume the 60% work cap first.
+    // Reserve one workforce slot only when a resident currently in the village can receive monthly care.
+    // Residents away on missions are excluded by the treatment phase and must not consume this slot.
     const reserveHealer=medicalNeed&&hasInfirmary;
     const population=actor.pop||people.length;
     let gardenerTarget=Math.ceil(population*.25);
