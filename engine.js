@@ -629,7 +629,7 @@
     // Companions are a real recurring food obligation. Trigger food protection early
     // enough to build a reserve before winter instead of waiting for a shortage.
     const foodSafetyThreshold=population*1.5+animalFoodDemand*6;
-    const researchReady=!!(actor.research?.activeProjectId&&Array.isArray(actor.research.projects)&&Number(actor.food||0)>=foodSafetyThreshold&&woodStock>=Math.max(12,population*.8));
+    const researchReady=!!(actor.research?.activeProjectId&&Array.isArray(actor.research.projects)&&actor.research.projects.some(project=>project&&project.id===actor.research.activeProjectId)&&Number(actor.food||0)>=foodSafetyThreshold&&woodStock>=Math.max(12,population*.8));
     // Research uses a real workforce slot; when reserves are safe, trade one gatherer slot for it.
     if(researchReady)gathererTarget=Math.max(1,gathererTarget-1);
     if((Number(actor.food)||0)<foodSafetyThreshold){gardenerTarget+=1;builderTarget=Math.min(builderTarget,1);}
