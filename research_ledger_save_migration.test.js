@@ -1,0 +1,54 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const E = require('./engine.js');
+
+test('legacy saves receive an independent empty research ledger without changing construction knowledge', () => {
+  const legacy = {
+    faction:'blue', knowledge:42, buildings:{garden:1},
+    ai:[{faction:'black',knowledge:17,buildings:{workshop:1}}],
+    people:[], missions:[]
+  };
+  const parsed = E.parseSaveState(JSON.stringify(legacy));
+  assert.equal(parsed.ok, true);
+  assert.deepEqual(parsed.state.research, {projects:[],activeProjectId:null,unlocks:[]});
+  assert.deepEqual(parsed.state.ai[0].research, {projects:[],activeProjectId:null,unlocks:[]});
+  assert.equal(parsed.state.knowledge, 42);
+  assert.equal(parsed.state.ai[0].knowledge, 17);
+});
+
+test('existing research projects, active selection and unlock records survive migration and round trip', () => {
+  const existing = {
+    faction:'girls', knowledge:9,
+    research:{
+      projects:[{id:'historic-project',progress:12}],
+      activeProjectId:'historic-project',
+      unlocks:[{id:'historic-unlock'}]
+    },
+    ai:[{faction:'blue',research:{projects:[{id:'ai-project'}],unlocks:['old-unlock']}}],
+    people:[],missions:[]
+  };
+  const parsed = E.parseSaveState(JSON.stringify(existing));
+  assert.equal(parsed.ok, true);
+  assert.deepEqual(parsed.state.research, existing.research);
+  assert.deepEqual(parsed.state.ai[0].research, {
+    projects:[{id:'ai-project'}], activeProjectId:null, unlocks:['old-unlock']
+  });
+  const saved = E.serializeSaveState(parsed.state);
+  assert.equal(saved.ok, true);
+  const restored = E.parseSaveState(saved.serialized);
+  assert.equal(restored.ok, true);
+  assert.deepEqual(restored.state.research, parsed.state.research);
+});
+
+test('malformed research containers and field types are rejected, not silently replaced', () => {
+  for (const research of [null, [], {projects:'bad'}, {unlocks:{}}, {activeProjectId:7}]) {
+    const parsed = E.parseSaveState(JSON.stringify({research,people:[],missions:[]}));
+    assert.equal(parsed.ok, false, JSON.stringify(research));
+    assert.equal(parsed.reason, 'invalid_research');
+  }
+  const ai = E.parseSaveState(JSON.stringify({
+    people:[],missions:[],ai:[{research:{projects:null}}]
+  }));
+  assert.equal(ai.ok, false);
+  assert.equal(ai.reason, 'invalid_ai_research');
+});
