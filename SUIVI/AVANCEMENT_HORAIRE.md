@@ -1,3 +1,17 @@
+## V255 — campagne de validation recherche 50 ans préparée · 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Test long ajouté :** `active_research_50_year_simulation.test.js` exécute 12 trajectoires de 600 mois pour chacune des trois factions (Bleus, Noirs, Amazones), soit 36 trajectoires / 21 600 mois-village.
+- **Contrôles mensuels :** stocks alimentaires bornés, absence de pénurie alimentaire, plafond de travail commun de 60 %, progression de recherche finie et présence d'une activité de recherche au cours de chaque campagne.
+- **Workflow dédié ajusté :** runner Ubuntu 24.04, timeout de 10 minutes, exécution groupée des tests de poste Recherche, simulation longue, migration du registre et contrat UI ; sortie conservée en artefact.
+- **Commits :** test long `b46c62d852a7b886d23d17db10cf1829617cc81f` ; workflow `27497840588d73458f3bef2243c526f8a887fe29`.
+- **État de validation au relevé :** les fichiers sont présents et relus sur la branche. L'API GitHub n'a retourné aucun workflow associé aux deux commits ; aucun résultat PASS/FAIL des tests n'est donc disponible. La simulation est écrite mais non exécutée dans cette session.
+- **Classeur :** inchangé ; aucun pourcentage global ni tâche clôturée revendiqué.
+- **Suite obligatoire avant clôture V254 :** obtenir un runner effectif, exécuter la suite complète, corriger tout échec observé, puis archiver les résultats chiffrés des trois factions. Aucun coût, durée de projet ou effet de déblocage nouveau n'est introduit.
+- **Bloc 2 :** fermé.
+
+---
+
 ## Correctif V250 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
