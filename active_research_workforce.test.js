@@ -38,6 +38,8 @@ test('researchers do not create progress without an active project', () => {
   const result=E.monthly(actor,0,'blue',{research:1},false);
   assert.equal(result.researchProgress,0);
   assert.equal(result.activeResearchProjectId,null);
+  assert.equal(result.activeJobCounts.research,0,'research without a project must not consume a workforce slot');
+  assert.equal(actor.people[0].fatigue,0,'research without a project must not create fatigue');
 });
 
 test('AI assigns a researcher only when a project exists and reserves are safe', () => {
