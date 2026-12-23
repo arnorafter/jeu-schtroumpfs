@@ -39,3 +39,43 @@ test('building condition migration is idempotent after repeated save and load',(
   assert.equal(second.ok,true);
   assert.deepEqual(second.state.buildingCondition,first.state.buildingCondition);
 });
+
+test('building condition survives the real local-storage write and reload path',()=>{
+  let stored=null;
+  const storage={
+    getItem(){return stored;},
+    setItem(key,value){stored=value;}
+  };
+  const state={
+    faction:'blue',year:1,month:0,people:[],missions:[],animals:[],
+    buildings:{garden:1,kitchen:1},buildingCondition:{garden:74,kitchen:100},
+    ai:[{
+      faction:'black',people:[],missions:[],animals:[],
+      buildings:{garden:1,workshop:1},buildingCondition:{garden:52,workshop:88}
+    }],
+    eventQueue:[],pendingEvent:null
+  };
+  const written=E.writeSaveToStorage(()=>storage,state);
+  assert.equal(written.ok,true);
+  const loaded=E.readSaveFromStorage(()=>storage);
+  assert.equal(loaded.ok,true);
+  assert.deepEqual(loaded.state.buildingCondition,state.buildingCondition);
+  assert.deepEqual(loaded.state.ai[0].buildingCondition,state.ai[0].buildingCondition);
+});
+
+test('legacy save loaded through local storage receives condition defaults without losing game data',()=>{
+  let stored=JSON.stringify({
+    faction:'blue',year:3,month:4,food:57,people:[],missions:[],animals:[],
+    buildings:{garden:2,kitchen:1},
+    ai:[{faction:'black',people:[],missions:[],animals:[],buildings:{workshop:1}}],
+    eventQueue:[],pendingEvent:null
+  });
+  const storage={getItem(){return stored;},setItem(key,value){stored=value;}};
+  const loaded=E.readSaveFromStorage(()=>storage);
+  assert.equal(loaded.ok,true);
+  assert.deepEqual(loaded.state.buildingCondition,{garden:100,kitchen:100});
+  assert.deepEqual(loaded.state.ai[0].buildingCondition,{workshop:100});
+  assert.equal(loaded.state.year,3);
+  assert.equal(loaded.state.month,4);
+  assert.equal(loaded.state.food,57);
+});
