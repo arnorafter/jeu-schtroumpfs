@@ -1,3 +1,18 @@
+## Livraison technique V240 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Potager :** effet moteur raccordé ; +10 % de production alimentaire par niveau. Le bonus saisonnier existant des Amazones est conservé. Le coefficient de 10 % est une nouvelle hypothèse d'équilibrage V240, pas un ancien paramètre validé.
+- **Connaissances :** gain pratique commun aux trois factions : bâtisseurs effectifs × 0,25 par mois. Cela ne constitue pas encore un arbre technologique ni un bâtiment de recherche.
+- **Interface :** fiche du potager mise à jour pour afficher le bonus réel.
+- **Tests ajoutés :** `bloc1_garden_research_effects.test.js`, couvrant les niveaux de potager 0/1/2 sur les trois factions et la parité du gain de connaissances.
+- **Commits :** moteur `5601ab71df32fc099fa2feeff8e3ae857c1d8765` ; interface `003c82e8ee35a095f9f861313b4e76ce45050cdf` ; tests `a1ad8d2c85f9d207382fd6274b7bf1c2e37aa118` ; rapport V240 `cd5aad731eb47a2fa6d2e5975b6fa8bf872d7c4f`.
+- **Preuve :** les fichiers modifiés et le test ont été relus sur la branche. Aucun test Node n'a été exécuté dans cette session ; GitHub Actions n'a retourné aucun workflow pour le commit de test, statut combiné vide. Aucun déploiement Render ni test navigateur revendiqué.
+- **Avancement classeur :** inchangé ; aucune tâche clôturée et aucun pourcentage supplémentaire revendiqué.
+- **Prochaine action :** obtenir l'exécution effective des tests, puis simulation longue des trois factions avec ces changements. Ensuite seulement, définir la recherche technologique et la dégradation/réparation.
+- **Livrable :** [Livraison technique V240](LIVRAISON_BLOC1_V240_POTAGER_RECHERCHE.md).
+
+---
+
 ## Audit V239 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
