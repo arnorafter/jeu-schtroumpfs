@@ -41,6 +41,22 @@
       fibres:(actor.houses||0)*.02+(b.workshop||0)*.02+(b.infirmary||0)*.01
     };
   }
+  function normalizePersonIdentityConflicts(actor){
+    const people=Array.isArray(actor?.people)?actor.people:[];
+    const identityGroups=new Map();
+    people.forEach((p,i)=>{
+      if(p.id==null)p.id=p.personId??((actor.faction||'village')+'-'+(i+1));
+      const id=String(p.id);
+      if(!identityGroups.has(id))identityGroups.set(id,[]);
+      identityGroups.get(id).push(p);
+    });
+    // If duplicate records disagree about mission availability, quarantine every
+    // copy. Otherwise keep the first record as the canonical resident.
+    identityGroups.forEach(group=>{
+      const ambiguousMission=group.length>1&&group.some(p=>!!p.missionId);
+      group.forEach((p,index)=>{p.identityConflict=ambiguousMission||(index>0);});
+    });
+  }
   function monthly(actor, month, faction, jobs, isAI=false){
     const season=Math.floor(month/3), foodYield=[5,6,3,1][season];
     const keys=['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard'];
@@ -49,20 +65,10 @@
     const activeJobCounts=Object.fromEntries(keys.map(k=>[k,0]));
     let healthShortage=0;
     if(Array.isArray(actor.people)){
-      const identityGroups=new Map();
-      actor.people.forEach((p,i)=>{
-        if(p.id==null)p.id=p.personId??`${actor.faction||'village'}-${i+1}`;
+      normalizePersonIdentityConflicts(actor);
+      actor.people.forEach(p=>{
         p.health=clamp(Number(p.health??actor.health??100),0,100);
         p.fatigue=clamp(Number(p.fatigue)||0,0,100);
-        const id=String(p.id);
-        if(!identityGroups.has(id))identityGroups.set(id,[]);
-        identityGroups.get(id).push(p);
-      });
-      // If duplicate records disagree about mission availability, quarantine every
-      // copy. Otherwise keep the first non-mission record as the canonical resident.
-      identityGroups.forEach(group=>{
-        const ambiguousMission=group.length>1&&group.some(p=>!!p.missionId);
-        group.forEach((p,index)=>{p.identityConflict=ambiguousMission||(index>0);});
       });
       const available=actor.people.filter(p=>!p.missionId&&!p.identityConflict);
       const candidates=available.filter(p=>effectiveJob(p)!=='rest'&&canWork(p,effectiveJob(p))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));
@@ -532,6 +538,7 @@
   }
   function allocateAI(actor){
     const people=actor.people||(actor.people=[]);
+    normalizePersonIdentityConflicts(actor);
     const pool=people.filter(p=>!p.missionId&&!p.identityConflict);
     pool.forEach(p=>p.job='rest');
     const totalWorkCap=Math.max(1,Math.floor((actor.pop||people.length)*.6));
