@@ -1,3 +1,15 @@
+## V256 — diagnostic CI et synchronisation GitHub/Render · 23 décembre 2026
+
+- **GitHub synchronisé :** la branche `develop/bloc1-v136` pointe sur le commit `141fc6aadbf12c6852a550abc1a845ca7e1f3a19` au contrôle.
+- **Simulation longue :** fichier `active_research_50_year_simulation.test.js` présent sur la branche. Il décrit 36 trajectoires de 600 mois (21 600 mois-village) avec assertions de stocks, effectifs actifs et progression. Ce sont des contrôles programmés, pas des résultats mesurés.
+- **CI réelle retrouvée :** workflow run #3, ID `51425426525`, commit `27497840588d73458f3bef2243c526f8a887fe29`, terminé en échec. Job `158904413459`, durée environ 2 secondes, `steps=[]`, `runner_id=0`, `runner_name=""`. Le runner n'a pas démarré ; aucun test Node n'a été exécuté. Le changement Ubuntu 24.04 n'a pas résolu le problème.
+- **Diagnostic :** blocage d'attribution du runner GitHub Actions confirmé par les métadonnées du job ; aucune preuve d'échec fonctionnel du moteur, aucune preuve de réussite des tests.
+- **Render production :** le déploiement `dep-dcm2gos8p29s73bb1uh0`, commit `141fc6a`, est confirmé `live` sur le site statique.
+- **Limite de cette livraison :** la suite de test et la simulation longue restent non validées à l'exécution. Aucun résultat de simulation ni absence de pénurie n'est revendiqué.
+- **Bloc 2 :** non commencé. Aucune règle économique, durée de recherche, coût ni effet de déblocage modifié.
+
+---
+
 ## V255 — campagne de validation recherche 50 ans préparée · 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
