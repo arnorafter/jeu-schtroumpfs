@@ -55,6 +55,7 @@ on:
       - 'character_roster_classification.test.js'
       - 'ai_faction_character_rosters.test.js'
       - 'ai_resident_skill_profile_merge.test.js'
+      - 'ai_specialist_profiles_50_year_simulation.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -123,3 +124,4 @@ jobs:
           character_roster_classification.test.js
           ai_faction_character_rosters.test.js
           ai_resident_skill_profile_merge.test.js
+          ai_specialist_profiles_50_year_simulation.test.js
