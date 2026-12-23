@@ -71,6 +71,18 @@ test('research project entries require unique identities and valid non-negative 
   assert.equal(ai.reason,'invalid_ai_research');
 });
 
+test('a selected research project must exist in the same ledger on load and save', () => {
+  const stalePlayer=E.parseSaveState(JSON.stringify({research:{projects:[{id:'other'}],activeProjectId:'missing'},people:[],missions:[]}));
+  assert.equal(stalePlayer.ok,false);
+  assert.equal(stalePlayer.reason,'invalid_research');
+  const staleAI=E.parseSaveState(JSON.stringify({people:[],missions:[],ai:[{research:{projects:[],activeProjectId:'missing'}}]}));
+  assert.equal(staleAI.ok,false);
+  assert.equal(staleAI.reason,'invalid_ai_research');
+  const staleSave=E.serializeSaveState({people:[],missions:[],research:{projects:[],activeProjectId:'missing'}});
+  assert.equal(staleSave.ok,false);
+  assert.equal(staleSave.reason,'invalid_research');
+});
+
 test('serialization refuses malformed research ledgers before writing a save', () => {
   const invalidStates = [
     {research:{projects:[{id:'x',progress:-2}]}},
