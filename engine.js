@@ -8,7 +8,7 @@
   const JOB_SKILL={gardener:'agriculture',gatherer:'observation',builder:'construction',healer:'soin',scout:'exploration',cook:'cuisine',artisan:'artisanat',steward:'organization',guard:'protection',research:'research'};
   const TRAIT_EFFECTS={
     worker:{all:.03}, diligent:{all:.03}, organized:{steward:.03}, patient:{healer:.02,gardener:.02}, thoughtful:{steward:.03,research:.03}, curious:{scout:.03,gatherer:.02,research:.02},
-    curious:{scout:.03,gatherer:.02}, cautious:{scout:.02,guard:.02},
+    curious:{scout:.03,gatherer:.02,research:.02}, cautious:{scout:.02,guard:.02},
     brave:{scout:.02,guard:.03}, creative:{artisan:.03,builder:.02},
     clumsy:{builder:-.03,artisan:-.03}, generous:{healer:.03,steward:.02},
     sociable:{healer:.02,cook:.02,steward:.03}, grumpy:{cook:-.03,healer:-.02},
