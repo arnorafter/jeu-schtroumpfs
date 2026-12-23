@@ -1,3 +1,16 @@
+## Validation V248 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Tests supplémentaires :** deux tests couvrent désormais le vrai cycle `writeSaveToStorage` / `readSaveFromStorage` : conservation des conditions du joueur et d'une faction IA ; migration d'une ancienne sauvegarde via le stockage local avec conservation de l'année, du mois et des ressources.
+- **CI :** GitHub Actions run #232, commit `415d247087b63d57172e2fe17cf7da4cfa5faac0` : job `legacy-rest-regressions` terminé avec succès ; l'étape d'exécution des tests ciblés est passée.
+- **Déploiement :** Render deploy `dep-dclugv3l550s73d31sk0`, commit `415d247087b63d57172e2fe17cf7da4cfa5faac0` : **LIVE**.
+- **Validation précédente :** GitHub Actions run #231 (initialisation des nouvelles parties joueur/IA) terminé avec succès.
+- **Limite :** aucune dégradation météo, réparation, coût, durée ou effet de seuil n'est activé. La condition reste un état persistant initialisé à 100.
+- **Classeur :** inchangé ; aucun pourcentage de progression revendiqué.
+- **Suite Bloc 1 :** poursuivre la compatibilité des sauvegardes et préparer les fixtures représentatives avant toute activation de règles d'usure/réparation.
+
+---
+
 ## Intégration V247 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
