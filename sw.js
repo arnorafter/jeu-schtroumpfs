@@ -1,4 +1,4 @@
-const CACHE='foret-schtroumpfante-v40';
+const CACHE='foret-schtroumpfante-v41';
 const CORE=['./','./index.html','./engine.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
