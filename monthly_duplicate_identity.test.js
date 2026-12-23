@@ -224,3 +224,40 @@ test('person assignment still rejects identities that collide after normalizatio
   assert.equal(actor.people[0].job,'rest');
   assert.equal(actor.people[1].job,'rest');
 });
+
+
+test('AI allocation quarantines duplicate resident identities before assigning village jobs',()=>{
+  const actor={
+    faction:'blue',pop:4,food:100,wood:100,fibres:30,tools:0,health:100,security:80,
+    buildings:{},
+    people:[
+      {id:'ai-duplicate',job:'rest',skill:3,health:100,fatigue:0},
+      {id:'ai-duplicate',job:'rest',skill:3,health:100,fatigue:0},
+      {id:'ai-other-1',job:'rest',skill:2,health:100,fatigue:0},
+      {id:'ai-other-2',job:'rest',skill:2,health:100,fatigue:0}
+    ]
+  };
+  E.allocateAI(actor);
+  assert.equal(actor.people[0].identityConflict,false);
+  assert.equal(actor.people[1].identityConflict,true);
+  assert.equal(actor.people[1].job,'rest','a duplicate record must not receive a fictitious village assignment');
+  assert.ok(actor.people.filter(p=>p.job!=='rest'&&!p.identityConflict).length<=2);
+});
+
+test('AI allocation quarantines both sides of a duplicate identity when one record is on mission',()=>{
+  const actor={
+    faction:'blue',pop:4,food:100,wood:100,fibres:30,tools:0,health:100,security:80,
+    buildings:{},
+    people:[
+      {id:'ai-mission-duplicate',job:'rest',missionId:'expedition-duplicate',skill:3,health:100,fatigue:0},
+      {id:'ai-mission-duplicate',job:'rest',skill:3,health:100,fatigue:0},
+      {id:'ai-other-1',job:'rest',skill:2,health:100,fatigue:0},
+      {id:'ai-other-2',job:'rest',skill:2,health:100,fatigue:0}
+    ],
+    missions:[{id:'expedition-duplicate',team:[0]}]
+  };
+  E.allocateAI(actor);
+  assert.equal(actor.people[0].identityConflict,true);
+  assert.equal(actor.people[1].identityConflict,true);
+  assert.equal(actor.people[1].job,'rest','a duplicate of a mission member must not be assigned to village work');
+});
