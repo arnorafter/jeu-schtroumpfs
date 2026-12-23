@@ -73,7 +73,7 @@ test('three factions sustain building services, care, animals and construction o
         metrics[faction].foodProduction+=economy.foodProd||0;
         if(economy.gardenBonus>1){
           metrics[faction].gardenBonusMonths++;
-          metrics[faction].gardenBonusFood+=(economy.foodProd||0)*(1-1/economy.gardenBonus);
+          metrics[faction].gardenBonusFood+=(economy.gardenFoodProd||0)*(1-1/economy.gardenBonus);
         }
         metrics[faction].knowledgeGained+=(Number(actor.knowledge)||0)-knowledgeBefore;
         if(economy.healthShortage>0){
@@ -130,6 +130,7 @@ test('three factions sustain building services, care, animals and construction o
 
     actors.forEach((actor,i)=>{
       const faction=factions[i],m=metrics[faction];
+      assert.equal(actor.buildings.garden,1,`${faction} garden retained after 50 years, seed ${seed}`);
       assert.equal(actor.buildings.infirmary,1,`${faction} infirmary after 50 years, seed ${seed}`);
       assert.equal(actor.buildings.workshop,1,`${faction} workshop after 50 years, seed ${seed}`);
       assert.equal(actor.buildings.watch,1,`${faction} watchtower after 50 years, seed ${seed}`);
