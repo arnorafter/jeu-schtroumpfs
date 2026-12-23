@@ -6,7 +6,7 @@
 - **Progression par bloc :** non calculable avec preuve, car le classeur ne relie pas explicitement les tâches aux blocs.
 - **Chantier V227 :** correction de la réservation médicale déclenchée à tort par un résident malade/blessé mais absent en mission. Le besoin individuel ne réserve désormais un soigneur que pour un résident présent au village et non conflictuel ; les patients en mission restent exclus du soin mensuel comme auparavant.
 - **Preuve rouge avant correction :** [run #196](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51272701170), assertion attendue 0 mais valeur observée 1.
-- **CI après correction :** [Bloc 1 #197 — 138/138 PASS, 0 échec](https://github.com/arnorafter/jeu-schtroumpps/actions/runs/51272774993).
+- **CI après correction :** [Bloc 1 #197 — 138/138 PASS, 0 échec](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51272774993).
 - **Commits :** test isolé `df36eef63e97e5e0017620ea1c908c8764b6f010` ; moteur `a47e16fd92c37d13b22db44e948152185052519a`.
 - **Render :** commit exact **LIVE**, déploiement `dep-dcln6mm7bikc73b867a0`.
 - **Classeur :** l'onglet « Tableau de bord » reste à 426 / 329 / 19 / 78 et 79,46 %, tandis que le détail affiche 428 / 331 / 19 / 78 et 79,56 %. Écart conservé sans transfert ni écrasement.
