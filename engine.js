@@ -103,8 +103,12 @@
     // (notably village threats). Previously threat resolution read serviceLast,
     // but the monthly loop never refreshed it, so guards had no effect.
     actor.serviceLast={...services};
+    // Every garden level improves the settlement's food yield by 10%.
+    // Keep the faction's existing seasonal specialty inside the same multiplier.
+    const gardenBonus=1+Math.max(0,Number(b.garden)||0)*.10;
     let foodProd=eff.gardener*foodYield+eff.gatherer*(season===3?2:1);
     if(faction==='girls' && season===0) foodProd+=eff.gardener*.33;
+    foodProd*=gardenBonus;
     let woodProd=eff.builder*.4+eff.gatherer*.45;
     if(faction==='black') woodProd+=eff.gatherer*.4;
     let fibreProd=eff.gatherer*.25;
@@ -122,7 +126,9 @@
     actor.fibres=clamp((actor.fibres||0)+fibreProd-upkeep.fibres,0,fibreCap);
     actor.med=clamp((actor.med||0)+medProd-medUse,0,60+20*(b.warehouse||0));
     actor.tools=clamp((actor.tools||0)+toolProd,0,40);
-    if(faction==='blue') actor.knowledge=(actor.knowledge||0)+eff.builder*.25;
+    // Practical knowledge is gained through construction in every settlement;
+    // faction differences remain in their existing specialties, not access to learning.
+    actor.knowledge=(Number(actor.knowledge)||0)+eff.builder*.25;
     // Services give modest, visible benefits only when a resident is actually assigned.
     const moraleGain=services.kitchen*.7;
     actor.morale=clamp((actor.morale??70)+moraleGain,0,100);
@@ -169,7 +175,7 @@
       actor.fatigue=clamp((actor.fatigue||0)+load-(jobs.rest||0)*4,0,100);
     }
     if(!Array.isArray(actor.people))Object.keys(jobs||{}).forEach(k=>{activeJobCounts[k]=Math.max(0,Number(jobs[k])||0);});
-    return {jobs,effectiveJobs:eff,activeJobCounts,foodProd,foodConsumed:actor.pop||0,woodProd,fibreProd,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
+    return {jobs,effectiveJobs:eff,activeJobCounts,foodProd,gardenBonus,foodConsumed:actor.pop||0,woodProd,fibreProd,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
   }
   // Shared housing progress rule: a home needs two actually active builders for each of its two work months.
   // Keep simultaneous narrative events instead of silently discarding every event
