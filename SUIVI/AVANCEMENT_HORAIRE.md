@@ -1919,3 +1919,13 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Commits :** moteur `da4ddf56fddbb166b4220ea05148a85628c9c805` ; tests `6186fd4703c7939910d63f653176f58f026b0339`.
 - **Validation :** code et tests ajoutés ; exécution non confirmée. Publication à vérifier.
 - **Périmètre :** Bloc 1 uniquement ; aucun seuil, coefficient ou règle économique modifié. Bloc 2 non commencé.
+
+
+## V265 — registre de recherche incomplet avec sélection active · 23 décembre 2026
+
+- **Défaut détecté :** une sauvegarde pouvait omettre la liste `projects` tout en conservant un `activeProjectId`. La migration créait alors une liste vide sans effacer cette sélection, recréant une référence orpheline après validation.
+- **Correction :** le chargement refuse maintenant ce cas pour le joueur et les factions IA. Un registre partiel sans sélection active reste migrable.
+- **Tests ajoutés :** cas joueur, IA et cas partiel inactif autorisé.
+- **Commits :** moteur `6455e335e80861577ed7e1a13c7f7ff83777f94c` ; tests `c681a0968f48c9d9cbe646995d487ac62e3d4594`.
+- **Validation :** code et tests ajoutés ; exécution non confirmée. Publication à vérifier.
+- **Périmètre :** Bloc 1 uniquement ; aucun changement de règle économique, seuil ou coefficient. Bloc 2 non commencé.
