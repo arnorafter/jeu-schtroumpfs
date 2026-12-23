@@ -17,20 +17,21 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </head>
 <body><main>
 <section class="panel">
-  <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 09H02 (EUROPE/PARIS) • V230</p>
-  <h2>Les expéditions IA excluent les fiches dupliquées avant de choisir les éclaireurs</h2>
+  <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 09H09 (EUROPE/PARIS) • V231</p>
+  <h2>Expéditions joueur : contrôle de production et cache PWA synchronisés</h2>
   <div class="big">79,56 %</div>
   <p class="muted">Classeur V86 — onglet Avancement détaillé · 428 tâches · delta de clôture <strong>+0 point</strong></p>
   <div class="stats"><div class="stat"><strong class="green">331</strong><span>Terminées</span></div><div class="stat"><strong class="blue">19</strong><span>En cours</span></div><div class="stat"><strong class="yellow">78</strong><span>À faire</span></div></div>
   <div class="bar"><div style="background:#00D65A;width:77.34%"></div><div style="background:#008CFF;width:4.44%"></div><div style="background:#FFE600;flex:1"></div></div>
   <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,34 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,44 % en cours / prochaine étape</span><span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
-  <p><strong>Correction V230 :</strong> <code>planAIMission()</code> normalise désormais les identités avant de sélectionner les éclaireurs et exclut les copies secondaires neutralisées. Une fiche canonique peut rester sélectionnable ; l'audit continue de signaler la duplication source. Règles d'expédition, seuils et coefficients inchangés.</p>
-  <p><strong>Preuve :</strong> <strong class="green">57/57 PASS, 0 échec</strong> — <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51281826174">CI identité mensuelle #75</a>. Deux assertions de test ont été corrigées après des runs rouges ; aucune règle moteur n'a été affaiblie.</p>
-  <p><strong>Commits :</strong> moteur <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/8ce22ff37fe09968dd825870ff67d9ad7af42e93"><code>8ce22ff</code></a> · test <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/91b98fb1cfcbd9c4906608163913f6e4b59d9973"><code>91b98fb</code></a> · assertions finales <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/4a92bde415cf1a10c4366b709e77fa9699d4aefc"><code>4a92bde</code></a>.</p>
+  <p><strong>Correction V231 :</strong> cache PWA mis à jour de v40 à v41 ; le test de câblage des expéditions joueur est maintenant aligné sur l'interface livrée et inclus dans la CI Bloc 1. Contrôles couverts : sélection d'éclaireurs uniques, route avant débit, remboursement en cas d'échec du compagnon, libération de l'équipe et de l'animal au retour.</p>
+  <p><strong>Preuve :</strong> <strong class="green">145/145 PASS, 0 échec</strong> — <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51283133899">CI Bloc 1 #...</a>. Le test de production des expéditions est inclus dans cette exécution.</p>
+  <p><strong>Commits :</strong> test <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/15940a46071fe80daeb7d8aaec72cd71115daaa6"><code>15940a4</code></a> · cache PWA <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/20001f28c743110e2aae2772985e9cfbeaa0973b"><code>20001f2</code></a> · CI <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/265ee33d62a789372bc81f302c945b37fdd158c1"><code>265ee33</code></a>.</p>
   <p><strong>Classeur :</strong> 331 terminées / 19 en cours / 78 à faire sur 428 ; cumul 79,56 %, delta +0. Aucun statut modifié. L'onglet Tableau de bord conserve 426 / 329 / 19 / 78 et 79,46 % ; écart historique conservé. Ventilation par blocs non calculable avec preuve explicite.</p>
-  <p><strong>Render :</strong> branche <code>develop/bloc1-v136</code>, auto-déploiement activé. <span class="green">LIVE</span> sur le commit du tableau de bord <code>5c92e4246719689a8e22f1bf1e6b522186fa36f9</code> (déploiement <code>dep-dclo0agae00c73ad13og</code>). L'ouverture indépendante du contenu HTTPS a échoué via l'outil de consultation ; le statut Render LIVE est confirmé, mais aucun contrôle navigateur n'est revendiqué. <strong>Limites :</strong> suite identité mensuelle uniquement (57 tests), pas une nouvelle suite Bloc 1 complète ; aucun test navigateur/iPhone revendiqué.</p>
-  <p><strong>Prochaine action :</strong> vérifier la sauvegarde/reprise d'une expédition IA et la cohérence des identités, réservations, membres d'équipe et animaux après rechargement. Bloc 1 uniquement ; Bloc 2 fermé.</p>
-  <p><a href="../LIVRAISON_BLOC1_V230_2026-12-23_0902.md">Livraison détaillée V230</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
+  <p><strong>Render :</strong> le commit de code/workflow <code>265ee33d62a789372bc81f302c945b37fdd158c1</code> est LIVE (déploiement <code>dep-dclo2tqlti0s73frhi30</code>). Les fichiers de suivi V231 déclenchent un nouveau déploiement ; vérification finale après publication.</p>
+  <p><strong>Limites :</strong> la mise à jour du cache est publiée ; son activation côté navigateur suit le cycle normal du service worker. Aucun test navigateur/iPhone ni lecture indépendante du contenu HTTPS revendiqué. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+  <p><strong>Prochaine action :</strong> poursuivre les tests de bout en bout des expéditions joueur et IA après sauvegarde/rechargement, sans rouvrir les règles validées.</p>
+  <p><a href="../LIVRAISON_BLOC1_V231_2026-12-23_0909.md">Livraison détaillée V231</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
 </section>
 <section class="panel">
   <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 08H43 (EUROPE/PARIS) • V228</p>
