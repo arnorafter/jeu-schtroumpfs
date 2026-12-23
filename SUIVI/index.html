@@ -17,6 +17,22 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </head>
 <body><main>
 <section class="panel">
+  <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 08H49 (EUROPE/PARIS) • V229</p>
+  <h2>Une même fiche Schtroumpf ne peut plus compter deux fois dans une expédition joueur</h2>
+  <div class="big">79,56 %</div>
+  <p class="muted">Classeur V86 — onglet Avancement détaillé · 428 tâches · delta de clôture <strong>+0 point</strong></p>
+  <div class="stats"><div class="stat"><strong class="green">331</strong><span>Terminées</span></div><div class="stat"><strong class="blue">19</strong><span>En cours</span></div><div class="stat"><strong class="yellow">78</strong><span>À faire</span></div></div>
+  <div class="bar"><div style="background:#00D65A;width:77.34%"></div><div style="background:#008CFF;width:4.44%"></div><div style="background:#FFE600;flex:1"></div></div>
+  <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,34 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,44 % en cours</span><span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
+  <p><strong>Correction V229 :</strong> le lancement d'expédition joueur passe désormais par une sélection moteur qui normalise les identités avant de choisir les éclaireurs. Une identité dupliquée ne peut pas représenter deux membres de la même équipe ; si une copie est déjà en mission, toutes les copies sont exclues.</p>
+  <p><strong>Preuve :</strong> <strong class="green">141/141 PASS, 0 échec</strong> — <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51279617608">CI Bloc 1</a> ; <strong class="green">56/56 PASS</strong> — <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51279476062">régression identité mensuelle</a>. Un premier run UI a échoué sur une regex de test mal échappée ; assertion corrigée, run complet suivant vert.</p>
+  <p><strong>Commit moteur :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/e6ac936d9651a8f22e8abadf5185a9e176c3dcff"><code>e6ac936</code></a>. <strong>Intégration UI :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/5d28e66b65e97d0ecace3b7082bad3a2b56da1bb"><code>5d28e66</code></a>. <strong>Render :</strong> <span class="green">LIVE</span> sur le HEAD confirmé <code>9bdf8b5</code>.</p>
+  <p><strong>Classeur :</strong> 331 terminées / 19 en cours / 78 à faire sur 428 ; cumul 79,56 %, delta +0. Aucun statut modifié. L'onglet Tableau de bord reste à 426 / 329 / 19 / 78 et 79,46 % ; écart conservé.</p>
+  <p><strong>Limite :</strong> contenu HTTPS non relu indépendamment ; aucun test navigateur/iPhone revendiqué.</p>
+  <p><strong>Prochaine action :</strong> tester réservation, sauvegarde/rechargement, retour d'expédition et réintégration médicale/professionnelle. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+  <p><a href="../LIVRAISON_BLOC1_V229_2026-12-23_0849.md">Livraison détaillée V229</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
+</section>
+<section class="panel">
   <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 08H43 (EUROPE/PARIS) • V228</p>
   <h2>L'IA écarte les fiches Schtroumpfs en double avant d'attribuer les métiers</h2>
   <div class="big">79,56 %</div>
