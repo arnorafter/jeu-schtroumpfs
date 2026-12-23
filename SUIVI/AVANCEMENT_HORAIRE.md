@@ -1,3 +1,16 @@
+## Correctif V250 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **V249 validé :** la migration initialise désormais la condition uniquement pour les bâtiments dont le niveau est strictement supérieur à zéro ; les conditions explicitement enregistrées restent préservées, même si le niveau est nul.
+- **Validation V249 :** GitHub Actions run #234 terminé avec succès ; Render deploy `dep-dclui53bbprs738cl9kg`, commit `fae6133f7ea5779239ddc88f662d8e1b70713cb6` : **LIVE**.
+- **V250 — protection contre les données de condition corrompues :** le parseur refuse maintenant une valeur `buildingCondition` qui n'est pas un objet valide, pour le joueur comme pour les factions IA, au lieu de remplacer silencieusement les données par un objet vide.
+- **Tests ajoutés :** deux tests vérifient le rejet des conditions mal formées côté joueur et côté IA. Les cas de niveau zéro restent couverts.
+- **Limites :** aucune règle d'usure, de météo ou de réparation n'est activée ; aucun coût, seuil ou délai n'est inventé. Aucune sauvegarde réelle d'utilisateur n'a été utilisée comme fixture ; les cas de test sont synthétiques et identifiés comme tels.
+- **Classeur :** inchangé ; aucun pourcentage de progression revendiqué.
+- **Statut V250 :** commits moteur et tests poussés ; CI et déploiement à contrôler.
+
+---
+
 ## Validation V248 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
