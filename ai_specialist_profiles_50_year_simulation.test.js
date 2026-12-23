@@ -43,6 +43,7 @@ for (const [index, faction] of ['blue','black','girls'].entries()) {
     const baseline = simulateFiftyYears(neutral, faction, true);
     const specialistTotal = specialist.totals.food + specialist.totals.wood + specialist.totals.fibres + specialist.totals.tools;
     const baselineTotal = baseline.totals.food + baseline.totals.wood + baseline.totals.fibres + baseline.totals.tools;
+    console.log(`50Y ${faction}: specialist=${specialistTotal.toFixed(2)}, neutral=${baselineTotal.toFixed(2)}, delta=${((specialistTotal/baselineTotal-1)*100).toFixed(2)}%`);
     assert.ok(specialistTotal > baselineTotal * 1.01,
       `${faction}: specialist output ${specialistTotal.toFixed(2)} should exceed neutral ${baselineTotal.toFixed(2)} by at least 1%`);
     assert.equal(profiled.people.length, 15);
