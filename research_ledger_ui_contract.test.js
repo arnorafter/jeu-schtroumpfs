@@ -9,9 +9,9 @@ test('research ledger is reachable from the game navigation', () => {
   assert.match(html, /if\(tab==='research'\)/);
 });
 
-test('new player and both AI factions start with independent empty research ledgers', () => {
-  assert.match(html, /knowledge:0,research:\{projects:\[\],activeProjectId:null,unlocks:\[\]\},pop:15/);
-  assert.equal((html.match(/knowledge:0,research:\{projects:\[\],activeProjectId:null,unlocks:\[\]\},relation:0,known:false/g) || []).length, 2);
+test('new player and both AI factions start with an active forest-study project', () => {
+  assert.match(html, /knowledge:0,research:\\{projects:\\[\\{id:'forest_study',name:'Étude de la forêt',progress:0\\}\\],activeProjectId:'forest_study',unlocks:\\[\\]\\},pop:15/);
+  assert.equal((html.match(/research:\\{projects:\\[\\{id:'forest_study',name:'Étude de la forêt',progress:0\\}\\],activeProjectId:'forest_study',unlocks:\\[\\]\\},relation:0,known:false/g) || []).length, 2);
 });
 
 test('research screen reads saved projects and unlocks without changing gameplay rules', () => {
