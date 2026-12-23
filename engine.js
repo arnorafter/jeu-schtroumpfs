@@ -907,7 +907,8 @@
       if(isPlaceholder)person.name=profile[0];
       if(!person.role||person.role==='ordinary')person.role=profile[1];
       if(!person.emoji)person.emoji=actor.faction==='girls'?'🌸':actor.faction==='black'?'🌑':'🧢';
-      if(!person.skills||!Object.keys(person.skills).length)person.skills={...profile[3]};
+      person.skills=person.skills&&typeof person.skills==='object'&&!Array.isArray(person.skills)?{...person.skills}:{};
+      Object.entries(profile[3]||{}).forEach(([skill,value])=>{if(person.skills[skill]==null)person.skills[skill]=value;});
       if(!Array.isArray(person.traits)||!person.traits.length)person.traits=[profile[2]];
       if(isPlaceholder&&(!person.job||person.job==='rest'))person.job=profile[1];
       person.profileVersion=Math.max(Number(person.profileVersion)||0,1);
