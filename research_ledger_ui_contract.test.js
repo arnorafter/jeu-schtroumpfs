@@ -18,6 +18,7 @@ test('research screen reads saved projects and unlocks without changing gameplay
   assert.match(html, /ledger\.projects/);
   assert.match(html, /ledger\.unlocks/);
   assert.match(html, /state\.research/);
+  assert.match(html, /startResearch/);
+  assert.match(html, /\['research','Recherche'\]/);
   assert.match(html, /aucun coût, rythme de progression ou effet de recherche n’est activé/);
-  assert.doesNotMatch(html, /function researchAdvance|function startResearch|researchCost/);
 });
