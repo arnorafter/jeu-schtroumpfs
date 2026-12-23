@@ -15,7 +15,7 @@ function queueEvent(event){return window.SmurfEngine.queuePendingEvent(state,eve
 function completeEvent(){window.SmurfEngine.completePendingEvent(state);$('#modalroot').innerHTML='';if(state.pendingEvent)setTimeout(showEvent,0);}
 function makeAIResidents(){return Array.from({length:15},(_,i)=>({id:`ai-${i+1}`,name:`Habitant ${i+1}`,role:'ordinary',job:'rest',emoji:'🧢',skill:2,fatigue:0,health:100,healthStatus:'stable',traits:[]}));}
 function fresh(f){const seed=Math.floor(Math.random()*2147483646)+1;const roster=[
-{name:'Grand Schtroumpf',role:'guide',job:'rest',emoji:'🧙',skill:4,traits:['curieux'],skills:{knowledge:5,organization:4,observation:4}},
+{name:'Grand Schtroumpf',origin:'canonique_officiel',role:'guide',job:'rest',emoji:'🧙',skill:4,traits:['curieux'],skills:{knowledge:5,organization:4,observation:4}},
 {name:'Schtroumpf bricoleur',origin:'canonique_officiel',role:'builder',job:'builder',emoji:'🔨',skill:4,traits:['créatif'],skills:{construction:5,artisanat:5,organization:3}},
 {name:'Schtroumpf paysan',origin:'canonique_officiel',role:'farmer',job:'gardener',emoji:'🌱',skill:4,traits:['travailleur'],skills:{agriculture:5,cuisine:4,observation:3}},
 {name:'Schtroumpf costaud',origin:'canonique_officiel',role:'guard',job:'rest',emoji:'💪',skill:3,traits:['courageux'],skills:{protection:5,exploration:4}},
