@@ -340,3 +340,25 @@ test('four-year emergency recovery survives consecutive autumn and winter storms
   console.log('FOUR-YEAR EMERGENCY RECOVERY METRICS',JSON.stringify(metrics));
   assert.deepEqual(Object.keys(metrics),['blue','black','girls']);
 });
+
+
+test('medical reservation does not create a phantom healer when every resident is unavailable',()=>{
+  const actor={
+    faction:'blue',pop:10,food:40,wood:40,fibres:20,stone:20,med:10,tools:5,
+    morale:65,health:80,fatigue:0,monthIndex:0,
+    buildings:{infirmary:1,kitchen:1,warehouse:1,workshop:1},
+    people:Array.from({length:10},(_,i)=>({
+      id:'unavailable-'+i,job:'rest',skill:3,
+      health:i===0?70:100,fatigue:95,
+      ...(i===0?{injuryMonths:3,healthStatus:'injured'}:{})
+    }))
+  };
+  const jobs=engine.allocateAI(actor);
+  const missionWorkers=actor.people.filter(p=>p.missionId).length;
+  const activeWorkers=actor.people.filter(p=>p.job!=='rest'&&!p.missionId).length;
+  assert.equal(jobs.healer||0,0,'no exhausted resident may be assigned to medical care');
+  assert.equal(activeWorkers,0,'unavailable residents must remain at rest');
+  assert.equal(missionWorkers+activeWorkers,0);
+  assert.ok(missionWorkers+activeWorkers<=Math.floor(actor.pop*.6));
+  assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[]);
+});
