@@ -10,8 +10,8 @@ test('research ledger is reachable from the game navigation', () => {
 });
 
 test('new player and both AI factions start with an active forest-study project', () => {
-  assert.match(html, /knowledge:0,research:\\{projects:\\[\\{id:'forest_study',name:'Étude de la forêt',progress:0\\}\\],activeProjectId:'forest_study',unlocks:\\[\\]\\},pop:15/);
-  assert.equal((html.match(/research:\\{projects:\\[\\{id:'forest_study',name:'Étude de la forêt',progress:0\\}\\],activeProjectId:'forest_study',unlocks:\\[\\]\\},relation:0,known:false/g) || []).length, 2);
+  assert.ok(html.includes("knowledge:0,research:{projects:[{id:'forest_study',name:'Étude de la forêt',progress:0}],activeProjectId:'forest_study',unlocks:[]},pop:15"));
+  assert.equal(html.split("research:{projects:[{id:'forest_study',name:'Étude de la forêt',progress:0}],activeProjectId:'forest_study',unlocks:[]},relation:0,known:false").length-1,2);
 });
 
 test('research screen reads saved projects and unlocks without changing gameplay rules', () => {
@@ -20,5 +20,5 @@ test('research screen reads saved projects and unlocks without changing gameplay
   assert.match(html, /state\.research/);
   assert.match(html, /startResearch/);
   assert.match(html, /\['research','Recherche'\]/);
-  assert.match(html, /aucun coût, rythme de progression ou effet de recherche n’est activé/);
+  assert.match(html, /progression dépend des chercheurs réellement actifs/);
 });
