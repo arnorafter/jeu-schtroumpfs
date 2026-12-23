@@ -1801,3 +1801,17 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Limites :** la recherche n'est pas encore une mécanique jouable : ses règles métier restent à définir. Aucun test manuel réel sur iPhone/navigateur n'est revendiqué.
 
 **Suivi global :** Bloc 1 uniquement ; Bloc 2 non commencé. Classeur de progression non modifié ; aucun pourcentage ni tâche clôturée ajouté sur la seule base de ces livraisons.
+
+
+## V254 — recherche active par affectation d'habitants · 23 décembre 2026
+
+- **Décision utilisateur :** option A validée — la recherche est une activité active qui mobilise des habitants.
+- **Poste ajouté :** `research` / « Recherche », assignable depuis l'écran Habitants. Il n'est pas classé comme travail physique ; il reste soumis aux contrôles de disponibilité, santé, fatigue, missions et plafond commun de 60 %.
+- **Progression :** chaque chercheur réellement actif augmente la progression du projet sélectionné selon son facteur de compétence et ses traits, en utilisant les facteurs de travail existants. La progression n'avance pas sans projet actif. Le compteur `knowledge` de construction reste séparé.
+- **Projet de départ :** « Étude de la forêt », initialisé pour le joueur et les deux factions IA dans une nouvelle partie. Les anciennes sauvegardes peuvent lancer ce projet depuis l'onglet Recherche.
+- **IA :** les villages IA peuvent affecter un chercheur lorsque le projet est actif et que les réserves alimentaires et de bois sont au-dessus des seuils de sécurité existants ; un créneau est alors pris sur la cueillette, dans le plafond de travail.
+- **Tests ajoutés :** affectation du poste, calcul de progression, absence de progression sans projet, allocation IA et maintien du plafond.
+- **Commits :** moteur `cea31e9af32ad5c03c639c6bbae4db762a7ce3c4`, correctif traits `bf53f05e1e35593433fb40b5de719647b3995f26`, interface `8f16355e83a84e2707cf43cd75219b0d50f41fd9`, allocation IA `cbd424f34db92da798c5516657f1964acc6edd76`, nettoyage moteur `6af1113b97057a058d5594b7ed1289a7d6b90c89`, tests `510fffadb581bbf5578c3555531e79e40d603432`, CI `97544d9996fbb5c8673188d728c96d12837f87bb`, correctif interface `b490b70aceed6841fcafd9e7bd646129097912ad`, tests UI `a517499f1a18d98af36778886ce9c070e1fcc6a7`.
+- **Déploiement :** Render du commit `be5a7dea1aa4f086c303bbbe85087010bed54217` confirmé LIVE.
+- **Validation en attente :** les runs GitHub #252/#255 et la validation isolée #1/#2 se terminent en échec, mais l'API ne fournit ni étapes ni logs ni artefacts pour ces jobs (steps null, logs 404, artefacts absents). La livraison n'est donc pas déclarée validée CI. Une investigation des runners/tests reste nécessaire avant de clore V254.
+- **Limites conservées :** aucun coût de recherche, seuil de fin, bonus ou effet de déblocage n'est inventé. La progression est mesurée en points de travail sans fin automatique ; les effets des futurs déblocages restent à définir. Bloc 1 uniquement ; Bloc 2 non commencé. Classeur de progression inchangé.
