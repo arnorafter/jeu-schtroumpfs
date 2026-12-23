@@ -1879,3 +1879,13 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Exécution :** non validée à cette heure. Les workflows GitHub précédents échouent avant la première étape (jobs sans étapes ni logs) ; ce nouveau test n'est pas présenté comme exécuté ni réussi.
 - **Déploiement :** le site Render publie le moteur et l'interface ; ce changement concerne uniquement un fichier de test et le présent journal.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucun paramètre gelé ni coefficient économique modifié. Classeur et pourcentage global inchangés.
+
+
+## V261 — intégrité des projets de recherche sauvegardés · 23 décembre 2026
+
+- **Défaut corrigé :** le parseur acceptait des entrées de projet nulles ou non-objets, des identifiants absents/vides ou dupliqués, ainsi que des progressions négatives ou non numériques.
+- **Correction :** validation stricte des entrées `research.projects` pour le joueur et les factions IA. Les champs métier non concernés et les déblocages existants sont conservés ; un identifiant actif orphelin reste traité par le garde-fou IA existant, sans réécriture automatique de sauvegarde.
+- **Tests ajoutés :** entrées nulles, identité absente, doublons, progression négative/non numérique et ledger IA mal formé.
+- **Commits :** moteur `e4e040a4d289ed45bca131c7c01b7d1c05e94acb` ; tests `a85365ab27d0ba0413e7e2b8040e3438d179dd1f`.
+- **Publication :** Render confirme LIVE le moteur `e4e040a4d289ed45bca131c7c01b7d1c05e94acb`. La publication du commit de tests est distincte ; elle ne constitue pas une exécution des tests.
+- **Limites :** aucune simulation de campagne revendiquée, aucune règle économique ni coefficient modifié. Classeur et pourcentage global inchangés. Bloc 1 uniquement ; Bloc 2 non commencé.
