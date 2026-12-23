@@ -17,6 +17,23 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </head>
 <body><main>
 <section class="panel">
+  <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 08H08 (EUROPE/PARIS) • V227</p>
+  <h2>Un résident en mission ne réserve plus inutilement le soigneur du village</h2>
+  <div class="big">79,56 %</div>
+  <p class="muted">Classeur V86 — onglet Avancement détaillé · 428 tâches · delta de clôture <strong>+0 point</strong></p>
+  <div class="stats"><div class="stat"><strong class="green">331</strong><span>Terminées</span></div><div class="stat"><strong class="blue">19</strong><span>En cours</span></div><div class="stat"><strong class="yellow">78</strong><span>À faire</span></div></div>
+  <div class="bar"><div style="background:#00D65A;width:77.34%"></div><div style="background:#008CFF;width:4.44%"></div><div style="background:#FFE600;flex:1"></div></div>
+  <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,34 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,44 % en cours</span><span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
+  <p><strong>Correction V227 :</strong> un résident malade ou blessé déjà engagé en mission ne peut pas recevoir le soin mensuel au village. Il ne déclenche donc plus, à lui seul, la réservation d'un soigneur qui détournerait un poste disponible. Les résidents en mission restent exclus du soin ; les seuils et coefficients ne changent pas.</p>
+  <p><strong>Preuve :</strong> test rouge avant correction — <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51272701170">run #196</a> (soigneur affecté à tort : 1 au lieu de 0). Après correction : <strong class="green">138/138 PASS, 0 échec</strong> — <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51272774993">CI Bloc 1 #197</a>.</p>
+  <p><strong>Commit moteur :</strong> <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/a47e16fd92c37d13b22db44e948152185052519a"><code>a47e16f</code></a>. <strong>Render :</strong> <span class="green">LIVE</span> sur le commit exact (déploiement <code>dep-dcln6mm7bikc73b867a0</code>).</p>
+  <p><strong>Classeur :</strong> 331 terminées / 19 en cours / 78 à faire sur 428 ; cumul 79,56 %, delta +0. Aucun statut modifié. L'onglet Tableau de bord reste à 426 / 329 / 19 / 78 et 79,46 % ; écart conservé.</p>
+  <p><strong>Limite :</strong> contenu HTTPS non relu indépendamment ; aucun test navigateur/iPhone revendiqué.</p>
+  <p><strong>Prochaine action :</strong> tester le retour d'un résident malade/blessé de mission, puis la reprise du soin et du travail selon santé et fatigue. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+  <p><a href="../LIVRAISON_BLOC1_V227_2026-12-23_0808.md">Livraison détaillée V227</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
+</section>
+
+<section class="panel">
   <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 08H02 (EUROPE/PARIS) • V226</p>
   <h2>Pas de soigneur fictif lorsque toute l'équipe est épuisée</h2>
   <div class="big">79,56 %</div>

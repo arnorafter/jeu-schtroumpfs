@@ -1,3 +1,18 @@
+## État courant — V227 · 23 décembre 2026 — 08h08 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — classeur V86, onglet « Avancement détaillé » : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428.
+- **Delta de clôture : +0 point** — aucun statut du classeur modifié. La correction et les tests ne sont pas assimilés à une tâche de conception clôturée.
+- **Barre cumulée :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Difficulté #FF7900 ; critique #FF35A8. Aucun segment pointillé : aucun nouveau point de progression acquis.
+- **Progression par bloc :** non calculable avec preuve, car le classeur ne relie pas explicitement les tâches aux blocs.
+- **Chantier V227 :** correction de la réservation médicale déclenchée à tort par un résident malade/blessé mais absent en mission. Le besoin individuel ne réserve désormais un soigneur que pour un résident présent au village et non conflictuel ; les patients en mission restent exclus du soin mensuel comme auparavant.
+- **Preuve rouge avant correction :** [run #196](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51272701170), assertion attendue 0 mais valeur observée 1.
+- **CI après correction :** [Bloc 1 #197 — 138/138 PASS, 0 échec](https://github.com/arnorafter/jeu-schtroumpps/actions/runs/51272774993).
+- **Commits :** test isolé `df36eef63e97e5e0017620ea1c908c8764b6f010` ; moteur `a47e16fd92c37d13b22db44e948152185052519a`.
+- **Render :** commit exact **LIVE**, déploiement `dep-dcln6mm7bikc73b867a0`.
+- **Classeur :** l'onglet « Tableau de bord » reste à 426 / 329 / 19 / 78 et 79,46 %, tandis que le détail affiche 428 / 331 / 19 / 78 et 79,56 %. Écart conservé sans transfert ni écrasement.
+- **Limite :** accès indépendant au contenu HTTPS et test navigateur/iPhone non réalisés.
+- **Prochaine action :** couvrir le retour d'un résident malade/blessé de mission, puis la reprise du soin et du travail en tenant compte de sa fatigue. Bloc 1 uniquement ; Bloc 2 fermé.
+
 ## État courant — V226 · 23 décembre 2026 — 08h02 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — classeur V86, onglet « Avancement détaillé » : 331 terminées, 19 en cours, 78 à faire, 428 tâches.
@@ -1440,3 +1455,11 @@ Le relevé détaillé et le tableau de bord visuel V224 sont publiés sur la bra
 ## Relevé horaire V226 — 23 décembre 2026, 08h02 (Europe/Paris)
 
 Test de non-régression de la réservation médicale quand tous les habitants sont inaptes pour cause de fatigue : aucun soigneur fictif ni travailleur actif n'est créé. 52/52 PASS. Commit `2488019` LIVE sur Render. Cumul 79,56 %, delta +0 point ; aucune tâche du classeur clôturée. Détails : [livraison V226](../LIVRAISON_BLOC1_V226_2026-12-23_0802.md).
+
+
+---
+
+## Relevé horaire V227 — 23 décembre 2026, 08h08 (Europe/Paris)
+
+Correction d'une réservation de soigneur inutile lorsque le seul résident malade/blessé est absent en mission : le traitement mensuel excluant déjà ces résidents, ils ne doivent pas déclencher la réservation du soigneur au village. Le test ciblé échoue avant correction (run #196), puis passe après correction. CI Bloc 1 #197 : **138/138 PASS**, 0 échec. Commit moteur `a47e16fd92c37d13b22db44e948152185052519a`, confirmé LIVE sur Render (déploiement `dep-dcln6mm7bikc73b867a0`). Classeur V86 inchangé : 331 / 19 / 78 sur 428, 79,56 %, delta +0 ; aucun statut de tâche clôturé. Progression par bloc non calculable avec preuve explicite. [Livraison V227](../LIVRAISON_BLOC1_V227_2026-12-23_0808.md).
+
