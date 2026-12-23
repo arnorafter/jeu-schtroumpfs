@@ -17,21 +17,20 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 7px;
 </head>
 <body><main>
 <section class="panel">
-  <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 09H09 (EUROPE/PARIS) • V231</p>
-  <h2>Expéditions joueur : contrôle de production et cache PWA synchronisés</h2>
-  <div class="big">79,56 %</div>
-  <p class="muted">Classeur V86 — onglet Avancement détaillé · 428 tâches · delta de clôture <strong>+0 point</strong></p>
-  <div class="stats"><div class="stat"><strong class="green">331</strong><span>Terminées</span></div><div class="stat"><strong class="blue">19</strong><span>En cours</span></div><div class="stat"><strong class="yellow">78</strong><span>À faire</span></div></div>
-  <div class="bar"><div style="background:#00D65A;width:77.34%"></div><div style="background:#008CFF;width:4.44%"></div><div style="background:#FFE600;flex:1"></div></div>
-  <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,34 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,44 % en cours / prochaine étape</span><span><i class="dot" style="background:#FFE600"></i>18,22 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
-  <p><strong>Correction V231 :</strong> cache PWA mis à jour de v40 à v41 ; le test de câblage des expéditions joueur est maintenant aligné sur l'interface livrée et inclus dans la CI Bloc 1. Contrôles couverts : sélection d'éclaireurs uniques, route avant débit, remboursement en cas d'échec du compagnon, libération de l'équipe et de l'animal au retour.</p>
-  <p><strong>Preuve :</strong> <strong class="green">145/145 PASS, 0 échec</strong> — <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51283133899">CI Bloc 1 #...</a>. Le test de production des expéditions est inclus dans cette exécution.</p>
-  <p><strong>Commits :</strong> test <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/15940a46071fe80daeb7d8aaec72cd71115daaa6"><code>15940a4</code></a> · cache PWA <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/20001f28c743110e2aae2772985e9cfbeaa0973b"><code>20001f2</code></a> · CI <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/265ee33d62a789372bc81f302c945b37fdd158c1"><code>265ee33</code></a>.</p>
-  <p><strong>Classeur :</strong> 331 terminées / 19 en cours / 78 à faire sur 428 ; cumul 79,56 %, delta +0. Aucun statut modifié. L'onglet Tableau de bord conserve 426 / 329 / 19 / 78 et 79,46 % ; écart historique conservé. Ventilation par blocs non calculable avec preuve explicite.</p>
-  <p><strong>Render :</strong> le commit de code/workflow <code>265ee33d62a789372bc81f302c945b37fdd158c1</code> est LIVE (déploiement <code>dep-dclo2tqlti0s73frhi30</code>). Les fichiers de suivi V231 déclenchent un nouveau déploiement ; vérification finale après publication.</p>
-  <p><strong>Limites :</strong> la mise à jour du cache est publiée ; son activation côté navigateur suit le cycle normal du service worker. Aucun test navigateur/iPhone ni lecture indépendante du contenu HTTPS revendiqué. Bloc 1 uniquement ; Bloc 2 fermé.</p>
-  <p><strong>Prochaine action :</strong> poursuivre les tests de bout en bout des expéditions joueur et IA après sauvegarde/rechargement, sans rouvrir les règles validées.</p>
-  <p><a href="../LIVRAISON_BLOC1_V231_2026-12-23_0909.md">Livraison détaillée V231</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
+  <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 09H18 (EUROPE/PARIS) • V232</p>
+  <h2>Une tâche de sauvegarde/reprise clôturée après test d'une expédition joueur rechargée</h2>
+  <div class="big">79,79 %</div>
+  <p class="muted">Classeur V87 — onglet Avancement détaillé · 428 tâches · progression <strong>+0,23 point</strong></p>
+  <div class="stats"><div class="stat"><strong class="green">332</strong><span>Terminées</span></div><div class="stat"><strong class="blue">19</strong><span>En cours</span></div><div class="stat"><strong class="yellow">77</strong><span>À faire</span></div></div>
+  <div class="bar"><div style="background:#00D65A;width:77.57%"></div><div style="background:#008CFF;width:4.44%"></div><div style="background:#FFE600;flex:1"></div></div>
+  <p class="legend"><span><i class="dot" style="background:#00D65A"></i>77,57 % réalisé</span><span><i class="dot" style="background:#008CFF"></i>4,44 % en cours</span><span><i class="dot" style="background:#FFE600"></i>17,99 % à faire</span><span class="orange">#FF7900 difficulté</span><span class="pink">#FF35A8 critique</span></p>
+  <p><strong>Travail livré :</strong> sauvegarde et rechargement d'une expédition joueur active par les fonctions réelles du moteur. L'équipe, les réservations des résidents, le compagnon animal, l'itinéraire, la progression, les ressources, le calendrier et les découvertes sont conservés. L'audit reste valide après chargement et un second checkpoint réussit.</p>
+  <p><strong>Preuve :</strong> <strong class="green">146/146 PASS, 0 échec</strong> — <a href="https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51284374755">CI Bloc 1 #51284374755</a>. Test ajouté dans <code>save_persistent_storage.test.js</code>.</p>
+  <p><strong>Commits :</strong> test <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/58e1083f51eb4a0fcf4af85289cd8a3f87ee0096"><code>58e1083</code></a> · livraison <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/3c619131570122b01dc38386ea2606b1e2cc10c7"><code>3c61913</code></a> · synthèse <a href="https://github.com/arnorafter/jeu-schtroumpfs/commit/76f3d12bf0492e958603dd86cdd38b89e1e76a51"><code>76f3d12</code></a>.</p>
+  <p><strong>Classeur V87 :</strong> 332 terminées / 19 en cours / 77 à faire sur 428 ; cumul 79,79 %, delta +0,23 point. Une tâche a changé de statut. Le tableau de bord a été réconcilié avec les 428 tâches détaillées ; V86 conservé intact. <a href="./AVANCEMENT_V87.md">Synthèse V87</a>.</p>
+  <p><strong>Limites :</strong> sauvegarde/reprise automatisée vérifiée ; tests réels navigateur, ordinateur et iPhone restent ouverts. Bloc 1 uniquement ; Bloc 2 fermé.</p>
+  <p><strong>Prochaine action :</strong> clôturer le prochain élément réel du Bloc 1 avec une preuve de test, puis recalculer le classeur.</p>
+  <p><a href="../LIVRAISON_BLOC1_V232_2026-12-23_0918.md">Livraison détaillée V232</a> · <a href="./AVANCEMENT_HORAIRE.md">Historique horaire complet</a>.</p>
 </section>
 <section class="panel">
   <p class="muted">DERNIER RELEVÉ • 23 DÉCEMBRE 2026 • 08H43 (EUROPE/PARIS) • V228</p>
