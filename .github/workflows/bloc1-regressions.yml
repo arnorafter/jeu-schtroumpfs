@@ -6,6 +6,7 @@ on:
       - develop/bloc1-v136
     paths:
       - 'engine.js'
+      - 'building_condition_save_migration.test.js'
       - '*legacy*job*.test.js'
       - 'weather_forced_rest_fatigue.test.js'
       - 'save_workforce_reservation_integrity.test.js'
@@ -77,6 +78,7 @@ jobs:
       - name: Run focused Bloc 1 regression tests
         run: >-
           node --test
+          building_condition_save_migration.test.js
           effective_job_legacy_contract.test.js
           invalid_legacy_job_rest_behavior.test.js
           weather_forced_rest_fatigue.test.js
