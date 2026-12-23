@@ -70,3 +70,18 @@ test('research project entries require unique identities and valid non-negative 
   assert.equal(ai.ok,false);
   assert.equal(ai.reason,'invalid_ai_research');
 });
+
+test('serialization refuses malformed research ledgers before writing a save', () => {
+  const invalidStates = [
+    {research:{projects:[{id:'x',progress:-2}]}},
+    {research:{projects:[{id:'x'},{id:'x'}]}},
+    {ai:[{research:{projects:[{id:'ai-x',progress:'bad'}]}}]}
+  ];
+  for (const state of invalidStates) {
+    const result=E.serializeSaveState({...state,people:[],missions:[]});
+    assert.equal(result.ok,false);
+    assert.ok(['invalid_research','invalid_ai_research'].includes(result.reason));
+  }
+  const valid=E.serializeSaveState({research:{projects:[{id:'x',progress:2}],activeProjectId:'x',unlocks:[]},people:[],missions:[]});
+  assert.equal(valid.ok,true);
+});
