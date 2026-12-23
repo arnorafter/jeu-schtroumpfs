@@ -9,6 +9,7 @@ on:
       - 'building_condition_save_migration.test.js'
       - 'building_services_three_faction_contract.test.js'
       - 'research_ledger_save_migration.test.js'
+      - 'research_ledger_ui_contract.test.js'
       - '*legacy*job*.test.js'
       - 'weather_forced_rest_fatigue.test.js'
       - 'save_workforce_reservation_integrity.test.js'
@@ -83,6 +84,7 @@ jobs:
           building_condition_save_migration.test.js
           building_services_three_faction_contract.test.js
           research_ledger_save_migration.test.js
+          research_ledger_ui_contract.test.js
           effective_job_legacy_contract.test.js
           invalid_legacy_job_rest_behavior.test.js
           weather_forced_rest_fatigue.test.js
