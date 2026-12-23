@@ -94,3 +94,16 @@ test('explicit condition records are preserved even when the building level is z
   assert.equal(parsed.ok,true);
   assert.deepEqual(parsed.state.buildingCondition,{warehouse:41});
 });
+
+
+test('parser rejects malformed player building condition instead of silently discarding it',()=>{
+  const parsed=E.parseSaveState(JSON.stringify({people:[],missions:[],animals:[],buildings:{garden:1},buildingCondition:[100],ai:[]}));
+  assert.equal(parsed.ok,false);
+  assert.equal(parsed.reason,'invalid_building_condition');
+});
+
+test('parser rejects malformed AI building condition instead of silently discarding it',()=>{
+  const parsed=E.parseSaveState(JSON.stringify({people:[],missions:[],animals:[],buildings:{garden:1},ai:[{people:[],missions:[],animals:[],buildings:{workshop:1},buildingCondition:null}]}));
+  assert.equal(parsed.ok,false);
+  assert.equal(parsed.reason,'invalid_ai_building_condition');
+});
