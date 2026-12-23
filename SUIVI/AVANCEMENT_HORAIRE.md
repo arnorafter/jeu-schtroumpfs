@@ -1781,3 +1781,23 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Commits :** moteur e672fd06f65dfd9dd845ce4bab6c684ab9fb6d44 ; tests 7d39d8ff91dd674694026161c50ae23a779d005e.
 - **Validation :** CI Bloc 1 #237/#238 et CI identité #83 déclenchées, encore en attente au moment de cette entrée. Déploiements Render des commits moteur et tests en cours/en file d'attente ; aucune mise en production V251 annoncée avant confirmation.
 - **Limites :** aucune règle d'usure, de météo ou de réparation activée ; aucun coût, seuil ou délai inventé. Classeur inchangé ; aucun pourcentage ni tâche clôturée revendiqué.
+
+
+## Livraisons V252–V253 — services des bâtiments et registre de recherche · 23 décembre 2026
+
+### V252 — contrat de services des bâtiments pour les trois factions
+- **Tests ajoutés :** contrat de service couvrant Bleus, Noirs et Amazones : cuisine, entrepôt, atelier, infirmerie, tour de guet et bonus du potager. Vérification des effets déjà présents dans le moteur, sans modifier leurs coefficients.
+- **Couverture :** niveaux de service bornés et absence de service lorsqu'un bâtiment n'est pas construit.
+- **Commits :** tests `ae6de8d728a0474e6d02f1ad3c6b0216e20f5b01` ; intégration CI `6c8e83a3a52b856a54d4edffe26601027ab37077`.
+- **Validation :** CI Bloc 1 #239 terminée avec succès ; déploiement Render `dep-dclv541bfp9c739ts8e0` confirmé LIVE au moment du contrôle.
+
+### V253 — registre de recherche indépendant et interface consultative
+- **Sauvegardes :** ajout d'un registre `research` distinct du compteur historique `knowledge`, avec `projects`, `activeProjectId` et `unlocks`. Migration additive pour la partie du joueur et chaque faction IA ; les valeurs existantes sont conservées et les structures/champs mal formés sont rejetés.
+- **Tests de migration :** sauvegardes anciennes, conservation des projets/déblocages, aller-retour parse/sérialisation et validation des champs.
+- **Interface :** onglet « Recherche » en lecture seule présentant les projets, le projet actif et les déblocages sauvegardés. Les nouvelles parties initialisent le registre pour le joueur et les deux factions IA.
+- **Garde-fous :** aucun coût, délai, taux de progression, rôle de recherche ou effet de gameplay n'a été inventé ou activé. Le compteur `knowledge` reste séparé.
+- **Commits :** moteur `3cef9e18c9cdfbd385d47b0953dc18ddfa6fdce3` ; tests migration `3555c7ec35491c08201a4a07c4c5b3fdf57e8839` ; intégration CI `27e2f3753382965d08597da7bfeb1cb331179236` ; interface `372b04994e6b5955a2809ef452a78894c3df7f71` ; tests UI `a1c2fe7c1ce2834c0edce394e3d51c080216f464` ; workflow `654c8898f66e61eccf6c22e57255e69427450700`.
+- **Validation :** CI #241 (migration) et #243 (interface + régressions ciblées) terminées avec succès. Render : commit interface déployé ; commit tests UI confirmé LIVE lors du dernier contrôle.
+- **Limites :** la recherche n'est pas encore une mécanique jouable : ses règles métier restent à définir. Aucun test manuel réel sur iPhone/navigateur n'est revendiqué.
+
+**Suivi global :** Bloc 1 uniquement ; Bloc 2 non commencé. Classeur de progression non modifié ; aucun pourcentage ni tâche clôturée ajouté sur la seule base de ces livraisons.
