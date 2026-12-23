@@ -1,3 +1,17 @@
+## Audit V243 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **CI :** commit diagnostique `00d5803fab4e4963a3ea4c82dcfa145d836345b0`, workflow #228 : **158 tests PASS, 0 échec**, durée 29,5 s.
+- **Simulation 50 ans :** 12 graines × 600 mois pour chaque faction. Diagnostic ajouté : nombre de bâtisseurs affectés/actifs, travail effectif, travailleurs en mission et fatigue.
+- **Résultat :** bâtisseurs affectés : Bleus 2 123 ; Noirs 164 ; Amazones 3 021 sur 7 200 mois-village par faction. Moyenne mensuelle : 0,295 ; 0,023 ; 0,420. Travailleurs en mission et fatigue restent proches.
+- **Cause identifiée :** `allocateAI()` fixe des seuils de bois plus bas pour les Noirs et une cible de bâtisseurs d'un seul résident, tandis que Bleus/Amazones peuvent en affecter deux. La spécialisation de récolte du bois maintient plus souvent les Noirs au-dessus de leur seuil. Le compteur `knowledge` actuel mesure donc surtout l'activité de construction, pas une recherche indépendante.
+- **Décision de prudence :** aucun coefficient de faction ni seuil de bois modifié ; aucune recherche ou bâtiment nouveau inventé. Spécification nécessaire avant implémentation.
+- **Livrable :** [Audit V243 — écart de connaissances et bâtisseurs](AUDIT_V243_ECART_CONNAISSANCES_BATISSEURS.md).
+- **Classeur :** inchangé ; aucune tâche clôturée et aucun pourcentage supplémentaire revendiqué.
+- **Suite Bloc 1 :** spécifier une recherche indépendante des travaux de construction, avec accès pour les trois factions et coûts/durée/effets définis avant le code. Puis intégrer la dégradation/réparation. Bloc 2 fermé.
+
+---
+
 ## Validation V242 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
