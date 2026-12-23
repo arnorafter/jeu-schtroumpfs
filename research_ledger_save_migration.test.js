@@ -108,3 +108,23 @@ test('serialization refuses malformed research ledgers before writing a save', (
   const valid=E.serializeSaveState({research:{projects:[{id:'x',progress:2}],activeProjectId:'x',unlocks:[]},people:[],missions:[]});
   assert.equal(valid.ok,true);
 });
+
+
+test('inactive partial research ledgers migrate consistently for player and every AI faction', () => {
+  const parsed = E.parseSaveState(JSON.stringify({
+    people: [], missions: [],
+    research: { activeProjectId: null, unlocks: [] },
+    ai: [
+      { faction: 'blue', research: { activeProjectId: null } },
+      { faction: 'black', research: { unlocks: [] } },
+      { faction: 'girls', research: { activeProjectId: null, unlocks: [] } }
+    ]
+  }));
+  assert.equal(parsed.ok, true);
+  assert.deepEqual(parsed.state.research, { projects: [], activeProjectId: null, unlocks: [] });
+  for (const faction of parsed.state.ai) {
+    assert.deepEqual(faction.research, { projects: [], activeProjectId: null, unlocks: [] }, faction.faction);
+  }
+  assert.notEqual(parsed.state.research, parsed.state.ai[0].research, 'player and AI ledgers must be independent');
+  assert.notEqual(parsed.state.ai[0].research, parsed.state.ai[1].research, 'AI factions must not share mutable ledgers');
+});
