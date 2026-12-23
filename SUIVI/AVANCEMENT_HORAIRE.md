@@ -1559,3 +1559,20 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Limites :** rosters de départ et IA couverts ; personnages secondaires hors rosters et tests réels navigateur/iPhone restent ouverts. Bloc 1 uniquement ; Bloc 2 fermé.
 
 [Livraison V234](../LIVRAISON_BLOC1_V234_2026-12-23.md) · [Synthèse V89](./AVANCEMENT_V89.md).
+
+
+---
+
+## Relevé V235 — 23 décembre 2026
+
+**Progression réellement acquise :** clôture de la tâche « Relier les compétences individuelles aux métiers et à la fatigue ». L'initialisation des factions IA fusionne désormais les compétences métier manquantes de chaque profil sans écraser les valeurs déjà présentes. Ces compétences alimentent le facteur réel de rendement du métier exercé ; les règles existantes de fatigue, santé et traits sont conservées.
+
+**Preuve :** `ai_resident_skill_profile_merge.test.js` couvre les profils des trois factions, la fusion des champs absents, la conservation des valeurs personnalisées et l'effet d'une compétence spécialisée sur `personWorkFactor`. CI Bloc 1 **150/150 PASS, 0 échec** ([run 51307759922](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51307759922)). Code : commit `fde8da6`; HEAD de livraison : `7cb2103`.
+
+**Classeur V90 :** 335 terminées / 19 en cours / 74 à faire sur 428 ; avancement pondéré **80,49 %**, contre 80,26 % en V89, soit **+0,23 point**. Une seule tâche a changé de statut. V89 conservé intact.
+
+**Déploiement :** Render confirmé LIVE sur le commit `7cb2103`.
+
+**Limites :** la calibration comparative des rendements sur de longues campagnes reste ouverte ; tests réels navigateur/ordinateur/iPhone non revendiqués. Bloc 1 uniquement ; Bloc 2 fermé.
+
+[Livraison V235](../LIVRAISON_BLOC1_V235_2026-12-23.md) · [Synthèse V90](./AVANCEMENT_V90.md).
