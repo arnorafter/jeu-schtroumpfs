@@ -1529,3 +1529,18 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Limites :** la tâche de sauvegarde/reprise est clôturée sur les tests automatisés ; tests réels navigateur, ordinateur et iPhone restent ouverts et non revendiqués. Bloc 1 uniquement ; Bloc 2 fermé.
 
 [Livraison V232](../LIVRAISON_BLOC1_V232_2026-12-23_0918.md) · [Synthèse V87](./AVANCEMENT_V87.md).
+
+
+---
+
+## Relevé V233 — 23 décembre 2026
+
+**Progression réellement acquise :** clôture de la tâche « Vérifier les personnages et noms par rapport à l'univers ». Le roster initial joueur de 15 personnages est désormais explicitement classé : 7 personnages canoniques confirmés par les références officielles, 3 personnages dont le statut dépend de l'adaptation à confirmer, et 5 créations du prototype. Les noms canoniques ont été harmonisés dans l'interface ; les créations sont conservées et identifiées comme telles.
+
+**Preuve :** régression `character_roster_classification.test.js` intégrée au workflow Bloc 1. CI **147/147 PASS, 0 échec** ([run 51292941119](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51292941119)). Rapport d'audit : [AUDIT_ROSTER_PERSONNAGES_V233.md](../AUDIT_ROSTER_PERSONNAGES_V233.md).
+
+**Classeur V88 :** 333 terminées / 19 en cours / 76 à faire sur 428 ; avancement pondéré **80,02 %**, contre 79,79 % en V87, soit **+0,23 point**. Une seule tâche a changé de statut. V87 est conservé intact.
+
+**Limites :** audit limité au roster initial du joueur. Les personnages des deux autres factions, les personnages secondaires et les tests réels navigateur/iPhone restent ouverts. Bloc 1 uniquement ; Bloc 2 fermé.
+
+[Livraison V233](../LIVRAISON_BLOC1_V233_2026-12-23.md) · [Synthèse V88](./AVANCEMENT_V88.md).
