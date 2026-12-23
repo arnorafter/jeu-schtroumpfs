@@ -52,6 +52,7 @@ on:
       - 'ai_specialized_building_development.test.js'
       - 'ai_construction_month_loop_wiring.test.js'
       - 'three_faction_autonomous_building_simulation.test.js'
+      - 'character_roster_classification.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -117,3 +118,4 @@ jobs:
           ai_specialized_building_development.test.js
           ai_construction_month_loop_wiring.test.js
           three_faction_autonomous_building_simulation.test.js
+          character_roster_classification.test.js
