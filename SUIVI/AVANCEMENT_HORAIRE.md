@@ -1841,3 +1841,14 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Déploiement :** Render du commit `be5a7dea1aa4f086c303bbbe85087010bed54217` confirmé LIVE.
 - **Validation en attente :** les runs GitHub #252/#255 et la validation isolée #1/#2 se terminent en échec, mais l'API ne fournit ni étapes ni logs ni artefacts pour ces jobs (steps null, logs 404, artefacts absents). La livraison n'est donc pas déclarée validée CI. Une investigation des runners/tests reste nécessaire avant de clore V254.
 - **Limites conservées :** aucun coût de recherche, seuil de fin, bonus ou effet de déblocage n'est inventé. La progression est mesurée en points de travail sans fin automatique ; les effets des futurs déblocages restent à définir. Bloc 1 uniquement ; Bloc 2 non commencé. Classeur de progression inchangé.
+
+ 
+## V257 — garde-fou de sélection du projet actif IA · 23 décembre 2026
+
+- **Audit ciblé :** l'allocation IA vérifiait qu'un identifiant de projet actif était renseigné, mais pas que cet identifiant correspondait réellement à un projet du registre. Dans une sauvegarde incohérente, l'IA pouvait donc réserver un habitant à la recherche sans qu'aucune progression ne soit possible.
+- **Correction :** l'IA ne réserve désormais un chercheur que si le projet sélectionné existe bien dans `research.projects`. Aucun taux, seuil de sécurité, coût ou effet de recherche n'a été modifié.
+- **Test ajouté :** un identifiant actif orphelin doit laisser le poste recherche non affecté.
+- **Commits :** moteur `62499a09b83db95775441bc6d0e7432bfe45aa52` ; test `9e8d7f32f1fa35afcb87be354ba1773b494e322d`.
+- **CI :** la validation longue n'a toujours pas démarré. Le run de recherche #3 et plusieurs workflows de régression déclenchés dans la même période se terminent sans étapes exécutées ; les workflows de régression avaient encore des succès plus tôt le même jour. Le diagnostic reste un échec d'exécution des jobs, pas un échec démontré des assertions du moteur. Aucun résultat de simulation 50 ans n'est revendiqué.
+- **Déploiement :** le commit de correction moteur déclenche le déploiement Render automatique ; statut à confirmer après publication.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune modification du classeur ni progression chiffrée déclarée.
