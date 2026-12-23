@@ -16,20 +16,20 @@ function completeEvent(){window.SmurfEngine.completePendingEvent(state);$('#moda
 function makeAIResidents(){return Array.from({length:15},(_,i)=>({id:`ai-${i+1}`,name:`Habitant ${i+1}`,role:'ordinary',job:'rest',emoji:'🧢',skill:2,fatigue:0,health:100,healthStatus:'stable',traits:[]}));}
 function fresh(f){const seed=Math.floor(Math.random()*2147483646)+1;const roster=[
 {name:'Grand Schtroumpf',role:'guide',job:'rest',emoji:'🧙',skill:4,traits:['curieux'],skills:{knowledge:5,organization:4,observation:4}},
-{name:'Bricoleur',role:'builder',job:'builder',emoji:'🔨',skill:4,traits:['créatif'],skills:{construction:5,artisanat:5,organization:3}},
-{name:'Paysan',role:'farmer',job:'gardener',emoji:'🌱',skill:4,traits:['travailleur'],skills:{agriculture:5,cuisine:4,observation:3}},
-{name:'Costaud',role:'guard',job:'rest',emoji:'💪',skill:3,traits:['courageux'],skills:{protection:5,exploration:4}},
-{name:'À lunettes',role:'organizer',job:'gatherer',emoji:'🤓',skill:3,traits:['organisé'],skills:{organization:5,research:4,observation:3}},
-{name:'Schtroumpfette',role:'cohesion',job:'rest',emoji:'🌼',skill:3,traits:['courageuse'],skills:{diplomacy:5,soin:4,observation:3}},
-{name:'Joyeux',role:'gatherer',job:'gatherer',emoji:'😊',skill:2},
-{name:'Curieux',role:'scout',job:'scout',emoji:'🔎',skill:2},
-{name:'Timide',role:'artisan',job:'builder',emoji:'🪵',skill:2},
-{name:'Malin',role:'cultivator',job:'gardener',emoji:'🍄',skill:2},
-{name:'Rêveur',role:'gatherer',job:'gatherer',emoji:'🌿',skill:2},
-{name:'Gourmand',role:'cook',job:'gardener',emoji:'🥣',skill:2},
-{name:'Sage',role:'healer',job:'healer',emoji:'🌱',skill:3},
-{name:'Pétillant',role:'helper',job:'rest',emoji:'✨',skill:1},
-{name:'Agile',role:'helper',job:'rest',emoji:'🐾',skill:2}
+{name:'Schtroumpf bricoleur',origin:'canonique_officiel',role:'builder',job:'builder',emoji:'🔨',skill:4,traits:['créatif'],skills:{construction:5,artisanat:5,organization:3}},
+{name:'Schtroumpf paysan',origin:'canonique_officiel',role:'farmer',job:'gardener',emoji:'🌱',skill:4,traits:['travailleur'],skills:{agriculture:5,cuisine:4,observation:3}},
+{name:'Schtroumpf costaud',origin:'canonique_officiel',role:'guard',job:'rest',emoji:'💪',skill:3,traits:['courageux'],skills:{protection:5,exploration:4}},
+{name:'Schtroumpf à lunettes',origin:'canonique_officiel',role:'organizer',job:'gatherer',emoji:'🤓',skill:3,traits:['organisé'],skills:{organization:5,research:4,observation:3}},
+{name:'Schtroumpfette',origin:'canonique_officiel',role:'cohesion',job:'rest',emoji:'🌼',skill:3,traits:['courageuse'],skills:{diplomacy:5,soin:4,observation:3}},
+{name:'Joyeux',origin:'creation_prototype',role:'gatherer',job:'gatherer',emoji:'😊',skill:2},
+{name:'Curieux',origin:'canonique_autre_adaptation',role:'scout',job:'scout',emoji:'🔎',skill:2},
+{name:'Timide',origin:'canonique_autre_adaptation',role:'artisan',job:'builder',emoji:'🪵',skill:2},
+{name:'Malin',origin:'creation_prototype',role:'cultivator',job:'gardener',emoji:'🍄',skill:2},
+{name:'Rêveur',origin:'canonique_autre_adaptation',role:'gatherer',job:'gatherer',emoji:'🌿',skill:2},
+{name:'Schtroumpf gourmand',origin:'canonique_officiel',role:'cook',job:'gardener',emoji:'🥣',skill:2},
+{name:'Sage',origin:'creation_prototype',role:'healer',job:'healer',emoji:'🌱',skill:3},
+{name:'Pétillant',origin:'creation_prototype',role:'helper',job:'rest',emoji:'✨',skill:1},
+{name:'Agile',origin:'creation_prototype',role:'helper',job:'rest',emoji:'🐾',skill:2}
 ].map(p=>({...p,fatigue:0,traits:Array.isArray(p.traits)?[...p.traits]:[]}));return {saveVersion:16,seed:seed,rng:seed,routeGraph:window.SmurfEngine.generateRouteGraph(seed),sharedWorld:window.SmurfEngine.createSharedWorld(seed,f),routeBlockages:[],roadConditions:window.SmurfEngine.generateRoadConditions(seed,'spring','calm'),animals:[],faction:f,year:1,month:0,food:60,wood:18,fibres:12,stone:8,med:3,tools:2,knowledge:0,pop:15,houses:8,houseCap:16,health:100,morale:75,fatigue:0,security:50,buildings:{garden:1,kitchen:1,warehouse:1},jobs:{gardener:4,gatherer:3,builder:1,healer:1,scout:1,rest:5},people:roster.map((p,i)=>({...p,id:`${f}-${i+1}`,health:100,healthStatus:'stable'})),map:biome.map(x=>({...x,discovered:x.id==='clearing',stock:x.stock})),missions:[],construction:null,ai:[{faction:f==='blue'?'black':'blue',name:f==='blue'?'Schtroumpfs noirs':'Schtroumpfs bleus',pop:15,houses:8,food:60,wood:18,fibres:12,stone:8,health:100,morale:75,fatigue:0,security:50,knowledge:0,relation:0,known:false,construction:null,buildings:{garden:1,kitchen:1,warehouse:1},people:makeAIResidents()},{faction:f==='girls'?'black':'girls',name:f==='girls'?'Schtroumpfs noirs':'Village des filles',pop:15,houses:8,food:60,wood:18,fibres:12,stone:8,health:100,morale:75,fatigue:0,security:50,knowledge:0,relation:0,known:false,construction:null,buildings:{garden:1,kitchen:1,warehouse:1},people:makeAIResidents()}],pendingEvent:null,eventQueue:[],scoreHistory:[],log:['Le village s’installe dans une clairière paisible.','Le Grand Schtroumpf conseille de sécuriser les réserves.'],events:[],unlocked:['garden','house','kitchen','warehouse'],rivalSeen:false,gameOver:false};}
 function rand(){state.rng=(state.rng*48271)%2147483647;return state.rng/2147483647}
 function addlog(t){state.log.unshift(`${months[state.month]} A${state.year} — ${t}`);state.log=state.log.slice(0,30)}
