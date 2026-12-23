@@ -629,6 +629,9 @@
     // Companions are a real recurring food obligation. Trigger food protection early
     // enough to build a reserve before winter instead of waiting for a shortage.
     const foodSafetyThreshold=population*1.5+animalFoodDemand*6;
+    const researchReady=!!(actor.research?.activeProjectId&&Array.isArray(actor.research.projects)&&Number(actor.food||0)>=foodSafetyThreshold&&woodStock>=Math.max(12,population*.8));
+    // Research uses a real workforce slot; when reserves are safe, trade one gatherer slot for it.
+    if(researchReady)gathererTarget=Math.max(1,gathererTarget-1);
     if((Number(actor.food)||0)<foodSafetyThreshold){gardenerTarget+=1;builderTarget=Math.min(builderTarget,1);}
     // Care has strict priority, including settlements whose 60% cap is a single slot.
     if(reserveHealer)take(1,'healer');
@@ -656,7 +659,7 @@
     if((actor.buildings?.kitchen||0)>0)take(1,'cook');
     // In calm months, healer staffing still responds to aggregate health as before.
     if(!reserveHealer&&(actor.health??100)<85)take(1,'healer');
-    if(actor.research?.activeProjectId&&Array.isArray(actor.research.projects)&&Number(actor.food||0)>=foodSafetyThreshold&&woodStock>=Math.max(12,population*.8))take(1,'research');
+    if(researchReady)take(1,'research');
     const jobs={};people.filter(p=>!p.missionId).forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
     return jobs;
   }
