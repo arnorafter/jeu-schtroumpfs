@@ -1869,3 +1869,13 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Publication consolidée :** Render confirme LIVE le dernier commit de la branche, journal inclus : `1c90c04f90278ffefe9d7eb225aa218b9aa5ee25`. Les changements moteur V257 sont donc servis par le site.
 - **Décision de contrôle :** pas de nouvelle relance identique tant que l'environnement GitHub ne fournit pas de runner ; pas de création de service Render payant ni de ressource persistante de test sans accord explicite.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucun coefficient économique, seuil de sécurité ou paramètre gelé modifié. Classeur et pourcentage global inchangés.
+
+
+## V260 — garde-fous de réserves pour la recherche IA · 23 décembre 2026
+
+- **Audit ciblé :** la recherche IA est volontairement conditionnée à deux réserves de survie : nourriture au moins égale à 1,5 unité par habitant et bois au moins égal à max(12, 0,8 unité par habitant). Ces seuils existants n'ont pas été modifiés.
+- **Test de non-régression ajouté :** vérifie que l'IA suspend l'affectation recherche si la nourriture OU le bois passe sous son seuil, puis reprend la recherche lorsque les deux réserves sont rétablies.
+- **Commit :** test f5c6f4bb15fd88822a9748da74f87e3aa79a17d9.
+- **Exécution :** non validée à cette heure. Les workflows GitHub précédents échouent avant la première étape (jobs sans étapes ni logs) ; ce nouveau test n'est pas présenté comme exécuté ni réussi.
+- **Déploiement :** le site Render publie le moteur et l'interface ; ce changement concerne uniquement un fichier de test et le présent journal.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucun paramètre gelé ni coefficient économique modifié. Classeur et pourcentage global inchangés.
