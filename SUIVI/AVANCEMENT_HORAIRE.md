@@ -1889,3 +1889,13 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Commits :** moteur `e4e040a4d289ed45bca131c7c01b7d1c05e94acb` ; tests `a85365ab27d0ba0413e7e2b8040e3438d179dd1f`.
 - **Publication :** Render confirme LIVE le moteur `e4e040a4d289ed45bca131c7c01b7d1c05e94acb`. La publication du commit de tests est distincte ; elle ne constitue pas une exécution des tests.
 - **Limites :** aucune simulation de campagne revendiquée, aucune règle économique ni coefficient modifié. Classeur et pourcentage global inchangés. Bloc 1 uniquement ; Bloc 2 non commencé.
+
+
+## V262 — contrôle à l'écriture des sauvegardes · 23 décembre 2026
+
+- **Écart détecté :** V261 protégeait le chargement, mais `serializeSaveState` pouvait encore produire une sauvegarde contenant un registre de recherche mal formé.
+- **Correction :** le contrôle est maintenant appliqué avant écriture pour le joueur et les factions IA ; les registres valides restent sérialisables.
+- **Tests ajoutés :** refus de progression négative, identifiants en double et progression non numérique côté IA ; acceptation d'un registre valide.
+- **Commits :** moteur `f5d5b573d01c94704c2024fceeffee9227e490c2` ; tests `8b16191868ae3b79bc383c575ccc658886af64f1`.
+- **Validation :** code et tests ajoutés. Leur exécution automatisée n'est pas encore confirmée ; publication Render à vérifier.
+- **Périmètre :** Bloc 1 uniquement. Aucun coefficient, règle économique, classeur ni pourcentage global modifié. Bloc 2 non commencé.
