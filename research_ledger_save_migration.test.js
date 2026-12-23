@@ -71,6 +71,17 @@ test('research project entries require unique identities and valid non-negative 
   assert.equal(ai.reason,'invalid_ai_research');
 });
 
+test('a save cannot select an active project while omitting its project list', () => {
+  const player=E.parseSaveState(JSON.stringify({people:[],missions:[],research:{activeProjectId:'missing'}}));
+  assert.equal(player.ok,false);
+  assert.equal(player.reason,'invalid_research');
+  const ai=E.parseSaveState(JSON.stringify({people:[],missions:[],ai:[{research:{activeProjectId:'missing'}}]}));
+  assert.equal(ai.ok,false);
+  assert.equal(ai.reason,'invalid_ai_research');
+  const inactive=E.parseSaveState(JSON.stringify({people:[],missions:[],research:{activeProjectId:null}}));
+  assert.equal(inactive.ok,true,'an inactive partial legacy ledger may still be normalized');
+});
+
 test('a selected research project must exist in the same ledger on load and save', () => {
   const stalePlayer=E.parseSaveState(JSON.stringify({research:{projects:[{id:'other'}],activeProjectId:'missing'},people:[],missions:[]}));
   assert.equal(stalePlayer.ok,false);
