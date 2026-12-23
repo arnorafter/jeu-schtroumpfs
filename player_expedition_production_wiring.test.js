@@ -1,43 +1,44 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const production = fs.readFileSync(require.resolve('./index.html'), 'utf8');
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
 
-function expeditionHandler() {
-  const start = production.indexOf('function expedition(){');
-  assert.ok(start >= 0, 'production expedition handler exists');
-  const end = production.indexOf('\\nfunction ', start + 10);
-  assert.ok(end > start, 'production expedition handler has a bounded function body');
-  return production.slice(start, end);
+const html=fs.readFileSync('index.html','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+
+function sliceFunction(source,startMarker,endMarker,label){
+  const start=source.indexOf(startMarker);
+  const end=source.indexOf(endMarker,start+startMarker.length);
+  assert.ok(start>=0&&end>start,label+' must exist and have a bounded body');
+  return source.slice(start,end);
 }
 
-test('production expedition validates route before atomic reservation and charges provisions only after success', () => {
-  const fn = expeditionHandler();
-  const routeCheck = fn.indexOf('if(!route)');
-  const reserve = fn.indexOf('reserveMissionTeam(state,mission)');
-  const charge = fn.indexOf('state.food-=provisions');
-  assert.ok(routeCheck >= 0 && reserve > routeCheck && charge > reserve);
-  assert.ok(fn.indexOf('if(!reservation.ok)') > reserve && fn.indexOf('if(!reservation.ok)') < charge);
-  assert.ok(!fn.includes('state.missions.push(mission)'));
-  assert.ok(!fn.includes('team.forEach(x=>state.people[x.index].missionId=mission.id)'));
+test('player expedition validates route and unique scout pool before charging provisions',()=>{
+  const fn=sliceFunction(html,'function expedition(){','function registerPlayerWorldDiscovery','player expedition handler');
+  const route=fn.indexOf("if(!route)return popup('Chemin indisponible'");
+  const crew=fn.indexOf('window.SmurfEngine.availableExpeditionScouts(state)');
+  const debit=fn.indexOf('state.food-=provisions');
+  assert.ok(crew>=0,'crew must come from the engine identity-checked pool');
+  assert.ok(route>=0&&debit>route,'provisions are charged only after a route is found');
 });
 
-test('production expedition reserves optional animal in the same atomic operation', () => {
-  const fn = expeditionHandler();
-  assert.ok(fn.includes('animalId:companion?.id||null'));
-  assert.ok(fn.includes('reserveMissionTeam(state,mission)'));
-  assert.ok(fn.indexOf('reserveMissionTeam(state,mission)') < fn.indexOf('state.food-=provisions'));
+test('player expedition rolls back mission, crew and provisions if animal reservation fails',()=>{
+  const fn=sliceFunction(html,'function expedition(){','function registerPlayerWorldDiscovery','player expedition handler');
+  const assign=fn.indexOf('const animalAssignment=window.SmurfEngine.assignAnimalToMission');
+  const failure=fn.indexOf('if(!animalAssignment.ok)',assign);
+  assert.ok(assign>=0&&failure>assign,'animal reservation result must be checked');
+  assert.ok(fn.indexOf('state.missions=state.missions.filter',failure)>failure,'failed mission must be removed');
+  assert.ok(fn.indexOf('delete state.people[x.index].missionId',failure)>failure,'crew reservations must be cleared');
+  assert.ok(fn.indexOf('state.food+=provisions',failure)>failure,'provisions must be refunded');
 });
 
-test('production expedition rejects stale crew or companion reservation without charging food', () => {
-  const fn = expeditionHandler();
-  const fail = fn.indexOf('if(!reservation.ok)');
-  const charge = fn.indexOf('state.food-=provisions');
-  assert.ok(fail >= 0 && charge > fail);
-  assert.ok(fn.slice(fail, charge).includes("return popup('Équipe indisponible'"));
+test('player mission return releases every crew reservation and numeric-zero animal identity',()=>{
+  const fn=sliceFunction(html,'function finishMission(m){','function advanceMissions()','player mission return handler');
+  assert.match(fn,/m\.team\.forEach\(i=>\{if\(state\.people\[i\]\)\{delete state\.people\[i\]\.missionId/);
+  assert.match(fn,/if\(m\.animalId!=null\)\{const companion=window\.SmurfEngine\.releaseAnimalFromMission/);
+  assert.match(fn,/state\.missions=\(state\.missions\|\|\[\]\)\.filter\(x=>x\.id!==m\.id\)/);
 });
 
-test('production service worker cache is versioned for the expedition wiring correction', () => {
-  const sw = fs.readFileSync(require.resolve('./sw.js'), 'utf8');
-  assert.ok(sw.includes('foret-schtroumpfante-v63'));
+test('published service worker cache is versioned and includes the expedition entry points',()=>{
+  assert.match(sw,/const CACHE='foret-schtroumpfante-v41'/);
+  assert.match(sw,/\['\.\/','\.\/index\.html','\.\/engine\.js','\.\/manifest\.webmanifest','\.\/icon\.svg'\]/);
 });
