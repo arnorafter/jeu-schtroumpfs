@@ -43,6 +43,8 @@ test('three factions sustain building services, care, animals and construction o
     villageMonths:0, foodShortageMonths:0, zeroFoodMonths:0, zeroWoodMonths:0,
     zeroFibresMonths:0, foodProduction:0, gardenBonusMonths:0, gardenBonusFood:0,
     toolProduction:0, treatments:0, animalFedMonths:0,
+    builderAssigned:0, builderActive:0, builderEffectiveWork:0,
+    missionWorkerMonths:0, totalFatigue:0,
     constructionStarted:0, constructionCompleted:{workshop:0,infirmary:0,watch:0,house:0},
     constructionPaused:0, storms:0, missionsLaunched:0, missionsReturned:0,
     knowledgeGained:0, maxFoodShortage:0
@@ -76,6 +78,11 @@ test('three factions sustain building services, care, animals and construction o
           metrics[faction].gardenBonusFood+=(economy.gardenFoodProd||0)*(1-1/economy.gardenBonus);
         }
         metrics[faction].knowledgeGained+=(Number(actor.knowledge)||0)-knowledgeBefore;
+        metrics[faction].builderAssigned+=jobs.builder||0;
+        metrics[faction].builderActive+=economy.activeJobCounts.builder||0;
+        metrics[faction].builderEffectiveWork+=economy.effectiveJobs.builder||0;
+        metrics[faction].missionWorkerMonths+=actor.people.filter(p=>!!p.missionId&&!p.identityConflict).length;
+        metrics[faction].totalFatigue+=actor.people.reduce((sum,p)=>sum+(Number(p.fatigue)||0),0)/Math.max(1,actor.people.length);
         if(economy.healthShortage>0){
           metrics[faction].foodShortageMonths++;
           metrics[faction].maxFoodShortage=Math.max(metrics[faction].maxFoodShortage,economy.healthShortage);
@@ -155,6 +162,16 @@ test('three factions sustain building services, care, animals and construction o
     assert.ok(m.gardenBonusFood>0,`${faction} additional food from garden levels`);
     assert.ok(m.foodProduction>0,`${faction} food production over 50 years`);
     assert.ok(m.knowledgeGained>0,`${faction} practical knowledge ledger`);
+    assert.ok(m.builderAssigned>0,`${faction} builders assigned over 50 years`);
+    assert.ok(m.builderActive>0,`${faction} builders active over 50 years`);
+    const diagnostic={...m,
+      meanAssignedBuildersPerMonth:m.builderAssigned/m.villageMonths,
+      meanActiveBuildersPerMonth:m.builderActive/m.villageMonths,
+      meanEffectiveBuilderWorkPerMonth:m.builderEffectiveWork/m.villageMonths,
+      meanMissionWorkersPerMonth:m.missionWorkerMonths/m.villageMonths,
+      meanFatigue:m.totalFatigue/m.villageMonths
+    };
+    console.log(`BUILDERS-50Y-DIAGNOSTIC ${faction}: ${JSON.stringify(diagnostic)}`);
     console.log(`BUILDINGS-50Y-12SEEDS ${faction}: ${JSON.stringify(m)}`);
   }
 });
