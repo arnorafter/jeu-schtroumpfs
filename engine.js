@@ -377,6 +377,17 @@
       return {ok:true,serialized,bytes:typeof Blob!=='undefined'?new Blob([serialized]).size:serialized.length};
     }catch(error){return {ok:false,reason:error?.name==='TypeError'?'not_serializable':'serialization_failed',message:String(error?.message||error)};}
   }
+  // Additive V16 save migration: existing buildings start in sound condition.
+  // Preserve every explicit condition value; this only fills missing entries.
+  function migrateBuildingCondition(state){
+    if(!state||typeof state!=='object'||Array.isArray(state))return;
+    const buildings=state.buildings&&typeof state.buildings==='object'&&!Array.isArray(state.buildings)?state.buildings:{};
+    const condition=state.buildingCondition&&typeof state.buildingCondition==='object'&&!Array.isArray(state.buildingCondition)?state.buildingCondition:{};
+    Object.keys(buildings).forEach(id=>{
+      if(!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
+    });
+    state.buildingCondition=condition;
+  }
   function parseSaveState(raw){
     if(typeof raw!=='string'||!raw.trim())return {ok:false,reason:'empty_save'};
     try{
@@ -385,6 +396,8 @@
       if(state.people!==undefined&&!Array.isArray(state.people))return {ok:false,reason:'invalid_people'};
       if(state.missions!==undefined&&!Array.isArray(state.missions))return {ok:false,reason:'invalid_missions'};
       if(state.ai!==undefined&&!Array.isArray(state.ai))return {ok:false,reason:'invalid_ai'};
+      migrateBuildingCondition(state);
+      (state.ai||[]).forEach(migrateBuildingCondition);
       // Additive migration defaults. The UI loader still performs its existing
       // detailed normalization of residents, factions, routes and shared-world data.
       if(!Array.isArray(state.eventQueue))state.eventQueue=[];
