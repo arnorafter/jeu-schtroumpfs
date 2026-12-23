@@ -390,6 +390,20 @@
     });
     state.buildingCondition=condition;
   }
+  // Additive research ledger scaffold. It is intentionally inert: no costs,
+  // durations, progress rates, unlock effects or gameplay bonuses are defined here.
+  function migrateResearchState(state){
+    if(!state||typeof state!=='object'||Array.isArray(state))return;
+    if(state.research===undefined){
+      state.research={projects:[],activeProjectId:null,unlocks:[]};
+      return;
+    }
+    const research=state.research;
+    if(!research||typeof research!=='object'||Array.isArray(research))return;
+    if(!Array.isArray(research.projects))research.projects=[];
+    if(research.activeProjectId===undefined)research.activeProjectId=null;
+    if(!Array.isArray(research.unlocks))research.unlocks=[];
+  }
   function parseSaveState(raw){
     if(typeof raw!=='string'||!raw.trim())return {ok:false,reason:'empty_save'};
     try{
@@ -398,8 +412,13 @@
       if(state.people!==undefined&&!Array.isArray(state.people))return {ok:false,reason:'invalid_people'};
       if(state.missions!==undefined&&!Array.isArray(state.missions))return {ok:false,reason:'invalid_missions'};
       if(state.ai!==undefined&&!Array.isArray(state.ai))return {ok:false,reason:'invalid_ai'};
+      if(state.research!==undefined&&(!state.research||typeof state.research!=='object'||Array.isArray(state.research)|| (state.research.projects!==undefined&&!Array.isArray(state.research.projects)) || (state.research.unlocks!==undefined&&!Array.isArray(state.research.unlocks)) || (state.research.activeProjectId!==undefined&&state.research.activeProjectId!==null&&typeof state.research.activeProjectId!=='string')))return {ok:false,reason:'invalid_research'};
+      if((state.ai||[]).some(faction=>faction&&faction.research!==undefined&&(!faction.research||typeof faction.research!=='object'||Array.isArray(faction.research)||(faction.research.projects!==undefined&&!Array.isArray(faction.research.projects))||(faction.research.unlocks!==undefined&&!Array.isArray(faction.research.unlocks))||(faction.research.activeProjectId!==undefined&&faction.research.activeProjectId!==null&&typeof faction.research.activeProjectId!=='string'))))return {ok:false,reason:'invalid_ai_research'};
+
       if(state.buildingCondition!==undefined&&(!state.buildingCondition||typeof state.buildingCondition!=='object'||Array.isArray(state.buildingCondition)||Object.values(state.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value))))return {ok:false,reason:'invalid_building_condition'};
       if((state.ai||[]).some(faction=>faction&&faction.buildingCondition!==undefined&&(!faction.buildingCondition||typeof faction.buildingCondition!=='object'||Array.isArray(faction.buildingCondition)||Object.values(faction.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value)))))return {ok:false,reason:'invalid_ai_building_condition'};
+      migrateResearchState(state);
+      (state.ai||[]).forEach(migrateResearchState);
       migrateBuildingCondition(state);
       (state.ai||[]).forEach(migrateBuildingCondition);
       // Additive migration defaults. The UI loader still performs its existing
