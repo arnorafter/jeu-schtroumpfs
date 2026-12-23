@@ -107,3 +107,15 @@ test('parser rejects malformed AI building condition instead of silently discard
   assert.equal(parsed.ok,false);
   assert.equal(parsed.reason,'invalid_ai_building_condition');
 });
+
+test('parser rejects non-numeric player building condition entries',()=>{
+  const parsed=E.parseSaveState(JSON.stringify({people:[],missions:[],animals:[],buildings:{garden:1},buildingCondition:{garden:'74'},ai:[]}));
+  assert.equal(parsed.ok,false);
+  assert.equal(parsed.reason,'invalid_building_condition');
+});
+
+test('parser rejects non-finite or non-numeric AI building condition entries',()=>{
+  const parsed=E.parseSaveState(JSON.stringify({people:[],missions:[],animals:[],buildings:{garden:1},ai:[{people:[],missions:[],animals:[],buildings:{workshop:1},buildingCondition:{workshop:null}}]}));
+  assert.equal(parsed.ok,false);
+  assert.equal(parsed.reason,'invalid_ai_building_condition');
+});
