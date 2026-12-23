@@ -398,8 +398,8 @@
       if(state.people!==undefined&&!Array.isArray(state.people))return {ok:false,reason:'invalid_people'};
       if(state.missions!==undefined&&!Array.isArray(state.missions))return {ok:false,reason:'invalid_missions'};
       if(state.ai!==undefined&&!Array.isArray(state.ai))return {ok:false,reason:'invalid_ai'};
-      if(state.buildingCondition!==undefined&&(!state.buildingCondition||typeof state.buildingCondition!=='object'||Array.isArray(state.buildingCondition)))return {ok:false,reason:'invalid_building_condition'};
-      if((state.ai||[]).some(faction=>faction&&faction.buildingCondition!==undefined&&(!faction.buildingCondition||typeof faction.buildingCondition!=='object'||Array.isArray(faction.buildingCondition))))return {ok:false,reason:'invalid_ai_building_condition'};
+      if(state.buildingCondition!==undefined&&(!state.buildingCondition||typeof state.buildingCondition!=='object'||Array.isArray(state.buildingCondition)||Object.values(state.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value))))return {ok:false,reason:'invalid_building_condition'};
+      if((state.ai||[]).some(faction=>faction&&faction.buildingCondition!==undefined&&(!faction.buildingCondition||typeof faction.buildingCondition!=='object'||Array.isArray(faction.buildingCondition)||Object.values(faction.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value)))))return {ok:false,reason:'invalid_ai_building_condition'};
       migrateBuildingCondition(state);
       (state.ai||[]).forEach(migrateBuildingCondition);
       // Additive migration defaults. The UI loader still performs its existing
