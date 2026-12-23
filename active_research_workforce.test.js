@@ -65,3 +65,22 @@ test('AI does not staff research when the selected project id is missing', () =>
   const jobs=E.allocateAI(ai);
   assert.equal(jobs.research||0,0);
 });
+
+
+test('AI pauses research below either food or wood safety reserve and resumes when restored', () => {
+  const makeAI=(food,wood)=>({
+    faction:'blue',pop:15,food,wood,security:80,
+    buildings:{warehouse:1,kitchen:1},
+    people:Array.from({length:15},(_,i)=>({
+      id:'reserve-ai-'+i,name:'Resident '+i,job:'rest',role:'ordinary',skill:2,
+      health:100,fatigue:0,traits:[],skills:{research:i===0?5:1}
+    })),
+    research:{projects:[{id:'forest_study',progress:0}],activeProjectId:'forest_study',unlocks:[]}
+  });
+  const lowFood=E.allocateAI(makeAI(10,100));
+  assert.equal(lowFood.research||0,0,'food reserve must take priority');
+  const lowWood=E.allocateAI(makeAI(100,5));
+  assert.equal(lowWood.research||0,0,'wood reserve must take priority');
+  const safe=E.allocateAI(makeAI(100,100));
+  assert.equal(safe.research,1,'research resumes once both reserves are safe');
+});
