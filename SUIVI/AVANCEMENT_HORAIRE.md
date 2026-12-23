@@ -1513,3 +1513,19 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Limites :** la mise à jour du cache est publiée ; son activation côté navigateur suit le cycle normal du service worker. Aucun test navigateur/iPhone ni lecture indépendante du contenu HTTPS revendiqué. Bloc 1 uniquement ; Bloc 2 fermé.
 
 [Livraison V231](../LIVRAISON_BLOC1_V231_2026-12-23_0909.md).
+
+---
+
+## Relevé horaire V232 — 23 décembre 2026, 09h18 (Europe/Paris)
+
+**Progression réellement acquise :** clôture de la tâche « Tester sauvegarde, reprise et stabilité » après ajout d'un test de persistance d'une expédition joueur active via les fonctions réelles `writeSaveToStorage` / `readSaveFromStorage`. Le test vérifie la conservation de la progression, de l'équipe, des réservations des résidents, du compagnon animal, de l'itinéraire, des stocks, des ressources, du calendrier et des nœuds connus ; l'audit des réservations reste propre après rechargement et un second checkpoint réussit.
+
+**Preuve :** CI Bloc 1 **146/146 PASS, 0 échec** ([run 51284374755](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51284374755)). Test ajouté dans `save_persistent_storage.test.js`, commit `58e1083f51eb4a0fcf4af85289cd8a3f87ee0096`.
+
+**Classeur V87 :** 332 terminées / 19 en cours / 77 à faire sur 428 ; avancement pondéré **79,79 %**, contre 79,56 % en V86, soit **+0,23 point**. Barre : 77,57 % réalisé, 4,44 % en cours, 17,99 % à faire. Une seule tâche a changé de statut. Le tableau de bord a été réconcilié avec les 428 tâches de l'onglet détaillé ; formules de synthèse par phase étendues jusqu'à la dernière ligne. V86 conservé intact.
+
+**Synchronisation GitHub :** test, livraison V232, synthèse V87 et présent relevé publiés sur `develop/bloc1-v136`. Classeur Excel V87 et export CSV fournis en pièces jointes séparées ; aucun faux remplacement binaire dans le dépôt.
+
+**Limites :** la tâche de sauvegarde/reprise est clôturée sur les tests automatisés ; tests réels navigateur, ordinateur et iPhone restent ouverts et non revendiqués. Bloc 1 uniquement ; Bloc 2 fermé.
+
+[Livraison V232](../LIVRAISON_BLOC1_V232_2026-12-23_0918.md) · [Synthèse V87](./AVANCEMENT_V87.md).
