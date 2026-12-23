@@ -1,3 +1,17 @@
+## État courant — V226 · 23 décembre 2026 — 08h02 (Europe/Paris)
+
+- **Cumul pondéré : 79,56 %** — classeur V86, onglet « Avancement détaillé » : 331 terminées, 19 en cours, 78 à faire, 428 tâches.
+- **Delta de clôture : +0 point** — aucun statut du classeur modifié ; le test ajouté ne clôture aucune tâche du référentiel.
+- **Barre cumulée :** 77,34 % réalisé (#00D65A) · 4,44 % en cours (#008CFF) · 18,22 % à faire (#FFE600). Difficulté #FF7900 ; critique #FF35A8. Aucun delta pointillé.
+- **Progression par bloc :** non calculable avec preuve, car les tâches du classeur ne sont pas explicitement rattachées à Bloc 1 / Bloc 2.
+- **Chantier V226 :** test ajouté pour un village avec besoin médical et tous les habitants à 95 de fatigue. L'IA n'affecte aucun soigneur fictif, ne crée aucun travailleur actif et conserve l'intégrité des réservations.
+- **CI Bloc 1 #66 :** **52/52 PASS**, 0 échec — [run 51271659074](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51271659074).
+- **Commit test :** [2488019aac43a29d1ff4086b34586d94ec05c7bb](https://github.com/arnorafter/jeu-schtroumpfs/commit/2488019aac43a29d1ff4086b34586d94ec05c7bb).
+- **Render :** commit exact **LIVE**, déploiement `dep-dcln3ljl550s73cn69bg`.
+- **Classeur :** l'onglet « Tableau de bord » reste à 426 / 329 / 19 / 78 et 79,46 %, tandis que le détail affiche 428 / 331 / 19 / 78 et 79,56 %. Écart conservé sans transfert ni écrasement.
+- **Prochaine action :** poursuivre la validation des soins quand plusieurs candidats sont simultanément indisponibles, puis vérifier leur retour à la production après récupération. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
 ## État courant — V224 · 22 décembre 2026 — 22h44 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — classeur de référence V86, onglet « Avancement détaillé » : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428.
@@ -1421,3 +1435,8 @@ Le relevé détaillé et le tableau de bord visuel V224 sont publiés sur la bra
 - **Render :** Static Site configuré sur `develop/bloc1-v136`, auto-déploiement activé. Vérification du dernier commit LIVE après les commits de livraison et de tableau de bord.
 - **Classeur :** l'onglet « Tableau de bord » reste à 426 / 329 / 19 / 78 et 79,46 %, tandis que « Avancement détaillé » donne 428 / 331 / 19 / 78 et 79,56 %. Écart conservé sans transfert ni écrasement.
 - **Prochaine action :** couvrir l'indisponibilité simultanée de plusieurs candidats au soin sous contrainte de missions et de plafond. Aucun test navigateur/iPhone revendiqué.
+
+
+## Relevé horaire V226 — 23 décembre 2026, 08h02 (Europe/Paris)
+
+Test de non-régression de la réservation médicale quand tous les habitants sont inaptes pour cause de fatigue : aucun soigneur fictif ni travailleur actif n'est créé. 52/52 PASS. Commit `2488019` LIVE sur Render. Cumul 79,56 %, delta +0 point ; aucune tâche du classeur clôturée. Détails : [livraison V226](../LIVRAISON_BLOC1_V226_2026-12-23_0802.md).
