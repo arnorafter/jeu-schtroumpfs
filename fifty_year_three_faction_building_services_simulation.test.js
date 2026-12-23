@@ -41,7 +41,8 @@ test('three factions sustain building services, care, animals and construction o
   const factions=['blue','black','girls'];
   const metrics=Object.fromEntries(factions.map(f=>[f,{
     villageMonths:0, foodShortageMonths:0, zeroFoodMonths:0, zeroWoodMonths:0,
-    zeroFibresMonths:0, toolProduction:0, treatments:0, animalFedMonths:0,
+    zeroFibresMonths:0, foodProduction:0, gardenBonusMonths:0, gardenBonusFood:0,
+    toolProduction:0, treatments:0, animalFedMonths:0,
     constructionStarted:0, constructionCompleted:{workshop:0,infirmary:0,watch:0,house:0},
     constructionPaused:0, storms:0, missionsLaunched:0, missionsReturned:0,
     knowledgeGained:0, maxFoodShortage:0
@@ -65,9 +66,16 @@ test('three factions sustain building services, care, animals and construction o
         actor.year=year;
 
         const jobs=E.allocateAI(actor);
+        const knowledgeBefore=Number(actor.knowledge)||0;
         const economy=E.monthly(actor,month,faction,jobs,true);
         assert.ok(economy, `${faction} economy result at month ${monthIndex+1}`);
         metrics[faction].villageMonths++;
+        metrics[faction].foodProduction+=economy.foodProd||0;
+        if(economy.gardenBonus>1){
+          metrics[faction].gardenBonusMonths++;
+          metrics[faction].gardenBonusFood+=(economy.foodProd||0)*(1-1/economy.gardenBonus);
+        }
+        metrics[faction].knowledgeGained+=(Number(actor.knowledge)||0)-knowledgeBefore;
         if(economy.healthShortage>0){
           metrics[faction].foodShortageMonths++;
           metrics[faction].maxFoodShortage=Math.max(metrics[faction].maxFoodShortage,economy.healthShortage);
@@ -77,7 +85,6 @@ test('three factions sustain building services, care, animals and construction o
         if(actor.fibres===0)metrics[faction].zeroFibresMonths++;
         metrics[faction].toolProduction+=economy.toolProd||0;
         metrics[faction].treatments+=economy.peopleTreated||0;
-        metrics[faction].knowledgeGained=Number(actor.knowledge)||0;
 
         const animalCare=E.careAnimals(actor);
         metrics[faction].animalFedMonths+=animalCare.fed||0;
@@ -143,7 +150,10 @@ test('three factions sustain building services, care, animals and construction o
     assert.ok(m.toolProduction>0,`${faction} tools production`);
     assert.ok(m.treatments>0,`${faction} medical care`);
     assert.ok(m.animalFedMonths>0,`${faction} animal care`);
-    if(faction==='blue')assert.ok(m.knowledgeGained>0,'blue research ledger');
+    assert.ok(m.gardenBonusMonths>0,`${faction} garden yield bonus applied`);
+    assert.ok(m.gardenBonusFood>0,`${faction} additional food from garden levels`);
+    assert.ok(m.foodProduction>0,`${faction} food production over 50 years`);
+    assert.ok(m.knowledgeGained>0,`${faction} practical knowledge ledger`);
     console.log(`BUILDINGS-50Y-12SEEDS ${faction}: ${JSON.stringify(m)}`);
   }
 });
