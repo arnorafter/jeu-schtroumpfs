@@ -71,7 +71,10 @@
         p.fatigue=clamp(Number(p.fatigue)||0,0,100);
       });
       const available=actor.people.filter(p=>!p.missionId&&!p.identityConflict);
-      const candidates=available.filter(p=>effectiveJob(p)!=='rest'&&canWork(p,effectiveJob(p))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));
+      const researchLedgerForWork=actor.research&&typeof actor.research==='object'?actor.research:null;
+      const hasActiveResearchForWork=!!(researchLedgerForWork&&Array.isArray(researchLedgerForWork.projects)&&researchLedgerForWork.projects.some(project=>project&&project.id===researchLedgerForWork.activeProjectId));
+      // Do not reserve a workforce slot or add fatigue for research when no real project is selected.
+      const candidates=available.filter(p=>effectiveJob(p)!=='rest'&&(effectiveJob(p)!=='research'||hasActiveResearchForWork)&&canWork(p,effectiveJob(p))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));
       // A village can sustain active work for at most 60% of its residents in one month.
       const totalWorkCap=Math.max(1,Math.floor((actor.pop||actor.people.length)*.6));
       const missionWorkers=actor.people.filter(p=>!!p.missionId&&!p.identityConflict).length;
