@@ -1463,3 +1463,10 @@ Test de non-régression de la réservation médicale quand tous les habitants so
 
 Correction d'une réservation de soigneur inutile lorsque le seul résident malade/blessé est absent en mission : le traitement mensuel excluant déjà ces résidents, ils ne doivent pas déclencher la réservation du soigneur au village. Le test ciblé échoue avant correction (run #196), puis passe après correction. CI Bloc 1 #197 : **138/138 PASS**, 0 échec. Commit moteur `a47e16fd92c37d13b22db44e948152185052519a`, confirmé LIVE sur Render (déploiement `dep-dcln6mm7bikc73b867a0`). Classeur V86 inchangé : 331 / 19 / 78 sur 428, 79,56 %, delta +0 ; aucun statut de tâche clôturé. Progression par bloc non calculable avec preuve explicite. [Livraison V227](../LIVRAISON_BLOC1_V227_2026-12-23_0808.md).
 
+
+
+---
+
+## Relevé horaire V228 — 23 décembre 2026, 08h43 (Europe/Paris)
+
+Correction du calcul d'identité appliqué trop tard par l'IA : les fiches dupliquées sont maintenant détectées avant la répartition des métiers, comme dans le calcul mensuel. Les copies d'un résident en mission sont toutes neutralisées ; pour un doublon sans mission, une seule fiche reste canonique. Deux tests ajoutés. Test rouge avant correction : 52/54 PASS, 2 échecs. Après correction : régression identité **54/54 PASS** et non-régression Bloc 1 **138/138 PASS**, 0 échec. Commit moteur `63324252245d59a24605b3cce02537fbcac55d38`, test `363fcc012c23cf1c4f368c9c519858b139d70680`. Render : commit moteur exact confirmé LIVE (déploiement `dep-dclnme8u01pc73e74i9g`). Classeur V86 inchangé : 331 / 19 / 78 sur 428, cumul 79,56 %, delta +0 ; aucun statut de tâche clôturé. Barre : 77,34 % réalisé, 4,44 % en cours, 18,22 % à faire. Progression par bloc non calculable avec preuve explicite. [Livraison V228](../LIVRAISON_BLOC1_V228_2026-12-23_0843.md). Aucun test navigateur/iPhone revendiqué ; contenu HTTPS non relu indépendamment. Bloc 1 uniquement ; Bloc 2 fermé.
