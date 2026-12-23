@@ -1852,3 +1852,11 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **CI :** la validation longue n'a toujours pas démarré. Le run de recherche #3 et plusieurs workflows de régression déclenchés dans la même période se terminent sans étapes exécutées ; les workflows de régression avaient encore des succès plus tôt le même jour. Le diagnostic reste un échec d'exécution des jobs, pas un échec démontré des assertions du moteur. Aucun résultat de simulation 50 ans n'est revendiqué.
 - **Déploiement :** le commit de correction moteur déclenche le déploiement Render automatique ; statut à confirmer après publication.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune modification du classeur ni progression chiffrée déclarée.
+
+ 
+## V258 — déploiement du garde-fou et contrôle CI · 23 décembre 2026
+
+- **Production :** Render confirme LIVE le commit moteur `62499a09b83db95775441bc6d0e7432bfe45aa52`, puis le commit de test `9e8d7f32f1fa35afcb87be354ba1773b494e322d` sur le site statique. La branche publiée reste `develop/bloc1-v136`.
+- **CI après correction :** les runs #4 (recherche active) et #5 (régressions affectations/repos) se terminent en échec, avec zéro étape exécutée dans les deux jobs. Cela ne permet toujours pas de conclure sur les tests eux-mêmes.
+- **État technique :** le garde-fou « projet actif réellement présent » est commité et déployé. La campagne de 50 ans reste préparée mais non exécutée.
+- **Suivi :** aucun pourcentage global ajouté ; aucune tâche de validation clôturée sans résultat. Bloc 1 uniquement ; Bloc 2 non commencé.
