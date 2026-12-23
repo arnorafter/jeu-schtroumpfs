@@ -1860,3 +1860,12 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **CI après correction :** les runs #4 (recherche active) et #5 (régressions affectations/repos) se terminent en échec, avec zéro étape exécutée dans les deux jobs. Cela ne permet toujours pas de conclure sur les tests eux-mêmes.
 - **État technique :** le garde-fou « projet actif réellement présent » est commité et déployé. La campagne de 50 ans reste préparée mais non exécutée.
 - **Suivi :** aucun pourcentage global ajouté ; aucune tâche de validation clôturée sans résultat. Bloc 1 uniquement ; Bloc 2 non commencé.
+
+ 
+## V259 — consolidation du diagnostic d'exécution · 23 décembre 2026
+
+- **Vérification CI complémentaire :** pour les deux jobs déclenchés par le commit de test V257, l'API GitHub retourne zéro étape ; la récupération des journaux renvoie 404 BlobNotFound. Le workflow n'a donc fourni ni sortie Node, ni rapport de test, ni artefact. Le problème est en amont de l'exécution des tests.
+- **Périmètre technique revu :** la campagne 50 ans couvre 3 factions × 12 graines × 600 mois, soit 21 600 mois-faction. Son compteur `healthShortage` est calculé dans le moteur à partir du déficit de nourriture du mois ; malgré son nom historique, il correspond bien à la pénurie alimentaire convertie en habitants affectés. Aucun résultat de cette campagne n'est disponible à ce stade.
+- **Publication consolidée :** Render confirme LIVE le dernier commit de la branche, journal inclus : `1c90c04f90278ffefe9d7eb225aa218b9aa5ee25`. Les changements moteur V257 sont donc servis par le site.
+- **Décision de contrôle :** pas de nouvelle relance identique tant que l'environnement GitHub ne fournit pas de runner ; pas de création de service Render payant ni de ressource persistante de test sans accord explicite.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucun coefficient économique, seuil de sécurité ou paramètre gelé modifié. Classeur et pourcentage global inchangés.
