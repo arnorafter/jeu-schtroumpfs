@@ -106,9 +106,12 @@
     // Every garden level improves the settlement's food yield by 10%.
     // Keep the faction's existing seasonal specialty inside the same multiplier.
     const gardenBonus=1+Math.max(0,Number(b.garden)||0)*.10;
-    let foodProd=eff.gardener*foodYield+eff.gatherer*(season===3?2:1);
-    if(faction==='girls' && season===0) foodProd+=eff.gardener*.33;
-    foodProd*=gardenBonus;
+    // The potager improves cultivated harvest only; wild gathering is unaffected.
+    let gardenFoodProd=eff.gardener*foodYield;
+    if(faction==='girls' && season===0) gardenFoodProd+=eff.gardener*.33;
+    gardenFoodProd*=gardenBonus;
+    const gatheredFoodProd=eff.gatherer*(season===3?2:1);
+    const foodProd=gardenFoodProd+gatheredFoodProd;
     let woodProd=eff.builder*.4+eff.gatherer*.45;
     if(faction==='black') woodProd+=eff.gatherer*.4;
     let fibreProd=eff.gatherer*.25;
