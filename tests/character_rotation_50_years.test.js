@@ -342,6 +342,24 @@ test('four-year emergency recovery survives consecutive autumn and winter storms
 });
 
 
+
+test('AI expedition planning quarantines duplicate resident identities',()=>{
+  const actor=village();
+  actor.people=Array.from({length:15},(_,i)=>({
+    id:i<2?'duplicate-scout':'unique-scout-'+i,
+    job:'rest',skill:3,health:100,fatigue:0
+  }));
+  actor.food=500;actor.wood=100;actor.fibres=100;
+  const result=engine.planAIMission(actor,{seed:77,season:'spring',weather:'calm'},()=>0.1);
+  assert.equal(result.launched,true,'a valid team of two distinct residents should remain');
+  const team=result.mission.team.map(index=>actor.people[index]);
+  assert.equal(team.length,2);
+  assert.equal(new Set(team.map(p=>String(p.id))).size,2,'one identity must never occupy two expedition places');
+  assert.ok(team.every(p=>!p.identityConflict),'quarantined duplicate records must not leave the village');
+  assert.ok(actor.people.filter(p=>p.id==='duplicate-scout').every(p=>p.identityConflict),'all ambiguous copies must be quarantined');
+  assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[]);
+});
+
 test('medical reservation does not create a phantom healer when every resident is unavailable',()=>{
   const actor={
     faction:'blue',pop:10,food:40,wood:40,fibres:20,stone:20,med:10,tools:5,
