@@ -62,6 +62,8 @@ test('mission-constrained medical priority skips an exhausted resident and assig
 
 test('a resident away on mission does not reserve a healer slot when nobody in the village needs care', () => {
   const actor = settlement();
+  actor.people.forEach(person => { delete person.missionId; });
+  actor.missions = [];
   const patient = actor.people[0];
   patient.health = 70;
   patient.injuryMonths = 3;
