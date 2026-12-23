@@ -1604,3 +1604,20 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Preuve :** `ai_specialist_profiles_50_year_12_seed_simulation.test.js`, CI Bloc 1 **154/154 PASS, 0 échec** ([run 51312860436](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51312860436)). [Rapport V237](../VALIDATION_BLOC1_V237_MULTI_GRAINES_2026-12-23.md).
 
 **Avancement inchangé : 80,72 % (V91).** Aucun nouveau statut modifié. Les coûts détaillés, les réparations, les missions et l'équité globale joueur/IA restent à tester. Bloc 1 uniquement ; Bloc 2 fermé.
+
+
+---
+
+## Validation V238 — bâtiments et services sur 50 ans · 23 décembre 2026
+
+**Avancement réel :** la tâche « Simuler la production réelle, les soins, les animaux et la recherche des bâtiments » passe de « À faire » à « En cours », sans être clôturée. Test de 12 graines par faction, 600 mois par trajectoire : 36 trajectoires et 21 600 mois-village. Pour chaque faction, 12 ateliers, 12 infirmeries et 12 tours de guet achevés; aucune pénurie alimentaire et aucun stock nul de nourriture, bois ou fibres. Les soins, nourrissages d'animaux, missions, météo, chantiers et sauvegardes/restaurations sont contrôlés.
+
+**Résultats :** 324 expéditions lancées et revenues par faction; 298 à 301 traitements; 27 299 à 27 362 nourrissages d'animaux; environ 481 unités d'outils produites par faction. Le registre de connaissance ne progresse que pour les Bleus : les effets de recherche des autres factions restent ouverts.
+
+**Preuve :** `fifty_year_three_faction_building_services_simulation.test.js`, CI Bloc 1 **155/155 PASS, 0 échec** ([run 51314001874](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51314001874)).
+
+**Classeur V92 :** 336 terminées / 20 en cours / 72 à faire sur 428; avancement pondéré **80,84 %**, contre 80,72 % en V91, soit **+0,12 point**. Une tâche passée en cours, aucune clôture artificielle. V91 conservé.
+
+**Limites :** l'audit ne trouve pas encore de boucle réelle de dégradation/réparation des bâtiments. Les effets productifs et la recherche de tous les bâtiments/factions restent incomplets. Tests réels navigateur/ordinateur/iPhone non revendiqués. Bloc 1 uniquement; Bloc 2 non commencé.
+
+[Livraison V238](../LIVRAISON_BLOC1_V238_2026-12-23.md) · [Synthèse V92](./AVANCEMENT_V92.md).
