@@ -160,3 +160,45 @@ test('three factions sustain building services, care, animals and construction o
 });
 
 function indexSafe(i){ return i+1; }
+
+
+function gardenTestVillage(faction, gardenLevel) {
+  return {
+    faction, pop:0, food:0, wood:30, fibres:20, stone:20, med:10,
+    tools:0, knowledge:0, health:100, morale:70, security:50, fatigue:0,
+    houses:0, buildings:{garden:gardenLevel}
+  };
+}
+
+test('garden levels boost cultivated harvest by 10 percent per level for all factions', () => {
+  for (const faction of ['blue','black','girls']) {
+    const base=E.monthly(gardenTestVillage(faction,0),0,faction,{gardener:2},true);
+    const level1=E.monthly(gardenTestVillage(faction,1),0,faction,{gardener:2},true);
+    const level2=E.monthly(gardenTestVillage(faction,2),0,faction,{gardener:2},true);
+    const raw=10+(faction==='girls'?.66:0);
+    assert.equal(base.gardenBonus,1);
+    assert.equal(level1.gardenBonus,1.1);
+    assert.equal(level2.gardenBonus,1.2);
+    assert.ok(Math.abs(base.gardenFoodProd-raw)<1e-9);
+    assert.ok(Math.abs(level1.gardenFoodProd-raw*1.1)<1e-9);
+    assert.ok(Math.abs(level2.gardenFoodProd-raw*1.2)<1e-9);
+  }
+});
+
+test('garden bonus does not increase wild gathering for any faction', () => {
+  for (const faction of ['blue','black','girls']) {
+    const base=E.monthly(gardenTestVillage(faction,0),0,faction,{gatherer:2},true);
+    const boosted=E.monthly(gardenTestVillage(faction,2),0,faction,{gatherer:2},true);
+    assert.equal(base.foodProd,2);
+    assert.equal(boosted.foodProd,2);
+    assert.equal(boosted.gardenBonus,1.2);
+  }
+});
+
+test('all three factions gain practical knowledge at the same base rate from builders', () => {
+  for (const faction of ['blue','black','girls']) {
+    const actor=gardenTestVillage(faction,0);
+    E.monthly(actor,0,faction,{builder:2},true);
+    assert.equal(actor.knowledge,.5,faction);
+  }
+});
