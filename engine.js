@@ -5,9 +5,9 @@
   function fatigueFactor(f){return f<=25?1:f<=50?.95:f<=70?.85:f<=88?.65:.4;}
   function skillFactor(s){return .8+clamp(Number(s)||1,1,5)*.05;}
   // Character profile: explicit domain skills override the legacy general skill. Trait effects are provisional balancing values.
-  const JOB_SKILL={gardener:'agriculture',gatherer:'observation',builder:'construction',healer:'soin',scout:'exploration',cook:'cuisine',artisan:'artisanat',steward:'organization',guard:'protection'};
+  const JOB_SKILL={gardener:'agriculture',gatherer:'observation',builder:'construction',healer:'soin',scout:'exploration',cook:'cuisine',artisan:'artisanat',steward:'organization',guard:'protection',research:'research'};
   const TRAIT_EFFECTS={
-    worker:{all:.03}, diligent:{all:.03}, organized:{steward:.03}, patient:{healer:.02,gardener:.02}, thoughtful:{steward:.03,research:.03},
+    worker:{all:.03}, diligent:{all:.03}, organized:{steward:.03}, patient:{healer:.02,gardener:.02}, thoughtful:{steward:.03,research:.03}, curious:{scout:.03,gatherer:.02,research:.02},
     curious:{scout:.03,gatherer:.02}, cautious:{scout:.02,guard:.02},
     brave:{scout:.02,guard:.03}, creative:{artisan:.03,builder:.02},
     clumsy:{builder:-.03,artisan:-.03}, generous:{healer:.03,steward:.02},
@@ -29,11 +29,11 @@
   // Provisional illness penalty: temporary sickness lowers output without changing validated fitness thresholds.
   function illnessWorkFactor(person){const months=Math.max(0,Number(person?.illnessMonths)||0);return months>=4?.7:months>0?.85:1;}
   const PHYSICAL_JOBS=new Set(['gardener','gatherer','builder','scout','artisan','guard']);
-  const VALID_JOBS=new Set(['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard']);
+  const VALID_JOBS=new Set(['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research']);
   // Legacy/unknown saved job labels are interpreted as rest without rewriting the saved value.
   function effectiveJob(personOrJob){const raw=typeof personOrJob==='string'?personOrJob:personOrJob?.job;return VALID_JOBS.has(raw)?raw:'rest';}
   function canWork(person,job=person?.job||'rest'){job=effectiveJob(job);const health=clamp(Number(person?.health??100),0,100);const fatigue=clamp(Number(person?.fatigue)||0,0,100);if(person?.missionId||job==='rest')return !person?.missionId;if(health<25||fatigue>=89)return false;if(PHYSICAL_JOBS.has(job)&&health<50)return false;if(PHYSICAL_JOBS.has(job)&&(Number(person?.injuryMonths)||0)>0)return false;return true;}
-  function assignPerson(actor,personRef,job){const p=typeof personRef==='number'?actor.people?.[personRef]:actor.people?.find(x=>String(x.id??x.personId)===String(personRef));if(!p)return {ok:false,reason:'person_not_found'};const identity=p.id??p.personId;if(identity!=null&&actor.people?.filter(x=>String(x.id??x.personId)===String(identity)).length>1)return {ok:false,reason:'duplicate_identity'};if(p.identityConflict)p.identityConflict=false;if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard'].includes(job))return {ok:false,reason:'invalid_job'};if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
+  function assignPerson(actor,personRef,job){const p=typeof personRef==='number'?actor.people?.[personRef]:actor.people?.find(x=>String(x.id??x.personId)===String(personRef));if(!p)return {ok:false,reason:'person_not_found'};const identity=p.id??p.personId;if(identity!=null&&actor.people?.filter(x=>String(x.id??x.personId)===String(identity)).length>1)return {ok:false,reason:'duplicate_identity'};if(p.identityConflict)p.identityConflict=false;if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'].includes(job))return {ok:false,reason:'invalid_job'};if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
   function maintenance(actor){
     const b=actor.buildings||{};
     return {
@@ -59,7 +59,7 @@
   }
   function monthly(actor, month, faction, jobs, isAI=false){
     const season=Math.floor(month/3), foodYield=[5,6,3,1][season];
-    const keys=['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard'];
+    const keys=['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'];
     let eff=Object.fromEntries(keys.map(k=>[k,0]));
     let activePeople=new Set();
     const activeJobCounts=Object.fromEntries(keys.map(k=>[k,0]));
@@ -132,6 +132,10 @@
     // Practical knowledge is gained through construction in every settlement;
     // faction differences remain in their existing specialties, not access to learning.
     actor.knowledge=(Number(actor.knowledge)||0)+eff.builder*.25;
+    const researchLedger=actor.research&&typeof actor.research==='object'?actor.research:null;
+    const activeResearch=researchLedger&&Array.isArray(researchLedger.projects)?researchLedger.projects.find(project=>project&&project.id===researchLedger.activeProjectId):null;
+    const researchProgress=activeResearch?(Number(eff.research)||0):0;
+    if(activeResearch&&researchProgress>0)activeResearch.progress=Math.max(0,Number(activeResearch.progress)||0)+researchProgress;
     // Services give modest, visible benefits only when a resident is actually assigned.
     const moraleGain=services.kitchen*.7;
     actor.morale=clamp((actor.morale??70)+moraleGain,0,100);
@@ -167,7 +171,7 @@
       actor.people.forEach(p=>{
         if(p.missionId){p.fatigue=clamp((p.fatigue||0)+4,0,100);return;}
         const active=activePeople.has(p);
-        const load={gardener:5,gatherer:5,builder:6,healer:3,scout:6,rest:0,cook:3,artisan:5,steward:2,guard:4}[effectiveJob(p)]??3;
+        const load={gardener:5,gatherer:5,builder:6,healer:3,scout:6,rest:0,cook:3,artisan:5,steward:2,guard:4,research:3}[effectiveJob(p)]??3;
         p.fatigue=clamp((p.fatigue||0)+(active?load:((Number(p.injuryMonths)||0)>0?-4:-7.8)),0,100);
         if(active) p.skill=clamp((p.skill||1)+.01,1,5);
         p.forcedRest=!active&&effectiveJob(p)!=='rest';
@@ -178,7 +182,7 @@
       actor.fatigue=clamp((actor.fatigue||0)+load-(jobs.rest||0)*4,0,100);
     }
     if(!Array.isArray(actor.people))Object.keys(jobs||{}).forEach(k=>{activeJobCounts[k]=Math.max(0,Number(jobs[k])||0);});
-    return {jobs,effectiveJobs:eff,activeJobCounts,foodProd,gardenFoodProd,gardenBonus,foodConsumed:actor.pop||0,woodProd,fibreProd,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
+    return {jobs,effectiveJobs:eff,activeJobCounts,researchProgress,activeResearchProjectId:activeResearch?.id||null,foodProd,gardenFoodProd,gardenBonus,foodConsumed:actor.pop||0,woodProd,fibreProd,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
   }
   // Shared housing progress rule: a home needs two actually active builders for each of its two work months.
   // Keep simultaneous narrative events instead of silently discarding every event
@@ -652,6 +656,7 @@
     if((actor.buildings?.kitchen||0)>0)take(1,'cook');
     // In calm months, healer staffing still responds to aggregate health as before.
     if(!reserveHealer&&(actor.health??100)<85)take(1,'healer');
+    if(actor.research?.activeProjectId&&Array.isArray(actor.research.projects)&&Number(actor.food||0)>=foodSafetyThreshold&&woodStock>=Math.max(12,population*.8))take(1,'research');
     const jobs={};people.filter(p=>!p.missionId).forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
     return jobs;
   }
