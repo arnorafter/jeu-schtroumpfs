@@ -1,3 +1,16 @@
+## Audit V239 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Base auditée :** moteur du commit `1a7ec64543503dddac7294d86cbec3c1c3b2a4b8`, livraison V238 / classeur V92.
+- **Constats :** le potager (`garden`) est facturé en entretien mais n'intervient pas dans la formule de production alimentaire, malgré sa description d'interface. La recherche incrémente `knowledge` uniquement pour les Bleus (`eff.builder × 0,25`). Les effets déjà codés sont détaillés pour cuisine, entrepôt, atelier, infirmerie et tour de guet dans `AUDIT_BATIMENTS_RECHERCHE_V239.md`.
+- **Dégradation :** l'entretien de ressources existe, mais aucune boucle d'état/usure/réparation des bâtiments n'a été identifiée dans les fonctions auditées.
+- **Livrable :** [Audit bâtiments et recherche V239](AUDIT_BATIMENTS_RECHERCHE_V239.md), commit `b1261898a733bd82bd2eb92d629d34650095bf41`.
+- **Avancement du classeur :** inchangé à 80,84 % (336 terminées, 20 en cours, 72 à faire sur 428). L'audit ne clôture aucune tâche et n'ajoute aucun point.
+- **Prochaine action :** définir et tester l'effet réel du potager, puis le modèle de recherche des trois factions. Aucun coefficient non validé n'est ajouté.
+- **Tests / Render :** aucun test moteur exécuté et aucun nouveau déploiement Render revendiqué pour ce commit documentaire.
+
+---
+
 ## État courant — V227 · 23 décembre 2026 — 08h08 (Europe/Paris)
 
 - **Cumul pondéré : 79,56 %** — classeur V86, onglet « Avancement détaillé » : 331 terminées, 19 en cours, 78 à faire, 428 tâches ; calcul (331 + 19 × 0,5) / 428.
