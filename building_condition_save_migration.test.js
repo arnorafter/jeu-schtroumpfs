@@ -6,7 +6,7 @@ test('legacy save migration initializes condition for each existing player build
   const original={faction:'blue',buildings:{garden:2,kitchen:1,warehouse:0},people:[],missions:[],animals:[],ai:[]};
   const parsed=E.parseSaveState(JSON.stringify(original));
   assert.equal(parsed.ok,true);
-  assert.deepEqual(parsed.state.buildingCondition,{garden:100,kitchen:100,warehouse:100});
+  assert.deepEqual(parsed.state.buildingCondition,{garden:100,kitchen:100});
   assert.deepEqual(parsed.state.buildings,original.buildings);
 });
 
@@ -78,4 +78,19 @@ test('legacy save loaded through local storage receives condition defaults witho
   assert.equal(loaded.state.year,3);
   assert.equal(loaded.state.month,4);
   assert.equal(loaded.state.food,57);
+});
+
+
+test('migration does not create condition records for buildings at level zero',()=>{
+  const original={people:[],missions:[],animals:[],buildings:{garden:2,warehouse:0,workshop:'0'},ai:[]};
+  const parsed=E.parseSaveState(JSON.stringify(original));
+  assert.equal(parsed.ok,true);
+  assert.deepEqual(parsed.state.buildingCondition,{garden:100});
+});
+
+test('explicit condition records are preserved even when the building level is zero',()=>{
+  const original={people:[],missions:[],animals:[],buildings:{warehouse:0},buildingCondition:{warehouse:41},ai:[]};
+  const parsed=E.parseSaveState(JSON.stringify(original));
+  assert.equal(parsed.ok,true);
+  assert.deepEqual(parsed.state.buildingCondition,{warehouse:41});
 });
