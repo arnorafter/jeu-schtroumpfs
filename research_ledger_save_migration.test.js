@@ -52,3 +52,21 @@ test('malformed research containers and field types are rejected, not silently r
   assert.equal(ai.ok, false);
   assert.equal(ai.reason, 'invalid_ai_research');
 });
+
+test('research project entries require unique identities and valid non-negative progress', () => {
+  const invalidLedgers = [
+    {projects:[null]},
+    {projects:[{}]},
+    {projects:[{id:'forest_study'},{id:'forest_study'}]},
+    {projects:[{id:'forest_study',progress:-1}]},
+    {projects:[{id:'forest_study',progress:NaN}]}
+  ];
+  for (const research of invalidLedgers) {
+    const parsed=E.parseSaveState(JSON.stringify({research,people:[],missions:[]}));
+    assert.equal(parsed.ok,false,JSON.stringify(research));
+    assert.equal(parsed.reason,'invalid_research');
+  }
+  const ai=E.parseSaveState(JSON.stringify({people:[],missions:[],ai:[{research:{projects:[{id:'ai-study',progress:'unfinished'}]}}]}));
+  assert.equal(ai.ok,false);
+  assert.equal(ai.reason,'invalid_ai_research');
+});
