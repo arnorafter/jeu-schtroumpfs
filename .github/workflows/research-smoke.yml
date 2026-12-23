@@ -7,6 +7,7 @@ on:
       - 'engine.js'
       - 'index.html'
       - 'active_research_workforce.test.js'
+      - 'research_ledger_save_migration.test.js'
       - 'research_ledger_ui_contract.test.js'
       - '.github/workflows/research-smoke.yml'
   workflow_dispatch:
@@ -21,4 +22,14 @@ jobs:
         with:
           node-version: '22'
       - name: Validate active research
-        run: node --test active_research_workforce.test.js research_ledger_save_migration.test.js research_ledger_ui_contract.test.js
+        run: |
+          node --test active_research_workforce.test.js research_ledger_save_migration.test.js research_ledger_ui_contract.test.js > research-test-output.txt 2>&1
+          code=$?
+          cat research-test-output.txt
+          exit $code
+      - name: Preserve test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: active-research-test-output
+          path: research-test-output.txt
