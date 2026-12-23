@@ -1,3 +1,18 @@
+## Conception V245 — 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Recherche :** spécification d'un registre de projets distinct du compteur `knowledge`, avec progression propre, accès commun aux trois factions et spécialisations sans verrouillage.
+- **Profils existants :** l'audit confirme notamment Inventeur (recherche 5), Intendant (3) et Observateur (3) chez les Bleus. La conception prévoit une voie d'accès pour les trois factions sans bonus artificiel de faction.
+- **Bâtiments :** proposition d'un état persistant de condition par bâtiment, migration des sauvegardes existantes à 100, seuils fonctionnels progressifs et distinction entretien / réparation / construction.
+- **IA :** priorité de réparation proposée selon la criticité, sans abandon de la nourriture, des soins et de la sécurité.
+- **Tests définis :** migration V16, bornes de condition, tempêtes, reprise des réparations, effets des seuils, priorités IA et simulations 50 ans multi-graines.
+- **Livrable :** [Conception V245 — recherche, usure et réparations](CONCEPTION_V245_RECHERCHE_USURE_REPARATION.md).
+- **Statut :** conception documentaire ; aucune règle numérique non validée n'est activée, aucun moteur modifié, aucun déploiement.
+- **Classeur :** inchangé ; aucune tâche clôturée ni progression chiffrée artificiellement.
+- **Suite :** V246, schéma de sauvegarde et migration non destructive, puis tests de compatibilité avant activation de la moindre dégradation.
+
+---
+
 ## Audit V244 — 23 décembre 2026
 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
