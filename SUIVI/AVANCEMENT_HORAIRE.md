@@ -1929,3 +1929,17 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Commits :** moteur `6455e335e80861577ed7e1a13c7f7ff83777f94c` ; tests `c681a0968f48c9d9cbe646995d487ac62e3d4594`.
 - **Validation :** code et tests ajoutés ; exécution non confirmée. Publication à vérifier.
 - **Périmètre :** Bloc 1 uniquement ; aucun changement de règle économique, seuil ou coefficient. Bloc 2 non commencé.
+
+
+## V266 — migration des registres de recherche partiels pour les trois factions IA · 23 décembre 2026, 22 h 55 (Europe/Paris)
+
+- **Travail réalisé :** ajout d'un test couvrant la normalisation des registres de recherche partiels inactifs du joueur et des trois factions IA, avec vérification de l'indépendance des objets migrés.
+- **Commit test :** `1300421bda8f057a1f2c718f7b6b8fc54ed90745`.
+- **Exécution :** aucun workflow associé au commit et aucun statut CI déclaré ; test ajouté, exécution non confirmée. Ne pas compter comme test PASS.
+- **Render :** déploiement du commit de test `dep-dcm473cs728c739avbf0` observé en `build_in_progress`, pas LIVE au dernier contrôle.
+- **Progression :** aucun delta revendiqué. Aucun statut du classeur modifié. Le fichier disponible dans la branche est `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx` (blob `879f738be463cf34f2244ac461eda5f997124693`) ; ses données n'ont pas été réconciliées ici avec les registres. Les totaux et pourcentages sont donc laissés non confirmés.
+- **Cohérence documentaire :** le présent journal atteint V266, tandis que `SUIVI/index.html` s'arrête à V237 ; désynchronisation constatée et à corriger au prochain cycle avec le dernier classeur inspecté.
+- **Livraison :** `LIVRAISON_BLOC1_V266_2026-12-23_2255.md`.
+- **Périmètre :** Bloc 1 uniquement. Aucun coefficient ni règle économique modifié. Bloc 2 fermé.
+
+**Prochaine action :** obtenir une exécution reproductible du test, réconcilier le classeur maj69_2 avec les relevés V récents, puis aligner le tableau de bord sur les seules valeurs démontrées.
