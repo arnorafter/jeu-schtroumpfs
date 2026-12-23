@@ -384,7 +384,9 @@
     const buildings=state.buildings&&typeof state.buildings==='object'&&!Array.isArray(state.buildings)?state.buildings:{};
     const condition=state.buildingCondition&&typeof state.buildingCondition==='object'&&!Array.isArray(state.buildingCondition)?state.buildingCondition:{};
     Object.keys(buildings).forEach(id=>{
-      if(!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
+      // Building levels at 0 mean the structure does not exist yet.
+      // Preserve explicit condition records, but initialize only constructed buildings.
+      if(Number(buildings[id])>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
     });
     state.buildingCondition=condition;
   }
