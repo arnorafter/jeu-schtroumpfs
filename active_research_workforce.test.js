@@ -54,3 +54,14 @@ test('AI assigns a researcher only when a project exists and reserves are safe',
   const noProjectJobs=E.allocateAI(noProject);
   assert.equal(noProjectJobs.research||0,0);
 });
+
+test('AI does not staff research when the selected project id is missing', () => {
+  const people=Array.from({length:15},(_,i)=>({
+    id:'invalid-project-ai-'+i,name:'Resident '+i,job:'rest',role:'ordinary',skill:2,
+    health:100,fatigue:0,traits:[],skills:{research:i===0?5:1}
+  }));
+  const ai={faction:'blue',pop:15,food:100,wood:100,security:80,buildings:{warehouse:1,kitchen:1},people,
+    research:{projects:[{id:'forest_study',progress:0}],activeProjectId:'missing-project',unlocks:[]}};
+  const jobs=E.allocateAI(ai);
+  assert.equal(jobs.research||0,0);
+});
