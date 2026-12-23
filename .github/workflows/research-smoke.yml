@@ -7,6 +7,7 @@ on:
       - 'engine.js'
       - 'index.html'
       - 'active_research_workforce.test.js'
+      - 'active_research_50_year_simulation.test.js'
       - 'research_ledger_save_migration.test.js'
       - 'research_ledger_ui_contract.test.js'
       - '.github/workflows/research-smoke.yml'
@@ -15,15 +16,16 @@ permissions:
   contents: read
 jobs:
   active-research:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate active research
+      - name: Validate active research and long simulation
+        timeout-minutes: 10
         run: |
-          node --test active_research_workforce.test.js research_ledger_save_migration.test.js research_ledger_ui_contract.test.js > research-test-output.txt 2>&1
+          node --test active_research_workforce.test.js active_research_50_year_simulation.test.js research_ledger_save_migration.test.js research_ledger_ui_contract.test.js > research-test-output.txt 2>&1
           code=$?
           cat research-test-output.txt
           exit $code
