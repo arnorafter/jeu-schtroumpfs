@@ -1899,3 +1899,13 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Commits :** moteur `f5d5b573d01c94704c2024fceeffee9227e490c2` ; tests `8b16191868ae3b79bc383c575ccc658886af64f1`.
 - **Validation :** code et tests ajoutés. Leur exécution automatisée n'est pas encore confirmée ; publication Render à vérifier.
 - **Périmètre :** Bloc 1 uniquement. Aucun coefficient, règle économique, classeur ni pourcentage global modifié. Bloc 2 non commencé.
+
+
+## V263 — affectations de recherche sans projet · 23 décembre 2026
+
+- **Défaut détecté :** un habitant affecté à la recherche restait compté comme actif et accumulait de la fatigue même si aucun projet valide n'était sélectionné ; aucune progression n'était pourtant produite.
+- **Correction :** ces affectations sont maintenant exclues du calcul des travailleurs actifs tant qu'aucun projet réel ne correspond à `activeProjectId`. Elles ne consomment donc plus de place dans le plafond de travail et ne génèrent plus de fatigue inutile.
+- **Test renforcé :** vérifie l'absence de progression, de place de travail consommée et de fatigue dans ce cas. Le test du chercheur actif reste inchangé.
+- **Commits :** moteur `604d4fd2411f595b981445f5e6ebcbef2b0abb5b` ; tests `77886ed9b396983ea905bf4adc51ff76ca13a28a`.
+- **Validation :** code et test ajoutés ; exécution non confirmée. Publication à vérifier.
+- **Périmètre :** Bloc 1 uniquement ; pas de changement des seuils de ressources, coefficients ou règles économiques. Bloc 2 non commencé.
