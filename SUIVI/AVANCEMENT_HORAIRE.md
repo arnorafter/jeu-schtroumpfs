@@ -1477,3 +1477,21 @@ Correction du calcul d'identité appliqué trop tard par l'IA : les fiches dupli
 ## Relevé horaire V229 — 23 décembre 2026, 08h49 (Europe/Paris)
 
 Correction du lancement d'expédition joueur : les éclaireurs sont désormais sélectionnés via une fonction moteur qui normalise d'abord les identités. Une fiche dupliquée ne peut plus faire partir deux fois le même Schtroumpf ; si une copie est déjà en mission, toutes les copies de cette identité sont exclues. Règles d'expédition et coefficients inchangés. Tests : **141/141 PASS, 0 échec** sur la CI Bloc 1 ; **56/56 PASS** sur la suite identité mensuelle. Un premier run UI a signalé une regex mal échappée dans le test ; assertion corrigée, run complet suivant vert. Commit moteur `e6ac936d9651a8f22e8abadf5185a9e176c3dcff`, intégration UI `5d28e66b65e97d0ecace3b7082bad3a2b56da1bb`. Render : HEAD `9bdf8b5ba89b3f823bb920cc09b0613f9b1644f2` confirmé LIVE (déploiement `dep-dclnpgnf3r2c73ccmdkg`). Classeur inchangé : 331 / 19 / 78 sur 428, cumul 79,56 %, delta +0 ; aucun statut de tâche clôturé. Barre : 77,34 % réalisé, 4,44 % en cours, 18,22 % à faire. Progression par bloc non calculable avec preuve explicite. [Livraison V229](../LIVRAISON_BLOC1_V229_2026-12-23_0849.md). Pas de test navigateur/iPhone revendiqué ; contenu HTTPS non relu indépendamment. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
+## Relevé horaire V230 — 23 décembre 2026, 09h02 (Europe/Paris)
+
+**Chantier réellement livré :** la planification d'expédition IA normalise désormais les identités avant de sélectionner les éclaireurs et exclut les copies secondaires neutralisées. Une fiche canonique peut rester sélectionnable ; l'audit continue de signaler la duplication source. Règles de mission, seuils et coefficients inchangés.
+
+**Preuve :** CI identité mensuelle #75 — **57/57 PASS, 0 échec** ([run 51281826174](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51281826174)). Deux itérations rouges ont permis de corriger les assertions de test sans affaiblir la règle moteur. Commits moteur `8ce22ff37fe09968dd825870ff67d9ad7af42e93`, test `91b98fb1cfcbd9c4906608163913f6e4b59d9973`, assertion finale `4a92bde415cf1a10c4366b709e77fa9699d4aefc`. Livraison : [V230](../LIVRAISON_BLOC1_V230_2026-12-23_0902.md).
+
+**Classeur V86 — onglet Avancement détaillé :** 331 terminées / 19 en cours / 78 à faire, total 428 ; cumul pondéré de référence 79,56 %, delta +0 point. Aucun statut de tâche modifié. L'onglet Tableau de bord conserve 426 / 329 / 19 / 78 et 79,46 % ; divergence historique préservée. Ventilation par blocs non calculable avec preuve explicite.
+
+**Histogramme :** réalisé 77,34 % (vert #00D65A) ; en cours 4,44 % (bleu #008CFF) ; à faire 18,22 % (jaune #FFE600) ; difficulté orange #FF7900 et critique rose #FF35A8 signalées dans la légende. Delta horaire prouvé : +0 point, aucun pointillé de gain.
+
+**Render :** Static Site sur `develop/bloc1-v136`, auto-déploiement activé. Commit de livraison V230 `0bb6e551718f224f1fbafe0da9fe82da12cb0fa1` ; déploiement et lecture HTTPS du dernier tableau de bord à confirmer après publication des fichiers de suivi.
+
+**Limites :** run #75 = suite identité mensuelle 57 tests, pas la suite Bloc 1 complète. Aucun test navigateur/iPhone revendiqué. Bloc 1 uniquement ; Bloc 2 fermé.
+
+**Prochaine action :** couvrir la sauvegarde/reprise d'une expédition IA et vérifier que les identités, réservations, membres d'équipe et disponibilité des animaux restent cohérents après rechargement.
