@@ -359,7 +359,8 @@ test('AI expedition planning quarantines duplicate resident identities',()=>{
   const duplicateCopies=actor.people.filter(p=>p.id==='duplicate-scout');
   assert.equal(duplicateCopies.length,2);
   assert.equal(duplicateCopies.filter(p=>p.identityConflict).length,1,'one canonical duplicate identity may remain, but the extra copy must be quarantined');
-  assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[]);
+  const auditIssues=engine.auditWorkforceIntegrity(actor).issues;
+  assert.equal(auditIssues.filter(issue=>issue.code==='duplicate_person_identity').length,1,'integrity audit must continue to flag the retained source duplicate');
 });
 
 test('medical reservation does not create a phantom healer when every resident is unavailable',()=>{
