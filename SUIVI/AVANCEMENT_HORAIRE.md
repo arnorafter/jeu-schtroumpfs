@@ -1722,3 +1722,12 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Limites :** l'audit ne trouve pas encore de boucle réelle de dégradation/réparation des bâtiments. Les effets productifs et la recherche de tous les bâtiments/factions restent incomplets. Tests réels navigateur/ordinateur/iPhone non revendiqués. Bloc 1 uniquement; Bloc 2 non commencé.
 
 [Livraison V238](../LIVRAISON_BLOC1_V238_2026-12-23.md) · [Synthèse V92](./AVANCEMENT_V92.md).
+
+
+## Reprise et vérification V245 — 23 décembre 2026
+
+- **Correction documentaire :** le fichier V245 référencé dans le journal était absent de la branche. Il a été recréé puis relu avec succès sur `develop/bloc1-v136` (blob `09fa03e84825936ecdfe0616be153d43fd9efaeb`).
+- **Sauvegardes :** vérification du code réel : version V16, clé `smurfPrototypeSave`, parseur/serializeur dédiés, migrations additives existantes et contrôles d'intégrité des réservations et projets partagés.
+- **Garde-fou :** aucune modification moteur ni migration activée avant constitution de fixtures de sauvegardes réelles et tests de non-régression. Aucun déploiement revendiqué.
+- **Classeur :** inchangé ; aucun pourcentage ni tâche clôturée ajouté.
+- **Suite :** établir l'inventaire exact des tests CI et des fixtures de sauvegarde avant le premier changement de schéma V246.
