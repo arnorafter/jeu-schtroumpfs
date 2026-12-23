@@ -67,3 +67,46 @@ test('missing save and malformed save are distinguished',()=>{
   assert.equal(E.readSaveFromStorage(memoryStorage()).reason,'no_save');
   assert.equal(E.readSaveFromStorage(memoryStorage('{broken')).reason,'invalid_json');
 });
+
+
+test('player save and reload preserves an active expedition and all linked progress',()=>{
+  const storage=memoryStorage();
+  const original={
+    faction:'blue',year:4,monthIndex:7,food:83,wood:41,fibres:26,med:9,
+    pop:4,houses:2,buildings:{infirmary:1,workshop:1},
+    people:[
+      {id:'player-scout-1',name:'Éclaireur',job:'scout',missionId:'PLAYER-M1',health:86,fatigue:42,skill:3,traits:['observateur']},
+      {id:'player-helper-2',name:'Aide',job:'rest',health:100,fatigue:12,skill:2}
+    ],
+    animals:[{id:'PLAYER-A1',species:'squirrel',health:91,trust:72,fatigue:18,available:false,missionId:'PLAYER-M1'}],
+    missions:[{
+      id:'PLAYER-M1',type:'discovery',status:'active',team:[0],animalId:'PLAYER-A1',
+      remaining:2,nodeId:'clearing',targetNodeId:'deep',resource:'wood',
+      route:{nodes:['village','clearing','deep'],index:1},
+      provisions:6,startedMonth:5,progress:1
+    }],
+    knownNodes:['village','clearing'],
+    localNodes:{clearing:{id:'clearing',stock:12,discovered:true},deep:{id:'deep',stock:7,discovered:false}},
+    log:['Expédition PLAYER-M1 lancée','Équipe et compagnon réservés']
+  };
+  const write=E.writeSaveToStorage(()=>storage,original);
+  assert.equal(write.ok,true);
+  const resumed=E.readSaveFromStorage(()=>storage);
+  assert.equal(resumed.ok,true);
+  const state=resumed.state;
+  assert.equal(state.year,4);
+  assert.equal(state.monthIndex,7);
+  assert.equal(state.food,83);
+  assert.equal(state.wood,41);
+  assert.deepEqual(state.missions,original.missions);
+  assert.deepEqual(state.knownNodes,original.knownNodes);
+  assert.deepEqual(state.localNodes,original.localNodes);
+  assert.equal(state.people[0].missionId,'PLAYER-M1');
+  assert.equal(state.animals[0].missionId,'PLAYER-M1');
+  assert.equal(state.animals[0].available,false);
+  assert.deepEqual(E.auditWorkforceIntegrity(state).issues,[]);
+  // A resumed save remains serializable, so a second checkpoint cannot lose the expedition.
+  const second=E.serializeSaveState(state);
+  assert.equal(second.ok,true);
+  assert.equal(E.parseSaveState(second.serialized).ok,true);
+});
