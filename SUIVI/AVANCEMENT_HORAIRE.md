@@ -1771,3 +1771,13 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Garde-fou :** aucune modification moteur ni migration activée avant constitution de fixtures de sauvegardes réelles et tests de non-régression. Aucun déploiement revendiqué.
 - **Classeur :** inchangé ; aucun pourcentage ni tâche clôturée ajouté.
 - **Suite :** établir l'inventaire exact des tests CI et des fixtures de sauvegarde avant le premier changement de schéma V246.
+
+## Correctif V251 — validation des valeurs de condition · 23 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Constat :** V250 rejetait les conteneurs buildingCondition mal formés, mais acceptait encore des valeurs internes non numériques (par exemple une chaîne ou null). Ces données auraient contaminé les futurs calculs si la condition était activée.
+- **Correction moteur :** le parseur exige maintenant que chaque valeur de condition soit un nombre fini, pour le joueur comme pour les factions IA. Aucune borne minimale ou maximale n'est imposée ici : les seuils de gameplay restent à valider séparément.
+- **Tests ajoutés :** deux cas ciblés vérifient le rejet d'une valeur texte côté joueur et d'une valeur nulle côté IA.
+- **Commits :** moteur e672fd06f65dfd9dd845ce4bab6c684ab9fb6d44 ; tests 7d39d8ff91dd674694026161c50ae23a779d005e.
+- **Validation :** CI Bloc 1 #237/#238 et CI identité #83 déclenchées, encore en attente au moment de cette entrée. Déploiements Render des commits moteur et tests en cours/en file d'attente ; aucune mise en production V251 annoncée avant confirmation.
+- **Limites :** aucune règle d'usure, de météo ou de réparation activée ; aucun coût, seuil ou délai inventé. Classeur inchangé ; aucun pourcentage ni tâche clôturée revendiqué.
