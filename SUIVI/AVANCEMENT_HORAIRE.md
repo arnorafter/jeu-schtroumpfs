@@ -1576,3 +1576,18 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Limites :** la calibration comparative des rendements sur de longues campagnes reste ouverte ; tests réels navigateur/ordinateur/iPhone non revendiqués. Bloc 1 uniquement ; Bloc 2 fermé.
 
 [Livraison V235](../LIVRAISON_BLOC1_V235_2026-12-23.md) · [Synthèse V90](./AVANCEMENT_V90.md).
+
+
+---
+
+## Relevé V236 — 23 décembre 2026
+
+**Progression réellement acquise :** clôture de la tâche « Tester les spécialisations sur des simulations de 50 ans ». Le moteur mensuel a été exécuté sur 600 cycles pour chaque faction, avec un témoin strictement identique où seule la compétence métier est neutralisée au niveau 1. Gain de production cumulée (nourriture + bois + fibres + outils) : bleus **+7,76 %**, noirs **+8,28 %**, village des filles **+14,55 %**. Traits, population, stocks initiaux, profils et règles mensuelles restent identiques ; aucun coefficient n'a été modifié.
+
+**Preuve :** `ai_specialist_profiles_50_year_simulation.test.js` : trois comparaisons de 50 ans, une par faction. CI Bloc 1 **153/153 PASS, 0 échec** ([run 51311857562](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51311857562)). Code/test : commit `9c657ac79f4df689f8f1b05116415c8a3e8486ee`.
+
+**Classeur V91 :** 336 terminées / 19 en cours / 73 à faire sur 428 ; avancement pondéré **80,72 %**, contre 80,49 % en V90, soit **+0,23 point**. Une seule tâche changée de statut. V90 conservé intact.
+
+**Limites :** cette simulation isole l'effet des compétences dans le moteur mensuel ; elle ne constitue pas une campagne complète IA sur 50 ans ni une validation de l'équité globale. Les comparaisons multi-graines avec chaînes complètes, bâtiments, coûts et entretien restent ouvertes. Tests réels navigateur/iPhone non revendiqués. Bloc 1 uniquement ; Bloc 2 fermé.
+
+[Livraison V236](../LIVRAISON_BLOC1_V236_2026-12-23.md) · [Synthèse V91](./AVANCEMENT_V91.md).
