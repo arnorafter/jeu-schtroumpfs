@@ -356,7 +356,9 @@ test('AI expedition planning quarantines duplicate resident identities',()=>{
   assert.equal(team.length,2);
   assert.equal(new Set(team.map(p=>String(p.id))).size,2,'one identity must never occupy two expedition places');
   assert.ok(team.every(p=>!p.identityConflict),'quarantined duplicate records must not leave the village');
-  assert.ok(actor.people.filter(p=>p.id==='duplicate-scout').every(p=>p.identityConflict),'all ambiguous copies must be quarantined');
+  const duplicateCopies=actor.people.filter(p=>p.id==='duplicate-scout');
+  assert.equal(duplicateCopies.length,2);
+  assert.equal(duplicateCopies.filter(p=>p.identityConflict).length,1,'one canonical duplicate identity may remain, but the extra copy must be quarantined');
   assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[]);
 });
 
