@@ -24,13 +24,12 @@ function simulateFiftyYears(actor, faction, neutralSkills) {
       if (domain) person.skills[domain] = 1;
     }
   }
-  const totals = {food:0, wood:0, fibres:0, medicine:0, tools:0};
+  const totals = {food:0, wood:0, fibres:0, tools:0};
   for (let month=0; month<600; month++) {
     const result = E.monthly(actor, month % 12, faction, {}, true);
     totals.food += result.foodProd;
     totals.wood += result.woodProd;
     totals.fibres += result.fibreProd;
-    totals.medicine += Math.max(0, (result.medUse || 0) + (actor.med || 0) - (actor.med || 0)); // tracked below via monthly production delta
     totals.tools += result.toolProd;
   }
   return {actor, totals};
