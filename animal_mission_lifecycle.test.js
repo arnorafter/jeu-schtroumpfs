@@ -421,3 +421,28 @@ test('three-month expedition preserves resident and animal reservations across m
   }
  }
 });
+
+
+test('player expedition crew contains one canonical scout per resident identity',()=>{
+ const actor={faction:'blue',people:[
+  {id:'same-scout',job:'scout',health:100,fatigue:0,skill:3},
+  {id:'same-scout',job:'scout',health:100,fatigue:0,skill:3},
+  {id:'other-scout',job:'scout',health:100,fatigue:0,skill:2}
+ ]};
+ const crew=E.availableExpeditionScouts(actor);
+ assert.deepEqual(crew.map(p=>p.index),[0,2]);
+ assert.equal(actor.people[0].identityConflict,false);
+ assert.equal(actor.people[1].identityConflict,true);
+});
+
+test('player expedition excludes all duplicate copies if one is reserved by a mission',()=>{
+ const actor={faction:'blue',people:[
+  {id:'mission-scout',job:'scout',missionId:'M1',health:100,fatigue:0,skill:3},
+  {id:'mission-scout',job:'scout',health:100,fatigue:0,skill:3},
+  {id:'available-scout',job:'scout',health:100,fatigue:0,skill:2}
+ ]};
+ const crew=E.availableExpeditionScouts(actor);
+ assert.deepEqual(crew.map(p=>p.index),[2]);
+ assert.equal(actor.people[0].identityConflict,true);
+ assert.equal(actor.people[1].identityConflict,true);
+});
