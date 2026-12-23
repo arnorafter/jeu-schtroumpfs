@@ -45,3 +45,13 @@ test('player companion selector matches numeric animal identities from string UI
  assert.match(mapLine,/String\(selectedAnimalId\)===String\(a\.id\?\?a\.animalId\)/);
  assert.match(expeditionLine,/String\(a\.id\?\?a\.animalId\)===String\(selectedAnimalId\)/);
 });
+
+
+test('player expedition handler uses the engine-validated unique scout pool',()=>{
+ const start=html.indexOf('function expedition(){');
+ const end=html.indexOf('function registerPlayerWorldDiscovery',start);
+ assert.ok(start>=0&&end>start);
+ const handler=html.slice(start,end);
+ assert.match(handler,/SmurfEngine\\.availableExpeditionScouts\\(state\\)/);
+ assert.doesNotMatch(handler,/state\\.people\\.map\\(\\(p,i\\)=>\\(\\{\\.\\.\\.p,index:i\\}\\)\\)\\.filter\\(p=>p\\.job==='scout'/);
+});
