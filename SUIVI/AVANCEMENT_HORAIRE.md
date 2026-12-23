@@ -1544,3 +1544,18 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Limites :** audit limité au roster initial du joueur. Les personnages des deux autres factions, les personnages secondaires et les tests réels navigateur/iPhone restent ouverts. Bloc 1 uniquement ; Bloc 2 fermé.
 
 [Livraison V233](../LIVRAISON_BLOC1_V233_2026-12-23.md) · [Synthèse V88](./AVANCEMENT_V88.md).
+
+
+---
+
+## Relevé V234 — 23 décembre 2026
+
+**Progression réellement acquise :** clôture de la tâche « Vérifier et finaliser les personnages emblématiques de chaque peuple ». Les deux villages IA disposent désormais de rosters différenciés selon leur faction, avec 15 habitants chacun, des identités, rôles, traits et compétences propres. Le village bleu réutilise des personnages officiels documentés ; le village des filles intègre Saule, Tempête, Bouton d'Or, Lily et Menthe, puis des PNJ de prototype. Le peuple noir utilise des identités numérotées classées comme adaptation propre au jeu, sans inventer de noms canoniques qui ne sont pas documentés.
+
+**Preuve :** test d'exécution de la factory réelle `makeAIResidents(faction)` pour les trois factions : 15 habitants par peuple, noms et identifiants uniques, origines explicites, profils cohérents et absence de faux personnages noirs canoniques. Test intégré à la CI Bloc 1 : **148/148 PASS, 0 échec** ([run 51301596427](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51301596427)).
+
+**Classeur V89 :** 334 terminées / 19 en cours / 75 à faire sur 428 ; avancement pondéré **80,26 %**, contre 80,02 % en V88, soit **+0,23 point**. Une seule tâche a changé de statut. V88 conservé intact.
+
+**Limites :** rosters de départ et IA couverts ; personnages secondaires hors rosters et tests réels navigateur/iPhone restent ouverts. Bloc 1 uniquement ; Bloc 2 fermé.
+
+[Livraison V234](../LIVRAISON_BLOC1_V234_2026-12-23.md) · [Synthèse V89](./AVANCEMENT_V89.md).
