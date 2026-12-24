@@ -2050,3 +2050,16 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun seuil ni coefficient modifié.
 
 **Prochaine action :** recalculer les statuts depuis toutes les lignes de l'onglet « Avancement détaillé », puis synchroniser une seule synthèse cohérente sans modifier les statuts non prouvés.
+
+## V275 — correction de la base de calcul du suivi · 24 décembre 2026 · 08 h 38 (Europe/Paris)
+
+- **Source contrôlée :** lecture directe du classeur Library `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx`, onglet `Avancement détaillé`. Les lignes 2 à 441 contiennent **440 tâches** : **342 terminées, 18 en cours et 80 à faire**. La somme des statuts correspond aux 440 tâches.
+- **Écart identifié :** le tableau de bord du même classeur affiche 438 tâches et 340 terminées : il omet les deux dernières lignes de tâches (lignes 440 et 441 dans l’onglet détaillé). La synthèse `Suivi avancement v48` à 391 tâches est une photographie historique plus ancienne, non la base courante.
+- **Recalcul global :** pondération conservée (terminé 100 %, en cours 50 %, autres statuts 0 %) : (342 + 18 × 0,5) / 440 = **79,77 %**. Le 79,68 % du tableau de bord est donc périmé. Ce taux est global projet, pas le taux certifié du Bloc 1.
+- **Périmètre Bloc 1 :** les intitulés de phases et catégories sont hétérogènes et certaines phases sont répétées sous des noms différents. Aucun taux Bloc 1 n’est publié avant normalisation fiable des catégories ; aucune tâche n’est clôturée sur la seule base de ce recalcul.
+- **Code / tests :** aucun changement moteur dans ce cycle. Les deux workflows V272 sont toujours en échec, avec étapes et journaux indisponibles ; aucun PASS ne peut être déclaré.
+- **Publication :** le déploiement du journal et du tableau de bord sera contrôlé après ces commits. Classeur source non modifié ; aucune donnée historique écrasée.
+- **Progression :** delta **+0 point** ; aucune tâche ajoutée au dénominateur ni clôturée. Aucun seuil, coefficient ou règle économique modifié.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé.
+
+**Prochaine action :** normaliser les catégories historiques de l’onglet détaillé pour isoler sans ambiguïté les tâches du Bloc 1, puis reprendre les corrections moteur avec une validation exécutable.
