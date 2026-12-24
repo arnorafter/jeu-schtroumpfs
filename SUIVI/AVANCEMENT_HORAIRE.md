@@ -1943,3 +1943,17 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement. Aucun coefficient ni règle économique modifié. Bloc 2 fermé.
 
 **Prochaine action :** obtenir une exécution reproductible du test, réconcilier le classeur maj69_2 avec les relevés V récents, puis aligner le tableau de bord sur les seules valeurs démontrées.
+
+
+## V267 — affectation de recherche conditionnée au projet actif · 24 décembre 2026, 07 h 19 (Europe/Paris)
+
+- **Correction moteur :** `assignPerson(..., 'research')` refuse désormais l'affectation si aucun projet actif ne correspond à une entrée réelle de `research.projects`. Le refus renvoie `no_active_research` et ne modifie ni le poste ni le mois d'affectation du résident.
+- **Cas conservés :** l'affectation reste autorisée lorsque le projet sélectionné existe. Les règles de disponibilité, santé, fatigue et plafond de travail ne changent pas.
+- **Tests ajoutés :** refus sans projet, refus avec identifiant orphelin, absence d'effet de bord sur l'habitant, acceptation avec projet actif.
+- **Commits :** moteur `9d649f1590680a5018fd628d35cde08c792b716a` ; tests `a81b6bb54818826fa2b240bbdd8e0d291a470715`.
+- **Exécution :** tests ajoutés mais non exécutés dans cet environnement ; aucun PASS revendiqué. Statuts GitHub Actions non disponibles pour la nouvelle série au moment du relevé.
+- **Progression :** aucun delta chiffré. Le classeur de suivi trouvé sur la branche doit être réconcilié avant tout changement de statut ou pourcentage.
+- **Render :** déploiement automatique des commits à vérifier ; aucun nouveau statut LIVE revendiqué ici.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coefficient ni seuil économique modifié.
+
+**Prochaine action :** obtenir l'exécution effective des tests de migration et d'affectation, puis réconcilier le classeur de tâches et aligner le tableau de bord sur ses seules données certifiées.
