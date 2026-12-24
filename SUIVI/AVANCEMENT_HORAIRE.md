@@ -1,3 +1,16 @@
+## Relevé horaire — 24 décembre 2026 · 22 h 56 (Europe/Paris)
+
+- **Chantier livré :** une fiche animale encore marquée `identityConflict` ne peut plus être réservée par mission ni sélectionnée par l'IA, même si son champ `available` est resté vrai après restauration ou avant normalisation.
+- **Tests ajoutés :** deux assertions contractuelles dans `animal_mission_duplicate_identity_contract.test.js` (refus sans mutation ; sélection IA de l'animal sain).
+- **Commits :** moteur [b89d6aba](https://github.com/arnorafter/jeu-schtroumpfs/commit/b89d6aba301f18489ded71d7440bf613084269b3) ; tests [a62d34ec](https://github.com/arnorafter/jeu-schtroumpfs/commit/a62d34ec3e22cbeaa6083b19852f9c637e4b4282) ; livraison [379d447f](https://github.com/arnorafter/jeu-schtroumpfs/commit/379d447f1cace66c25cb7a311346a55522430cf4).
+- **CI :** non validée à cette heure. La relance du workflow antérieur `51633399977` est en file d'attente ; les journaux de son échec initial ne sont pas récupérables. Aucun PASS revendiqué pour les nouveaux tests.
+- **Render :** commit de test exact `a62d34ec3e22cbeaa6083b19852f9c637e4b4282` confirmé **LIVE**, déploiement `dep-dcmpa5nj9hjs73c6llvg`.
+- **Classeur maj86 — onglet Avancement détaillé :** 428 tâches ; 331 terminées, 19 en cours, 78 à faire ; cumul pondéré **79,56 %** ; delta **+0 point**. L'onglet Tableau de bord affiche encore 426 / 329 / 19 / 78 et 79,46 % ; divergence maintenue sans écrasement. Aucun statut modifié. Progression par bloc non calculable avec correspondance prouvée.
+- **Règles :** aucun seuil, coefficient ou règle validée modifié. Bloc 2 fermé.
+- **Livraison :** [V286](LIVRAISON_BLOC1_V286_2026-12-24_2256.md).
+
+---
+
 ## V283 — quarantaine des animaux dupliqués pendant le soin mensuel · 24 décembre 2026
 
 - **Correctif moteur :** le soin mensuel repère désormais les identifiants animaux dupliqués, met toutes les fiches concernées en quarantaine et évite les doubles rations/soins. Si l'identifiant redevient unique, le soin normal reprend.
