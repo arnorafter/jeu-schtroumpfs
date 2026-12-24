@@ -1,3 +1,17 @@
+## V282 — respect strict du plafond collectif pour un village à un seul habitant · 24 décembre 2026 · 14 h 02 (Europe/Paris)
+
+- **Anomalie corrigée dans `engine.js` :** trois chemins appliquaient `Math.max(1, floor(population × 60 %))` dans `monthly()`, `allocateAI()` et `assignPerson()`. Pour une population de 1, cela autorisait un travailleur alors que le plafond validé par arrondi inférieur vaut 0. Remplacement par le plafond strict `floor(population × 0,60)`, sans minimum artificiel.
+- **Tests ajoutés :** `workforce_single_resident_cap.test.js` couvre la production mensuelle, l'allocation IA et l'affectation manuelle avec un seul habitant. Assertions sur les compteurs d'emploi, le repos et le refus `workforce_capacity`.
+- **Workflow :** test inclus dans `.github/workflows/bloc1-regressions.yml`.
+- **Commits :** moteur `820d29783fd15812129f95f4bf54be90b2498ada` ; test initial `37812a48de25ac0e5ddbce5e30fd188583bdcfb1` ; assertion corrigée `45880c6dfe30e360ed60430e9f28e43448a14c57` ; workflow `777503077c673e95a395a2e9bc53dd191c680cd5`.
+- **Validation :** le workflow #301 (run `51590741843`) est terminé en échec avant la remise d'étapes ; `steps=null`, aucun journal disponible. Les trois nouveaux tests ne sont donc pas déclarés PASS. La CI n'a pas exécuté les tests.
+- **Render :** commit moteur `820d297` confirmé **LIVE** (déploiement `dep-dcmhg7q9lscs73f7v3f0`). Les commits de test/workflow sont en déploiement au dernier contrôle ; le dashboard n'a pas encore été publié pour ce relevé.
+- **Classeur de référence maj86 :** synthèse Tableau de bord 426 tâches, 329 terminées, 19 en cours, 78 à faire, soit 79,46 % pondéré. Aucun statut modifié ; delta certifié **+0 point**. Ce correctif technique n'est pas assimilé à une clôture de tâche. La ventilation complète par bloc n'est pas certifiée ici.
+- **Règles :** plafond collectif strict de 60 % préservé ; aucun autre coefficient ni règle gelée modifié. Bloc 1 uniquement ; Bloc 2 fermé.
+- **Prochaine action :** obtenir un runner GitHub Actions opérationnel pour exécuter les tests V278–V282, puis élargir les cas limites de population sans modifier les règles validées.
+
+---
+
 ## V281 — affectation manuelle et identités dupliquées · 24 décembre 2026
 
 - **Correctif moteur :** `assignPerson()` applique désormais la normalisation d'identité commune avant l'affectation. La fiche canonique d'un doublon ordinaire peut être affectée ; les copies non canoniques et les groupes ambigus impliquant une mission restent en quarantaine.
