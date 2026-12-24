@@ -261,3 +261,25 @@ test('AI allocation quarantines both sides of a duplicate identity when one reco
   assert.equal(actor.people[1].identityConflict,true);
   assert.equal(actor.people[1].job,'rest','a duplicate of a mission member must not be assigned to village work');
 });
+
+
+test('AI allocation clears stale jobs from quarantined duplicate identities and excludes them from job totals',()=>{
+  const actor={
+    faction:'blue',pop:4,food:100,wood:100,fibres:30,tools:0,health:100,security:80,
+    buildings:{},
+    people:[
+      {id:'stale-duplicate',job:'builder',skill:3,health:100,fatigue:0},
+      {id:'stale-duplicate',job:'gardener',skill:3,health:100,fatigue:0},
+      {id:'valid-worker',job:'rest',skill:2,health:100,fatigue:0},
+      {id:'valid-rest',job:'rest',skill:2,health:100,fatigue:0}
+    ]
+  };
+  const jobs=E.allocateAI(actor);
+  assert.equal(actor.people[0].identityConflict,true);
+  assert.equal(actor.people[1].identityConflict,true);
+  assert.equal(actor.people[0].job,'rest');
+  assert.equal(actor.people[1].job,'rest');
+  assert.equal(jobs.builder||0,0);
+  assert.equal(jobs.gardener||0,0);
+  assert.equal(Object.values(jobs).reduce((sum,n)=>sum+n,0),2);
+});
