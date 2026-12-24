@@ -12,8 +12,8 @@ function oneResident(){
 test('one resident cannot exceed the shared 60 percent workforce cap in monthly production',()=>{
  const actor=oneResident();
  const result=E.monthly(actor,0,'blue',{});
- assert.equal(result.activeWorkers,0);
  assert.equal(result.activeJobCounts.gardener,0);
+ assert.equal(result.effectiveJobs.gardener,0);
  assert.equal(actor.people[0].fatigue,0);
 });
 
