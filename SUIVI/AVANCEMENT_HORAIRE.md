@@ -2029,3 +2029,13 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé.
 
 **Prochaine action :** contrôler l'exécution du test ciblé et des régressions, puis vérifier que le déploiement V272 est LIVE.
+
+## V273 — diagnostic des régressions V272 · 24 décembre 2026, 07 h 59 (Europe/Paris)
+
+- **Contrôle CI :** les workflows déclenchés par le test V272 (`8f08f909fe4c7f45156eb8d37e27ecc334619a23`) sont terminés en échec : régressions affectations/repos (run `51531471210`) et recherche active (run `51531471509`). La relance précédente du workflow identité mensuelle (`51527286078`) est également en échec.
+- **Diagnostic des preuves :** GitHub renvoie les jobs en `failure`, mais les étapes sont vides (`steps: []`) et les journaux renvoient `NOT_FOUND` / BlobNotFound. Impossible d'identifier honnêtement une assertion fautive ni de revendiquer un test PASS. Une tentative de clonage externe n'est pas disponible dans cet environnement (résolution DNS GitHub impossible).
+- **Code :** aucune correction supplémentaire appliquée à l'aveugle. Le correctif V272 reste dans la branche et dans le déploiement Render du commit de test `8f08f909fe4c7f45156eb8d37e27ecc334619a23`, confirmé LIVE (`dep-dcmc5837ep3c73efp5gg`).
+- **Suivi :** +0 point ; aucune tâche du classeur clôturée. Les valeurs par bloc ne sont pas certifiées. Le journal est à V273 ; le HTML est à V272 au début de ce cycle. Le classeur `maj69_2` n'a pas été modifié.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun seuil, coefficient ou règle économique modifié.
+
+**Prochaine action :** rétablir des journaux CI exploitables ou une exécution locale de la suite, isoler la première erreur réelle, puis corriger et relancer avant toute nouvelle validation.
