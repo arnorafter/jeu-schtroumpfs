@@ -55,3 +55,14 @@ test('player expedition handler uses the engine-validated unique scout pool',()=
  assert.ok(handler.includes('window.SmurfEngine.availableExpeditionScouts(state)'));
  assert.ok(!handler.includes("state.people.map((p,i)=>({...p,index:i})).filter(p=>p.job==='scout'"));
 });
+
+
+test('player expedition prepays the companion food for the whole estimated duration',()=>{
+ const routeIndex=expedition.indexOf("if(!route)return popup('Chemin indisponible'");
+ const costIndex=expedition.indexOf('animalMissionProvisionCost(companion,duration)');
+ const debitIndex=expedition.indexOf('state.food-=provisions');
+ assert.ok(costIndex>routeIndex,'animal provisions must be calculated only after a valid route is selected');
+ assert.ok(debitIndex>costIndex,'combined provisions must be charged at launch');
+ assert.match(expedition,/animalProvisions,totalProvisions:provisions/);
+ assert.match(expedition,/state\.food\+=provisions/,'failed animal reservation must refund the complete prepaid amount');
+});
