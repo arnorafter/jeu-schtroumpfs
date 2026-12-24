@@ -1,3 +1,15 @@
+## V281 — affectation manuelle et identités dupliquées · 24 décembre 2026
+
+- **Correctif moteur :** `assignPerson()` applique désormais la normalisation d'identité commune avant l'affectation. La fiche canonique d'un doublon ordinaire peut être affectée ; les copies non canoniques et les groupes ambigus impliquant une mission restent en quarantaine.
+- **Tests ajoutés :** `manual_assignment_identity_conflict_contract.test.js`, deux cas ciblés (fiche canonique / copie, doublon impliquant une mission).
+- **Intégration :** test ajouté au workflow `.github/workflows/bloc1-regressions.yml`.
+- **Commits :** moteur `190ccd556afa02c5235be9786f560ee0bc130e74` ; test `60c37c56342761004d04cfe59dbbe70e97fe8a96` ; workflow `81bd6118004baa181bd234d72de7f51211b11902` ; livraison `1f0fca109987ddab18b51a684df1ba6319e30742`.
+- **Validation :** les fichiers ont été relus après écriture sur la branche. Aucun résultat d'exécution Node/GitHub Actions n'est disponible au contrôle ; aucun PASS n'est revendiqué. Déploiement Render non confirmé.
+- **Progression :** delta certifié **+0 point** ; aucune tâche du classeur clôturée. Aucun paramètre gelé modifié. Bloc 2 fermé.
+- **Livraison :** [V281 — affectation manuelle et identités dupliquées](LIVRAISON_BLOC1_V281_2026-12-24.md).
+
+---
+
 ## V270 — diagnostic de démarrage des validations · 24 décembre 2026 · 07 h 38 (Europe/Paris)
 
 - **Contrôle des workflows :** les fichiers de configuration des trois validations ont été relus. Ils lancent bien des commandes Node de tests sur des runners GitHub hébergés (Ubuntu).
