@@ -1,3 +1,15 @@
+## V283 — quarantaine des animaux dupliqués pendant le soin mensuel · 24 décembre 2026
+
+- **Correctif moteur :** le soin mensuel repère désormais les identifiants animaux dupliqués, met toutes les fiches concernées en quarantaine et évite les doubles rations/soins. Si l'identifiant redevient unique, le soin normal reprend.
+- **Tests ajoutés :** `animal_monthly_duplicate_identity_contract.test.js` couvre le double comptage évité et la reprise du soin.
+- **Intégration :** test ajouté au workflow `.github/workflows/bloc1-regressions.yml`.
+- **Commits :** moteur `5b04d65cb8f3e914dee07f51263ded0852791cdd` ; test `c7541507a371873526200b0ff40cd1d52d92f547` ; workflow `f2e649b052bd1cff5baf3aa76ccc971b7b0115fe` ; livraison `dcd3ef0f4e7698083264f7ec58be57fa68d78240`.
+- **Validation :** code/tests/workflow ajoutés ; exécution non confirmée, aucun PASS revendiqué. Règles économiques et paramètres gelés inchangés.
+- **Progression :** delta certifié **+0 point** ; aucune tâche du classeur clôturée. Bloc 2 fermé.
+- **Livraison :** [V283 — quarantaine des animaux dupliqués](LIVRAISON_BLOC1_V283_2026-12-24.md).
+
+---
+
 ## V282 — réservation des animaux et identités dupliquées · 24 décembre 2026
 
 - **Correctif moteur :** une réservation de mission refuse désormais tout identifiant animal présent plusieurs fois (`duplicate_identity`), sans modifier l'état du village. Cela évite de réserver arbitrairement la mauvaise fiche dans une sauvegarde incohérente.
