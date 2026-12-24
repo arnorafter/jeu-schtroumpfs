@@ -1,3 +1,14 @@
+## Relevé complémentaire — 24 décembre 2026 · 22 h 45 (Europe/Paris)
+
+- **Chantier livré :** protection du chemin de libération des animaux : une fiche marquée en conflit d'identité ne peut pas être libérée par recherche directe ; des identifiants animaux dupliqués ne peuvent pas libérer arbitrairement l'une des fiches ni modifier les réservations de mission.
+- **Tests ajoutés :** deux cas dans `animal_mission_duplicate_identity_contract.test.js`, avec comparaison de l'état complet avant/après pour garantir l'absence de mutation.
+- **Commit tests :** [c0c83094](https://github.com/arnorafter/jeu-schtroumpfs/commit/c0c830947ba869adae77da4c46b03837c6f11105).
+- **CI :** aucun workflow associé au nouveau commit n'est encore retourné ; aucun PASS revendiqué.
+- **Avancement officiel :** 79,56 % pondéré (classeur V86, onglet détaillé : 331 terminées, 19 en cours, 78 à faire sur 428). Delta certifié : +0 point ; aucune tâche du classeur clôturée par ce test seul. Divergence de l'onglet de synthèse conservée.
+- **Règles :** aucun coefficient ni règle de gameplay validée modifié. Bloc 2 fermé.
+
+---
+
 ## Relevé horaire — 24 décembre 2026 · 22 h 56 (Europe/Paris)
 
 - **Chantier livré :** une fiche animale encore marquée `identityConflict` ne peut plus être réservée par mission ni sélectionnée par l'IA, même si son champ `available` est resté vrai après restauration ou avant normalisation.
