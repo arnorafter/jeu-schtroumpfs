@@ -9,6 +9,7 @@ on:
       - 'building_condition_save_migration.test.js'
       - 'building_services_three_faction_contract.test.js'
       - 'monthly_building_economy_contract.test.js'
+      - 'person_skill_production_contract.test.js'
       - 'research_ledger_save_migration.test.js'
       - 'research_ledger_ui_contract.test.js'
       - 'active_research_workforce.test.js'
@@ -86,6 +87,7 @@ jobs:
           building_condition_save_migration.test.js
           building_services_three_faction_contract.test.js
           monthly_building_economy_contract.test.js
+          person_skill_production_contract.test.js
           research_ledger_save_migration.test.js
           research_ledger_ui_contract.test.js
           active_research_workforce.test.js
