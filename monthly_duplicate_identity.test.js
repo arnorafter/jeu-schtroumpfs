@@ -283,3 +283,21 @@ test('AI allocation clears stale jobs from quarantined duplicate identities and 
   assert.equal(jobs.gardener||0,0);
   assert.equal(Object.values(jobs).reduce((sum,n)=>sum+n,0),2);
 });
+
+
+test('monthly simulation leaves quarantined duplicate resident records untouched',()=>{
+ const actor={
+  faction:'blue',pop:2,food:0,wood:20,fibres:20,med:0,tools:0,
+  health:100,morale:70,security:50,fatigue:0,buildings:{},
+  people:[
+   {id:'duplicate-monthly',job:'gardener',health:70,fatigue:30,skill:2,illnessMonths:2,injuryMonths:1},
+   {id:'duplicate-monthly',job:'builder',health:60,fatigue:40,skill:3,illnessMonths:3,injuryMonths:2}
+  ]
+ };
+ const before=actor.people.map(p=>({health:p.health,fatigue:p.fatigue,illnessMonths:p.illnessMonths,injuryMonths:p.injuryMonths,job:p.job}));
+ E.monthly(actor,0,'blue',{});
+ actor.people.forEach((p,i)=>{
+  assert.equal(p.identityConflict,true);
+  assert.deepEqual({health:p.health,fatigue:p.fatigue,illnessMonths:p.illnessMonths,injuryMonths:p.injuryMonths,job:p.job},before[i]);
+ });
+});
