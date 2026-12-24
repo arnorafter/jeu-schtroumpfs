@@ -65,6 +65,7 @@ on:
       - 'ai_specialist_profiles_50_year_simulation.test.js'
       - 'ai_specialist_profiles_50_year_12_seed_simulation.test.js'
       - 'fifty_year_three_faction_building_services_simulation.test.js'
+      - 'manual_assignment_identity_conflict_contract.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -143,3 +144,4 @@ jobs:
           ai_specialist_profiles_50_year_simulation.test.js
           ai_specialist_profiles_50_year_12_seed_simulation.test.js
           fifty_year_three_faction_building_services_simulation.test.js
+          manual_assignment_identity_conflict_contract.test.js
