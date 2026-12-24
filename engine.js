@@ -853,7 +853,12 @@
   }
   function careAnimals(actor){
     const animals=actor.animals||[]; let fed=0,shortage=0,cost=0;
+    const identityCounts=new Map();
+    animals.forEach(a=>{const id=a?.id??a?.animalId;if(id!=null&&id!=='')identityCounts.set(String(id),(identityCounts.get(String(id))||0)+1);});
     animals.forEach(a=>{
+      const id=a?.id??a?.animalId;
+      if(id!=null&&id!==''&&identityCounts.get(String(id))>1){a.identityConflict=true;a.available=false;return;}
+      if(a.identityConflict===true)a.identityConflict=false;
       if(a.missionId)return;
       const need=ANIMAL_SPECIES[a.species]?.food??.5;
       if((actor.food||0)>=need){actor.food-=need;cost+=need;fed++;a.trust=clamp((a.trust??50)+2,0,100);a.health=clamp((a.health??100)+1,0,100);a.fatigue=clamp((a.fatigue||0)-10,0,100);}
