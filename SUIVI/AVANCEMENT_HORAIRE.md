@@ -1,3 +1,15 @@
+## V270 — diagnostic de démarrage des validations · 24 décembre 2026 · 07 h 38 (Europe/Paris)
+
+- **Contrôle des workflows :** les fichiers de configuration des trois validations ont été relus. Ils lancent bien des commandes Node de tests sur des runners GitHub hébergés (Ubuntu).
+- **Constat d'exécution :** les jobs récents se terminent en échec en quelques secondes avec `steps=[]`, sans journal de job ni étape de checkout/setup/test. Une relance ciblée du job de régression a été acceptée, mise en file d'attente, puis terminée à nouveau en échec sans étape. Cela établit que la suite Node n'a pas démarré ; cela ne prouve pas une défaillance des tests ni du moteur. La cause côté attribution du runner ou du service GitHub n'est pas exposée par les données accessibles.
+- **Action effectuée :** relance du job `159244953147`; nouvelle tentative `159248398548`, même résultat sans étape.
+- **Publication :** Render confirme le déploiement `dep-dcmbomm6927c738fo2qg` **LIVE**, commit `27694806b8951a4f1e1932f0a178a7a149a7a6b8`. Cela confirme la publication des fichiers, pas l'exécution des tests ni un contrôle visuel du site.
+- **Progression :** delta certifié **+0 point** ; aucune tâche du classeur n'est clôturée. Les deux tests ajoutés en V269 restent en attente d'exécution réelle.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé.
+- **Prochaine action :** poursuivre les vérifications ciblées du moteur sans toucher aux paramètres gelés, et réessayer les validations dès que GitHub attribue effectivement un runner. Aucun changement arbitraire de workflow ou de règles de jeu n'est introduit pour masquer le blocage.
+
+---
+
 ## V269 — cohérence du plafond de main-d’œuvre et identités en doublon · 24 décembre 2026 · 07 h 31 (Europe/Paris)
 
 - **Correction moteur :** l'affectation manuelle normalise maintenant les conflits d'identité avec la même règle que le calcul mensuel, avant de compter les travailleurs et les réservations de mission. Les copies d'une identité ambiguë (notamment lorsqu'une copie est en mission) sont donc exclues de façon identique dans les deux chemins. Cela corrige les refus injustifiés et les décomptes incohérents au plafond de 60 %.
