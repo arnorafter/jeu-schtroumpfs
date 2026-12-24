@@ -2005,3 +2005,14 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Progression :** delta certifié +0 point ; aucune tâche du classeur n'est clôturée par le seul ajout de code ou de tests. Référence maj69_2 : 391 tâches, 291 terminées, 9 en cours, 91 à faire, pondération de synthèse 75,5754 %. Les sous-totaux par bloc ne sont pas recalculés ici.
 - **Blocage humain :** aucun accès humain requis pour poursuivre le code. En revanche, la cause des échecs de workflows ne peut être déterminée sans journaux GitHub exploitables ; garder les tests en attente de validation.
 - **Prochaine action :** isoler la cause des workflows en exécutant localement la suite ciblée ou en rétablissant des journaux de jobs, puis poursuivre la revue des réservations de main-d'œuvre et des affectations mensuelles.
+
+
+## V271 — relance ciblée et vérification de la capacité de travail · 24 décembre 2026 (24/12/2026 07:46:25, Europe/Paris)
+
+- **Revue moteur :** le plafond appliqué par `assignPerson` correspond aux paramètres de capacité mensuelle : même plafond de 60 %, mêmes réservations de mission, même exclusion des identités en conflit et même condition de projet actif pour la recherche. Aucun écart de règle à corriger n'a été démontré sur ce point ; aucune règle économique ou coefficient n'a été touché.
+- **Validation relancée :** nouvelle relance des jobs de régression du run `51527286078`. Le job relancé `159252348285` est accepté et encore en file d'attente au dernier contrôle ; aucun résultat de test n'est encore disponible. Les précédents jobs se terminaient sans étape ni journal exploitable. Ne pas annoncer PASS avant exécution réelle.
+- **Publication :** Render confirme le tableau de bord V270 `LIVE`, commit `beaae83766bfa162128ecb676bd77e078f0a555e` (déploiement `dep-dcmbrtchlgvc738chhg0`).
+- **Progression :** +0 point certifié ; aucune tâche du classeur clôturée. Les corrections V267–V269 restent en attente de preuve d'exécution des tests. Aucun pourcentage de bloc extrapolé.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé.
+
+**Prochaine action :** contrôler le résultat de la relance, récupérer les journaux dès que le job démarre, puis corriger uniquement une anomalie reproduite par les tests.
