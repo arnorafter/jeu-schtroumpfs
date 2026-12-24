@@ -2039,3 +2039,14 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun seuil, coefficient ou règle économique modifié.
 
 **Prochaine action :** rétablir des journaux CI exploitables ou une exécution locale de la suite, isoler la première erreur réelle, puis corriger et relancer avant toute nouvelle validation.
+
+## V274 — réconciliation du classeur de référence · 24 décembre 2026, 08 h 02 (Europe/Paris)
+
+- **Classeur Library retrouvé :** `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx` (créé le 16/12/2026). Son onglet Tableau de bord annonce 438 tâches, 340 terminées, 18 en cours et 80 à faire (79,68 % pondéré).
+- **Contradiction interne :** une autre synthèse indexée pour ce même classeur annonce 391 tâches, 291 terminées, 9 en cours et 91 à faire (75,5754 %). L'onglet Tableau de bord comporte aussi une ligne « Limite actuelle » avec une troisième valeur. Les totaux ne sont donc pas réconciliés ; les sous-totaux détaillés par phase n'ont pas été recalculés dans ce cycle.
+- **Décision de suivi :** aucun des taux concurrents n'est repris comme progression officielle ; delta +0, aucune tâche du classeur n'est clôturée. Le classeur n'est pas modifié. Les valeurs par bloc restent non certifiées.
+- **CI / code :** état V273 inchangé : workflows V272 en échec, étapes et journaux inaccessibles. Le correctif manuel de priorité V272 n'est pas déclaré validé par les tests.
+- **Publication :** journal V273 confirmé LIVE sur Render ; HTML V273 en construction lors du dernier relevé ; note V273 créée. Le présent relevé documente la contradiction de source.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun seuil ni coefficient modifié.
+
+**Prochaine action :** recalculer les statuts depuis toutes les lignes de l'onglet « Avancement détaillé », puis synchroniser une seule synthèse cohérente sans modifier les statuts non prouvés.
