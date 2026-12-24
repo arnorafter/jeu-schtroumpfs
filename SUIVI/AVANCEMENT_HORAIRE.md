@@ -2063,3 +2063,17 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé.
 
 **Prochaine action :** normaliser les catégories historiques de l’onglet détaillé pour isoler sans ambiguïté les tâches du Bloc 1, puis reprendre les corrections moteur avec une validation exécutable.
+
+
+## V276 — première ventilation conservatrice du périmètre Personnages / Économie · 24 décembre 2026 · 08 h 44 (Europe/Paris)
+
+- **Méthode :** reprise des lignes réelles de l’onglet `Avancement détaillé` du classeur maj69_2. Pas de reclassement automatique par mots-clés et aucune modification du classeur.
+- **Noyau de phases explicitement nommées :** `05 — Personnages` (11 tâches : 9 terminées, 1 en cours, 1 à faire) ; `05 — Économie et ressources` (25 : 20, 0, 5) ; `06 — Économie et ressources` (13 : 12, 0, 1) ; `08 — Travail et gestion` (10 : 9, 1, 0) ; `08 — Économie et bâtiments` (30 : 21, 0, 9).
+- **Sous-total strict de ces cinq phases :** 89 tâches, 71 terminées, 2 en cours, 16 à faire ; pondération indicative = **80,90 %**. Ce sous-total est un périmètre de travail traçable, pas encore un avancement officiel Bloc 1 : des tâches transverses sont dans d’autres phases et ne sont pas incluses.
+- **Dépendances à garder séparées :** `04 — Population et habitat` (8/8 terminées), `04 — Population et habitants` (3 terminées, 3 à faire) et `07 — Bâtiments et développement` (10 terminées, 1 à faire), soit 25 tâches de dépendance (21 terminées, 4 à faire). Elles ne sont pas ajoutées au sous-total strict pour éviter de gonfler le Bloc 1.
+- **Reste explicite du noyau :** fatigue/rotation à calibrer ; coûts animaux dans les missions ; personnel d’exploitation des bâtiments ; liens entre compétences et stocks/recettes ; intégration des coûts d’entretien et des effets des services dans la boucle ; personnages canoniques encore à vérifier.
+- **Tests :** les deux workflows V272 ont été relancés. Les nouvelles tentatives échouent à nouveau immédiatement, sans étapes de job ni journaux récupérables (nouveaux jobs 159281721217 et 159281764350). Aucun test PASS revendiqué ; impossible de distinguer une panne d’exécution des runners d’un défaut avant démarrage à partir des informations exposées.
+- **Progression :** delta **+0 point** ; aucune tâche clôturée. Les 80,90 % sont une mesure descriptive de ces cinq phases, pas une hausse de progression officielle.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun paramètre ni coefficient modifié.
+
+**Prochaine action :** poursuivre l’audit des tâches transverses Personnages/Économie dans les phases 12, 15 et les catégories non numérotées, puis corriger le premier écart moteur démontré avec un test exécutable.
