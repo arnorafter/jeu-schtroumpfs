@@ -1,3 +1,14 @@
+## Relevé horaire — 24 décembre 2026 · 23 h 58 (Europe/Paris)
+
+- **Chantier :** contrôle de cohérence des protections d'identité animale et de leur intégration CI. Le moteur actuel contient bien les gardes attendues : réservation refusée si plusieurs fiches partagent l'identifiant ou si `identityConflict` est actif ; libération refusée si l'identité est ambiguë ; sélection IA excluant les fiches en conflit. Aucun coefficient ni règle validée modifié.
+- **CI :** le workflow associé au commit de test V286 `a62d34ec3e22cbeaa6083b19852f9c637e4b4282` est en échec (run `51674013321`). Relance effectuée ; le job a de nouveau terminé en échec. Les journaux GitHub ne sont plus récupérables (BlobNotFound), donc la cause précise n'est pas établie et aucun PASS n'est revendiqué. Les commits documentaires plus récents ne disposent pas d'un workflow associé dans la réponse GitHub actuelle.
+- **Render :** dernier déploiement retourné : commit documentaire `c5c46260e8a9d2b81d1e48b3e2f7bf6cbfd4034c`, statut **LIVE**, déploiement `dep-dcmpvf38570s738be560`. Le site HTTPS n'a pas pu être relu par l'outil de consultation ; l'état LIVE du déploiement ne vaut pas preuve de lecture du contenu servi.
+- **Classeur de référence maj86 :** le résultat Library confirme encore un onglet de synthèse à 426 tâches, 329 terminées, 19 en cours, 78 à faire (79,46 %). Le journal historique documente 428 lignes détaillées et 331 terminées (79,56 %), mais l'extrait disponible ne permet pas de relire ici la table des tâches détaillées en entier. Réconciliation non résolue ; chiffres détaillés maintenus comme dernière référence historique, non recalculés aujourd'hui. Delta certifié **+0 point** ; aucune tâche clôturée.
+- **Progression par bloc :** non calculable à partir des données actuellement relues ; aucun chiffre inventé.
+- **Action suivante :** récupérer une exécution CI exploitable et isoler la première erreur du workflow ; ensuite ajouter une régression ciblée uniquement si elle révèle un défaut réel. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
 ## Relevé complémentaire — 24 décembre 2026 · 22 h 45 (Europe/Paris)
 
 - **Chantier livré :** protection du chemin de libération des animaux : une fiche marquée en conflit d'identité ne peut pas être libérée par recherche directe ; des identifiants animaux dupliqués ne peuvent pas libérer arbitrairement l'une des fiches ni modifier les réservations de mission.
