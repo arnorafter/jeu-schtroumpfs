@@ -2163,3 +2163,16 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - Le même échec sur un workflow minimal indépendant confirme un problème de démarrage du runner GitHub, pas un échec démontré des tests métier.
 - Cause précise non visible : limite/quota de minutes ou dépenses du dépôt privé, restriction de facturation ou incident runner restent à départager par l'annotation du check-run. Aucune hypothèse n'est présentée comme certaine.
 - Aucun changement de visibilité, activation payante, ajout de carte ou dépense effectué. Progression officielle +0 ; aucun test métier déclaré PASS.
+
+
+## V284 — libération animale et identité ambiguë · 24/12/2026
+
+- **Défaut moteur :** `releaseAnimalFromMission()` sélectionnait la première fiche avec `find()`. Un identifiant animal dupliqué pouvait donc libérer la mauvaise fiche, retirer un lien de mission et modifier fatigue/disponibilité malgré l'ambiguïté.
+- **Correctif :** la libération est désormais refusée sans mutation si l'identifiant ne correspond pas à exactement une fiche, ou si cette fiche est marquée `identityConflict`. Le parcours normal d'un animal unique reste inchangé.
+- **Contrat :** `animal_mission_release_duplicate_identity_contract.test.js` couvre le refus sans mutation des doublons et la libération normale d'un animal unique.
+- **CI :** test inclus dans `.github/workflows/bloc1-regressions.yml`. Réparation également d'un séparateur littéral `\\n` qui fusionnait deux chemins dans le filtre `paths`.
+- **Commits :** moteur `46808a36`, test `abf6f8d2`, workflow `96f71e66`, correction séparateur `904487ef`, livraison `381b10e0`.
+- **Validation :** code, test et workflow relus sur la branche après écriture. Aucun PASS annoncé : le runner GitHub Actions reste à vérifier.
+- **Progression :** delta officiel **+0 point**, aucune tâche du classeur clôturée ; Bloc 2 fermé et paramètres gelés inchangés.
+
+**Prochaine action :** poursuivre l'audit des transitions de réservation/libération des animaux et vérifier le démarrage du workflow sans activer de facturation.
