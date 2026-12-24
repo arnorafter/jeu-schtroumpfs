@@ -1959,7 +1959,7 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 **Prochaine action :** obtenir l'exécution effective des tests de migration et d'affectation, puis réconcilier le classeur de tâches et aligner le tableau de bord sur ses seules données certifiées.
 
 
-## V268 — plafond de main-d'œuvre appliqué aux affectations manuelles · 24 décembre 2026, 07 h 3x (Europe/Paris)
+## V268 — plafond de main-d'œuvre appliqué aux affectations manuelles · 24 décembre 2026, 07 h 26 (Europe/Paris)
 
 - **Défaut corrigé :** l'écran pouvait accepter une nouvelle affectation manuelle alors que le plafond mensuel de 60 % était déjà atteint. La résolution mensuelle écartait ensuite silencieusement les travailleurs excédentaires selon son tri, sans que le joueur soit averti.
 - **Correction :** `assignPerson` applique maintenant le même plafond que la boucle mensuelle, en déduisant les habitants déjà en mission. Le remplacement du métier d'un habitant déjà actif ne le compte pas deux fois ; le repos reste toujours sélectionnable.
