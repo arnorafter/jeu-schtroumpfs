@@ -24,7 +24,7 @@ Le test est rattaché à `.github/workflows/bloc1-regressions.yml` (déclencheme
 
 ## Validation
 
-- Le workflow global a été déclenché sur le commit `d891e4aa15f1ed9c78ff1ab3ac56c495344fedaa` ; son statut est en attente au moment de la rédaction.
+- Le workflow global déclenché sur le commit `d891e4aa15f1ed9c78ff1ab3ac56c495344fedaa` s'est terminé en échec avant la première étape ; aucune sortie de test ni journal téléchargeable n'est disponible. Le test reste non validé.
 - Les workflows précédents terminent en échec avant leurs premières étapes, sans logs téléchargeables. Aucun PASS n'est revendiqué tant qu'une exécution effective du runner n'est pas disponible.
 - Aucun déploiement Render LIVE n'est revendiqué.
 
