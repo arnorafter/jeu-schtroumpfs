@@ -70,6 +70,7 @@ on:
       - 'animal_mission_duplicate_identity_contract.test.js'
       - 'animal_monthly_duplicate_identity_contract.test.js'
       - 'animal_mission_release_duplicate_identity_contract.test.js'
+      - 'ai_research_workforce_priority.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -152,3 +153,4 @@ jobs:
           animal_mission_duplicate_identity_contract.test.js
           animal_monthly_duplicate_identity_contract.test.js
           animal_mission_release_duplicate_identity_contract.test.js
+          ai_research_workforce_priority.test.js
