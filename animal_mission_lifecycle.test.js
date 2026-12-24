@@ -478,7 +478,7 @@ test('AI expedition prepays companion provisions once and records the exact amou
   people:Array.from({length:10},(_,i)=>({id:'AI-P'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
   animals:[{id:'AI-A1',species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null}],
   knownNodes:['village','clearing'],
-  routeGraph:{village:[{to:'meadow',distance:3,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:3,terrain:'meadow',quality:1}]},
+  routeGraph:{village:[{to:'meadow',distance:0.1,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:0.1,terrain:'meadow',quality:1}]},
   localNodes:{meadow:{id:'meadow',res:'wood',stock:20,discovered:false},clearing:{id:'clearing',res:'food',stock:20,discovered:true}}
  };
  const foodBefore=actor.food;
@@ -501,7 +501,7 @@ test('AI expedition without a companion does not charge animal provisions',()=>{
   faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,health:100,
   people:Array.from({length:10},(_,i)=>({id:'AI-N'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
   animals:[],knownNodes:['village','clearing'],
-  routeGraph:{village:[{to:'meadow',distance:3,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:3,terrain:'meadow',quality:1}]},
+  routeGraph:{village:[{to:'meadow',distance:0.1,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:0.1,terrain:'meadow',quality:1}]},
   localNodes:{meadow:{id:'meadow',res:'wood',stock:20,discovered:false},clearing:{id:'clearing',res:'food',stock:20,discovered:true}}
  };
  const before=actor.food;
