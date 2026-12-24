@@ -2176,3 +2176,15 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Progression :** delta officiel **+0 point**, aucune tâche du classeur clôturée ; Bloc 2 fermé et paramètres gelés inchangés.
 
 **Prochaine action :** poursuivre l'audit des transitions de réservation/libération des animaux et vérifier le démarrage du workflow sans activer de facturation.
+
+
+## V285 — priorité effective de la recherche IA · 24/12/2026
+
+- **Défaut :** le calcul `researchReady` libérait bien un poste de cueilleur lorsque les réserves étaient suffisantes, mais l'affectation du chercheur arrivait après les postes secondaires. Sous plafond de 60 %, la recherche pouvait donc être évincée alors que toutes les conditions de lancement étaient remplies.
+- **Correctif :** le poste de recherche est maintenant affecté après production/construction essentielles et avant garde, intendance, atelier et cuisine. La priorité des soins urgents est conservée.
+- **Test :** `ai_research_workforce_priority.test.js` vérifie le poste de recherche, le soigneur, les deux bâtisseurs et le respect du plafond de 60 % dans un cas où les postes secondaires entrent en concurrence.
+- **CI :** test inclus dans le workflow Bloc 1. Aucun résultat PASS n'est revendiqué ; aucun run correspondant n'était encore visible au contrôle.
+- **Commits :** moteur `7a41bdef`, test `e3b51794`, workflow `81ba773b`, livraison `935d0351`.
+- **Progression :** delta officiel **+0 point**, aucune tâche du classeur clôturée ; Bloc 2 fermé et paramètres gelés inchangés.
+
+**Suite :** contrôler l'exécution CI, puis poursuivre l'audit de l'allocation de la main-d'œuvre et des services dans les trois factions.
