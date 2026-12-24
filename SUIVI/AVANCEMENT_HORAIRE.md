@@ -2088,3 +2088,18 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Règles :** Bloc 1 uniquement ; Bloc 2 fermé ; aucun coefficient gelé modifié.
 
 **Prochaine action :** audit du coût alimentaire des animaux pendant les missions et de l'imputation des coûts d'exploitation des bâtiments dans la boucle mensuelle ; correction seulement si un écart est prouvé et couvert par un test.
+
+
+## V278–V280 — cycle animal, entretien des bâtiments et compétences productives · 24/12/2026
+
+- **Cycle animal :** relecture du chemin `nextMonth()` dans `index.html`. Le village joueur et chaque faction IA exécutent leur économie mensuelle puis une seule passe `careAnimals`; les soins ont lieu avant l'avancement des missions. Ajout de `monthly_animal_care_wiring.test.js` pour figer cet ordre et prévenir les doubles débits.
+- **Qualité de test animal :** correction d'une assertion du journal IA dont les échappements regex étaient erronés.
+- **Entretien des bâtiments :** audit de `maintenance(actor)` et `monthly()`. Ajout de `monthly_building_economy_contract.test.js` pour les coefficients bois/fibres, leur déduction mensuelle unique et les effets des cinq services (cuisine, entrepôt, atelier, infirmerie, garde).
+- **Compétences et production :** audit de `personWorkFactor` et de la boucle mensuelle. Ajout de `person_skill_production_contract.test.js` pour relier explicitement agriculture, observation, construction et soin aux stocks et connaissances réellement produits.
+- **Workflows :** les contrats animal sont inclus dans `.github/workflows/animal-mission-provisions.yml`; les contrats bâtiments et compétences sont inclus dans `.github/workflows/bloc1-regressions.yml`.
+- **Validation :** les exécutions Actions #14 et les exécutions récentes du workflow global terminent en échec avant la première étape, sans étapes de job ni journaux téléchargeables. Les tests ajoutés ne sont donc pas déclarés PASS. Pas de validation locale disponible depuis cet environnement (accès réseau GitHub bloqué).
+- **Publication :** aucun déploiement Render LIVE vérifié.
+- **Progression :** delta officiel **+0 point**, aucune tâche du classeur clôturée ; les ajouts sont du code de test et du câblage CI, pas une clôture fonctionnelle certifiée.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé ; aucun coefficient ni règle économique gelée modifié.
+
+**Prochaine action :** obtenir une exécution réelle des tests, puis poursuivre l'audit des coûts et des dépendances économiques sans modifier les règles gelées sans validation.
