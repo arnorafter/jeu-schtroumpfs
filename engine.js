@@ -1031,7 +1031,7 @@
     const companion=chooseAIAnimal(actor);
     // The selected companion is autonomous for the mission: do not reserve six months
     // of recurring village care for it. Its one-off mission provisions are added below.
-    const animalReserve=(actor.animals||[]).filter(a=>!a.missionId&&a!==companion).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species]?.food??.5),0)*2;
+    const animalReserve=(actor.animals||[]).filter(a=>!a.missionId&&a!==companion).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species]?.food??.5),0);
     // Expeditions cannot be used to solve an immediate structural stockout if
     // their absence would further weaken local maintenance production.
     // Defer new expeditions until the settlement is above its existing timber safety reserve.
