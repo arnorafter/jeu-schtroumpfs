@@ -2016,3 +2016,16 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé.
 
 **Prochaine action :** contrôler le résultat de la relance, récupérer les journaux dès que le job démarre, puis corriger uniquement une anomalie reproduite par les tests.
+
+## V272 — priorité mensuelle prise en compte lors d'une affectation manuelle · 24 décembre 2026 (24/12/2026 07:58:57, Europe/Paris)
+
+- **Anomalie supplémentaire identifiée :** le contrôle manuel considérait qu'un habitant déjà affecté était automatiquement compté parmi les travailleurs actifs. Or la résolution mensuelle trie les candidats selon fatigue, facteur de travail et compétence, puis ne retient que les premiers dans la capacité disponible. Un habitant déjà affecté mais situé au-delà de cette limite pouvait donc recevoir un nouveau métier dans l'interface, puis être écarté au mois suivant.
+- **Correction moteur :** l'affectation simule maintenant la sélection mensuelle avec le métier demandé et les mêmes critères de tri avant d'accepter. Une personne non retenue dans la capacité réelle reçoit `workforce_capacity`. Aucun seuil, coefficient ou règle économique n'est changé.
+- **Test ajouté :** scénario à cinq habitants, dont un en mission, où deux postes sont déjà pris et le troisième candidat est moins prioritaire ; le changement manuel doit être refusé sans mutation du métier ni du mois d'affectation.
+- **Commits :** moteur `06321ad947309da7c970176071fb9b4298d0ebee` ; test final `8f08f909fe4c7f45156eb8d37e27ecc334619a23` (le test a été ajusté pour inclure une réservation de mission et ramener la capacité disponible à deux).
+- **Exécution :** workflow déclenché par le commit de test ; statut à vérifier. Aucun PASS revendiqué avant résultat effectif.
+- **Progression :** +0 point certifié ; aucune tâche du classeur clôturée. Les corrections restent non certifiées tant que les tests n'ont pas réellement été exécutés.
+- **Render :** tableau de bord V271 précédemment confirmé LIVE ; publication de V272 à vérifier après mise à jour documentaire.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé.
+
+**Prochaine action :** contrôler l'exécution du test ciblé et des régressions, puis vérifier que le déploiement V272 est LIVE.
