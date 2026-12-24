@@ -46,3 +46,28 @@ test('AI animal selection excludes a stale quarantined identity',()=>{
   ]};
   assert.equal(E.chooseAIAnimal(actor).id,'squirrel-clean');
 });
+
+test('a quarantined animal cannot be released from a mission by direct identity lookup',()=>{
+  const animal={id:'owl-release-conflict',missionId:'M4',available:false,health:90,trust:80,fatigue:20,identityConflict:true};
+  const mission={id:'M4',animalId:'owl-release-conflict'};
+  const actor={animals:[animal],missions:[mission]};
+  const before=JSON.stringify(actor);
+  assert.equal(E.releaseAnimalFromMission(actor,'owl-release-conflict'),null);
+  assert.equal(JSON.stringify(actor),before);
+});
+
+test('duplicate animal identities cannot release or mutate either mission record',()=>{
+  const actor={
+    animals:[
+      {id:'duplicate-release',missionId:'M5',available:false,health:90,trust:80,fatigue:20},
+      {id:'duplicate-release',missionId:'M6',available:false,health:70,trust:60,fatigue:40}
+    ],
+    missions:[
+      {id:'M5',animalId:'duplicate-release'},
+      {id:'M6',animalId:'duplicate-release'}
+    ]
+  };
+  const before=JSON.stringify(actor);
+  assert.equal(E.releaseAnimalFromMission(actor,'duplicate-release'),null);
+  assert.equal(JSON.stringify(actor),before);
+});
