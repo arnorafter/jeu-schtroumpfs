@@ -25,7 +25,7 @@ test('monthly economy deducts building maintenance once from wood and fibres',()
 test('staffed buildings apply their service effects and report their coverage',()=>{
  const actor={
   faction:'blue',pop:10,houses:2,food:100,wood:20,fibres:20,med:10,tools:0,
-  health:100,morale:50,security:50,fatigue:0,
+  health:80,morale:50,security:50,fatigue:0,
   buildings:{garden:1,kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1}
  };
  const result=E.monthly(actor,0,'blue',{
@@ -37,7 +37,7 @@ test('staffed buildings apply their service effects and report their coverage',(
  assert.equal(result.medUse,0.05);
  assert.equal(actor.med,9.95);
  assert.equal(actor.morale,51.7);
- assert.equal(actor.health,102);
+ assert.equal(actor.health,82);
  assert.equal(actor.security,51.5);
  assert.equal(actor.serviceLast.watch,1);
 });
