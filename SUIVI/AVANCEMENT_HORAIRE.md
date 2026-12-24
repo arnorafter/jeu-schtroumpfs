@@ -2077,3 +2077,14 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun paramètre ni coefficient modifié.
 
 **Prochaine action :** poursuivre l’audit des tâches transverses Personnages/Économie dans les phases 12, 15 et les catégories non numérotées, puis corriger le premier écart moteur démontré avec un test exécutable.
+
+
+## V277 — rattachement des tâches transverses au Bloc 1 · 24/12/2026 08:51:17 (Europe/Paris)
+
+- **Référentiel ajouté :** `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md`, commit moteur documentaire `d46b822ba7a23665ccd5ad65fa7eef48e0f6802c`. Classement explicite des lignes 93–99 de la phase 15 et des lignes 80–81 de la phase 12, avec exclusion des tâches d'autres blocs et prévention du double comptage.
+- **Correction factuelle importante :** la phase 12 du classeur maj69_2 contient 5 tâches (3 terminées, 2 à faire), pas 56. La phase 15 contient 44 tâches (38 terminées, 6 en cours). Les lignes de développement directement transverses au Bloc 1 sont 93 (moteur mensuel), 95 (villages/bâtiments/affectations) et 96 (personnages/animaux/expéditions). Elles restent hors du sous-total métier de 89 tant qu'aucune règle de pondération commune n'est validée.
+- **Périmètre :** les lignes 80–81 de simulation globale/équilibrage restent suivies comme validation transversale ; les lignes 94, 97 et 99 ne sont pas ajoutées au noyau Personnages/Économie.
+- **Progression :** **+0 point**, aucune tâche clôturée et aucun statut du classeur modifié. Le 80,90 % V276 reste un score descriptif du noyau strict, pas un taux officiel complet du Bloc 1.
+- **Règles :** Bloc 1 uniquement ; Bloc 2 fermé ; aucun coefficient gelé modifié.
+
+**Prochaine action :** audit du coût alimentaire des animaux pendant les missions et de l'imputation des coûts d'exploitation des bâtiments dans la boucle mensuelle ; correction seulement si un écart est prouvé et couvert par un test.
