@@ -1957,3 +1957,17 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coefficient ni seuil économique modifié.
 
 **Prochaine action :** obtenir l'exécution effective des tests de migration et d'affectation, puis réconcilier le classeur de tâches et aligner le tableau de bord sur ses seules données certifiées.
+
+
+## V268 — plafond de main-d'œuvre appliqué aux affectations manuelles · 24 décembre 2026, 07 h 3x (Europe/Paris)
+
+- **Défaut corrigé :** l'écran pouvait accepter une nouvelle affectation manuelle alors que le plafond mensuel de 60 % était déjà atteint. La résolution mensuelle écartait ensuite silencieusement les travailleurs excédentaires selon son tri, sans que le joueur soit averti.
+- **Correction :** `assignPerson` applique maintenant le même plafond que la boucle mensuelle, en déduisant les habitants déjà en mission. Le remplacement du métier d'un habitant déjà actif ne le compte pas deux fois ; le repos reste toujours sélectionnable.
+- **Tests ajoutés :** refus quand la capacité est atteinte avec un membre en mission, absence de mutation au refus, autorisation du repos et remplacement de métier sans double comptage.
+- **Commits :** moteur `e1a2e56efbfe1fe12c560a87b3e72719a6ff94a3` ; tests `8b654d6ada2c8a702167aa09a2ef0ca268d4e64d`.
+- **Exécution :** tests ajoutés, mais aucune exécution effective n'est disponible ici ; aucun PASS revendiqué.
+- **Progression :** aucun delta et aucune tâche du classeur clôturée. Le classeur GitHub de référence maj69_2 donne 391 tâches, 291 terminées, 9 en cours et 91 à faire (avancement pondéré 75,5754 % dans son onglet de synthèse), mais il s'agit d'un état de conception/projet antérieur et non d'une preuve de clôture des corrections V267/V268. Aucun chiffre n'est transféré aux blocs sans recalcul complet par tâche.
+- **Render :** déploiement des commits à vérifier ; aucun statut LIVE revendiqué dans ce relevé.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coefficient économique ni rendement modifié.
+
+**Prochaine action :** faire exécuter les tests, puis vérifier sur le déploiement LIVE que le formulaire d'affectation restitue bien le refus de capacité.
