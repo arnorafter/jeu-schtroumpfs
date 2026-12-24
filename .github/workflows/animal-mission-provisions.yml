@@ -1,0 +1,28 @@
+name: Bloc 1 — provisions des animaux en expédition
+
+on:
+  push:
+    branches:
+      - develop/bloc1-v136
+    paths:
+      - 'engine.js'
+      - 'animal_mission_lifecycle.test.js'
+      - 'player_expedition_launch_contract.test.js'
+      - '.github/workflows/animal-mission-provisions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  animal-mission-provisions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test animal mission lifecycle and player launch
+        run: node --test animal_mission_lifecycle.test.js player_expedition_launch_contract.test.js
