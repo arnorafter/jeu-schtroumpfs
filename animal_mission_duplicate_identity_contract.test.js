@@ -27,3 +27,22 @@ test('unique animal identity remains reservable',()=>{
   assert.equal(actor.animals[0].missionId,'M2');
   assert.equal(actor.missions[0].animalId,'squirrel-1');
 });
+
+
+test('stale quarantined animal identity cannot be reserved before monthly normalization',()=>{
+  const animal={id:'owl-stale',species:'owl',available:true,health:100,trust:80,fatigue:0,identityConflict:true};
+  const actor={animals:[animal],missions:[{id:'M3',animalId:null}]};
+  const result=E.assignAnimalToMission(actor,'owl-stale','M3');
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,'duplicate_identity');
+  assert.equal(animal.missionId,undefined);
+  assert.equal(actor.missions[0].animalId,null);
+});
+
+test('AI animal selection excludes a stale quarantined identity',()=>{
+  const actor={animals:[
+    {id:'owl-stale',species:'owl',available:true,health:100,trust:90,fatigue:0,identityConflict:true},
+    {id:'squirrel-clean',species:'squirrel',available:true,health:90,trust:70,fatigue:5}
+  ]};
+  assert.equal(E.chooseAIAnimal(actor).id,'squirrel-clean');
+});
