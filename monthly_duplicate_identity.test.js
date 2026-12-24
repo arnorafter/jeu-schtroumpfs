@@ -290,8 +290,8 @@ test('monthly simulation leaves quarantined duplicate resident records untouched
   faction:'blue',pop:2,food:0,wood:20,fibres:20,med:0,tools:0,
   health:100,morale:70,security:50,fatigue:0,buildings:{},
   people:[
-   {id:'duplicate-monthly',job:'gardener',health:70,fatigue:30,skill:2,illnessMonths:2,injuryMonths:1},
-   {id:'duplicate-monthly',job:'builder',health:60,fatigue:40,skill:3,illnessMonths:3,injuryMonths:2}
+   {id:'duplicate-monthly',job:'gardener',health:120,fatigue:130,skill:2,illnessMonths:2,injuryMonths:1},
+   {id:'duplicate-monthly',job:'builder',health:-5,fatigue:-10,skill:3,illnessMonths:3,injuryMonths:2}
   ]
  };
  const before=actor.people.map(p=>({health:p.health,fatigue:p.fatigue,illnessMonths:p.illnessMonths,injuryMonths:p.injuryMonths,job:p.job}));
