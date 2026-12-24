@@ -649,6 +649,9 @@
     take(gardenerTarget,'gardener');
     take(gathererTarget,'gatherer');
     if(builderTarget)take(builderTarget,'builder');
+    // Once food and timber reserves are safe, protect the selected research slot
+    // before optional security/workshop/kitchen staffing can consume the cap.
+    if(researchReady)take(1,'research');
     if((actor.security??50)<75)take(1,'guard');
     else if((actor.buildings?.warehouse||0)>0)take(1,'steward');
     // Keep established guard priority; then staff a built workshop when the tools ledger exists and needs replenishment.
@@ -668,7 +671,6 @@
     if((actor.buildings?.kitchen||0)>0)take(1,'cook');
     // In calm months, healer staffing still responds to aggregate health as before.
     if(!reserveHealer&&(actor.health??100)<85)take(1,'healer');
-    if(researchReady)take(1,'research');
     const jobs={};people.filter(p=>!p.missionId).forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
     return jobs;
   }
