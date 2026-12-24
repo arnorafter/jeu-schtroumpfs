@@ -1,3 +1,15 @@
+## V282 — réservation des animaux et identités dupliquées · 24 décembre 2026
+
+- **Correctif moteur :** une réservation de mission refuse désormais tout identifiant animal présent plusieurs fois (`duplicate_identity`), sans modifier l'état du village. Cela évite de réserver arbitrairement la mauvaise fiche dans une sauvegarde incohérente.
+- **Tests ajoutés :** `animal_mission_duplicate_identity_contract.test.js` couvre le refus sans mutation et la réservation normale d'un animal à identifiant unique.
+- **Intégration :** test ajouté au workflow `.github/workflows/bloc1-regressions.yml`.
+- **Commits :** moteur `e9a298a5adf4b918ecbd945f35e0b3b7d294becc` ; test `7486530479ee56d711632bcdad33c1173c659694` ; workflow `f33f70ad82533e46c4b679ee6fad82ce4b5de981` ; livraison `7829996d607081a5f080926ae34d0f981e83fc0c`.
+- **Validation :** code et intégration ajoutés ; tests pas encore exécutés avec succès, aucun PASS revendiqué. Aucun changement de paramètres gelés ni de règles économiques.
+- **Progression :** delta certifié **+0 point** ; aucune tâche du classeur clôturée. Bloc 2 fermé.
+- **Livraison :** [V282 — réservation des animaux et identités dupliquées](LIVRAISON_BLOC1_V282_2026-12-24.md).
+
+---
+
 ## V282 — respect strict du plafond collectif pour un village à un seul habitant · 24 décembre 2026 · 14 h 02 (Europe/Paris)
 
 - **Anomalie corrigée dans `engine.js` :** trois chemins appliquaient `Math.max(1, floor(population × 60 %))` dans `monthly()`, `allocateAI()` et `assignPerson()`. Pour une population de 1, cela autorisait un travailleur alors que le plafond validé par arrondi inférieur vaut 0. Remplacement par le plafond strict `floor(population × 0,60)`, sans minimum artificiel.
