@@ -1971,3 +1971,12 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coefficient économique ni rendement modifié.
 
 **Prochaine action :** faire exécuter les tests, puis vérifier sur le déploiement LIVE que le formulaire d'affectation restitue bien le refus de capacité.
+
+
+## Complément V268 — résultat des validations et publication · 24 décembre 2026, 07 h 27 (Europe/Paris)
+
+- **Workflows :** les validations déclenchées sur les commits moteur et tests se terminent en échec : régressions d'identité mensuelle, affectations/repos et recherche active. Les jobs retournent un état `failure`, mais aucune étape exploitable ni aucun journal de job n'est disponible via GitHub pour identifier la cause. Les nouveaux tests V268 ne sont donc pas déclarés réussis.
+- **Déploiement :** Render confirme `LIVE` sur le commit du tableau de bord `e5cd2c9a8a526952643baea5d59d13f01e6703b1`. Le commit moteur V268 `e1a2e56efbfe1fe12c560a87b3e72719a6ff94a3` a été déployé puis remplacé par le déploiement du tableau de bord, qui contient le même moteur servi depuis la branche. Le statut LIVE du site ne vaut pas validation des tests.
+- **Progression :** delta certifié +0 point ; aucune tâche du classeur n'est clôturée par le seul ajout de code ou de tests. Référence maj69_2 : 391 tâches, 291 terminées, 9 en cours, 91 à faire, pondération de synthèse 75,5754 %. Les sous-totaux par bloc ne sont pas recalculés ici.
+- **Blocage humain :** aucun accès humain requis pour poursuivre le code. En revanche, la cause des échecs de workflows ne peut être déterminée sans journaux GitHub exploitables ; garder les tests en attente de validation.
+- **Prochaine action :** isoler la cause des workflows en exécutant localement la suite ciblée ou en rétablissant des journaux de jobs, puis poursuivre la revue des réservations de main-d'œuvre et des affectations mensuelles.
