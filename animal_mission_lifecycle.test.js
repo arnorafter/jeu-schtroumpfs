@@ -512,3 +512,19 @@ test('AI expedition without a companion does not charge animal provisions',()=>{
  assert.equal(result.totalProvisions,result.provisions);
  assert.equal(actor.food,before-result.provisions);
 });
+
+
+test('AI food safety reserve excludes the selected autonomous companion and keeps its one-off ration',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:10,food:25,wood:100,fibres:100,health:100,
+  people:Array.from({length:10},(_,i)=>({id:'AI-LOW-'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
+  animals:[{id:'AI-A-LOW',species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null}],
+  knownNodes:['village','clearing'],
+  routeGraph:{village:[{to:'meadow',distance:0.1,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:0.1,terrain:'meadow',quality:1}]},
+  localNodes:{meadow:{id:'meadow',res:'wood',stock:20,discovered:false},clearing:{id:'clearing',res:'food',stock:20,discovered:true}}
+ };
+ const result=E.planAIMission(actor,{seed:1,season:'spring',weather:'calm',monthIndex:0},()=>0);
+ assert.equal(result.launched,true,'the companion is not charged a six-month village reserve while away');
+ assert.equal(result.animalProvisions,0.5);
+ assert.equal(actor.food,25-result.totalProvisions);
+});
