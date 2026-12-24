@@ -69,6 +69,6 @@ test('player expedition prepays the companion food for the whole estimated durat
 
 
 test('player expedition success message discloses the prepaid team and animal provisions',()=>{
- assert.match(expedition,/Provisions débitées : \\?\$\\?\{provisions\} au total/);
- assert.match(expedition,/animalProvisions} pour \\?\$\\?\{companion\.name\}/);
+ assert.match(expedition,/Provisions débitées : \$\{provisions\} au total/);
+ assert.match(expedition,/animalProvisions\} pour \$\{companion\.name\}/);
 });
