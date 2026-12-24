@@ -446,3 +446,27 @@ test('player expedition excludes all duplicate copies if one is reserved by a mi
  assert.equal(actor.people[0].identityConflict,true);
  assert.equal(actor.people[1].identityConflict,true);
 });
+
+
+test('animal expedition provisions are prepaid for the estimated mission duration',()=>{
+ assert.equal(E.animalMissionProvisionCost({species:'squirrel'},3),1.5);
+ assert.equal(E.animalMissionProvisionCost({species:'stork'},3),2.4);
+ assert.equal(E.animalMissionProvisionCost({species:'rabbit'},2),0.8);
+ assert.equal(E.animalMissionProvisionCost({species:'unknown'},2),1);
+});
+
+test('animals on missions are excluded from recurring care and food demand but resume care after return',()=>{
+ const a={food:20,animals:[
+  {id:'A1',species:'squirrel',health:100,trust:60,fatigue:20,available:false,missionId:'M1'},
+  {id:'A2',species:'rabbit',health:100,trust:60,fatigue:20,available:true,missionId:null}
+ ]};
+ const before=a.food;
+ const care=E.careAnimals(a);
+ assert.equal(care.fed,1);
+ assert.equal(care.cost,0.4);
+ assert.equal(a.food,before-0.4);
+ assert.equal(a.animals[0].health,100);
+ assert.equal(a.animals[0].trust,60);
+ assert.equal(a.animals[0].fatigue,20);
+ assert.equal(a.animals[1].trust,62);
+});
