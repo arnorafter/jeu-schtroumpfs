@@ -490,6 +490,7 @@ test('AI expedition prepays companion provisions once and records the exact amou
  assert.equal(result.mission.totalProvisions,result.provisions+0.5);
  assert.equal(actor.food,foodBefore-result.totalProvisions);
  assert.equal(actor.animals[0].missionId,result.mission.id);
+ assert.match(actor.lastAIAction,/Provisions : 4\\.5 \(4 équipe \+ 0\\.5 animal\)/);
  const foodAfterLaunch=actor.food;
  const care=E.careAnimals(actor);
  assert.equal(care.fed,0,'the expedition companion must not consume monthly village food');
