@@ -46,3 +46,5 @@ Le test est intégré au workflow `.github/workflows/bloc1-regressions.yml`, à 
 - La cause précise (quota/limite de minutes ou de dépenses du dépôt privé, restriction de facturation ou incident de service runner) n'est pas exposée par les endpoints disponibles ; je ne la présente pas comme confirmée. L'annotation GitHub du check-run est le diagnostic déterminant à consulter.
 - Aucun changement de visibilité du dépôt, aucune activation payante, aucun ajout de carte et aucune dépense n'ont été effectués.
 - Avancement officiel : +0 point ; tests métier toujours non validés tant qu'ils ne sont pas exécutés.
+
+- Nouvelle tentative du job diagnostic via `rerun_workflow_job` : second job `159415997338`, même résultat `failure` sans étape ni journal. Le problème est reproductible et non un simple incident ponctuel.
