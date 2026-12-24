@@ -1028,9 +1028,10 @@
       .sort((a,b)=>((b.job==='scout'?1:0)-(a.job==='scout'?1:0))||((a.job==='rest'?0:1)-(b.job==='rest'?0:1))||(a.fatigue||0)-(b.fatigue||0)||(b.skill||1)-(a.skill||1));
     if(available.length<2)return {launched:false,reason:'no_safe_team'};
     const team=available.slice(0,2).map(p=>p.index), provisions=team.length*2;
-    const animalReserve=(actor.animals||[]).filter(a=>!a.missionId).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species]?.food??.5),0)*2;
-    const foodReserve=Math.max(24,(actor.pop||0)*2+provisions+animalReserve*6);
-    if((actor.food||0)<foodReserve)return {launched:false,reason:'reserve_food'};
+    const companion=chooseAIAnimal(actor);
+    // The selected companion is autonomous for the mission: do not reserve six months
+    // of recurring village care for it. Its one-off mission provisions are added below.
+    const animalReserve=(actor.animals||[]).filter(a=>!a.missionId&&a!==companion).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species]?.food??.5),0)*2;
     // Expeditions cannot be used to solve an immediate structural stockout if
     // their absence would further weaken local maintenance production.
     // Defer new expeditions until the settlement is above its existing timber safety reserve.
@@ -1040,7 +1041,6 @@
     if((actor.wood||0)<woodReserve||(actor.fibres||0)<fibreReserve)
       return {launched:false,reason:'reserve_materials'};
     const season=context.season||'spring',weather=context.weather||'calm';
-    const companion=chooseAIAnimal(actor);
     const candidates=[];
     const frontier=aiFrontier(actor);
     const knownHarvestable=(actor.knownNodes||[]).filter(n=>n!=='village'&&(actor.localNodes?.[n]?.stock||0)>0);
@@ -1059,7 +1059,10 @@
     const pick=viable[Math.min(viable.length-1,Math.floor(random()*Math.min(2,viable.length)))];
     const animalProvisions=companion?animalMissionProvisionCost(companion,pick.route.months):0;
     const totalProvisions=provisions+animalProvisions;
-    if((actor.food||0)<totalProvisions)return {launched:false,reason:'animal_provisions'};
+    // Keep the six-month food safety reserve only for animals staying in the village;
+    // the expedition companion is covered by its prepaid mission ration instead.
+    const foodReserve=Math.max(24,(actor.pop||0)*2+provisions+animalReserve*6+animalProvisions);
+    if((actor.food||0)<foodReserve)return {launched:false,reason:'reserve_food'};
     actor.food=Math.max(0,(actor.food||0)-totalProvisions);
     const id=`AI${actor.aiIndex||0}-${(actor.expeditionsLaunched||0)+1}`;
     const mission={id,nodeId:pick.target,resource:pick.node.res,team,remaining:pick.route.months,total:pick.route.months,route:pick.route,terrain:pick.route.terrain,risk:pick.route.risk,animalId:companion?.id||null,incidents:[],provisions,animalProvisions,totalProvisions,launchedAt:context.monthIndex||0};
