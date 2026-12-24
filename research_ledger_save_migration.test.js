@@ -128,3 +128,30 @@ test('inactive partial research ledgers migrate consistently for player and ever
   assert.notEqual(parsed.state.research, parsed.state.ai[0].research, 'player and AI ledgers must be independent');
   assert.notEqual(parsed.state.ai[0].research, parsed.state.ai[1].research, 'AI factions must not share mutable ledgers');
 });
+
+
+test('research assignment requires an existing active project and leaves the resident unchanged otherwise', () => {
+  const resident = { id: 'p1', job: 'gatherer', health: 100, fatigue: 0 };
+  const noProject = { people: [ { ...resident } ], research: { projects: [], activeProjectId: null }, monthIndex: 4 };
+  const rejected = E.assignPerson(noProject, 'p1', 'research');
+  assert.deepEqual(rejected, { ok: false, reason: 'no_active_research' });
+  assert.equal(noProject.people[0].job, 'gatherer');
+  assert.equal(noProject.people[0].assignmentMonth, undefined);
+
+  const orphan = { people: [ { ...resident } ], research: { projects: [{ id: 'forest_study' }], activeProjectId: 'missing' } };
+  assert.equal(E.assignPerson(orphan, 'p1', 'research').reason, 'no_active_research');
+  assert.equal(orphan.people[0].job, 'gatherer');
+});
+
+test('research assignment succeeds when the selected project exists', () => {
+  const actor = {
+    people: [{ id: 'p1', job: 'gatherer', health: 100, fatigue: 0 }],
+    research: { projects: [{ id: 'forest_study', progress: 0 }], activeProjectId: 'forest_study' },
+    monthIndex: 7
+  };
+  const result = E.assignPerson(actor, 'p1', 'research');
+  assert.equal(result.ok, true);
+  assert.equal(result.job, 'research');
+  assert.equal(actor.people[0].job, 'research');
+  assert.equal(actor.people[0].assignmentMonth, 7);
+});
