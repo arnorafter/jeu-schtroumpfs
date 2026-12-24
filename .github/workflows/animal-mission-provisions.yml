@@ -6,6 +6,8 @@ on:
       - develop/bloc1-v136
     paths:
       - 'engine.js'
+      - 'index.html'
+      - 'monthly_animal_care_wiring.test.js'
       - 'animal_mission_lifecycle.test.js'
       - 'player_expedition_launch_contract.test.js'
       - '.github/workflows/animal-mission-provisions.yml'
