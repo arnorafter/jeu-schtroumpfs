@@ -163,6 +163,7 @@
         treatedPersonId=patient.id??patient.personId??null;peopleTreated=1;
       }
       actor.people.forEach(p=>{
+        if(p.identityConflict)return;
         if(healthShortage>0){p.health=clamp((p.health??100)-3,0,100);p.healthStatus='food_stress';}
         else if((actor.food||0)>0&&effectiveJob(p)==='rest'&&!p.missionId){p.health=clamp((p.health??100)+.5,0,100);if(p.healthStatus==='food_stress')p.healthStatus='stable';}
         if(p.injuryMonths>0&&p!==treatedPatient){p.injuryMonths=Math.max(0,p.injuryMonths-1);if(p.injuryMonths>0&&p.healthStatus!=='food_stress')p.healthStatus='injured';else if(p.healthStatus==='injured')p.healthStatus='recovering';}
@@ -172,6 +173,7 @@
     actor.security=clamp((actor.security??50)+services.watch*2-.5,0,100);
     if(Array.isArray(actor.people)){
       actor.people.forEach(p=>{
+        if(p.identityConflict)return;
         if(p.missionId){p.fatigue=clamp((p.fatigue||0)+4,0,100);return;}
         const active=activePeople.has(p);
         const load={gardener:5,gatherer:5,builder:6,healer:3,scout:6,rest:0,cook:3,artisan:5,steward:2,guard:4,research:3}[effectiveJob(p)]??3;
