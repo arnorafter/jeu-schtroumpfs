@@ -1,0 +1,33 @@
+name: Bloc 1 — identité animale ciblée
+
+on:
+  push:
+    branches:
+      - develop/bloc1-v136
+    paths:
+      - 'engine.js'
+      - 'animal_mission_duplicate_identity_contract.test.js'
+      - 'animal_mission_release_duplicate_identity_contract.test.js'
+      - 'animal_monthly_duplicate_identity_contract.test.js'
+      - '.github/workflows/animal-identity-regressions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  animal-identity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run animal identity contracts
+        run: >-
+          node --test
+          animal_mission_duplicate_identity_contract.test.js
+          animal_mission_release_duplicate_identity_contract.test.js
+          animal_monthly_duplicate_identity_contract.test.js
