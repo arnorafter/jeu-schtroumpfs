@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: '22'
       - name: Test animal mission lifecycle and player launch
-        run: node --test animal_mission_lifecycle.test.js player_expedition_launch_contract.test.js
+        run: node --test animal_mission_lifecycle.test.js player_expedition_launch_contract.test.js monthly_animal_care_wiring.test.js
