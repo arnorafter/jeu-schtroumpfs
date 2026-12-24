@@ -1073,7 +1073,7 @@
       if(!assigned.ok){actor.missions=actor.missions.filter(m=>m.id!==id);team.forEach(i=>{delete actor.people[i].missionId;});actor.food+=totalProvisions;return {launched:false,reason:'animal_reservation_failed'};}
     }
     actor.expeditionsLaunched++;
-    actor.lastAIAction=`Expédition envoyée vers ${pick.target} (${pick.node.res}), ${pick.route.roundTripDays} jours estimés.`;
+    actor.lastAIAction=`Expédition envoyée vers ${pick.target} (${pick.node.res}), ${pick.route.roundTripDays} jours estimés. Provisions : ${totalProvisions} (${provisions} équipe + ${animalProvisions} animal).`;
     return {launched:true,mission,target:pick.target,teamSize:team.length,provisions,animalProvisions,totalProvisions,animal:companion?.species||null};
   }
   function advanceAIMissions(actor,context={},random=Math.random){
