@@ -67,6 +67,7 @@
     if(Array.isArray(actor.people)){
       normalizePersonIdentityConflicts(actor);
       actor.people.forEach(p=>{
+        if(p.identityConflict)return;
         p.health=clamp(Number(p.health??actor.health??100),0,100);
         p.fatigue=clamp(Number(p.fatigue)||0,0,100);
       });
@@ -84,6 +85,7 @@
       activePeople=new Set(candidates.slice(0,workCap));
       activePeople.forEach(p=>{const job=effectiveJob(p);activeJobCounts[job]=(activeJobCounts[job]||0)+1;});
       actor.people.forEach(p=>{
+        if(p.identityConflict)return;
         p.fatigue=clamp(Number(p.fatigue)||0,0,100);
         if(p.missionId||!activePeople.has(p))return;
         const j=effectiveJob(p);
@@ -181,7 +183,8 @@
         if(active) p.skill=clamp((p.skill||1)+.01,1,5);
         p.forcedRest=!active&&effectiveJob(p)!=='rest';
       });
-      actor.fatigue=actor.people.reduce((s,p)=>s+(p.fatigue||0),0)/Math.max(1,actor.people.length);
+      const validFatigueRecords=actor.people.filter(p=>!p.identityConflict);
+      actor.fatigue=validFatigueRecords.reduce((s,p)=>s+(p.fatigue||0),0)/Math.max(1,validFatigueRecords.length);
     } else {
       const load=(jobs.gardener||0)*1.5+(jobs.gatherer||0)*1.5+(jobs.builder||0)*2+(jobs.healer||0)+(jobs.scout||0)*2+(jobs.cook||0)+(jobs.artisan||0)*1.5+(jobs.steward||0)*.5+(jobs.guard||0);
       actor.fatigue=clamp((actor.fatigue||0)+load-(jobs.rest||0)*4,0,100);
