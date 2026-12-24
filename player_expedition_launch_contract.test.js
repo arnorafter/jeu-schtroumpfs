@@ -66,3 +66,9 @@ test('player expedition prepays the companion food for the whole estimated durat
  assert.match(expedition,/animalProvisions,totalProvisions:provisions/);
  assert.match(expedition,/state\.food\+=provisions/,'failed animal reservation must refund the complete prepaid amount');
 });
+
+
+test('player expedition success message discloses the prepaid team and animal provisions',()=>{
+ assert.match(expedition,/Provisions débitées : \\?\$\\?\{provisions\} au total/);
+ assert.match(expedition,/animalProvisions} pour \\?\$\\?\{companion\.name\}/);
+});
