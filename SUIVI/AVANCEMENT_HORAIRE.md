@@ -2103,3 +2103,13 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé ; aucun coefficient ni règle économique gelée modifié.
 
 **Prochaine action :** obtenir une exécution réelle des tests, puis poursuivre l'audit des coûts et des dépendances économiques sans modifier les règles gelées sans validation.
+
+
+## Diagnostic d'exécution GitHub Actions — 24/12/2026
+
+- Dépôt privé confirmé par les métadonnées GitHub.
+- Création du workflow minimal `.github/workflows/bloc1-diagnostic.yml` (marqueur runner, Node 22, npm, trois contrats ciblés).
+- Run diagnostic `51578863604` / job `159415615701` : échec avant la première étape ; aucune étape ni URL de logs ; téléchargement des logs en 404.
+- Le même échec sur un workflow minimal indépendant confirme un problème de démarrage du runner GitHub, pas un échec démontré des tests métier.
+- Cause précise non visible : limite/quota de minutes ou dépenses du dépôt privé, restriction de facturation ou incident runner restent à départager par l'annotation du check-run. Aucune hypothèse n'est présentée comme certaine.
+- Aucun changement de visibilité, activation payante, ajout de carte ou dépense effectué. Progression officielle +0 ; aucun test métier déclaré PASS.
