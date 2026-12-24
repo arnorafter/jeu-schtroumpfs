@@ -1,3 +1,16 @@
+## V269 — cohérence du plafond de main-d’œuvre et identités en doublon · 24 décembre 2026 · 07 h 31 (Europe/Paris)
+
+- **Correction moteur :** l'affectation manuelle normalise maintenant les conflits d'identité avec la même règle que le calcul mensuel, avant de compter les travailleurs et les réservations de mission. Les copies d'une identité ambiguë (notamment lorsqu'une copie est en mission) sont donc exclues de façon identique dans les deux chemins. Cela corrige les refus injustifiés et les décomptes incohérents au plafond de 60 %.
+- **Tests ajoutés :** deux cas ciblés couvrent les doublons ordinaires et les doublons mêlant une réservation de mission. Les assertions vérifient l'acceptation de l'affectation et le marquage cohérent des copies.
+- **Commits :** moteur `9bd16cc80a25ba6ee0a2361b477d847cf84cecb4` ; tests `494b193a83d24a34323728fce1fb3ba650fef0ba`.
+- **Exécution :** le workflow de régression du nouveau commit est encore en file d'attente au dernier contrôle. Le workflow de recherche active associé a échoué avant de fournir des étapes ou des journaux ; aucun test n'est déclaré PASS. Les reprises des exécutions précédentes n'ont pas démarré les tests.
+- **Publication :** les commits moteur/tests sont sur `develop/bloc1-v136`. Le nouveau relevé GitHub/Render est à publier puis à contrôler ; aucun statut LIVE n'est revendiqué à cette heure.
+- **Progression :** delta certifié **+0 point** ; aucune tâche du classeur n'est clôturée sur la seule base du correctif ou des tests ajoutés. Les coefficients, rendements, seuils et règles validées restent inchangés.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé.
+- **Prochaine action :** obtenir un runner effectif pour exécuter les tests ciblés, puis vérifier que le plafond manuel et le calcul mensuel donnent les mêmes effectifs sur les cas de doublons et de missions.
+
+---
+
 ## V256 — diagnostic CI et synchronisation GitHub/Render · 23 décembre 2026
 
 - **GitHub synchronisé :** la branche `develop/bloc1-v136` pointe sur le commit `141fc6aadbf12c6852a550abc1a845ca7e1f3a19` au contrôle.
