@@ -881,6 +881,7 @@
     const matches=animals.filter(a=>a&&String(a.id??a.animalId)===String(animalId));
     if(matches.length>1)return {ok:false,reason:'duplicate_identity'};
     const animal=matches[0];
+    if(animal?.identityConflict)return {ok:false,reason:'duplicate_identity'};
     if(!animal||!animal.available||animal.missionId)return {ok:false,reason:'unavailable'};
     if(missionId==null||String(missionId).trim()==='')return {ok:false,reason:'invalid_mission'};
     const animalIdentity=animal.id??animal.animalId;
@@ -904,7 +905,7 @@
     animal.missionId=null;animal.fatigue=clamp((animal.fatigue||0)+12,0,100);animal.available=animal.health>=35&&animal.trust>=25&&animal.fatigue<85;return animal;
   }
   function chooseAIAnimal(actor){
-    const animals=(actor.animals||[]).filter(a=>a.available&&!a.missionId&&a.health>=50&&a.trust>=40&&a.fatigue<65);
+    const animals=(actor.animals||[]).filter(a=>a.available&&!a.identityConflict&&!a.missionId&&a.health>=50&&a.trust>=40&&a.fatigue<65);
     return animals.sort((a,b)=>((b.trust||0)+(b.health||0)-(b.fatigue||0))-((a.trust||0)+(a.health||0)-(a.fatigue||0)))[0]||null;
   }
 
