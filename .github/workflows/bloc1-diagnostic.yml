@@ -1,0 +1,34 @@
+name: Bloc 1 — diagnostic runner
+
+on:
+  push:
+    branches:
+      - develop/bloc1-v136
+    paths:
+      - '.github/workflows/bloc1-diagnostic.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Confirm runner starts
+        run: |
+          echo "RUNNER_STARTED"
+          echo "Runner: $RUNNER_NAME"
+          echo "OS: $RUNNER_OS"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm Node and npm
+        run: |
+          node --version
+          npm --version
+      - name: Run isolated Bloc 1 contracts
+        run: |
+          node --test monthly_animal_care_wiring.test.js monthly_building_economy_contract.test.js person_skill_production_contract.test.js
