@@ -155,3 +155,38 @@ test('research assignment succeeds when the selected project exists', () => {
   assert.equal(actor.people[0].job, 'research');
   assert.equal(actor.people[0].assignmentMonth, 7);
 });
+
+
+test('manual assignment respects the monthly 60 percent workforce ceiling including mission workers', () => {
+  const people = [
+    { id: 'p1', job: 'gardener', health: 100, fatigue: 0 },
+    { id: 'p2', job: 'gatherer', health: 100, fatigue: 0 },
+    { id: 'p3', job: 'rest', health: 100, fatigue: 0 },
+    { id: 'p4', job: 'rest', health: 100, fatigue: 0 },
+    { id: 'p5', job: 'rest', health: 100, fatigue: 0, missionId: 'expedition-1' }
+  ];
+  const actor = { pop: 5, people, research: { projects: [], activeProjectId: null }, monthIndex: 2 };
+  const rejected = E.assignPerson(actor, 'p3', 'builder');
+  assert.deepEqual(rejected, { ok: false, reason: 'workforce_capacity' });
+  assert.equal(actor.people[2].job, 'rest');
+  assert.equal(actor.people[2].assignmentMonth, undefined);
+  const resting = E.assignPerson(actor, 'p3', 'rest');
+  assert.equal(resting.ok, true);
+});
+
+test('manual assignment does not count the same already-active resident twice', () => {
+  const actor = {
+    pop: 5,
+    people: [
+      { id: 'p1', job: 'gardener', health: 100, fatigue: 0 },
+      { id: 'p2', job: 'gatherer', health: 100, fatigue: 0 },
+      { id: 'p3', job: 'rest', health: 100, fatigue: 0 },
+      { id: 'p4', job: 'rest', health: 100, fatigue: 0 },
+      { id: 'p5', job: 'rest', health: 100, fatigue: 0 }
+    ],
+    monthIndex: 3
+  };
+  const result = E.assignPerson(actor, 'p1', 'builder');
+  assert.equal(result.ok, true);
+  assert.equal(actor.people[0].job, 'builder');
+});
