@@ -237,7 +237,7 @@ test('manual assignment cannot keep an active resident who monthly priority woul
       { id: 'p2', job: 'gatherer', health: 100, fatigue: 0, skill: 5 },
       { id: 'p3', job: 'builder', health: 100, fatigue: 80, skill: 1 },
       { id: 'p4', job: 'rest', health: 100, fatigue: 0, skill: 5 },
-      { id: 'p5', job: 'rest', health: 100, fatigue: 0, skill: 5 }
+      { id: 'p5', job: 'rest', health: 100, fatigue: 0, skill: 5, missionId: 'expedition-1' }
     ],
     monthIndex: 8
   };
