@@ -301,3 +301,16 @@ test('monthly simulation leaves quarantined duplicate resident records untouched
   assert.deepEqual({health:p.health,fatigue:p.fatigue,illnessMonths:p.illnessMonths,injuryMonths:p.injuryMonths,job:p.job},before[i]);
  });
 });
+
+
+test('work eligibility rejects quarantined duplicate resident records',()=>{
+ const actor={people:[
+  {id:'eligibility-duplicate',job:'gardener',health:100,fatigue:0},
+  {id:'eligibility-duplicate',job:'gardener',health:100,fatigue:0}
+ ]};
+ E.monthly(actor,0,'blue',{});
+ assert.equal(actor.people[0].identityConflict,false);
+ assert.equal(actor.people[1].identityConflict,true);
+ assert.equal(E.canWork(actor.people[0],'gardener'),true);
+ assert.equal(E.canWork(actor.people[1],'gardener'),false);
+});
