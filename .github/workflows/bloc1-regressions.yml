@@ -67,6 +67,7 @@ on:
       - 'fifty_year_three_faction_building_services_simulation.test.js'
       - 'manual_assignment_identity_conflict_contract.test.js'
       - 'animal_mission_duplicate_identity_contract.test.js'
+      - 'animal_monthly_duplicate_identity_contract.test.js'
       - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
@@ -147,3 +148,4 @@ jobs:
           fifty_year_three_faction_building_services_simulation.test.js
           manual_assignment_identity_conflict_contract.test.js
           animal_mission_duplicate_identity_contract.test.js
+          animal_monthly_duplicate_identity_contract.test.js
