@@ -604,6 +604,8 @@
     const people=actor.people||(actor.people=[]);
     normalizePersonIdentityConflicts(actor);
     const pool=people.filter(p=>!p.missionId&&!p.identityConflict);
+    // Quarantined duplicate identities must not retain stale jobs or appear in AI job totals.
+    people.filter(p=>p.identityConflict).forEach(p=>p.job='rest');
     pool.forEach(p=>p.job='rest');
     const totalWorkCap=Math.floor((actor.pop??people.length)*.6);
     const missionWorkers=people.filter(p=>!!p.missionId&&!p.identityConflict).length;
@@ -671,7 +673,7 @@
     if((actor.buildings?.kitchen||0)>0)take(1,'cook');
     // In calm months, healer staffing still responds to aggregate health as before.
     if(!reserveHealer&&(actor.health??100)<85)take(1,'healer');
-    const jobs={};people.filter(p=>!p.missionId).forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
+    const jobs={};people.filter(p=>!p.missionId&&!p.identityConflict).forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
     return jobs;
   }
   function travelRisk(mission, context={}){
