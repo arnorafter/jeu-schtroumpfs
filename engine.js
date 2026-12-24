@@ -885,7 +885,10 @@
     return {ok:true,animal,mission:mission||null};
   }
   function releaseAnimalFromMission(actor,animalId){
-    const animal=(actor.animals||[]).find(a=>a&&String(a.id??a.animalId)===String(animalId));if(!animal)return null;
+    const matches=(actor.animals||[]).filter(a=>a&&String(a.id??a.animalId)===String(animalId));
+    // Never release an arbitrary record when a persisted identity is ambiguous.
+    if(matches.length!==1||matches[0].identityConflict)return null;
+    const animal=matches[0];
     const animalIdentity=animal.id??animal.animalId;
     const missionId=animal.missionId==null?null:String(animal.missionId);
     if(missionId!==null)(actor.missions||[]).forEach(m=>{if(m&&String(m.id)===missionId&&m.animalId!=null&&String(m.animalId)===String(animalIdentity))m.animalId=null;});
