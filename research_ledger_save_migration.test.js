@@ -227,3 +227,23 @@ test('manual assignment excludes every copy of an identity duplicated across a m
   assert.equal(actor.people[0].identityConflict, true);
   assert.equal(actor.people[1].identityConflict, true);
 });
+
+
+test('manual assignment cannot keep an active resident who monthly priority would exclude at the workforce cap', () => {
+  const actor = {
+    pop: 5,
+    people: [
+      { id: 'p1', job: 'gardener', health: 100, fatigue: 0, skill: 5 },
+      { id: 'p2', job: 'gatherer', health: 100, fatigue: 0, skill: 5 },
+      { id: 'p3', job: 'builder', health: 100, fatigue: 80, skill: 1 },
+      { id: 'p4', job: 'rest', health: 100, fatigue: 0, skill: 5 },
+      { id: 'p5', job: 'rest', health: 100, fatigue: 0, skill: 5 }
+    ],
+    monthIndex: 8
+  };
+  const before = { job: actor.people[2].job, assignmentMonth: actor.people[2].assignmentMonth };
+  const result = E.assignPerson(actor, 'p3', 'healer');
+  assert.deepEqual(result, { ok: false, reason: 'workforce_capacity' });
+  assert.equal(actor.people[2].job, before.job);
+  assert.equal(actor.people[2].assignmentMonth, before.assignmentMonth);
+});
