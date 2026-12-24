@@ -35,3 +35,14 @@ Le test est intégré au workflow `.github/workflows/bloc1-regressions.yml`, à 
 - Progression officielle : +0 point ; aucune tâche du classeur clôturée.
 - Aucun taux global ou taux officiel Bloc 1 recalculé.
 - Bloc 1 reste ouvert ; Bloc 2 reste fermé.
+
+
+## Diagnostic runner GitHub Actions — 24/12/2026
+
+- Le dépôt est privé (métadonnée GitHub vérifiée : `private=true`).
+- Ajout du workflow isolé `.github/workflows/bloc1-diagnostic.yml` : il ne fait qu'afficher un marqueur de démarrage, installer Node 22, afficher les versions Node/npm et exécuter trois contrats ciblés.
+- Exécution #1 du workflow diagnostic : run `51578863604`, job `159415615701`, résultat `failure` avant la première étape ; `steps=null`, `logs_url=null`, téléchargement des logs en 404.
+- Ce résultat reproduit le même échec avec un workflow minimal indépendant des tests métier. Il démontre que les erreurs précédentes ne permettent pas d'accuser les tests ni le moteur : le runner GitHub ne démarre pas.
+- La cause précise (quota/limite de minutes ou de dépenses du dépôt privé, restriction de facturation ou incident de service runner) n'est pas exposée par les endpoints disponibles ; je ne la présente pas comme confirmée. L'annotation GitHub du check-run est le diagnostic déterminant à consulter.
+- Aucun changement de visibilité du dépôt, aucune activation payante, aucun ajout de carte et aucune dépense n'ont été effectués.
+- Avancement officiel : +0 point ; tests métier toujours non validés tant qu'ils ne sont pas exécutés.
