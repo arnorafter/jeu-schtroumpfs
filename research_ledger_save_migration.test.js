@@ -190,3 +190,40 @@ test('manual assignment does not count the same already-active resident twice', 
   assert.equal(result.ok, true);
   assert.equal(actor.people[0].job, 'builder');
 });
+
+
+test('manual assignment counts duplicate resident identities exactly as monthly workforce resolution', () => {
+  const actor = {
+    pop: 5,
+    people: [
+      { id: 'p1', job: 'gardener', health: 100, fatigue: 0 },
+      { id: 'p1', job: 'gatherer', health: 100, fatigue: 0 },
+      { id: 'p2', job: 'builder', health: 100, fatigue: 0 },
+      { id: 'p3', job: 'rest', health: 100, fatigue: 0 },
+      { id: 'p4', job: 'rest', health: 100, fatigue: 0 }
+    ],
+    monthIndex: 5
+  };
+  const result = E.assignPerson(actor, 'p3', 'healer');
+  assert.equal(result.ok, true);
+  assert.equal(actor.people[0].identityConflict, false);
+  assert.equal(actor.people[1].identityConflict, true);
+});
+
+test('manual assignment excludes every copy of an identity duplicated across a mission reservation', () => {
+  const actor = {
+    pop: 5,
+    people: [
+      { id: 'p1', job: 'gardener', health: 100, fatigue: 0 },
+      { id: 'p1', job: 'rest', health: 100, fatigue: 0, missionId: 'expedition-1' },
+      { id: 'p2', job: 'gatherer', health: 100, fatigue: 0 },
+      { id: 'p3', job: 'rest', health: 100, fatigue: 0 },
+      { id: 'p4', job: 'rest', health: 100, fatigue: 0 }
+    ],
+    monthIndex: 6
+  };
+  const result = E.assignPerson(actor, 'p3', 'healer');
+  assert.equal(result.ok, true);
+  assert.equal(actor.people[0].identityConflict, true);
+  assert.equal(actor.people[1].identityConflict, true);
+});
