@@ -864,7 +864,9 @@
   }
   function assignAnimalToMission(actor,animalId,missionId){
     const animals=actor.animals||[];
-    const animal=animals.find(a=>a&&String(a.id??a.animalId)===String(animalId));
+    const matches=animals.filter(a=>a&&String(a.id??a.animalId)===String(animalId));
+    if(matches.length>1)return {ok:false,reason:'duplicate_identity'};
+    const animal=matches[0];
     if(!animal||!animal.available||animal.missionId)return {ok:false,reason:'unavailable'};
     if(missionId==null||String(missionId).trim()==='')return {ok:false,reason:'invalid_mission'};
     const animalIdentity=animal.id??animal.animalId;
