@@ -71,3 +71,16 @@ test('duplicate animal identities cannot release or mutate either mission record
   assert.equal(E.releaseAnimalFromMission(actor,'duplicate-release'),null);
   assert.equal(JSON.stringify(actor),before);
 });
+
+
+test('animals without a stable identity cannot be assigned to or released from missions',()=>{
+  const animal={species:'owl',available:true,health:100,trust:80,fatigue:0};
+  const mission={id:'M7',animalId:null};
+  const actor={animals:[animal],missions:[mission]};
+  const before=JSON.stringify(actor);
+  assert.deepEqual(E.assignAnimalToMission(actor,undefined,'M7'),{ok:false,reason:'invalid_identity'});
+  assert.deepEqual(E.assignAnimalToMission(actor,'','M7'),{ok:false,reason:'invalid_identity'});
+  assert.equal(E.releaseAnimalFromMission(actor,undefined),null);
+  assert.equal(E.releaseAnimalFromMission(actor,''),null);
+  assert.equal(JSON.stringify(actor),before);
+});
