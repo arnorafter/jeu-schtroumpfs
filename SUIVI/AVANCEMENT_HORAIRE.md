@@ -2249,3 +2249,16 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - Aucun coefficient ni règle économique modifié. Bloc 1 uniquement ; Bloc 2 fermé.
 
 Prochaine action : poursuivre le contrat de retour de mission et de persistance après sauvegarde/rechargement, sans débloquer le Bloc 2.
+
+
+## V290 — compatibilité du champ historique animalId au départ en mission · 25/12/2026 07:48 (Europe/Paris)
+
+- **Défaut :** le lancement d'expédition joueur et IA ne transmettait que `companion.id`, alors que le moteur conserve la compatibilité avec les fiches historiques identifiées par `animalId`. Ces compagnons valides étaient donc refusés au lancement.
+- **Correctif :** les deux chemins transmettent maintenant `companion.id ?? companion.animalId`.
+- **Test :** ajout d'un contrat qui réserve normalement un animal possédant seulement `animalId`.
+- **Commits :** moteur `8ac19ec1dfbade7c2c2a6e31ccb11889fe25b5bd` ; interface joueur `07c40d259427991b95709bcd6ed2c6827ec03b31` ; test `f0493397998b22c52f7b1215fa2722be0ebf2b62`.
+- **Validation :** CI et Render de V290 en attente ; aucun PASS/LIVE revendiqué.
+- **Classeur maj69_2 :** 438 tâches, 340 terminées, 18 en cours, 80 à faire ; avancement pondéré 79,68036529680366 %. Aucune tâche clôturée ; delta officiel **+0 point**.
+- Bloc 1 exclusivement ; Bloc 2 fermé ; aucun coefficient ni règle économique modifié.
+
+**Prochaine action :** valider la non-régression des identifiants historiques et le cycle complet départ/retour/sauvegarde des missions animales.
