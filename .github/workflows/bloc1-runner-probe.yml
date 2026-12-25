@@ -1,0 +1,27 @@
+name: Bloc 1 — runner diagnostic 24.04
+
+on:
+  push:
+    branches:
+      - develop/bloc1-v136
+    paths:
+      - '.github/workflows/bloc1-runner-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Confirm hosted runner allocation
+        run: |
+          echo "RUNNER_PROBE_STARTED"
+          echo "RUNNER_NAME=$RUNNER_NAME"
+          echo "RUNNER_OS=$RUNNER_OS"
+      - name: Confirm Node runtime
+        run: |
+          node --version
+          npm --version
