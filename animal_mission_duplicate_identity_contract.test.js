@@ -102,11 +102,13 @@ test('legacy animalId identity remains reservable when id is absent',()=>{
   assert.equal(actor.missions[0].animalId,'legacy-owl-1');
 });
 
-test('legacy animalId identity remains reservable when id is absent',()=>{
-  const animal={animalId:'legacy-owl-1',species:'owl',available:true,health:100,trust:80,fatigue:0};
-  const actor={animals:[animal],missions:[{id:'M9',animalId:null}]};
-  const result=E.assignAnimalToMission(actor,animal.id??animal.animalId,'M9');
-  assert.equal(result.ok,true);
-  assert.equal(animal.missionId,'M9');
-  assert.equal(actor.missions[0].animalId,'legacy-owl-1');
+test('legacy animalId identity remains releasable when id is absent',()=>{
+  const animal={animalId:'legacy-owl-return',species:'owl',available:false,health:90,trust:70,fatigue:10,missionId:'M10'};
+  const actor={animals:[animal],missions:[{id:'M10',animalId:'legacy-owl-return'}]};
+  const result=E.releaseAnimalFromMission(actor,'legacy-owl-return');
+  assert.equal(result,animal);
+  assert.equal(animal.missionId,null);
+  assert.equal(animal.available,true);
+  assert.equal(actor.missions[0].animalId,null);
+  assert.equal(animal.fatigue,22);
 });
