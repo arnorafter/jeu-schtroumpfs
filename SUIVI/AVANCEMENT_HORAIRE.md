@@ -2223,3 +2223,16 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Progression :** delta officiel **+0 point**, aucune tâche du classeur clôturée ; Bloc 2 fermé et paramètres gelés inchangés.
 
 **Suite :** contrôler l'exécution CI, puis poursuivre l'audit de l'allocation de la main-d'œuvre et des services dans les trois factions.
+
+
+## V288 — identité animale obligatoire pour les missions · 25/12/2026 07:37 (Europe/Paris)
+
+- **Correctif moteur :** réservation d'un animal refusée avec `invalid_identity` si l'identifiant est absent ou vide ; libération refusée si l'identifiant fourni est absent/vide. Aucun objet ni lien de mission n'est modifié dans ces cas. Les identifiants numériques et l'ancien champ `animalId` restent supportés.
+- **Tests ajoutés :** couverture des identifiants absents/vides sur réservation et libération, avec comparaison de l'état avant/après.
+- **Commits :** moteur `19760ae21981dbc9e89cfbbef5d532af874fb139` ; test `9d914b22341783e292ac659a89be81bd08864015`.
+- **CI :** workflows `51740998201` (régressions globales) et `51740998180` (identité animale) terminés en échec avec jobs sans étapes/logs exploitables. Aucun PASS revendiqué ; aucune assertion déclarée fautive.
+- **Render :** contrôle post-publication en attente. Aucun LIVE annoncé avant vérification du commit déployé.
+- **Progression officielle :** delta **+0 point** ; aucune tâche du classeur clôturée. Les tâches du classeur et leurs statuts restent inchangés ; aucun taux par bloc extrapolé.
+- **Règles :** aucun coefficient ni règle économique modifié. Bloc 1 uniquement ; Bloc 2 fermé.
+
+**Prochaine action :** poursuivre les contrats de cohérence des réservations et des retours de mission après sauvegarde/rechargement, puis valider les tests sur un runner réellement opérationnel.
