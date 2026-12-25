@@ -1091,7 +1091,7 @@
     team.forEach(i=>{actor.people[i].missionId=id;});
     actor.missions.push(mission);
     if(companion){
-      const assigned=assignAnimalToMission(actor,companion.id,id);
+      const assigned=assignAnimalToMission(actor,companion.id??companion.animalId,id);
       if(!assigned.ok){actor.missions=actor.missions.filter(m=>m.id!==id);team.forEach(i=>{delete actor.people[i].missionId;});actor.food+=totalProvisions;return {launched:false,reason:'animal_reservation_failed'};}
     }
     actor.expeditionsLaunched++;
