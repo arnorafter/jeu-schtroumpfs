@@ -84,3 +84,11 @@ test('animals without a stable identity cannot be assigned to or released from m
   assert.equal(E.releaseAnimalFromMission(actor,''),null);
   assert.equal(JSON.stringify(actor),before);
 });
+
+test('unidentified animals cannot be reserved through the literal undefined identity',()=>{
+  const animal={species:'owl',available:true,health:100,trust:80,fatigue:0};
+  const actor={animals:[animal],missions:[{id:'M8',animalId:null}]};
+  const before=JSON.stringify(actor);
+  assert.deepEqual(E.assignAnimalToMission(actor,'undefined','M8'),{ok:false,reason:'unavailable'});
+  assert.equal(JSON.stringify(actor),before);
+});
