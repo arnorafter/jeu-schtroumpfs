@@ -383,3 +383,37 @@ test('medical reservation does not create a phantom healer when every resident i
   assert.ok(missionWorkers+activeWorkers<=Math.floor(actor.pop*.6));
   assert.deepEqual(engine.auditWorkforceIntegrity(actor).issues,[]);
 });
+
+
+test('legacy animalId companion can be reserved and released without losing mission identity',()=>{
+  const actor={
+    animals:[{animalId:'legacy-squirrel-7',species:'squirrel',health:80,trust:60,fatigue:10,available:true}],
+    missions:[{id:'legacy-mission-7',animalId:null}]
+  };
+  const reserved=engine.assignAnimalToMission(actor,'legacy-squirrel-7','legacy-mission-7');
+  assert.equal(reserved.ok,true);
+  assert.equal(reserved.animal.missionId,'legacy-mission-7');
+  assert.equal(reserved.animal.available,false);
+  assert.equal(actor.missions[0].animalId,'legacy-squirrel-7');
+
+  const released=engine.releaseAnimalFromMission(actor,'legacy-squirrel-7');
+  assert.ok(released);
+  assert.equal(released.missionId,null);
+  assert.equal(released.available,true);
+  assert.equal(released.fatigue,22);
+  assert.equal(actor.missions[0].animalId,null);
+  assert.equal(engine.releaseAnimalFromMission(actor,'legacy-squirrel-7'),released);
+});
+
+test('legacy animalId release refuses ambiguous records and preserves every reservation',()=>{
+  const actor={
+    animals:[
+      {animalId:'duplicate-legacy',missionId:'mission-a',health:90,trust:70,fatigue:10,available:false},
+      {animalId:'duplicate-legacy',missionId:'mission-b',health:90,trust:70,fatigue:10,available:false}
+    ],
+    missions:[{id:'mission-a',animalId:'duplicate-legacy'},{id:'mission-b',animalId:'duplicate-legacy'}]
+  };
+  assert.equal(engine.releaseAnimalFromMission(actor,'duplicate-legacy'),null);
+  assert.deepEqual(actor.animals.map(a=>a.missionId),['mission-a','mission-b']);
+  assert.deepEqual(actor.missions.map(m=>m.animalId),['duplicate-legacy','duplicate-legacy']);
+});
