@@ -530,3 +530,36 @@ test('AI food safety reserve excludes the selected autonomous companion and keep
  assert.equal(actor.food,27.5-result.totalProvisions);
  assert.equal(actor.animals[1].missionId,null,'the other companion remains in the village and keeps its six-month food reserve');
 });
+
+
+test('legacy animalId alias remains usable after a canonical id is added',()=>{
+ const animal={id:'animal-canonical-1',animalId:'animal-legacy-1',species:'owl',available:false,health:90,trust:70,fatigue:10,missionId:'M-LEGACY-1'};
+ const actor={animals:[animal],missions:[{id:'M-LEGACY-1',animalId:'animal-legacy-1'}]};
+ const released=E.releaseAnimalFromMission(actor,'animal-legacy-1');
+ assert.equal(released,animal);
+ assert.equal(animal.missionId,null);
+ assert.equal(animal.available,true);
+ assert.equal(animal.fatigue,22);
+ assert.equal(actor.missions[0].animalId,null,'legacy reservation reference must be cleared');
+});
+
+test('legacy animalId alias can reserve an animal that also has a canonical id',()=>{
+ const animal={id:'animal-canonical-2',animalId:'animal-legacy-2',species:'squirrel',available:true,health:90,trust:70,fatigue:10};
+ const actor={animals:[animal],missions:[{id:'M-LEGACY-2',animalId:'animal-legacy-2'}]};
+ const result=E.assignAnimalToMission(actor,'animal-legacy-2','M-LEGACY-2');
+ assert.equal(result.ok,true);
+ assert.equal(animal.missionId,'M-LEGACY-2');
+ assert.equal(animal.available,false);
+ assert.equal(actor.missions[0].animalId,'animal-canonical-2','new reservation persists the canonical id');
+});
+
+test('animal identity aliases that collide across records are rejected as ambiguous',()=>{
+ const actor={animals:[
+  {id:'animal-canonical-3',animalId:'legacy-collision',available:true,health:90,trust:70,fatigue:0},
+  {id:'legacy-collision',animalId:'other-legacy',available:true,health:90,trust:70,fatigue:0}
+ ],missions:[{id:'M-LEGACY-3',animalId:null}]};
+ const before=JSON.stringify(actor);
+ assert.equal(E.assignAnimalToMission(actor,'legacy-collision','M-LEGACY-3').reason,'duplicate_identity');
+ assert.equal(E.releaseAnimalFromMission(actor,'legacy-collision'),null);
+ assert.equal(JSON.stringify(actor),before,'ambiguous aliases must not mutate either record');
+});
