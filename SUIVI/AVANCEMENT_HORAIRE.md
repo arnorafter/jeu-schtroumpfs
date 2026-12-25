@@ -2276,3 +2276,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Render :** service statique `srv-dcjq2ajncjis73aqmq70`, branche `develop/bloc1-v136`, auto-deploy sur commit. Déploiement `dep-dcn11m0ikf0c73f9olpg`, commit `790f6b05950a7a3ead7f79b8e483eedc01289146`, statut **LIVE**. L'outil de consultation HTTPS n'a pas pu relire la page ; LIVE confirme le déploiement du commit, pas le rendu navigateur du contenu.
 - **Tableau de bord :** https://jeu-schtroumpfs.onrender.com/SUIVI/ · relevé détaillé : https://github.com/arnorafter/jeu-schtroumpfs/blob/develop/bloc1-v136/SUIVI/AVANCEMENT_HORAIRE.md
 - **Prochaine action :** confirmer l'état de la relance CI ; rétablir un runner effectif ou diagnostiquer l'indisponibilité GitHub Actions, puis exécuter les contrats V289–V290 et le cycle complet départ/retour/sauvegarde avant toute clôture de tâche. Bloc 1 uniquement ; Bloc 2 fermé.
+
+
+## Relevé horaire — 25 décembre 2026 · 08 h 00 (Europe/Paris)
+
+- **État GitHub :** chantier V291, tests du cycle de vie des compagnons historiques `animalId`. Commit de test `8ce6e51b572e9e8bd74a6765cdd72bca7c4d7696`; livraison documentaire `fbf1d4721bb1b53cd77faa36e6ee0b3fc5294d59`.
+- **Référence classeur :** `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx`, dernier classeur identifié dans la bibliothèque : 438 tâches, 340 terminées, 18 en cours, 80 à faire, 0 à valider, 0 bloquée ; pondération 100/50/80/25/0 : **79,6803652968 %**. Delta certifié **+0,00 point** ; aucune tâche clôturée. Les phases du classeur ne donnent pas de correspondance explicite exploitable avec les blocs de livraison : taux par bloc non calculés.
+- **Histogramme :** vert #00D65A = 340/438 tâches terminées (77,63 % du nombre de tâches) ; bleu #008CFF = 18/438 en cours (4,11 %) ; jaune #FFE600 = 80/438 à faire (18,26 %). Orange #FF7900 et rose #FF35A8 non quantifiés dans la source ; aucun pointillé de delta.
+- **Travail réellement engagé :** deux tests ajoutés : réservation puis libération d'un animal identifié uniquement par `animalId`, et refus de libération si l'identité est dupliquée sans altérer les réservations. Aucun changement moteur, seuil ou coefficient.
+- **CI :** aucun workflow push associé au commit V291 au moment du relevé. Le run précédent #51741775313 a échoué avant démarrage d'étapes (runner_id 0, steps null) ; relance acceptée, résultat en attente. Aucun PASS revendiqué.
+- **Render :** déploiement du nouveau commit de test et des documents à contrôler après publication. Aucun LIVE annoncé avant confirmation du SHA exact.
+- **Liens :** [tableau de bord](https://jeu-schtroumpfs.onrender.com/SUIVI/) · [historique](https://github.com/arnorafter/jeu-schtroumpfs/blob/develop/bloc1-v136/SUIVI/AVANCEMENT_HORAIRE.md) · [livraison V291](../LIVRAISON_BLOC1_V291_2026-12-25_0800.md).
+- **Prochaine action :** obtenir un runner CI opérationnel et valider les tests V291, puis étendre le cycle sauvegarde/rechargement/retour. Bloc 1 uniquement ; Bloc 2 fermé.
