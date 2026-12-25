@@ -879,7 +879,7 @@
   function assignAnimalToMission(actor,animalId,missionId){
     if(animalId==null||String(animalId).trim()==='')return {ok:false,reason:'invalid_identity'};
     const animals=actor.animals||[];
-    const matches=animals.filter(a=>{const id=a?.id??a?.animalId;return id!=null&&String(id).trim()!==''&&String(id)===String(animalId);});
+    const matches=animals.filter(a=>a&&[a.id,a.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(animalId)));
     if(matches.length>1)return {ok:false,reason:'duplicate_identity'};
     const animal=matches[0];
     if(animal?.identityConflict)return {ok:false,reason:'duplicate_identity'};
@@ -889,21 +889,23 @@
     const missions=Array.isArray(actor.missions)?actor.missions:[];
     const mission=missions.find(m=>m&&String(m.id)===String(missionId));
     if(Array.isArray(actor.missions)&&!mission)return {ok:false,reason:'mission_not_found'};
-    if(missions.some(m=>m&&String(m.id)!==String(missionId)&&m.animalId!=null&&String(m.animalId)===String(animalIdentity)))return {ok:false,reason:'animal_already_reserved'};
-    if(mission?.animalId!=null&&String(mission.animalId)!==String(animalIdentity))return {ok:false,reason:'mission_has_animal'};
+    const identityKeys=[animal.id,animal.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String);
+    if(missions.some(m=>m&&String(m.id)!==String(missionId)&&m.animalId!=null&&identityKeys.includes(String(m.animalId))))return {ok:false,reason:'animal_already_reserved'};
+    if(mission?.animalId!=null&&!identityKeys.includes(String(mission.animalId)))return {ok:false,reason:'mission_has_animal'};
     animal.missionId=String(missionId);animal.available=false;
     if(mission)mission.animalId=animalIdentity;
     return {ok:true,animal,mission:mission||null};
   }
   function releaseAnimalFromMission(actor,animalId){
     if(animalId==null||String(animalId).trim()==='')return null;
-    const matches=(actor.animals||[]).filter(a=>a&&(a.id??a.animalId)!=null&&String(a.id??a.animalId).trim()!==''&&String(a.id??a.animalId)===String(animalId));
+    const matches=(actor.animals||[]).filter(a=>a&&[a.id,a.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(animalId)));
     // Never release an arbitrary record when a persisted identity is ambiguous.
     if(matches.length!==1||matches[0].identityConflict)return null;
     const animal=matches[0];
     const animalIdentity=animal.id??animal.animalId;
     const missionId=animal.missionId==null?null:String(animal.missionId);
-    if(missionId!==null)(actor.missions||[]).forEach(m=>{if(m&&String(m.id)===missionId&&m.animalId!=null&&String(m.animalId)===String(animalIdentity))m.animalId=null;});
+    const identityKeys=[animal.id,animal.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String);
+    if(missionId!==null)(actor.missions||[]).forEach(m=>{if(m&&String(m.id)===missionId&&m.animalId!=null&&identityKeys.includes(String(m.animalId)))m.animalId=null;});
     animal.missionId=null;animal.fatigue=clamp((animal.fatigue||0)+12,0,100);animal.available=animal.health>=35&&animal.trust>=25&&animal.fatigue<85;return animal;
   }
   function chooseAIAnimal(actor){
