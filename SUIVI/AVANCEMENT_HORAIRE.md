@@ -2262,3 +2262,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Bloc 1 exclusivement ; Bloc 2 fermé ; aucun coefficient ni règle économique modifié.
 
 **Prochaine action :** valider la non-régression des identifiants historiques et le cycle complet départ/retour/sauvegarde des missions animales.
+
+
+## Relevé horaire — 25 décembre 2026 · 07 h 49 (Europe/Paris)
+
+- **État GitHub :** branche `develop/bloc1-v136`, HEAD au contrôle `790f6b05950a7a3ead7f79b8e483eedc01289146` (publication du tableau de bord V290). Le chantier fonctionnel le plus récent est V290 : compatibilité des compagnons historiques `animalId` dans les parcours d'expédition joueur et IA.
+- **Progression de référence :** classeur `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx` : 438 tâches, 340 terminées, 18 en cours, 80 à faire, 0 à valider, 0 bloquée. Pondération 100 % / 50 % / 80 % / 25 % / 0 % : **79,6803652968 %** (affichage 79,68 %). **Delta horaire certifié : +0,00 point** ; aucune tâche clôturée sur preuve nouvelle. Histogramme : vert #00D65A 77,63 % ; bleu #008CFF 4,11 % ; jaune #FFE600 18,26 %. Orange #FF7900 et rose #FF35A8 réservés aux difficultés/critiques non quantifiées dans l'extrait vérifié. Aucun pointillé de delta (delta nul).
+- **Progression par bloc :** non calculable avec une ventilation de tâches par bloc relue et prouvée ; aucun taux inventé.
+- **Tâches :** 340 terminées ; 18 en cours ; 80 à faire. Aucune tâche « à valider » ni bloquée selon le relevé de référence. Les tests ajoutés/correctifs V284–V290 ne sont pas assimilés à des tâches clôturées.
+- **Chantier réellement actif :** reprise du contrat de cycle de vie des missions animales après V290 ; revue du runner CI et des chemins d'identité historique. Aucun changement de coefficient ou de règle validée.
+- **Commits fonctionnels récents :** moteur V290 `8ac19ec1dfbade7c2c2a6e31ccb11889fe25b5bd` ; interface joueur `07c40d259427991b95709bcd6ed2c6827ec03b31` ; test `f0493397998b22c52f7b1215fa2722be0ebf2b62`. HEAD courant `790f6b05950a7a3ead7f79b8e483eedc01289146`.
+- **Tests/CI :** run `51741775313` du workflow « Bloc 1 — identité animale ciblée » : échec. Job `159954117614`, `runner_id=0`, `runner_name=""`, `steps=[]` ; aucun test Node n'a commencé, donc aucun PASS/FAIL fonctionnel n'est attribué au moteur. Une relance du job a été acceptée ; résultat de cette relance non encore confirmé. Aucun test navigateur/iPhone revendiqué.
+- **Render :** service statique `srv-dcjq2ajncjis73aqmq70`, branche `develop/bloc1-v136`, auto-deploy sur commit. Déploiement `dep-dcn11m0ikf0c73f9olpg`, commit `790f6b05950a7a3ead7f79b8e483eedc01289146`, statut **LIVE**. L'outil de consultation HTTPS n'a pas pu relire la page ; LIVE confirme le déploiement du commit, pas le rendu navigateur du contenu.
+- **Tableau de bord :** https://jeu-schtroumpfs.onrender.com/SUIVI/ · relevé détaillé : https://github.com/arnorafter/jeu-schtroumpfs/blob/develop/bloc1-v136/SUIVI/AVANCEMENT_HORAIRE.md
+- **Prochaine action :** confirmer l'état de la relance CI ; rétablir un runner effectif ou diagnostiquer l'indisponibilité GitHub Actions, puis exécuter les contrats V289–V290 et le cycle complet départ/retour/sauvegarde avant toute clôture de tâche. Bloc 1 uniquement ; Bloc 2 fermé.
