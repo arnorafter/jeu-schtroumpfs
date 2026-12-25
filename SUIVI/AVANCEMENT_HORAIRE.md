@@ -2236,3 +2236,16 @@ Correction du lancement d'expédition joueur : les éclaireurs sont désormais s
 - **Règles :** aucun coefficient ni règle économique modifié. Bloc 1 uniquement ; Bloc 2 fermé.
 
 **Prochaine action :** poursuivre les contrats de cohérence des réservations et des retours de mission après sauvegarde/rechargement, puis valider les tests sur un runner réellement opérationnel.
+
+
+## V289 — identité animale stable exigée à la réservation · 25/12/2026 07:45 (Europe/Paris)
+
+- Correctif moteur : une fiche candidate sans identifiant stable ne peut plus correspondre à une réservation, même si l'appelant transmet la chaîne littérale undefined. Le filtre ignore toute fiche dont id/animalId est nul ou vide.
+- Test ajouté : tentative de réservation avec l'identifiant synthétique undefined ; l'animal anonyme et la mission restent strictement inchangés.
+- Commits : moteur cfe0e957eed021d94deefe74e180594478a9bd37 ; test 8a32b966859eed02bd37197b04b21cbd41ae56cc.
+- CI : runs 51741499843 et 51741499792 terminés en échec ; jobs sans étapes exposées (steps:null). Aucun test PASS revendiqué.
+- Classeur de référence maj69_2 : 438 tâches, 340 terminées, 18 en cours, 80 à faire, 0 à valider, 0 bloquée ; avancement pondéré global 79,68036529680366 %. Aucun statut modifié ; delta officiel +0 point.
+- Render : le commit de suivi V289 doit encore être confirmé LIVE. Aucun statut LIVE annoncé pour V289 à ce stade.
+- Aucun coefficient ni règle économique modifié. Bloc 1 uniquement ; Bloc 2 fermé.
+
+Prochaine action : poursuivre le contrat de retour de mission et de persistance après sauvegarde/rechargement, sans débloquer le Bloc 2.
