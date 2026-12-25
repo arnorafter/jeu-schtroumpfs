@@ -1,3 +1,16 @@
+## Relevé horaire — 25 décembre 2026 · 08 h 57 (Europe/Paris)
+
+- **Chantier livré en code :** compatibilité des compagnons dont la fiche possède un identifiant canonique `id` et un ancien alias `animalId`. Réservation et libération résolvent désormais les deux clés ; collision entre fiches distinctes refusée sans mutation ; les références de mission historiques sont nettoyées à la libération.
+- **Commits :** moteur [907d7a01](https://github.com/arnorafter/jeu-schtroumpfs/commit/907d7a01b140d25c64bd85fb10bdaeb752f91e7f), tests [16f0b574](https://github.com/arnorafter/jeu-schtroumpfs/commit/16f0b5743f7a65eb41adea549b321e06f938e2a1), livraison [ccbfaeb9](https://github.com/arnorafter/jeu-schtroumpfs/commit/ccbfaeb9476ca39e491591504aeb5035811c5f9b).
+- **Tests ajoutés :** 3 contrats sur alias historique à la réservation, alias historique à la libération et collision ambiguë sans mutation. **CI :** les 3 workflows déclenchés par le commit de test (runs 51751385561, 51751385515, 51751385495) ont échoué avant exécution utile ; les runs précédents du probe Ubuntu 24.04 et des tests ont aussi échoué avec runner non alloué (`runner_id=0`). Journaux GitHub indisponibles (BlobNotFound). Aucun PASS revendiqué.
+- **Render :** dernier commit LIVE vérifié avant cette livraison : [12f59a8c](https://github.com/arnorafter/jeu-schtroumpfs/commit/12f59a8cf68fbeac87aba73885194952d9777d26), déploiement `dep-dcn1ich4ejuc73b05ah0`. Les commits V293 sont postérieurs ; leur déploiement exact reste à vérifier. Le contenu HTTPS n'a pas pu être relu par le navigateur web.
+- **Classeur de référence le plus récent retrouvé :** `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx` (créé le 17/12/2026), onglet Tableau de bord : 426 tâches, 329 terminées, 19 en cours, 78 à faire, 0 à valider, 0 bloquée ; pondération (329 + 19 × 0,5) / 426 = **79,46 %**. D'autres versions/onglets retournent des décomptes divergents (428 lignes détaillées évoquées dans l'historique ; maj69_2 à 438 tâches). Le tableau de bord du classeur maj86 est retenu comme indicateur synthèse de référence pour ce relevé, sans écraser les autres sources. Delta certifié **+0 point** ; aucune tâche clôturée.
+- **Ventilation du tableau de bord :** terminé 77,23 % (#00D65A), en cours 4,46 % (#008CFF), à faire 18,31 % (#FFE600). Difficulté (#FF7900) et critique (#FF35A8) non quantifiées. Progression par bloc non calculable avec preuve de correspondance.
+- **Action humaine requise :** rétablir l'allocation des GitHub-hosted runners / vérifier permissions, quota et facturation Actions. Ne pas ajouter de carte ni activer de dépense sans autorisation.
+- **Prochaine action :** dès qu'un runner est alloué, exécuter les contrats V293 ; ensuite ajouter le cycle sauvegarde/rechargement/libération couvrant les deux alias. Bloc 1 uniquement ; Bloc 2 fermé.
+
+---
+
 ## Relevé horaire — 24 décembre 2026 · 23 h 58 (Europe/Paris)
 
 - **Chantier :** contrôle de cohérence des protections d'identité animale et de leur intégration CI. Le moteur actuel contient bien les gardes attendues : réservation refusée si plusieurs fiches partagent l'identifiant ou si `identityConflict` est actif ; libération refusée si l'identité est ambiguë ; sélection IA excluant les fiches en conflit. Aucun coefficient ni règle validée modifié.
