@@ -877,6 +877,7 @@
     return {fed,shortage,cost:Number(cost.toFixed(2)),available:animals.filter(a=>a.available&&!a.missionId).length};
   }
   function assignAnimalToMission(actor,animalId,missionId){
+    if(animalId==null||String(animalId).trim()==='')return {ok:false,reason:'invalid_identity'};
     const animals=actor.animals||[];
     const matches=animals.filter(a=>a&&String(a.id??a.animalId)===String(animalId));
     if(matches.length>1)return {ok:false,reason:'duplicate_identity'};
@@ -895,7 +896,8 @@
     return {ok:true,animal,mission:mission||null};
   }
   function releaseAnimalFromMission(actor,animalId){
-    const matches=(actor.animals||[]).filter(a=>a&&String(a.id??a.animalId)===String(animalId));
+    if(animalId==null||String(animalId).trim()==='')return null;
+    const matches=(actor.animals||[]).filter(a=>a&&(a.id??a.animalId)!=null&&String(a.id??a.animalId).trim()!==''&&String(a.id??a.animalId)===String(animalId));
     // Never release an arbitrary record when a persisted identity is ambiguous.
     if(matches.length!==1||matches[0].identityConflict)return null;
     const animal=matches[0];
