@@ -2377,3 +2377,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Aucun coefficient ou paramètre économique validé modifié. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; test manuel iPhone/Safari non revendiqué.
 
 **Suite :** étendre le scénario à la reprise de plusieurs mois et au cycle de vie des événements différés, tout en vérifiant que les projets partagés actifs ne progressent qu'une fois par échéance.
+## V297 — cycle multi-mois et échéances de coopération sans double progression · 26/12/2026 08:37 (Europe/Paris)
+
+- **Test étendu :** `save_three_faction_resumed_worldplay.test.js` vérifie la coopération active après rechargement, une contribution au trimestre, l'absence de double contribution lors d'un second appel du même mois, la sauvegarde/reprise intermédiaire, l'économie mensuelle des trois villages, la contribution du trimestre suivant, l'achèvement du projet, la création d'un seul pont et la sauvegarde/reprise finale.
+- **CI complète :** 79 fichiers `.test.js`, **290/290 PASS, 0 échec**, Node.js 22. [Run #51922773127](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51922773127), conclusion success. Commit testé `a5ea724a593dd83bbee8c2f5040e485d064ea800`.
+- **Render :** déploiement `dep-dcnnpbom7kps738gi9vg` LIVE sur le commit testé.
+- **Classeur maj69_2 :** 438 tâches — 340 terminées, 18 en cours, 80 à faire ; `79,68036529680366 %`. Aucun statut métier clôturé ; delta officiel +0 point.
+- Aucun coefficient ou paramètre économique validé modifié. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; test manuel iPhone/Safari non revendiqué.
+
+**Suite :** poursuivre l'intégration événements différés sur plusieurs mois et contrôler les scénarios d'économie/stock et de sauvegarde autour des retours de mission.
