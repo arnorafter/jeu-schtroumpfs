@@ -7,6 +7,7 @@ function village(faction, overrides = {}) {
     faction, pop: 10, houses: 0, health: 100, security: 50,
     food: 100, wood: 20, stone: 4, fibres: 10, tools: 0,
     buildings: {}, construction: null,
+    people: Array.from({ length: 5 }, (_, i) => ({ id: faction + '-gatherer-' + i, job: 'gatherer', health: 100, fatigue: 0, skill: 2, traits: [] })),
     morale: 70, relation: 40, diplomacyHistory: [],
     ...overrides
   };
