@@ -1306,6 +1306,8 @@
     const byFaction=new Map(actors.filter(Boolean).filter(a=>factionCounts.get(a.faction)===1).map(a=>[a.faction,a]));
     const advanced=[],completed=[],paused=[];
     for(const project of world.sharedProjects){
+      // Ignore malformed ledger slots without blocking the remaining valid projects.
+      if(!project||typeof project!=='object')continue;
       // A completed project is terminal: it must never consume another monthly contribution or duplicate its infrastructure.
       if(project.status==='completed')continue;
       if(monthIndex<=project.createdMonth||project.lastProgressMonth===monthIndex)continue;
