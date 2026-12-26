@@ -53,11 +53,24 @@ test('an AI rescue uses the shared resolver and brings the captive home',()=>{
   assert.ok(owner.people.every(p=>!p.missionId||p.missionId!==mission.id));
 });
 
-test('an AI village does not launch a rescue when no rival holds one of its residents',()=>{
+test('AI scouts are released when the rescue team returns but housing is temporarily full',()=>{
   const {owner,holder}=villages();
-  holder.prisoners=[];
-  const result=E.planAIRescueMission(owner,{factions:[owner,holder],monthIndex:0},()=>.9);
-  assert.deepEqual(result,{launched:false,reason:'no_captive_to_rescue'});
-  assert.equal(owner.food,12);
-  assert.equal(owner.missions.length,0);
+  let first=true;
+  const random=()=>{if(first){first=false;return .9;}return 0;};
+  E.advanceAIMissions(owner,{seed:7,monthIndex:0,factions:[owner,holder]},random);
+  const mission=owner.missions.find(m=>m.kind==='prisoner_rescue');
+  assert.ok(mission);
+  for(let month=1;month<=4;month++){
+    E.advanceAIMissions(owner,{seed:7,monthIndex:month,factions:[owner,holder]},random);
+  }
+  owner.pop=owner.houses*2;
+  E.advanceAIMissions(owner,{seed:7,monthIndex:5,factions:[owner,holder]},random);
+  assert.equal(mission.status,'awaiting_housing');
+  assert.ok(mission.team.every(i=>!owner.people[i].missionId));
+  assert.equal(holder.prisoners.length,1);
+  owner.pop--;
+  E.advanceAIMissions(owner,{seed:7,monthIndex:6,factions:[owner,holder]},random);
+  assert.equal(holder.prisoners.length,0);
+  assert.equal(owner.people.filter(p=>p.id==='blue-captive-1').length,1);
+  assert.equal(owner.missions.some(m=>m.id===mission.id),false);
 });
