@@ -111,3 +111,76 @@ test('three-faction world resumes economy, queued events and autonomous cooperat
     assert.deepEqual(E.auditWorkforceIntegrity(actor).issues, [], faction + ' workforce integrity');
   }
 });
+
+
+test('shared cooperation project advances once per quarter across multiple post-reload months', () => {
+  const blue = village('blue');
+  const black = village('black');
+  const girls = village('girls');
+  const world = E.createSharedWorld(20261227, 'blue');
+  world.contactsBy = { blue: [], black: ['girls'], girls: ['black'] };
+  world.aiRelations = [{
+    a: 'black', b: 'girls', score: 35, history: [], lastActionMonth: 18,
+    treaties: [{ type: 'cooperation', status: 'active', startMonth: 0, endMonth: 40 }],
+    project: { type: 'bridge', progress: 1, required: 3, completed: 0 }
+  }];
+  world.infrastructure = [];
+  const state = { ...blue, ai: [black, girls], sharedWorld: world, seed: 20261227 };
+  const storage = {
+    value: null,
+    getItem() { return this.value; },
+    setItem(key, value) { this.value = value; }
+  };
+
+  const firstSave = E.writeSaveToStorage(() => storage, state);
+  assert.equal(firstSave.ok, true, JSON.stringify(firstSave));
+  const firstLoad = E.readSaveFromStorage(() => storage);
+  assert.equal(firstLoad.ok, true, JSON.stringify(firstLoad));
+  let resumed = firstLoad.state;
+  let actors = [resumed, ...resumed.ai];
+
+  // First eligible quarter: one contribution only, even if the same month is processed twice.
+  for (const actor of actors) E.monthly(actor, 0, actor.faction, {}, actor.faction !== 'blue');
+  const firstQuarter = E.advanceAIDiplomacy(actors, resumed.sharedWorld, 21, () => 0.1);
+  assert.equal(firstQuarter.actions.filter(a => a.type === 'joint_project').length, 1);
+  assert.equal(resumed.sharedWorld.aiRelations[0].project.progress, 2);
+  const duplicateQuarter = E.advanceAIDiplomacy(actors, resumed.sharedWorld, 21, () => 0.1);
+  assert.equal(duplicateQuarter.actions.length, 0);
+  assert.equal(resumed.sharedWorld.aiRelations[0].project.progress, 2);
+
+  const checkpoint = E.writeSaveToStorage(() => storage, resumed);
+  assert.equal(checkpoint.ok, true, JSON.stringify(checkpoint));
+  const checkpointLoad = E.readSaveFromStorage(() => storage);
+  assert.equal(checkpointLoad.ok, true, JSON.stringify(checkpointLoad));
+  resumed = checkpointLoad.state;
+  actors = [resumed, ...resumed.ai];
+
+  // Intervening months advance village economies but cannot advance a quarterly project.
+  for (const month of [22, 23]) {
+    for (const actor of actors) E.monthly(actor, month % 12, actor.faction, {}, actor.faction !== 'blue');
+    const result = E.advanceAIDiplomacy(actors, resumed.sharedWorld, month, () => 0.1);
+    assert.equal(result.actions.length, 0);
+    assert.equal(resumed.sharedWorld.aiRelations[0].project.progress, 2);
+  }
+
+  // The next quarter completes the project and materializes its shared bridge once.
+  for (const actor of actors) E.monthly(actor, 0, actor.faction, {}, actor.faction !== 'blue');
+  const completion = E.advanceAIDiplomacy(actors, resumed.sharedWorld, 24, () => 0.1);
+  assert.equal(completion.actions.filter(a => a.type === 'joint_project' && a.completed).length, 1);
+  assert.equal(resumed.sharedWorld.aiRelations[0].project.progress, 3);
+  assert.equal(resumed.sharedWorld.aiRelations[0].project.completed, 1);
+  assert.equal(resumed.sharedWorld.infrastructure.filter(x => x.type === 'bridge').length, 1);
+  const duplicateCompletion = E.advanceAIDiplomacy(actors, resumed.sharedWorld, 24, () => 0.1);
+  assert.equal(duplicateCompletion.actions.length, 0);
+  assert.equal(resumed.sharedWorld.infrastructure.filter(x => x.type === 'bridge').length, 1);
+
+  const finalSave = E.writeSaveToStorage(() => storage, resumed);
+  assert.equal(finalSave.ok, true, JSON.stringify(finalSave));
+  const finalLoad = E.readSaveFromStorage(() => storage);
+  assert.equal(finalLoad.ok, true, JSON.stringify(finalLoad));
+  assert.equal(finalLoad.state.sharedWorld.aiRelations[0].project.completed, 1);
+  assert.equal(finalLoad.state.sharedWorld.infrastructure.filter(x => x.type === 'bridge').length, 1);
+  for (const actor of [finalLoad.state, ...finalLoad.state.ai]) {
+    assert.deepEqual(E.auditWorkforceIntegrity(actor).issues, [], actor.faction + ' after multi-month reload');
+  }
+});
