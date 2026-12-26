@@ -773,3 +773,29 @@ test('research progress advances only for residents assigned to a real active pr
   assert.equal(actor.research.projects[0].progress,before,
     'research residents are not counted as active workers without a selected project');
 });
+
+
+test('unknown shared project types are quarantined without charging village resources',()=>{
+  const blue=settlement('blue',0),black=settlement('black',1);
+  const world=E.createSharedWorld(120031,'blue');
+  world.sharedProjects=[{
+    id:'SP-legacy-unknown-type',type:'old_bridge_v0',
+    playerFaction:'blue',partnerFaction:'black',
+    progress:2,required:3,status:'active',createdMonth:0,lastProgressMonth:1
+  }];
+  const before=[blue,black].map(actor=>({
+    wood:actor.wood,fibres:actor.fibres,relation:actor.relation,
+    morale:actor.morale,diplomacyHistory:actor.diplomacyHistory||[]
+  }));
+
+  const result=E.advanceSharedProjects(world,[blue,black],2);
+
+  assert.deepEqual(result,{advanced:[],completed:[],paused:['SP-legacy-unknown-type']});
+  assert.equal(world.sharedProjects[0].status,'paused');
+  assert.equal(world.sharedProjects[0].pauseReason,'invalid_project_type');
+  assert.deepEqual([blue,black].map(actor=>({
+    wood:actor.wood,fibres:actor.fibres,relation:actor.relation,
+    morale:actor.morale,diplomacyHistory:actor.diplomacyHistory||[]
+  })),before,'quarantining an invalid legacy project must have no economic or diplomatic side effects');
+  assert.deepEqual(world.infrastructure,[],'an unknown project must never create an undefined infrastructure');
+});
