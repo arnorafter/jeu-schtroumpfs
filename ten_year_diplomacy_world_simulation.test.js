@@ -564,6 +564,7 @@ test('three simultaneous bilateral projects respect cumulative shared-village re
 });
 
 
+// Exhaustive six-order permutation check; this intentionally measures current queue priority without changing the validated economy rules.
 test('simultaneous-project stock arbitration is bounded and exposes insertion-order priority at reserve threshold',()=>{
   const base=[
     {id:'SP-order-blue-black',type:'bridge',playerFaction:'blue',partnerFaction:'black'},
