@@ -1491,8 +1491,13 @@
     const prisoners=Array.isArray(captor.prisoners)?captor.prisoners:(captor.prisoners=[]);
     if(prisoners.length>=3)return {ok:false,reason:'capacity'};
     if((Number(captor.food)||0)<2)return {ok:false,reason:'provisions'};
-    normalizePersonIdentityConflicts(target);
-    const eligible=target.people.filter(p=>p&&!p.missionId&&!p.identityConflict&&!isUniqueResident(p));
+    const identityCounts=new Map();
+    target.people.forEach(p=>{const id=p?.id??p?.personId;if(id!=null&&String(id).trim()!=='')identityCounts.set(String(id),(identityCounts.get(String(id))||0)+1);});
+    const eligible=target.people.filter(p=>{
+      const id=p?.id??p?.personId;
+      return p&&!p.missionId&&!p.identityConflict&&!isUniqueResident(p)&&
+        (id==null||String(id).trim()===''||(identityCounts.get(String(id))||0)===1);
+    });
     if(!eligible.length)return {ok:false,reason:'no_eligible_resident'};
     const captive=eligible[0];
     const index=target.people.indexOf(captive);
