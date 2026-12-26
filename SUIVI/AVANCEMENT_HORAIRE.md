@@ -2353,3 +2353,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Bloc 1 uniquement ; Bloc 2 fermé ; aucun coefficient économique validé modifié ; aucune dépense. Tests manuels iPhone/Safari non revendiqués.
 
 **Suite du travail :** poursuivre les scénarios d'économie mensuelle et d'interactions inter-factions après rechargement, puis étendre les tests multi-cycles sans modifier les règles validées.
+## V295 — intégration sauvegarde/retour de mission des trois factions · 26/12/2026 08:32 (Europe/Paris)
+
+- **Test ajouté :** pour les bleus, les noirs et les filles, expédition active → save/load → retour → libération du résident et de l'animal → soins de l'animal → reprise de la production. Audit d'intégrité sans anomalie à chaque étape.
+- **Fixture corrigée :** le test du monde partagé utilisait un projet de pont incomplet (participants, progression requise et statut absents). Le schéma de test a été aligné sur le contrat réel ; aucune règle moteur modifiée.
+- **CI :** 78 fichiers, **288/288 PASS, 0 échec**, commit testé `8a45c9336cac351095dfcd24e6dadb6a34bc60cb`. [GitHub Actions #51922124012](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51922124012).
+- **Simulation 50 ans / 12 graines :** 7 200 mois-village par faction ; 324 expéditions lancées et 324 retours pour chaque faction ; zéro mois de pénurie alimentaire ou de stocks alimentaires/bois/fibres à zéro ; 12 ateliers, 12 infirmeries et 12 tours de garde achevés dans les agrégats de chaque faction.
+- **Soins :** 311 traitements bleus, 300 noirs, 305 filles ; production d'outils positive ; soins animaux exécutés.
+- **Simulation 10 ans :** bleus 14/14 retours, noirs 27/27, filles 9/9 ; 10 checkpoints sauvegardés/rechargés par faction ; zéro mois de pénurie dans cette graine.
+- **Économie/diplomatie 8 graines :** 2 880 mois-village, 2 460 contacts, 4 traités de coopération, 2 étapes de projets communs, zéro mois de pénurie. Missions encore actives en fin de fenêtre non comptées comme retours.
+- **Diplomatie décennale :** trois paires de factions en contact ; 109 mois actifs, 9 visites, 30 échanges, 6 traités de non-agression.
+- **Render :** déploiement `dep-dcnnmhdckfvc73948qj0` confirmé LIVE sur le même HEAD que les tests.
+- **Progression :** classeur maj69_2, 438 tâches (340 terminées, 18 en cours, 80 à faire), 79,68036529680366 %. Aucun statut clôturé pendant ce cycle ; delta officiel +0 point.
+- Aucun coefficient ou règle validée modifié ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
+
+**Suite du Bloc 1 :** élargir les scénarios de sauvegarde/reprise aux événements différés, à la diplomatie et aux projets partagés en cours, puis traiter uniquement les défauts reproductibles.
