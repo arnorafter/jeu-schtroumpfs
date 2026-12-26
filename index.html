@@ -163,7 +163,7 @@ function releasePrisoner(i,id){
 function releaseCapturedResident(i,id){
  const owner=state.ai[i];if(!owner)return;
  const result=window.SmurfEngine.resolvePrisonerRelease(owner,state,id,{},mindex());
- if(!result.ok){const msg=result.reason==='housing'?'Le village de ${owner.name} doit disposer d’une place libre.':'Le prisonnier est introuvable ou ne peut pas être rendu.';return popup('Retour impossible',msg);}
+ if(!result.ok){const msg=result.reason==='housing'?'Le village de '+owner.name+' doit disposer d’une place libre.':'Le prisonnier est introuvable ou ne peut pas être rendu.';return popup('Retour impossible',msg);}
  addlog(`${result.resident.name||result.prisonerId} est rendu à la communauté ${owner.name}.`);
  render();popup('Libération effectuée',`${result.resident.name||'L’habitant'} retrouve son peuple. Ses données individuelles sont préservées.`);
 }
