@@ -145,6 +145,7 @@ test('research assignment requires an existing active project and leaves the res
 
 test('research assignment succeeds when the selected project exists', () => {
   const actor = {
+    pop: 2,
     people: [{ id: 'p1', job: 'gatherer', health: 100, fatigue: 0 }],
     research: { projects: [{ id: 'forest_study', progress: 0 }], activeProjectId: 'forest_study' },
     monthIndex: 7
