@@ -1,3 +1,18 @@
+## V329 — capture, libération et échange de prisonniers · 26 décembre 2026
+
+- **Fonctionnalités rétablies dans le moteur :** capture sous relation très dégradée (seuil -20), blocage sous pacte de non-agression actif, coût de 2 rations, maximum de 3 détenus, protection des habitants en mission, des personnages uniques et des identités dupliquées.
+- **Retour des habitants :** libération sans rançon ou contre transfert vérifié de ressources ; contrôle du logement ; échange réciproque atomique après vérification des deux capacités d'accueil.
+- **Intégrité des personnages :** santé, fatigue, métier, compétences, traits et autres données sont conservés ; la sauvegarde/reprise conserve également le dossier de captivité.
+- **Interface Relations :** actions pour tenter une capture, voir les détenus et rendre les habitants à leur communauté dans les deux sens.
+- **Tests :** 11 scénarios moteur dans `prisoner_capture_release_exchange.test.js` et un contrôle de syntaxe/présence des actions dans `prisoner_capture_ui_contract.test.js`.
+- **Validation complète :** [GitHub Actions #51985964730](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51985964730) — **351/351 PASS, 0 échec, 0 ignoré**. Checkout exact du commit testé `e57050ed347e59ca727ea58e490bbff88764338b`.
+- **Rapport :** [LIVRAISON_BLOC1_V329](../LIVRAISON_BLOC1_V329_2026-12-26.md).
+- **Suite encore nécessaire :** entretien mensuel, risque d'évasion, expéditions de sauvetage et incidents de patrouille, décisions, IA autonome, convalescence et journal. Cette tranche ne clôture pas à elle seule les tâches correspondantes.
+- **Avancement métier :** inchangé : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**. Aucune clôture métier artificielle.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié hors coûts de capture déjà spécifiés dans le classeur. Aucune dépense ni activation de facturation.
+
+---
+
 ## V327 — récupération des chantiers IA invalides · 26 décembre 2026
 
 - **Défaut corrigé :** un identifiant de bâtiment IA inconnu pouvait laisser le chantier bloqué et empêcher toute nouvelle construction autonome.
