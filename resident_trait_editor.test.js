@@ -19,3 +19,12 @@ test('changing one personality trait preserves all other selected traits',()=>{
   assert.match(fn,/if\(!checked&&exists\)traits\.splice\(traits\.indexOf\(trait\),1\)/);
   assert.doesNotMatch(fn,/p\.traits=trait\?\[trait\]:\[\]/);
 });
+
+test('resident cards explain the existing prototype work affinities of selected traits',()=>{
+  assert.match(html,/function traitEffectSummary\(traits\)/);
+  assert.match(html,/engine\?\.TRAIT_EFFECTS/);
+  assert.match(html,/engine\?\.TRAIT_ALIASES/);
+  assert.match(html,/Influences métiers \(prototype\)/);
+  assert.match(html,/traitEffectSummary\(x\.traits\)/);
+  assert.match(html,/gardener:'Jardin'.*research:'Recherche'/s);
+});
