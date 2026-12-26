@@ -18,7 +18,11 @@ test('diplomacy screen offers both rescue approaches for a resident held by a ri
   assert.ok(html.includes("launchRescue(${i},'${prisonerIdArg(prisonerId)}','rapid')"));
   assert.ok(html.includes('function launchRescue(i,id,approach)'));
   assert.ok(html.includes('startRescueMission(state,holder,id,approach,mindex())'));
-  assert.match(html, /Équipe arrivée · résolution du sauvetage à développer/);
+  assert.ok(html.includes('Patrouille rencontrée · décision nécessaire'));
+  assert.ok(html.includes('chooseRescuePatrol(${i},\'${prisonerIdArg(prisonerId)}\',\'hide\')'));
+  assert.ok(html.includes('chooseRescuePatrol(${i},\'${prisonerIdArg(prisonerId)}\',\'opening\')'));
+  assert.ok(html.includes('chooseRescuePatrol(${i},\'${prisonerIdArg(prisonerId)}\',\'retreat\')'));
+  assert.ok(html.includes('chooseRescuePatrolTactic(mission,choice,mindex())'));
   assert.ok(html.includes('Sauvetage vers ${esc(m.targetName)}'));
   assert.ok(html.includes('équipe arrivée, résolution en attente'));
 });
@@ -64,11 +68,42 @@ test('rescue missions progress monthly to arrival without being misread as ordin
   month++;
   advance();
   assert.equal(state.missions[0].remaining,0);
-  assert.equal(state.missions[0].status,'awaiting_resolution');
+  assert.equal(state.missions[0].status,'awaiting_patrol_decision');
   assert.equal(state.missions[0].arrivedMonth,19);
-  assert.ok(entries.some(x=>x.includes('arrive chez Village noir')));
+  assert.ok(entries.some(x=>x.includes('repère une patrouille')));
   assert.equal(state.people[0].missionId,'rescue-17-1');
   advance();
-  assert.equal(state.missions[0].status,'awaiting_resolution');
+  assert.equal(state.missions[0].status,'awaiting_patrol_decision');
   assert.equal(state.missions[0].remaining,0);
+});
+
+
+test('a rescue patrol arrival offers three non-violent tactical decisions', () => {
+  for (const choice of ['hide','opening','retreat']) {
+    assert.ok(html.includes(`'${choice}'`));
+  }
+  assert.ok(html.includes('Se cacher'));
+  assert.ok(html.includes('Profiter d’une ouverture'));
+  assert.ok(html.includes('Battre en retraite'));
+  assert.ok(html.includes('function chooseRescuePatrol(i,id,choice)'));
+});
+
+test('a retreat returns the rescue team next month and frees every reserved scout', () => {
+  const start = html.indexOf('function advanceMissions(){');
+  const end = html.indexOf('\n\nfunction score()', start);
+  const source = html.slice(start, end);
+  const state = {
+    pendingEvent: null,
+    people: [{id:'s1',missionId:'rescue-1-1'},{id:'s2',missionId:'rescue-1-1'}],
+    missions: [{id:'rescue-1-1',kind:'prisoner_rescue',status:'retreating',
+      remaining:1,team:[0,1],prisonerId:'captive-1'}]
+  };
+  const log=[];
+  const advance = new Function('state','addlog','mindex','window',
+    source+'; return advanceMissions;')(state,x=>log.push(x),()=>3,{});
+  advance();
+  assert.equal(state.missions.length,0);
+  assert.equal(state.people[0].missionId,undefined);
+  assert.equal(state.people[1].missionId,undefined);
+  assert.ok(log.some(x=>x.includes('rentre au village sans libérer')));
 });
