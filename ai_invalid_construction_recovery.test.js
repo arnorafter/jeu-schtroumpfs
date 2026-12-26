@@ -31,7 +31,7 @@ function village(construction) {
 }
 
 test('unknown legacy construction is quarantined without losing its record or spending more resources', () => {
-  const damaged = { id: 'removed_building', name: 'Ancien bâtiment', remaining: 2, total: 3, source: 'ai' };
+  const damaged = { id: 'removed_building', name: 'Ancien bâtiment', remaining: 2, total: 3 };
   const actor = village(damaged);
   const before = { wood: actor.wood, stone: actor.stone, fibres: actor.fibres };
 
@@ -47,8 +47,10 @@ test('unknown legacy construction is quarantined without losing its record or sp
 });
 
 test('unknown construction does not reserve builder jobs and AI can resume normal planning', () => {
-  const actor = village({ id: 'removed_building', remaining: 2, total: 3, source: 'ai' });
+  const actor = village({ id: 'removed_building', remaining: 2, total: 3 });
 
+  const recovery = E.advanceAIConstruction(actor, 10);
+  assert.equal(recovery.quarantined, true);
   const jobs = E.allocateAI(actor);
 
   assert.equal(actor.construction, null);
@@ -62,6 +64,8 @@ test('unknown construction does not reserve builder jobs and AI can resume norma
 test('starting a new AI project clears an invalid legacy construction instead of staying blocked', () => {
   const actor = village({ id: 'removed_building', remaining: 1, total: 1, source: 'ai' });
 
+  const recovered = E.advanceAIConstruction(actor, 10);
+  assert.equal(recovered.quarantined, true);
   const result = E.startAIConstruction(actor);
 
   assert.notEqual(result.reason, 'construction_active');
