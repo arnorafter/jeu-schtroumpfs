@@ -562,3 +562,38 @@ test('three simultaneous bilateral projects respect cumulative shared-village re
     [before.wood,before.fibres,before.relation,before.morale]);
   assert.deepEqual(resumed.ai,before.ai,'partner reserves and bonuses remain stable after reload');
 });
+
+
+test('simultaneous-project stock arbitration is bounded and exposes insertion-order priority at reserve threshold',()=>{
+  const base=[
+    {id:'SP-order-blue-black',type:'bridge',playerFaction:'blue',partnerFaction:'black'},
+    {id:'SP-order-blue-girls',type:'boardwalk',playerFaction:'blue',partnerFaction:'girls'},
+    {id:'SP-order-black-girls',type:'trail',playerFaction:'black',partnerFaction:'girls'}
+  ];
+  const permutations=items=>items.length===1?[items]:items.flatMap((item,index)=>
+    permutations(items.filter((_,i)=>i!==index)).map(rest=>[item,...rest]));
+  const outcomes=permutations(base).map(order=>{
+    const actors=['blue','black','girls'].map((faction,index)=>{
+      const actor=settlement(faction,index);
+      actor.wood=13;actor.fibres=9;
+      return actor;
+    });
+    const world=E.createSharedWorld(120029,'blue');
+    world.sharedProjects=order.map(project=>({
+      ...project,progress:0,required:5,status:'active',createdMonth:0,lastProgressMonth:1
+    }));
+    const result=E.advanceSharedProjects(world,actors,2);
+    assert.equal(result.advanced.length,1,'each faction has resources for only one shared contribution');
+    assert.equal(result.paused.length,2,'projects blocked by protected reserves remain pending');
+    assert.deepEqual(actors.map(actor=>[actor.wood,actor.fibres]),[[12,8],[12,8],[12,8]],
+      'no faction can spend below its protected wood/fibre reserve');
+    assert.deepEqual(world.infrastructure,[],'no incomplete project creates infrastructure');
+    assert.deepEqual(world.sharedProjects.filter(p=>p.status==='active').length,1);
+    assert.deepEqual(world.sharedProjects.filter(p=>p.pauseReason==='reserve').length,2);
+    return result.advanced[0].id;
+  });
+  assert.equal(new Set(outcomes).size,3,
+    'with scarce resources, the first eligible project in the stored order receives priority');
+  assert.deepEqual(new Set(outcomes),new Set(base.map(project=>project.id)),
+    'all three possible first-project priorities appear across the six permutations');
+});
