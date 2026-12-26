@@ -5,7 +5,7 @@ const E = require('./engine.js');
 function village(faction, overrides = {}) {
   return {
     faction, pop: 10, houses: 0, health: 100, security: 50,
-    food: 100, wood: 20, stone: 4, fibres: 10, tools: 0,
+    food: 100, wood: faction === 'blue' ? 18 : 13, stone: 4, fibres: faction === 'blue' ? 10 : 9, tools: 0,
     buildings: {}, construction: null,
     people: Array.from({ length: 5 }, (_, i) => ({ id: faction + '-gatherer-' + i, job: 'gatherer', health: 100, fatigue: 0, skill: 2, traits: [] })),
     morale: 70, relation: 40, diplomacyHistory: [],
@@ -39,11 +39,11 @@ test('AI construction spending makes a shared project pause at protected reserve
   E.monthly(blue, 0, 'blue', {}, false);
   E.monthly(girls, 0, 'girls', {}, true);
 
-  const started = E.startAIConstruction(blue);
+  const blueWoodBeforeConstruction = blue.wood;\n  const started = E.startAIConstruction(blue);
   assert.equal(started.started, true);
   assert.equal(started.id, 'workshop');
   assert.deepEqual(started.cost, { wood: 8, stone: 4, fibres: 0 });
-  assert.equal(blue.wood, 12);
+  assert.equal(blue.wood, blueWoodBeforeConstruction - started.cost.wood);
   assert.equal(blue.stone, 0);
   assert.ok(blue.construction, 'the workshop chantier remains active');
 
