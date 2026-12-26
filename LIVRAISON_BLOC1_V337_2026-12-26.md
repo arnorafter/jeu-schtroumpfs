@@ -24,3 +24,10 @@ La suite complète a été exécutée sur le commit exact testé avec Node.js 22
 - Le fonctionnement IA est vérifié avec le même résolveur que celui du joueur.
 - Le suivi métier et le pourcentage global ne sont pas modifiés.
 - Bloc 1 uniquement ; Bloc 2 reste fermé. Aucun coût, paiement ou abonnement n'a été activé.
+## Complément V337 — campagne multi-graines des trois factions
+
+- Ajout du fichier `ai_rescue_multi_seed.test.js` : 12 graines déterministes, trois factions IA et un cycle de détention croisée.
+- Vérifications : restitution de chaque captif dans son village, conservation santé/fatigue, absence de doublon d'identité, suppression de la détention et libération des éclaireurs.
+- Première exécution : 393/394 ; l'unique échec venait d'un scénario de test qui n'avait pas retiré les captifs des populations avant leur mise en détention. Le jeu de données a été corrigé.
+- Validation finale : [GitHub Actions #51997284469](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51997284469), commit exact `7ab748f15096f03a0b3add6326ac236b86aa437e` — **394 réussis, 0 échec, 0 ignoré**.
+- Les coefficients de réussite restent provisoires et non validés. Aucun pourcentage global modifié. Bloc 1 uniquement, Bloc 2 fermé.
