@@ -1,3 +1,18 @@
+## V301 — reprise sûre des projets communs suspendus · 26 décembre 2026 · 09 h 04 (Europe/Paris)
+
+- **Travail livré :** ajout d'un contrat dans `ten_year_diplomacy_world_simulation.test.js` couvrant trois causes de suspension et de reprise des projets partagés.
+- **Ressources / réserves :** un projet qui ne peut pas préserver les réserves de bois et de fibres ne prélève rien ; après sauvegarde/rechargement et reconstitution des stocks des deux partenaires, il reprend au mois suivant avec un seul débit conforme.
+- **Partenaire absent :** le projet passe en `paused / participant_missing`, traverse une sauvegarde/relecture, puis reprend lorsque le village partenaire revient.
+- **Identité ambiguë :** deux villages portant la même faction ne conduisent jamais à choisir arbitrairement un partenaire ; le projet est suspendu en `participant_ambiguous` puis reprend lorsque l'identité redevient unique.
+- **Commit code :** [da817ea0](https://github.com/arnorafter/jeu-schtroumpfs/commit/da817ea080c3df65a0d4f6e5ee261d804a289d7f).
+- **Validation complète :** [run #51925543557](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51925543557) — **294/294 PASS, 0 échec**. Le nouveau contrat est le sous-test 276 et passe. Régressions ciblées [run #51925543578](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51925543578) — **SUCCESS**.
+- **Render :** commit code V301 [da817ea0](https://github.com/arnorafter/jeu-schtroumpfs/commit/da817ea080c3df65a0d4f6e5ee261d804a289d7f) déjà confirmé **LIVE**, déploiement `dep-dcno5mom7kps738guteg`.
+- **Avancement officiel :** classeur `maj69_2` inchangé : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %** (affichage 79,6804 %). Delta officiel **+0,00 point** : aucun statut de tâche métier n'a été clôturé par ce contrat de robustesse.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune règle économique ni aucun coefficient validé modifié. Aucun coût ni activation de facturation. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** compléter les tests de résistance des projets partagés avec un vrai manque de stock (zéro ressource disponible), un partenaire qui revient après plusieurs mois, et une reprise après plusieurs checkpoints annuels ; vérifier les réserves et l'absence de double prélèvement. Ne pas annoncer de clôture métier avant preuve du classeur.
+
+---
+
 ## V300 — projets communs persistants sur 12 mondes déterministes · 26 décembre 2026 · 09 h 01 (Europe/Paris)
 
 - **Travail livré :** extension de `ten_year_diplomacy_world_simulation.test.js` avec 12 graines déterministes et les trois projets bilatéraux (bleue–noire, bleue–filles, noire–filles) présents simultanément dans le monde partagé.
