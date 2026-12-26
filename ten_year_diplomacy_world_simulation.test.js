@@ -78,3 +78,84 @@ test('ten-year shared-world simulation runs autonomous diplomacy between all thr
   assert.ok(metrics.visits+metrics.trades+metrics.aid+metrics.jointProjectStages>0,'the autonomous world should produce diplomatic actions');
   console.log('TEN-YEAR DIPLOMACY METRICS',JSON.stringify({...metrics,contactPairs:[...metrics.contactPairs].sort(),relations:(world.aiRelations||[]).map(r=>({a:r.a,b:r.b,score:r.score,treaties:r.treaties.map(t=>({type:t.type,status:t.status,startMonth:t.startMonth,endMonth:t.endMonth})),project:r.project||null}))}));
 });
+
+
+test('ten-year three-faction diplomacy and village economies survive annual save/reload checkpoints', () => {
+  const factions=['blue','black','girls'];
+  let actors=factions.map(settlement);
+  const randoms=actors.map((_,i)=>seeded(9011+i*113));
+  const diplomaticRandom=seeded(77123);
+  let world=E.createSharedWorld(20261221,'blue');
+  let state={...actors[0],ai:actors.slice(1),sharedWorld:world,seed:20261221};
+  const storage={
+    value:null,
+    getItem(){return this.value;},
+    setItem(key,value){this.value=value;}
+  };
+  const metrics={annualReloads:0,contactPairs:new Set(),diplomaticActions:0,saveFailures:0};
+
+  for(let monthIndex=0;monthIndex<120;monthIndex++){
+    const year=Math.floor(monthIndex/12)+1, month=monthIndex%12;
+    const season=['spring','summer','autumn','winter'][Math.floor(month/3)];
+    const weather=month%11===4?'storm':month%7===2?'rain':'calm';
+    actors=[state,...(state.ai||[])];
+    world=state.sharedWorld;
+    actors.forEach((actor,i)=>{
+      actor.monthIndex=monthIndex+1;actor.year=year;
+      const jobs=E.allocateAI(actor);
+      const economy=E.monthly(actor,month,actor.faction,jobs,i>0);
+      E.careAnimals(actor);
+      E.applyWeatherImpact(actor,weather,randoms[i]);
+      const mission=E.advanceAIMissions(actor,{
+        seed:20261221+i,year,monthIndex:monthIndex+1,season,weather,sharedWorld:world
+      },randoms[i]);
+      assert.ok(economy&&mission,actor.faction+' monthly systems run after any prior reload');
+      assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[],actor.faction+' workforce month '+(monthIndex+1));
+      assert.ok(actor.food>=0&&actor.wood>=0&&actor.fibres>=0&&actor.med>=0&&actor.stone>=0,
+        actor.faction+' resources remain non-negative');
+      assert.ok(actor.people.every(p=>p.health>=0&&p.health<=100&&p.fatigue>=0&&p.fatigue<=100),
+        actor.faction+' resident bounds');
+    });
+
+    const diplomacy=E.advanceAIDiplomacy(actors,world,monthIndex,diplomaticRandom);
+    metrics.diplomaticActions+=diplomacy.actions.length;
+    for(const relation of world.aiRelations||[]){
+      if(relation.firstContactMonth!==undefined)metrics.contactPairs.add([relation.a,relation.b].sort().join(':'));
+      assert.ok(relation.score>=-100&&relation.score<=100,'relationship score remains bounded');
+      for(const treaty of relation.treaties||[]){
+        assert.ok(treaty.endMonth>=treaty.startMonth,'treaty dates remain ordered');
+        assert.ok(['active','expired'].includes(treaty.status),'treaty status remains valid');
+      }
+    }
+
+    if(month===11){
+      const saved=E.writeSaveToStorage(()=>storage,state);
+      assert.equal(saved.ok,true,'year '+year+' save: '+JSON.stringify(saved));
+      const loaded=E.readSaveFromStorage(()=>storage);
+      assert.equal(loaded.ok,true,'year '+year+' reload: '+JSON.stringify(loaded));
+      state=loaded.state;
+      actors=[state,...state.ai];
+      world=state.sharedWorld;
+      assert.deepEqual(actors.map(actor=>actor.faction),factions,'all three factions survive year '+year+' reload');
+      for(const actor of actors){
+        assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[],actor.faction+' after year '+year+' reload');
+      }
+      metrics.annualReloads++;
+    }
+  }
+
+  assert.equal(metrics.annualReloads,10,'one successful save/reload per simulated year');
+  assert.equal(metrics.contactPairs.size,3,'all bilateral faction contacts persist across reloads');
+  assert.ok(metrics.diplomaticActions>0,'autonomous diplomacy continues after reloads');
+  assert.ok((state.sharedWorld.aiRelations||[]).length>=3,'all faction relationships remain in the saved world');
+  for(const actor of [state,...state.ai]){
+    assert.ok(actor.food>=0&&actor.wood>=0&&actor.fibres>=0&&actor.med>=0&&actor.stone>=0);
+    assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[],actor.faction+' final workforce integrity');
+  }
+  console.log('TEN-YEAR SAVE/RELOAD DIPLOMACY METRICS',JSON.stringify({
+    annualReloads:metrics.annualReloads,
+    contactPairs:[...metrics.contactPairs].sort(),
+    diplomaticActions:metrics.diplomaticActions,
+    relations:(state.sharedWorld.aiRelations||[]).map(r=>({a:r.a,b:r.b,score:r.score,treaties:r.treaties.length,project:r.project||null}))
+  }));
+});
