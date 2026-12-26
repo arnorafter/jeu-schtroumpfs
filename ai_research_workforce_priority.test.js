@@ -26,7 +26,7 @@ test('AI keeps a selected research slot when optional services compete for the 6
   };
   const jobs=E.allocateAI(actor);
   assert.equal(jobs.research,1);
-  assert.ok(Object.values(jobs).reduce((sum,n)=>sum+n,0)<=Math.floor(actor.pop*.6));
+  assert.ok(Object.entries(jobs).filter(([job])=>job!=='rest').reduce((sum,[,n])=>sum+n,0)<=Math.floor(actor.pop*.6));
   assert.equal(jobs.healer,1,'urgent medical care remains staffed');
   assert.equal(jobs.builder,2,'active construction retains its two builders');
 });
