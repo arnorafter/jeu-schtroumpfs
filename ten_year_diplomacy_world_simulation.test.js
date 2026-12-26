@@ -187,6 +187,13 @@ test('save/reload preserves the complete three-faction diplomatic world and iden
   }];
   const source={...actors[0],ai:actors.slice(1),sharedWorld:world,seed:887766};
   const expected=JSON.parse(JSON.stringify(source));
+  // Match the documented additive migrations applied by parseSaveState to every village.
+  for(const village of [expected,...expected.ai]){
+    village.buildingCondition=Object.fromEntries(
+      Object.entries(village.buildings||{}).filter(([,level])=>Number(level)>0).map(([id])=>[id,100])
+    );
+    village.research={projects:[],activeProjectId:null,unlocks:[]};
+  }
   const encoded=E.serializeSaveState(source);
   assert.equal(encoded.ok,true,'three-faction world must serialize: '+JSON.stringify(encoded));
   const decoded=E.parseSaveState(encoded.serialized);
