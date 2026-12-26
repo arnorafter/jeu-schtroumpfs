@@ -2313,3 +2313,19 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Render :** les commits de suivi et le probe CI déclenchent l'auto-déploiement du site ; état du dernier déploiement à confirmer séparément. Le statut LIVE antérieur ne prouve pas le commit documentaire le plus récent.
 - **Tableau de bord :** https://jeu-schtroumpfs.onrender.com/SUIVI/ · journal détaillé : https://github.com/arnorafter/jeu-schtroumpfs/blob/develop/bloc1-v136/SUIVI/AVANCEMENT_HORAIRE.md
 - **Prochaine action :** après rétablissement des runners, relancer les contrats d'identité et de cycle de mission ; en attendant, poursuivre l'audit du chemin de sauvegarde/réhydratation des identifiants historiques sans clôturer de tâche. Bloc 1 uniquement ; Bloc 2 fermé.
+
+
+## V291 — relance CI et corrections de régressions · 26/12/2026 08:04 (Europe/Paris)
+
+- Dépôt GitHub contrôlé : `arnorafter/jeu-schtroumpfs`, visibilité `public` déjà effective ; aucune modification de paramètre nécessaire.
+- Corrections consolidées : identité animale stable et compatibilité `animalId`, lancement joueur/IA ; normalisation des identités résidents selon contexte, conservation du canonique si doublons cohérents, quarantaine des collisions ambiguës.
+- Suite générale Bloc 1 : run 51919090507 — **231/231 PASS, 0 échec**.
+- Identités animales : run 51919090457 — PASS.
+- Cycle mission animale et lancement joueur : run 51919090539 — PASS.
+- Recherche active et simulation longue : run 51919090442 — PASS.
+- Régression identité mensuelle dernière révision : run 51919196754 — **70/70 PASS, 0 échec**.
+- Render : HEAD `96198e69584ddebdd12e659451538903e30c9800` signalé LIVE par l'API Render, déploiement `dep-dcnn9kh42hec73cd4pcg`. Le navigateur de contrôle n'a pas permis de confirmer l'affichage visuel direct.
+- Classeur maj69_2 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; avancement 79,68036529680366 %. Aucun statut de tâche clôturé ; delta officiel **+0 point**.
+- Aucun coefficient économique validé modifié. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ni activation de facturation.
+
+**Suite :** contrôle fonctionnel navigateur sur le parcours joueur complet (nouvelle partie, affectations, expédition avec compagnon, retour, sauvegarde et rechargement), puis correction de tout défaut reproductible.
