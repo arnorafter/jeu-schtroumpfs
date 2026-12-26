@@ -3045,3 +3045,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Conclusion :** les cinq nouveaux tests passent. Aucun défaut moteur n'a été révélé ; aucune modification de code de production, de coefficient de sauvetage ou de règle économique n'est justifiée par ce contrôle.
 - **Suivi officiel :** aucun statut ni pourcentage global modifié ; aucune tâche du classeur n'est clôturée par ce seul ajout de couverture de test. Bloc 2 reste fermé. Aucune dépense ni activation de facturation.
 - **Suite :** poursuivre l'audit des effets économiques et sanitaires pendant les missions longues, puis vérifier les transitions de sauvegarde/reprise d'une mission de sauvetage en cours et en attente de logement.
+
+
+## V339 — sauvegarde et reprise des missions de sauvetage · 26 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, dernier commit avant cette livraison `f49e52846816f6bdee2db7d274025d33cd30f93e`. Continuité V338 relue ; priorité confirmée : sauvegarde/reprise des missions en cours et en attente de logement.
+- **Test ajouté :** `save_rescue_mission_roundtrip_three_factions.test.js`.
+- **Couverture :** pour les trois civilisations (`blue`, `black`, `girls`), le test construit une mission de sauvetage dans chacun des états `travelling`, `awaiting_patrol_decision`, `returning` et `awaiting_housing`. Il vérifie la sauvegarde, le chargement, les identifiants de captif et de faction cible, les données de résolution, les réservations d'éclaireurs, puis un second checkpoint et une seconde reprise sans perte d'état.
+- **Fichier modifié :** ajout de `save_rescue_mission_roundtrip_three_factions.test.js`. Aucun changement du moteur ni des règles économiques : la sérialisation JSON générique existante est réutilisée et testée.
+- **Tests :** workflow complet GitHub Actions #52003757865, commit exact `9b2d2e3ef524a581dd34c5de0479a2425c89e5e4`, Node.js 22. **Résultat en attente** au moment de cette mise à jour ; ne pas considérer la livraison validée avant lecture du statut final et du journal.
+- **Suivi officiel :** aucun pourcentage ni statut global modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, paramètre de paiement ou facturation touché.
+- **Suite :** selon le résultat CI, corriger toute anomalie puis étendre les tests à la reprise effective des transitions de mission après chargement, pas seulement à la conservation des données.
