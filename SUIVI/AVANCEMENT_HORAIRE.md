@@ -2711,3 +2711,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression métier :** base documentée dans V318 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Delta officiel **+0,00 point**, car un test ajouté non encore exécuté ne clôt pas une tâche métier.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense, aucune activation de facturation, aucun changement des paramètres de paiement. Aucun statut Render LIVE revendiqué.
 - **Prochaine action obligatoire :** obtenir une exécution réelle du test ajouté et de la suite complète sur le commit `034bc517`, corriger toute régression, puis seulement enregistrer la validation.
+
+
+
+## V320 — validation CI de la reprise après sauvegarde/rechargement · 26 décembre 2026 · 13 h 43 (Europe/Paris)
+
+- **Résultat de V319 désormais confirmé :** le workflow GitHub Actions [#51949194705](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51949194705) a terminé avec succès sur le commit de code [034bc517](https://github.com/arnorafter/jeu-schtroumpfs/commit/034bc51762a7daafce072d6c29ae8105ef55247e).
+- **Suite complète : 315/315 PASS, 0 FAIL, 0 skipped**, Node.js 22. Le journal TAP confirme `# tests 315`, `# pass 315`, `# fail 0`. Le nouveau scénario est inclus dans la suite complète ; il s'agit du test n°315.
+- **Scénario vérifié :** projet commun suspendu à 12 bois / 8 fibres, sauvegarde via `serializeSaveState`, rechargement, reconstitution de 1 bois et 1 fibre par participant, reprise au mois suivant, contribution exacte et maintien des réserves, nouvelle sauvegarde/recharge, puis nouvelle tentative au même mois sans débit ni progression supplémentaire. Audit final d'intégrité sans anomalie.
+- **Fichier ajouté :** `shared_project_reserve_pause_save_reload_resume.test.js`. Aucun changement moteur, règles, coûts ou coefficients.
+- **Suivi :** V319 décrit l'ajout du test et la validation alors en attente ; ce relevé V320 conserve cette trace et clôt le statut de validation avec la preuve CI réelle.
+- **Progression métier :** base documentée dans V318 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Delta officiel **+0,00 point** : couverture technique supplémentaire validée, mais aucune tâche métier du classeur n'est formellement clôturée.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense, aucune activation de facturation, aucun changement des paramètres de paiement. Aucun statut Render LIVE ni test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** poursuivre avec un scénario de reprise sur plusieurs cycles mensuels et trois factions, en combinant sauvegardes annuelles, pénuries alternées et plusieurs projets concurrents ; n'intervenir sur le moteur que si un défaut reproductible apparaît.
