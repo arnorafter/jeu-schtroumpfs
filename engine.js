@@ -1555,7 +1555,43 @@
     return {ok:true,returnedToA,returnedToB,prisonerAId:captiveA.id,prisonerBId:captiveB.id};
   }
 
-  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,animalMissionProvisionCost,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  function startRescueMission(owner,holder,prisonerId,approach='cautious',monthIndex=0){
+    if(!owner||!holder||owner===holder||!Array.isArray(owner.people)||!Array.isArray(holder.prisoners))
+      return {ok:false,reason:'invalid_participants'};
+    if(approach!=='cautious'&&approach!=='rapid')return {ok:false,reason:'invalid_approach'};
+    const prisoner=holder.prisoners.find(p=>p&&String(p.id??p.personId)===String(prisonerId)&&p.ownerFaction===owner.faction);
+    if(!prisoner)return {ok:false,reason:'prisoner_not_found'};
+    const housing=Math.max(0,(Number(owner.houses)||0)*2);
+    if((Number(owner.pop)||0)>=housing)return {ok:false,reason:'housing'};
+    if((Number(owner.food)||0)<3)return {ok:false,reason:'provisions'};
+    const people=owner.people;
+    const scouts=availableExpeditionScouts(owner);
+    const alreadyOnMission=people.filter(p=>!!p.missionId&&!p.identityConflict).length;
+    const workCap=Math.max(1,Math.floor((Number(owner.pop)||people.length)*.6));
+    const slots=Math.max(0,workCap-alreadyOnMission);
+    if(!slots)return {ok:false,reason:'mission_work_cap',workCap,alreadyOnMission};
+    const team=scouts.slice(0,Math.min(2,slots));
+    if(!team.length)return {ok:false,reason:'no_scouts'};
+    owner.missions=Array.isArray(owner.missions)?owner.missions:[];
+    let sequence=owner.missions.length+1;
+    let id=`rescue-${Number(monthIndex)||0}-${sequence}`;
+    while(owner.missions.some(m=>m&&String(m.id)===id)){sequence++;id=`rescue-${Number(monthIndex)||0}-${sequence}`;}
+    const duration=approach==='cautious'?3:2;
+    const mission={
+      id,kind:'prisoner_rescue',type:'rescue',status:'travelling',
+      targetFaction:holder.faction||null,targetName:holder.name||holder.faction||'Peuple adverse',
+      prisonerId:String(prisoner.id??prisoner.personId),approach,
+      remaining:duration,total:duration,team:team.map(p=>p.index),
+      provisions:3,startedMonth:Number(monthIndex)||0
+    };
+    const reservation=reserveMissionTeam(owner,mission);
+    if(!reservation.ok)return reservation;
+    owner.food=(Number(owner.food)||0)-3;
+    owner.missions.push(mission);
+    return {ok:true,mission,team:reservation.team,cost:{food:3},housingRemaining:housing-(Number(owner.pop)||0)};
+  }
+
+  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,animalMissionProvisionCost,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
