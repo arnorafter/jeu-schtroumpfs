@@ -15,14 +15,14 @@ Le test utilise les facteurs de compétence déjà présents dans le moteur (com
 
 ## GitHub
 
-Commit : [6c23d58e02a8c6385611c76df41ede70cace91dd](https://github.com/arnorafter/jeu-schtroumpfs/commit/6c23d58e02a8c6385611c76df41ede70cace91dd)
+Commit corrigé : [ad30ed546a75791260db5fdd8faceda3fadb2c9a](https://github.com/arnorafter/jeu-schtroumpfs/commit/ad30ed546a75791260db5fdd8faceda3fadb2c9a). Le premier commit de test a échoué car le scénario appelait `allocateAI()` avant le calcul ; le test a été corrigé pour isoler les affectations préparées et ne plus les réallouer.
 
 ## Vérifications
 
 - Suite complète V308 sur le commit précédent : 301/301 PASS, 0 échec ([run 51930194112](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51930194112)).
 - Régressions ciblées V308 : 242/242 PASS, 0 échec ([run 51930194165](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51930194165)).
-- Pour V309, deux workflows sont lancés sur le nouveau commit et encore en cours au moment de ce rapport : [suite complète 51933659480](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933659480) et [régressions 51933659493](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933659493). Aucun résultat PASS n'est revendiqué pour V309 avant leur conclusion.
-- Render : déploiement `dep-dcnp8ulckfvc7395rlm0` confirmé LIVE sur le commit V309.
+- La première tentative V309 (runs 51933659480 et 51933659493) a échoué sur le scénario de test : `allocateAI()` modifiait les affectations attendues. Correction appliquée dans le commit ci-dessus. Nouvelle validation en cours : [suite complète 51933775858](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775858) et [régressions 51933775863](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775863). Aucun PASS V309 revendiqué avant la conclusion des deux runs.
+- Render : le commit de test initial a été LIVE ; le commit corrigé `ad30ed546a75791260db5fdd8faceda3fadb2c9a` est en cours de déploiement au moment de la mise à jour.
 
 ## Suivi métier
 
