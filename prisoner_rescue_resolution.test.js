@@ -55,3 +55,12 @@ test('rescue chance is bounded and repeatable for the same assessment',()=>{
  assert.equal(E.rescueSuccessChance(a),E.rescueSuccessChance(a));
  assert.ok(E.rescueSuccessChance(a)>=.15&&E.rescueSuccessChance(a)<=.85);
 });
+
+test('rescue cannot be resolved against a different faction holding a matching prisoner id',()=>{
+ const {owner,holder,mission}=fixture();
+ const wrongHolder={...holder,faction:'amazon',prisoners:holder.prisoners.map(p=>({...p}))};
+ const before=JSON.stringify({owner,wrongHolder,mission});
+ const result=E.resolveRescueMission(owner,wrongHolder,mission,9,0);
+ assert.deepEqual(result,{ok:false,reason:'wrong_target_faction'});
+ assert.equal(JSON.stringify({owner,wrongHolder,mission}),before);
+});
