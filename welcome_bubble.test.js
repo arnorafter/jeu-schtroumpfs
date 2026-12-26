@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const E = require('./engine.js');
 
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 
@@ -100,4 +101,20 @@ test('game log records unread news and autonomous AI diplomacy actions', () => {
   assert.match(html,/addlog\(\x60\$\{names\[x\.donor\]\}/);
   assert.ok(html.includes('state.unreadNews=(state.log||[]).slice(0,4)'));
   assert.ok(html.includes('setTimeout(showWelcome,0)'));
+});
+
+
+test('unread welcome news survive the game save and reload cycle', () => {
+  const snapshot = {
+    faction:'blue',year:2,month:7,people:[],missions:[],ai:[],
+    log:['Août A2 — Une délégation est revenue.'],
+    unreadNews:[{id:'news-2-7-4',text:'Une délégation est revenue.',year:2,month:7}],
+    newsSequence:4
+  };
+  const saved = E.serializeSaveState(snapshot);
+  assert.equal(saved.ok,true,JSON.stringify(saved));
+  const loaded = E.parseSaveState(saved.serialized);
+  assert.equal(loaded.ok,true,JSON.stringify(loaded));
+  assert.deepEqual(loaded.state.unreadNews,snapshot.unreadNews);
+  assert.equal(loaded.state.newsSequence,4);
 });
