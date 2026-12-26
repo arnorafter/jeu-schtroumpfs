@@ -2923,3 +2923,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Taux officiel :** inchangé ; aucune tâche métier clôturée et aucun pourcentage augmenté. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié, aucune dépense ni activation de facturation, aucun déploiement Render LIVE ni test physique iPhone/Safari revendiqué.
 - **Suite immédiate :** raccorder l'interface Relations au moteur de lancement, puis faire progresser la mission dans la boucle mensuelle. Retrouver ou faire valider la formule de risque/réussite avant d'implémenter la résolution probabiliste.
 
+
+
+## V331 — interface et progression mensuelle des expéditions de sauvetage · 26 décembre 2026
+
+- **Interface Relations :** les habitants détenus par un peuple rival affichent maintenant deux commandes cliquables : approche prudente (3 mois) et approche rapide (2 mois). Le bouton appelle le moteur `startRescueMission`; les refus expliquent la cause (logement, provisions, éclaireurs, capacité de travail, captif absent).
+- **Réservation et coût :** le moteur existant réserve les éclaireurs et débite les 3 rations une seule fois au départ. Le joueur voit le nom du peuple cible, la durée annoncée et les rations engagées.
+- **Boucle mensuelle :** les missions de sauvetage sont maintenant reconnues séparément des expéditions de récolte ordinaires. Elles avancent d'un mois par fin de mois ; à l'arrivée, leur statut devient `awaiting_resolution`. Elles ne sont donc pas envoyées par erreur dans le résolveur de récolte, et les éclaireurs restent réservés.
+- **Affichage carte :** le panneau des expéditions en cours distingue un sauvetage d'une expédition de ressources et affiche sa destination, le temps restant ou l'arrivée.
+- **Limite volontaire :** l'arrivée n'entraîne pas encore de libération, de capture secondaire, de blessure ou de perte. Les incidents de patrouille et leurs choix, puis la résolution du sauvetage, restent à coder. Aucune probabilité ni valeur de risque n'a été inventée ; l'équipe reste en attente de résolution et le prisonnier demeure détenu.
+- **Tests :** nouveau fichier `prisoner_rescue_ui_contract.test.js`, trois scénarios vérifiant les commandes des deux approches, l'appel moteur, l'affichage sur carte et la progression mensuelle jusqu'à l'arrivée.
+- **Validation complète sur le commit testé** `03ee34e3b4f7391af365e9cfbd887fa333558755` : [GitHub Actions #51986763147](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51986763147) — **354 tests réussis, 0 échec, 0 ignoré**. Le journal confirme les trois nouveaux tests d'interface et de progression.
+- **Avancement métier :** aucun statut du classeur n'est modifié et aucun pourcentage n'est augmenté. Les tâches 436–438 ne sont pas déclarées terminées tant que les incidents et la résolution du sauvetage ne sont pas implémentés.
+- **Gouvernance :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié au-delà des 3 rations déjà spécifiées pour le lancement. Aucune dépense ni activation de facturation. Aucun statut Render LIVE ni test physique iPhone/Safari revendiqué.
+- **Suite :** retrouver les règles validées de risque et d'intervention ; développer les choix de patrouille (se cacher, profiter d'une ouverture, battre en retraite) sans transformer une valeur non validée en règle du jeu.
+
