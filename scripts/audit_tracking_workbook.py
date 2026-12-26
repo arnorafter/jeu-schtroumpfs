@@ -79,6 +79,9 @@ def main():
                 "all_rows": rows if sh.attrib.get("name") in {
                     "Tableau de bord", "Avancement détaillé", "Suivi avancement v48",
                     "Clôture tâches v47", "Bilan livraison v48", "Règles du suivi",
+                    "Compétences métiers v0.1", "Compétences production v0.1",
+                    "Métiers rendements v1.1", "Rendements collecte v0.2",
+                    "Organisation métiers v0.1", "Fatigue individuelle v1",
                 } else None,
             })
     selected = [
