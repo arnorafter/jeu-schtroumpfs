@@ -2910,3 +2910,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Suivi officiel :** aucun statut du classeur ni pourcentage global modifié. Le fichier XLSX n'a pas été modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié, aucune dépense ou activation de facturation, aucun déploiement Render LIVE ni test physique iPhone/Safari revendiqué.
 - **Prochaine étape :** raccorder ce démarrage à l'interface des relations, puis implémenter la progression mensuelle et les incidents de patrouille sans inventer les probabilités manquantes.
 
+
+
+## V330 — rectification de l'audit et ajout du lancement de sauvetage · 26 décembre 2026
+
+- **Rectification de l'historique V328/V329 :** l'audit V328 avait conclu à tort que la capture/libération n'existait pas et avait attribué les tâches de sauvetage aux numéros 439–440. Les fonctions de capture, libération et échange étaient déjà présentes dans la branche, ainsi que l'interface Relations et 11 tests ciblés. Les tâches de sauvetage du classeur sont 436–438. Les tâches 439–443 du classeur Maj70 concernent l'accueil BD et la conservation des données du captif.
+- **Version de suivi :** le dernier classeur de suivi trouvé dans la bibliothèque est `Suivi_avancement_Projet_Schtroumpfs_maj70.xlsx`. La copie suivie à la racine du dépôt est `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx`, donc antérieure. Aucun classeur n'a été remplacé.
+- **Fonction ajoutée :** `startRescueMission` dans `engine.js` crée le départ d'une expédition de sauvetage : prisonnier vérifié chez le rival, place de logement disponible au village d'origine, 3 rations, jusqu'à deux éclaireurs admissibles, plafond de travail respecté, réservations liées et mission persistée. Approche prudente = 3 mois ; rapide = 2 mois. Aucune probabilité ni valeur de risque non documentée n'a été inventée.
+- **Tests ajoutés :** `prisoner_rescue_launch.test.js`, huit scénarios incluant les refus sans dépense, le plafond d'équipe et la sauvegarde/reprise.
+- **Validation :** [GitHub Actions #51985964730](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51985964730) sur le commit testé `e57050ed347e59ca727ea58e490bbff88764338b` — **351/351 réussis, 0 échec, 0 ignoré**. Les trois commits suivants jusqu'à la tête courante sont documentaires uniquement.
+- **État réel :** le lancement existe désormais dans le moteur, mais il n'est pas encore raccordé à l'interface ni à la progression mensuelle. Les incidents de patrouille, les choix et la résolution du sauvetage restent à développer. Les tâches 436–438 restent ouvertes malgré leur ancien statut « Terminé » dans le classeur.
+- **Taux officiel :** inchangé ; aucune tâche métier clôturée et aucun pourcentage augmenté. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié, aucune dépense ni activation de facturation, aucun déploiement Render LIVE ni test physique iPhone/Safari revendiqué.
+- **Suite immédiate :** raccorder l'interface Relations au moteur de lancement, puis faire progresser la mission dans la boucle mensuelle. Retrouver ou faire valider la formule de risque/réussite avant d'implémenter la résolution probabiliste.
+
