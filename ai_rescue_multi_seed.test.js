@@ -18,10 +18,12 @@ test('three AI factions autonomously recover their own captives across twelve de
  for(let seed=1;seed<=12;seed++){
   const factions=['blue','black','girls'].map(f=>faction(f,seed));
   const [blue,black,girls]=factions;
+  const blueResident=blue.people.pop(),blackResident=black.people.pop(),girlsResident=girls.people.pop();
+  blue.pop--;black.pop--;girls.pop--;
   const captives=[
-   {id:`blue-captive-${seed}`,name:'Captif bleu',ownerFaction:'blue',captorFaction:'black',resident:{id:`blue-captive-${seed}`,name:'Captif bleu',health:81,fatigue:29,skill:4,job:'gatherer'}},
-   {id:`black-captive-${seed}`,name:'Captif noir',ownerFaction:'black',captorFaction:'girls',resident:{id:`black-captive-${seed}`,name:'Captif noir',health:76,fatigue:34,skill:3,job:'gardener'}},
-   {id:`girls-captive-${seed}`,name:'Captive amazone',ownerFaction:'girls',captorFaction:'blue',resident:{id:`girls-captive-${seed}`,name:'Captive amazone',health:88,fatigue:22,skill:5,job:'scout'}}
+   {...blueResident,ownerFaction:'blue',captorFaction:'black',resident:{...blueResident,health:81,fatigue:29}},
+   {...blackResident,ownerFaction:'black',captorFaction:'girls',resident:{...blackResident,health:76,fatigue:34}},
+   {...girlsResident,ownerFaction:'girls',captorFaction:'blue',resident:{...girlsResident,health:88,fatigue:22}}
   ];
   black.prisoners.push(captives[0]);girls.prisoners.push(captives[1]);blue.prisoners.push(captives[2]);
   const randoms=new Map(factions.map((f,i)=>[f.faction,rng(seed*101+i+1)]));
