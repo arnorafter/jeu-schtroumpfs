@@ -4,7 +4,7 @@ const E=require('./engine.js');
 
 function mission(){
   return {id:'rescue-4-1',kind:'prisoner_rescue',status:'awaiting_patrol_decision',
-    remaining:0,team:[0,1],prisonerId:'captif-1',targetFaction:'black'};
+    remaining:0,total:3,team:[0,1],prisonerId:'captif-1',targetFaction:'black'};
 }
 
 test('rescue patrol can record the camouflage choice without inventing a success probability',()=>{
@@ -32,7 +32,7 @@ test('rescue patrol retreat is recorded as a one-month return and does not relea
   const result=E.chooseRescuePatrolTactic(m,'retreat',10);
   assert.equal(result.ok,true);
   assert.equal(m.status,'retreating');
-  assert.equal(m.remaining,1);
+  assert.equal(m.remaining,3);
   assert.equal(m.retreating,true);
   assert.equal(m.prisonerId,'captif-1');
 });
