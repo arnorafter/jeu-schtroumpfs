@@ -3056,3 +3056,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Tests :** workflow complet GitHub Actions #52003757865, commit exact `9b2d2e3ef524a581dd34c5de0479a2425c89e5e4`, Node.js 22. **Résultat en attente** au moment de cette mise à jour ; ne pas considérer la livraison validée avant lecture du statut final et du journal.
 - **Suivi officiel :** aucun pourcentage ni statut global modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, paramètre de paiement ou facturation touché.
 - **Suite :** selon le résultat CI, corriger toute anomalie puis étendre les tests à la reprise effective des transitions de mission après chargement, pas seulement à la conservation des données.
+
+
+## V340 — reprise effective du trajet après rechargement · 26 décembre 2026
+
+- **État initial :** branche publiée `develop/bloc1-v136` vérifiée ; tête avant travail `1837a565977ddb239674c917e36b287271c43181`. Continuité V338–V339 relue. Le run V339 #52003757865 est confirmé en succès sur le commit exact `9b2d2e3ef524a581dd34c5de0479a2425c89e5e4` : 400 tests réussis, 0 échec, 0 ignoré (Node.js 22).
+- **Travail concret :** extension de `save_rescue_mission_roundtrip_three_factions.test.js` pour ne plus vérifier seulement la conservation des données. Après sauvegarde et rechargement, la mission voyage réellement deux mois et passe de `travelling` à `awaiting_patrol_decision`.
+- **Couverture :** trois civilisations ; chaque test utilise une faction détentrice distincte de la faction sauveteuse. Contrôle du mois d'arrivée, du maintien des réservations des deux éclaireurs et de l'intégrité de la main-d'œuvre.
+- **Fichier modifié :** `save_rescue_mission_roundtrip_three_factions.test.js`. Aucun changement du moteur ni des règles économiques.
+- **Commit de test :** `c228d912c41b7d84492b1695407a7bb3fd12c905`.
+- **Validation :** workflow complet #52010847548 déclenché sur ce commit exact ; checkout et installation Node.js 22 réussis ; exécution de la suite complète encore en cours au moment de cette note. Ne pas considérer V340 validée avant lecture du résultat final et du journal.
+- **Suivi officiel :** aucun pourcentage ni statut global modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, paramètre de paiement ou facturation touché.
+- **Suite :** après résultat CI, corriger toute anomalie éventuelle, puis couvrir la reprise effective de la décision de patrouille, de la résolution et du retour avec attente de logement.
