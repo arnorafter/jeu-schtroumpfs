@@ -426,3 +426,69 @@ test('shared projects do not catch up missed months and recover from zero-stock 
     assert.deepEqual(sameMonth.advanced,[],'the resumed stage cannot be charged twice in the same month');
   }
 });
+
+
+test('completed shared projects stay immutable after partner return, save/reload and later months',()=>{
+  const blue=settlement('blue',0),black=settlement('black',1);
+  blue.relation=black.relation=35;
+  blue.morale=black.morale=78;
+  const world=E.createSharedWorld(120026,'blue');
+  world.sharedProjects=[{
+    id:'SP-complete-on-return',type:'trail',playerFaction:'blue',partnerFaction:'black',
+    progress:2,required:3,status:'active',createdMonth:0,lastProgressMonth:4
+  }];
+  let state={...blue,ai:[],sharedWorld:world,seed:120026};
+
+  const absent=E.advanceSharedProjects(state.sharedWorld,[state],5);
+  assert.deepEqual(absent.paused,['SP-complete-on-return']);
+  assert.equal(state.sharedWorld.sharedProjects[0].status,'paused');
+  assert.equal(state.sharedWorld.infrastructure.length,0);
+
+  const saved=E.serializeSaveState(state);
+  assert.equal(saved.ok,true,'paused near-complete project serializes');
+  const loaded=E.parseSaveState(saved.serialized);
+  assert.equal(loaded.ok,true,'paused near-complete project reloads');
+  state=loaded.state;
+  state.ai=[settlement('black',1)];
+  state.ai[0].relation=35;state.ai[0].morale=78;
+
+  const completed=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],6);
+  assert.deepEqual(completed.advanced,[{id:'SP-complete-on-return',progress:3,type:'trail'}]);
+  assert.equal(completed.completed.length,1);
+  assert.equal(state.sharedWorld.sharedProjects[0].status,'completed');
+  assert.equal(state.sharedWorld.sharedProjects[0].completedMonth,6);
+  assert.equal(state.sharedWorld.infrastructure.length,1);
+  assert.equal(state.sharedWorld.infrastructure[0].id,'INF-SP-complete-on-return');
+  assert.equal(state.relation,40);assert.equal(state.ai[0].relation,40);
+  assert.equal(state.morale,80);assert.equal(state.ai[0].morale,80);
+  const completedHistory=actor=>actor.relationHistory.filter(entry=>entry.type==='shared_project_completed').length;
+  assert.equal(completedHistory(state),1);
+  assert.equal(completedHistory(state.ai[0]),1);
+
+  const afterCompletion=E.serializeSaveState(state);
+  assert.equal(afterCompletion.ok,true,'completed project and infrastructure serialize');
+  const finalReload=E.parseSaveState(afterCompletion.serialized);
+  assert.equal(finalReload.ok,true,'completed project and infrastructure reload');
+  state=finalReload.state;
+  const actors=[state,...state.ai];
+  const stocks=actors.map(actor=>[actor.wood,actor.fibres,actor.relation,actor.morale]);
+  const infrastructure=JSON.parse(JSON.stringify(state.sharedWorld.infrastructure));
+  const history=actors.map(actor=>actor.relationHistory.filter(entry=>entry.type==='shared_project_completed').length);
+
+  const later=E.advanceSharedProjects(state.sharedWorld,actors,7);
+  assert.deepEqual(later,{advanced:[],completed:[],paused:[]},
+    'a completed project is immutable in every later month');
+  assert.deepEqual(actors.map(actor=>[actor.wood,actor.fibres,actor.relation,actor.morale]),stocks,
+    'later months cannot debit resources or repeat completion bonuses');
+  assert.deepEqual(state.sharedWorld.infrastructure,infrastructure,
+    'later months cannot duplicate the completed infrastructure');
+  assert.deepEqual(actors.map(actor=>actor.relationHistory.filter(entry=>entry.type==='shared_project_completed').length),history,
+    'completion history is recorded exactly once');
+  assert.deepEqual(E.auditSharedProjectIntegrity(state).issues,[],
+    'completed project and infrastructure registry remain consistent');
+  assert.deepEqual(E.auditSharedProjectIntegrity({sharedWorld:{
+    sharedProjects:state.sharedWorld.sharedProjects,
+    infrastructure:[...infrastructure,{...infrastructure[0],id:'INF-duplicate'}]
+  }}).issues.map(issue=>issue.code),['duplicate_shared_infrastructure'],
+  'integrity audit rejects a duplicate logical infrastructure');
+});
