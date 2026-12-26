@@ -3118,3 +3118,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **État de progression :** aucun pourcentage modifié ; une couverture de régression est terminée et vérifiée, mais cela ne clôt pas le Bloc 1. Bloc 2 reste fermé.
 - **Prochaine tâche :** étendre les tests aux interactions entre plusieurs missions de sauvetage simultanées et vérifier qu'une même personne ou un même captif ne peut être engagé deux fois.
 - **Gouvernance :** aucun changement de règles, coûts ou coefficients validés ; aucune dépense, activation de facturation ou modification des paiements.
+
+
+## V345 — édition non destructive des traits de personnalité · 26 décembre 2026
+
+- **État initial vérifié :** dépôt arnorafter/jeu-schtroumpfs ; branche publiée develop/bloc1-v136 confirmée. Suivi historique jusqu'à V344, moteur, interface et conception V245 relus. La conception V245 rappelle de ne pas activer de coûts/durées/bonus de recherche non validés ; cette livraison n'en modifie aucun.
+- **Problème concret repéré dans l'interface :** l'éditeur de traits des habitants utilisait une liste à sélection unique et remplaçait tout le tableau traits par le seul trait choisi. Les profils ayant plusieurs traits perdaient donc leurs autres traits à chaque modification.
+- **Fonctionnalité corrigée :** l'onglet Habitants propose désormais une liste de cases à cocher. Ajouter un trait conserve les traits existants ; décocher un trait retire uniquement celui-ci ; un même trait ne peut pas être ajouté deux fois. L'affichage indique le nombre de traits.
+- **Fichiers modifiés :** index.html ; ajout de resident_trait_editor.test.js avec deux tests de contrat sur l'éditeur et la conservation des traits.
+- **Commits :** interface b97a795bf8c0182f234c15acbd0dcc0b43f9daed ; tests 7ee320d0d7afe356229520b460f639d91d3a1622.
+- **Vérifications effectuées sur le code publié :** compilation syntaxique du script JavaScript intégré à index.html réussie ; exécution isolée de la fonction réelle extraite du fichier : ajout d'un trait sans perte des deux traits précédents, retrait ciblé sans perte des autres, absence de doublon — 4 contrôles réussis.
+- **Limite de validation :** aucune exécution GitHub Actions n'a été retournée pour le commit de test, ni pour l'événement push ni pour l'événement par défaut. Le nouveau fichier resident_trait_editor.test.js n'a donc pas encore été exécuté par la suite Node.js du dépôt. Ne pas annoncer la suite complète comme verte pour cette livraison ; relancer via le workflow existant dès qu'une exécution est disponible.
+- **Avancement métier :** aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Gouvernance :** aucune règle économique, formule, coefficient, coût ou sauvegarde modifiés ; aucune dépense, facturation ou paramètre de paiement touché.
+- **Prochain travail :** valider le test automatisé sur GitHub Actions, puis développer une fonctionnalité métier Bloc 1 en s'appuyant strictement sur les décisions déjà validées, plutôt que multiplier les tests sans livraison jouable.
