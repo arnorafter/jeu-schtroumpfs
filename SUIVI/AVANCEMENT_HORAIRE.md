@@ -2603,3 +2603,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Suite :** intégrer ces transitions dans une simulation multi-mois des trois factions, en vérifiant les constructions interrompues, la sauvegarde/reprise et les effets économiques après achèvement. Bloc 1 uniquement ; Bloc 2 fermé.
 - **Rapport :** [LIVRAISON_BLOC1_V311_2026-12-26.md](../LIVRAISON_BLOC1_V311_2026-12-26.md).
 
+
+
+## V312 — cycle de construction multi-factions · 26 décembre 2026, 11h35 (Europe/Paris)
+
+- **Test ajouté :** `three_faction_building_monthly_lifecycle.test.js`. Simulation de six mois sur bleus, noirs et filles ; atelier puis maison ; interruption d'un mois de la main-d'œuvre de construction ; sauvegarde/rechargement à chaque fin de mois.
+- **Contrôles :** chantier bloqué sans bâtisseurs puis repris, coûts et progression préservés, atelier et maison achevés une seule fois, capacité de logement conservée, aucun doublon, intégrité de la main-d'œuvre, stocks finis et non négatifs.
+- **CI complète : 307/307 PASS, 0 échec**, Node.js 22 — [run 51935366304](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51935366304). Nouveau scénario : test 301 PASS.
+- **Commit testé :** [8528d4a](https://github.com/arnorafter/jeu-schtroumpfs/commit/8528d4aa43faca1ef5b55b5dbf88aaab8ed0d71e).
+- **Render :** déploiement `dep-dcnpg9mq1p3s73c7fvo0` confirmé LIVE sur le même commit.
+- **Progression métier :** dernier relevé maj69_2 connu : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta +0,00 point.
+- **Suite :** tester les cas de pénurie et de concurrence entre priorités de construction sur une durée prolongée, avec vérification que les projets n'entament pas les réserves protégées. Ne modifier le moteur que si une anomalie reproductible apparaît.
+- **Bloc 1 uniquement ; Bloc 2 fermé ; règles et coefficients préservés ; aucune dépense.**
+- **Rapport :** [LIVRAISON_BLOC1_V312_2026-12-26.md](../LIVRAISON_BLOC1_V312_2026-12-26.md).
+
