@@ -21,7 +21,7 @@ Périmètre : Bloc 1 — Personnages et économie uniquement.
 ## Tests ajoutés
 - `prisoner_rescue_resolution.test.js` : 7 scénarios (réussite, réussite partielle, échec, logement devenu complet pendant le retour, logement indisponible au moment de la décision, tirage invalide, bornes et répétabilité).
 - `prisoner_rescue_ui_contract.test.js` : vérification du bouton de résolution, du raccord moteur et de la libération de l'équipe après retour.
-- La suite complète GitHub Actions doit encore s'exécuter sur le commit exact de cette livraison; aucun résultat n'est présumé.
+- Validation finale GitHub Actions sur le commit exact `9de600d9128e7e9ed00bcbaa90760b5415e69b87` : [run #51995945807](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51995945807) — **383 tests réussis, 0 échec, 0 ignoré**. Les workflows ciblés provisions animales (#51995945720), recherche active (#51995945698) et régressions affectations/repos (#51995945692) ont également terminé en succès sur ce commit. Une première exécution sur le commit précédent a révélé une erreur de syntaxe dans le rendu Diplomatie; elle a été corrigée dans le commit testé ici, puis la suite complète a été relancée avec succès.
 
 ## Fichiers modifiés
 - `engine.js`
