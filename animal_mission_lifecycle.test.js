@@ -196,7 +196,7 @@ test('animal mission reservation accepts string form of a numeric saved identity
 test('legacy animalId identity is preserved when a mission is assigned and released',()=>{
  const a={animals:[{animalId:'legacy-A',health:100,trust:60,fatigue:0,available:true,missionId:null}],missions:[{id:'M-legacy',team:[],animalId:null}]};
  const assigned=E.assignAnimalToMission(a,'legacy-A','M-legacy');
- assert.equal(assigned.ok,true,`reassignment after return failed: ${JSON.stringify(assigned)}; resident=${JSON.stringify(restored.people[0])}`);
+ assert.equal(assigned.ok,true,JSON.stringify(assigned));
  assert.equal(a.missions[0].animalId,'legacy-A');
  assert.equal(E.releaseAnimalFromMission(a,'legacy-A').missionId,null);
  assert.equal(a.missions[0].animalId,null);
