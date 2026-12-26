@@ -1,3 +1,13 @@
+## V335 — contrôle strict des facteurs du sauvetage · 26 décembre 2026 · 20 h 13 (Europe/Paris)
+
+- **Correction moteur :** une préparation `null` ou non exploitable est désormais traitée comme une préparation vide au lieu de faire échouer le diagnostic.
+- **Réservation animale :** un animal n'est retenu dans l'évaluation que si son identifiant correspond et que sa réservation pointe bien vers la mission de sauvetage. Une réservation appartenant à une autre mission est signalée comme facteur manquant.
+- **Tests ajoutés :** quatre cas vérifient la préparation nulle, la réservation d'un autre sauvetage, l'absence de l'animal et la sécurité adverse inconnue.
+- **Validation complète :** GitHub Actions [#51995245197](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51995245197), job `full-node-test-suite` — **374/374 réussis, 0 échec, 0 ignoré**. Le journal confirme le checkout du commit de tests et l'exécution complète avec Node.js 22.
+- **Commits :** moteur [7932595260d40af0caf4f4588a3397939280dab3](https://github.com/arnorafter/jeu-schtroumpfs/commit/7932595260d40af0caf4f4588a3397939280dab3) ; tests [34a7867d0c59f944b41315c6b477829f1501f0fe](https://github.com/arnorafter/jeu-schtroumpfs/commit/34a7867d0c59f944b41315c6b477829f1501f0fe).
+- **Limite :** aucune probabilité de réussite n'est calculée ; aucun coefficient non validé n'a été ajouté. Le résolveur final du sauvetage reste à raccorder après récupération des règles de conception.
+- **Avancement métier :** inchangé ; aucun pourcentage ni tâche métier artificiellement clôturé. Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense ni activation de facturation.
+
 ## V329 — capture, libération et échange de prisonniers · 26 décembre 2026
 
 - **Fonctionnalités rétablies dans le moteur :** capture sous relation très dégradée (seuil -20), blocage sous pacte de non-agression actif, coût de 2 rations, maximum de 3 détenus, protection des habitants en mission, des personnages uniques et des identités dupliquées.
