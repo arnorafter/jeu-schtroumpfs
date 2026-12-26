@@ -3024,3 +3024,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation :** commit de code `dc9699cc7e31b0746b54329d1844bd18af451d03`. Le workflow complet est déclenché par le changement de `engine.js`; résultat à vérifier sur ce commit avant de déclarer la tâche validée.
 - **Périmètre :** Bloc 1 uniquement. Aucun pourcentage modifié. Bloc 2 reste fermé. Aucun coût, paramètre de paiement ou facturation touché.
 - **Prochaine tâche :** vérifier l'autonomie des décisions de sauvetage des factions IA et leur compatibilité avec les règles de détention, puis tester des campagnes multi-graines sans modifier les coefficients provisoires sans validation.
+## V337 — validation multi-factions des sauvetages autonomes · 26 décembre 2026
+
+- **Scénario :** nouvelle simulation de campagne sur 12 graines déterministes, avec les trois factions IA (bleue, noire et amazones) qui détiennent chacune un habitant d'une autre faction.
+- **Contrôles :** lancement autonome, résolution via le moteur commun, retour du captif dans sa communauté, préservation de la santé et de la fatigue, absence de doublon d'identité et libération des éclaireurs.
+- **Fichier ajouté :** `ai_rescue_multi_seed.test.js`.
+- **Premier passage :** 393/394 tests ; l'unique échec venait du jeu de données du test, qui comptait 30 habitants après restitution mais attendait 27. Le scénario a été corrigé pour retirer explicitement les trois captifs de leurs villages avant de les placer en détention.
+- **Validation finale :** [GitHub Actions #51997284469](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51997284469), commit exact `7ab748f15096f03a0b3add6326ac236b86aa437e` — **394 tests réussis, 0 échec, 0 ignoré**. Node.js 22 sur GitHub Actions ; journal complet conservé dans l'artefact `bloc1-full-test-log`.
+- **Suivi officiel :** aucun pourcentage ni statut global modifié. Les coefficients de réussite des sauvetages restent provisoires et non validés. Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense ni modification de paiement.
+- **Prochain travail :** tester les sauvetages autonomes sur des campagnes longues où les factions peuvent subir simultanément pénuries alimentaires, blessures et logements saturés, sans toucher aux coefficients non validés.
