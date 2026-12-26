@@ -20,6 +20,7 @@ test('welcome bubble uses the right character and voice for all three civilizati
   scripts.forEach((source, index) => {
     assert.doesNotThrow(() => new vm.Script(source, { filename: 'index.html:inline-script-' + index }));
   });
+  assert.match(html, /\\.welcome-bubble\\{/);
   const source = extractFunction('showWelcome', 'closeWelcome');
   for (const [faction, speaker] of [['blue','Schtroumpfette'],['black','Chef noir'],['girls','Saule']]) {
     const modal = { innerHTML: '' };
