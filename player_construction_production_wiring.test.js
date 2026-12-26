@@ -5,7 +5,7 @@ const html = fs.readFileSync(require.resolve('./index.html'), 'utf8');
 function functionSource(signature, nextSignature) {
   const start = html.indexOf(signature);
   assert.ok(start >= 0, `production function found: ${signature}`);
-  const end = html.indexOf(nextSignature, start + signature.length);
+  const end = html.indexOf(nextSignature.replace(/^\\n/, ''), start + signature.length);
   assert.ok(end > start, `production function boundary found after ${signature}`);
   return html.slice(start, end);
 }
