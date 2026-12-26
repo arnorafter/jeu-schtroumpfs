@@ -2978,6 +2978,6 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Prudence de conception :** aucun jet de réussite ni coefficient n'est inventé. Les valeurs de sécurité inconnues restent nulles et sont signalées dans `missingFactors`. L'évaluation est en lecture seule.
 - **Tests ajoutés :** `prisoner_rescue_assessment.test.js`, quatre scénarios (facteurs, état prématuré, captif absent, réservation invalide sans mutation).
 - **Fichiers modifiés :** `engine.js`, `prisoner_rescue_assessment.test.js`, `SUIVI/AVANCEMENT_HORAIRE.md`, `LIVRAISON_BLOC1_V334_2026-12-26.md`.
-- **Tests :** en attente du workflow GitHub Actions complet sur le commit de livraison.
+- **Tests :** suite complète GitHub Actions sur le commit exact `c9c72626916f928cd77c28d6a5bed1cec50e96e2` : [run #51991014888](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51991014888) — **370 réussis, 0 échec, 0 ignoré**. Les workflows ciblés provisions animales (#51991014955), identité animale (#51991015007) et recherche active (#51991014876) sont aussi en succès sur ce commit. Journaux complets et artefact `bloc1-full-test-log` disponibles.
 - **Suivi officiel :** aucun statut ni pourcentage modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique, paiement ou facturation modifié.
 - **Suite :** raccorder l'évaluation commune au résolveur final après validation des coefficients, puis réutiliser le même calcul pour les IA.
