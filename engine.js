@@ -570,8 +570,12 @@
     if(actor.construction)return {started:false,reason:'construction_active'};
     const pop=Math.max(0,Number(actor.pop)||0), houses=Math.max(0,Number(actor.houses)||0);
     const people=Array.isArray(actor.people)?actor.people:[];
+    normalizePersonIdentityConflicts(actor);
+    // Only residents currently present can benefit from a village infirmary.
+    // Mission members and quarantined duplicate identities must not trigger construction.
     const medicalNeed=(Number(actor.health??100)<85)||people.some(p=>
-      Number(p.health??100)<75||Number(p.illnessMonths)>0||Number(p.injuryMonths)>0);
+      !p.missionId&&!p.identityConflict&&
+      (Number(p.health??100)<75||Number(p.illnessMonths)>0||Number(p.injuryMonths)>0));
     const candidates=[];
     if(!(actor.buildings?.infirmary>0)&&medicalNeed)candidates.push('infirmary');
     if(!(actor.buildings?.workshop>0)&&(Number(actor.tools)||0)<8)candidates.push('workshop');
