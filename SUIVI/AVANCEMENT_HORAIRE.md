@@ -1,3 +1,15 @@
+## V337 — sauvetages autonomes IA et sécurisation du retour · 26 décembre 2026
+
+- **Autonomie des peuples IA :** trois tests couvrent le lancement d'un sauvetage pour un habitant détenu chez un autre peuple, l'utilisation du résolveur commun et le retour effectif de l'habitant avec conservation de sa santé et de sa fatigue.
+- **Correction du retour :** les éclaireurs IA sont libérés dès leur arrivée, même si le village est momentanément complet et doit attendre avant d'accueillir le captif. Le délai de reprise évite également de relancer une expédition immédiatement après la mission.
+- **Cohérence de la cible :** le moteur refuse désormais de résoudre une mission contre une autre faction détenant par hasard un prisonnier portant le même identifiant.
+- **Tests complémentaires :** le scénario de logement saturé vérifie que les éclaireurs restent disponibles pendant l'attente.
+- **Validation complète :** GitHub Actions [#51997013466](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51997013466) — **393/393 réussis, 0 échec, 0 ignoré** ; checkout du commit exact et Node.js 22.
+- **Rapport :** [LIVRAISON_BLOC1_V337](../LIVRAISON_BLOC1_V337_2026-12-26.md).
+- **Références de code :** correctif moteur [46648c87694ba09d305aff203c4e5c46098845e0](https://github.com/arnorafter/jeu-schtroumpfs/commit/46648c87694ba09d305aff203c4e5c46098845e0) ; tests IA [d83143bf91d163b8499ea5a5fc5f4ec17e374bd8](https://github.com/arnorafter/jeu-schtroumpfs/commit/d83143bf91d163b8499ea5a5fc5f4ec17e374bd8).
+- **Avancement métier :** inchangé ; aucun pourcentage ou statut métier modifié. Les coefficients de réussite du prototype restent non validés et n'ont pas été retouchés.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense ni activation de facturation.
+
 ## V335 — contrôle strict des facteurs du sauvetage · 26 décembre 2026 · 20 h 13 (Europe/Paris)
 
 - **Correction moteur :** une préparation `null` ou non exploitable est désormais traitée comme une préparation vide au lieu de faire échouer le diagnostic.
