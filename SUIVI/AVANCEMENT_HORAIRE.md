@@ -2643,3 +2643,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun changement de moteur, aucune règle ni coefficient validé modifié. Aucune dépense. Aucun test manuel iPhone/Safari revendiqué.
 - **Suite proposée :** refaire le scénario sur des stocks de départ faibles et des pénuries saisonnières, puis vérifier que la reprise des constructions et des projets partagés ne contourne jamais les réserves protégées ; corriger le moteur uniquement si une anomalie est reproduite.
 
+
+
+## V315 — interaction constructions et réserves des projets communs · 26 décembre 2026
+
+- **Test ajouté :** `shared_project_construction_reserve_interaction.test.js`. Un chantier d'infirmerie consomme ses coûts propres ; le projet commun bilatéral ne prélève rien lorsque le village tombe sous les seuils ; il reste en attente avec `pauseReason: reserve`, puis reprend lorsque les deux participants disposent de 13 bois et 9 fibres, en conservant 12 bois et 8 fibres après contribution.
+- **Résultat CI : 311/311 PASS, 0 échec**, Node.js 22 — [workflow #51938700170](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51938700170). Le journal confirme les tests 1 à 311 réussis.
+- **Commit du test :** [0b24e6e](https://github.com/arnorafter/jeu-schtroumpfs/commit/0b24e6e7f6417a54083ae2027fb6ceda825a2053).
+- **Audit moteur :** les coûts de construction et les contributions diplomatiques sont deux mécanismes distincts. La construction peut réduire les stocks disponibles ; le projet commun ne dépense jamais sous les seuils protégés et attend la reconstitution des ressources. Aucun changement moteur, règle ou coefficient.
+- **Render :** déploiement `dep-dcnputlrj0kc739tlddg` confirmé LIVE sur le commit du test.
+- **Progression métier :** dernier relevé connu `maj69_2` : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta +0,00 point.
+- **Bloc 1 uniquement ; Bloc 2 fermé ; aucune dépense ; aucun test manuel iPhone/Safari revendiqué.**
+- **Rapport :** [LIVRAISON_BLOC1_V315_2026-12-26.md](../LIVRAISON_BLOC1_V315_2026-12-26.md).
