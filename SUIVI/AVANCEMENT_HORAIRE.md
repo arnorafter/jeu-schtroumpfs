@@ -3002,3 +3002,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers :** `engine.js`, `index.html`, `prisoner_rescue_resolution.test.js`, `prisoner_rescue_ui_contract.test.js`, présent suivi et livraison V335.
 - **Suite :** raccorder les décisions autonomes des deux factions IA au même résolveur, puis calibrer les coefficients sur des campagnes multi-graines.
 - **Suivi officiel :** aucun statut ni pourcentage modifié; Bloc 2 fermé. Aucun coût, paiement ou facturation modifié.
+
+
+## V336 — sécurisation de la cible des missions de sauvetage · 26 décembre 2026
+
+- **Correction moteur :** `buildRescueAssessment` refuse désormais une résolution si la faction passée au résolveur ne correspond pas à `mission.targetFaction`. Cela empêche de libérer un captif homonyme depuis la mauvaise communauté.
+- **Test ajouté :** `prisoner_rescue_resolution.test.js` vérifie le rejet et l'absence totale de mutation de l'état.
+- **Fichiers modifiés :** `engine.js`, `prisoner_rescue_resolution.test.js`, présent suivi.
+- **Validation :** commit de code `dc9699cc7e31b0746b54329d1844bd18af451d03`. Le workflow complet est déclenché par le changement de `engine.js`; résultat à vérifier sur ce commit avant de déclarer la tâche validée.
+- **Périmètre :** Bloc 1 uniquement. Aucun pourcentage modifié. Bloc 2 reste fermé. Aucun coût, paramètre de paiement ou facturation touché.
+- **Prochaine tâche :** vérifier l'autonomie des décisions de sauvetage des factions IA et leur compatibilité avec les règles de détention, puis tester des campagnes multi-graines sans modifier les coefficients provisoires sans validation.
