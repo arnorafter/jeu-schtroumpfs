@@ -58,3 +58,13 @@ test('unknown construction does not reserve builder jobs and AI can resume norma
   const next = E.startAIConstruction(actor);
   assert.notEqual(next.reason, 'construction_active');
 });
+
+test('starting a new AI project clears an invalid legacy construction instead of staying blocked', () => {
+  const actor = village({ id: 'removed_building', remaining: 1, total: 1 });
+
+  const result = E.startAIConstruction(actor);
+
+  assert.notEqual(result.reason, 'construction_active');
+  assert.equal(actor.construction, null);
+  assert.equal(actor.constructionIssues[0].reason, 'invalid_building');
+});
