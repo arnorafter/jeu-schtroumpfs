@@ -6,7 +6,7 @@ function village(faction, overrides = {}) {
   return {
     faction, pop: 10, houses: 0, health: 100, security: 50,
     food: 100, wood: 20, stone: 4, fibres: 10, tools: 0,
-    buildings: {}, people: [], construction: null,
+    buildings: {}, construction: null,
     morale: 70, relation: 40, diplomacyHistory: [],
     ...overrides
   };
