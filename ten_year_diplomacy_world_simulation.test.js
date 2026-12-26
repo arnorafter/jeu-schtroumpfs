@@ -729,7 +729,7 @@ test('seasonal harvest calculations use real assigned residents and preserve fac
         person.skill=2;person.health=100;person.fatigue=0;
       });
       const season=Math.floor(month/3);
-      const result=E.monthly(actor,month,faction,E.allocateAI(actor),true);
+      const result=E.monthly(actor,month,faction,{},true);
       const workerFactor=0.9; // skill 2, no traits, full health and zero fatigue
       const girlsSpringExtra=faction==='girls'&&season===0?2*workerFactor*0.33:0;
       const expectedGarden=(2*workerFactor*yields[season]+girlsSpringExtra)*1.1;
