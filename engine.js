@@ -1185,7 +1185,7 @@
       if(mission.remaining>0)return {ok:true,status:mission.status,remaining:mission.remaining};
       freeTeam();
       const returned=completeRescueReturn(actor,holder,mission,monthIndex);
-      if(!returned.ok&&returned.reason==='housing'){mission.status='awaiting_housing';return returned;}
+      if(!returned.ok&&returned.reason==='housing'){mission.status='awaiting_housing';mission.team=[];return returned;}
       if(!returned.ok)return returned;
       mission.status='completed';
       actor.missionCooldown=1;
