@@ -150,3 +150,49 @@ test('patrol choice, rescue resolution and housing-wait return all resume after 
     assert.deepEqual(E.auditWorkforceIntegrity(ready).issues,[],faction+' workforce after complete round trip');
   }
 });
+
+
+test('a rescued captive remains safely detained through several saved housing-wait months for all civilizations',()=>{
+  const targets={blue:'black',black:'girls',girls:'blue'};
+  for(const faction of ['blue','black','girls']){
+    const {owner,holder}=rescueWorld(faction,'awaiting_housing');
+    const target=targets[faction];
+    holder.faction=target;
+    holder.prisoners[0].ownerFaction=faction;
+    holder.prisoners[0].captorFaction=target;
+    owner.missions[0].targetFaction=target;
+    owner.missions[0].team=[];
+    owner.people.slice(0,2).forEach(p=>delete p.missionId);
+    owner.missions[0].remaining=0;
+    owner.pop=owner.houses*2;
+    const state={...owner,ai:[holder],seed:20261226,month:12,year:2};
+    for(let wait=0;wait<4;wait++){
+      const monthIndex=12+wait;
+      const result=E.advanceAIRescueMission(state,state.missions[0],{factions:[state,state.ai[0]],monthIndex},()=>.1);
+      assert.equal(result.reason,'housing',faction+' wait '+wait+' remains blocked by full housing');
+      assert.equal(state.missions[0].status,'awaiting_housing');
+      assert.deepEqual(state.missions[0].team,[]);
+      assert.equal(state.ai[0].prisoners.length,1,faction+' captive remains with holder during wait '+wait);
+      assert.equal(state.people.filter(p=>p.id===faction+'-captive').length,0,faction+' no duplicate resident during wait '+wait);
+      assert.deepEqual(E.auditWorkforceIntegrity(state).issues,[],faction+' workforce remains valid during wait '+wait);
+      const saved=E.serializeSaveState(state);
+      assert.equal(saved.ok,true,faction+' multi-month wait save '+wait+': '+JSON.stringify(saved));
+      const loaded=E.parseSaveState(saved.serialized);
+      assert.equal(loaded.ok,true,faction+' multi-month wait load '+wait);
+      const resumed=loaded.state;
+      state.people=resumed.people;
+      state.missions=resumed.missions;
+      state.ai=resumed.ai;
+      state.pop=resumed.pop;
+      state.houses=resumed.houses;
+    }
+    state.pop--;
+    const released=E.advanceAIRescueMission(state,state.missions[0],{factions:[state,state.ai[0]],monthIndex:16},()=>.1);
+    assert.equal(released.status,'completed',faction+' completes after housing is restored');
+    assert.equal(state.ai[0].prisoners.length,0,faction+' captive removed from holder exactly once');
+    assert.equal(state.people.filter(p=>p.id===faction+'-captive').length,1,faction+' exactly one resident restored');
+    assert.equal(E.completeRescueReturn(state,state.ai[0],state.missions[0],17).reason,'rescue_not_returning',faction+' completed rescue cannot release twice');
+    assert.equal(state.people.filter(p=>p.id===faction+'-captive').length,1,faction+' second completion cannot duplicate resident');
+    assert.deepEqual(E.auditWorkforceIntegrity(state).issues,[],faction+' workforce valid after prolonged wait');
+  }
+});
