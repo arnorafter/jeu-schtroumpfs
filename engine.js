@@ -678,8 +678,7 @@
     if((actor.buildings?.kitchen||0)>0)take(1,'cook');
     // In calm months, healer staffing still responds to aggregate health as before.
     if(!reserveHealer&&(actor.health??100)<85)take(1,'healer');
-    // Return active assignments only; resting residents do not consume a workforce slot.
-    const jobs={};people.filter(p=>!p.missionId&&!p.identityConflict&&p.job!=='rest').forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
+    const jobs={};people.filter(p=>!p.missionId&&!p.identityConflict).forEach(p=>jobs[p.job]=(jobs[p.job]||0)+1);
     return jobs;
   }
   function travelRisk(mission, context={}){
