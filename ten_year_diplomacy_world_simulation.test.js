@@ -674,3 +674,44 @@ test('three concurrent shared projects complete exactly once across ten annual s
     'no extra resource debit or repeated completion history after the decade');
   assert.deepEqual(E.auditSharedProjectIntegrity(state).issues,[]);
 });
+
+
+test('seasonal village economy applies all four harvest yields and faction specialties without stock underflow',()=>{
+  const factions=['blue','black','girls'];
+  const expectedYield=[5,6,3,1];
+  const rows=[];
+  for(const faction of factions){
+    for(let month=0;month<12;month++){
+      const actor=settlement(faction,0);
+      delete actor.people; // Exercise the engine's aggregate workforce path with explicit monthly jobs.
+      actor.pop=15;actor.food=30;actor.wood=30;actor.fibres=30;actor.fatigue=0;
+      const jobs={gardener:2,gatherer:3,builder:1,healer:0,scout:0,rest:0,cook:0,artisan:0,steward:0,guard:0,research:0};
+      const season=Math.floor(month/3);
+      const result=E.monthly(actor,month,faction,jobs,true);
+      const girlsSpringExtra=faction==='girls'&&season===0?2*.33:0;
+      const expectedGarden=(2*expectedYield[season]+girlsSpringExtra)*1.1;
+      const expectedGather=3*(season===3?2:1);
+      assert.ok(Math.abs(result.gardenFoodProd-expectedGarden)<1e-9,faction+' garden harvest month '+month);
+      assert.ok(Math.abs(result.foodProd-(expectedGarden+expectedGather))<1e-9,faction+' total harvest month '+month);
+      assert.ok(actor.food>=0&&actor.wood>=0&&actor.fibres>=0,'stocks never become negative');
+      assert.ok(actor.food<=result.warehouseCap&&actor.wood<=result.woodCap&&actor.fibres<=result.fibreCap,'warehouse caps are respected');
+      if(faction==='black')assert.ok(result.woodProd>0,'black village receives its existing wood-gathering specialty');
+      rows.push({faction,month,season,foodProd:result.foodProd,woodProd:result.woodProd,fibreProd:result.fibreProd,food:actor.food,wood:actor.wood,fibres:actor.fibres});
+    }
+  }
+  for(const faction of factions){
+    const seasonal=rows.filter(row=>row.faction===faction);
+    assert.equal(seasonal.length,12);
+    for(let season=0;season<4;season++){
+      const quarter=seasonal.filter(row=>row.season===season);
+      assert.equal(quarter.length,3,'each season has exactly three monthly production cycles');
+      assert.ok(quarter.every(row=>Number.isFinite(row.foodProd)&&row.foodProd>=0));
+    }
+  }
+  const blueSpring=rows.find(row=>row.faction==='blue'&&row.month===0);
+  const girlsSpring=rows.find(row=>row.faction==='girls'&&row.month===0);
+  assert.ok(girlsSpring.foodProd>blueSpring.foodProd,'girls spring specialty remains active');
+  const blueWinter=rows.find(row=>row.faction==='blue'&&row.month===9);
+  const blueSummer=rows.find(row=>row.faction==='blue'&&row.month===3);
+  assert.ok(blueWinter.foodProd<blueSummer.foodProd,'winter harvest is lower than summer harvest');
+});
