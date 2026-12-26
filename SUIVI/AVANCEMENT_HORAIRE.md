@@ -1,3 +1,20 @@
+## V303 — verrouillage terminal des projets communs · 26 décembre 2026 · 09 h 10 (Europe/Paris)
+
+- **Défaut reproduit et corrigé :** un projet au statut `completed` n'était pas exclu de la boucle mensuelle ; il pouvait donc recevoir de nouveaux débits, refaire progresser son compteur, recréer une infrastructure et redistribuer les bonus de relation/moral. Le moteur ignore désormais définitivement les projets achevés.
+- **Scénario de bout en bout :** projet presque achevé, partenaire absent, suspension, sauvegarde/rechargement, retour du partenaire, achèvement, deuxième sauvegarde/rechargement puis contrôle du mois suivant.
+- **Résultats vérifiés :** un seul débit final, une seule infrastructure, un seul bonus de relation (+5) et de moral (+2) par participant, un seul événement d'achèvement dans chaque historique ; aucun changement de stock, bonus, historique ou infrastructure au mois suivant.
+- **Intégrité :** l'audit accepte le projet achevé avec son infrastructure ; il rejette une seconde infrastructure logique pour le même type et la même paire de factions.
+- **Commits :** test initial [d3b4ffad](https://github.com/arnorafter/jeu-schtroumpfs/commit/d3b4ffad599b122e0ae4075844783711bb383cc0), correctif moteur [c726ad4d](https://github.com/arnorafter/jeu-schtroumpfs/commit/c726ad4de25431af9124c2d080c0b25b29369277), test final [97127dfa](https://github.com/arnorafter/jeu-schtrtroumpfs/commit/97127dfaeddbe503fe6f6d426f5c21809f6973d6).
+- **CI complète :** [run #51926166338](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51926166338) — **296/296 PASS, 0 échec**.
+- **Régressions ciblées :** [run #51926166276](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51926166276) — **SUCCESS**.
+- **Render :** code V303 confirmé **LIVE**, déploiement `dep-dcno8cnt1lnc73ap1kig`, commit exact `97127dfaeddbe503fe6f6d426f5c21809f6973d6`.
+- **Avancement métier :** base antérieure enregistrée dans V302 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**. Delta de cette livraison **+0,00 point** : aucun statut de tâche métier n'a été clôturé et le classeur source `maj69_2` n'a pas été récupéré pour un nouveau recalcul.
+- **Réconciliation des consignes :** le fichier `SUIVI/AVANCEMENT_HORAIRE.md` sur `main` est ancien (dernier relevé V152 du 20/12/2026, base V86 à 79,46 %). Les fichiers `SUIVI/CONTINUITE_INTER_DISCUSSIONS.md` et `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md` demandés sur `main` ne sont pas présents sous ces chemins (404). Ils ne sont donc pas remplacés par des suppositions ; la branche publiée `develop/bloc1-v136` et ses preuves techniques restent le périmètre d'exécution de ce cycle. La base V302 79,6804 % est conservée comme dernier chiffre enregistré, pas recalculée.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune règle économique ni aucun coefficient validé modifié. Aucune dépense ni activation de facturation. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** étendre le scénario à plusieurs projets simultanés partageant un village, contrôler les réserves cumulées par participant et l'absence de doublons d'infrastructure à travers plusieurs sauvegardes annuelles. Puis vérifier que l'infrastructure terminée influe sur le graphe de déplacement uniquement pour ses factions partenaires, sans modifier les coûts validés.
+
+---
+
 ## V302 — pénurie réelle et absence longue avec checkpoints annuels · 26 décembre 2026 · 09 h 06 (Europe/Paris)
 
 - **Travail livré :** extension de `ten_year_diplomacy_world_simulation.test.js` pour couvrir une pénurie réelle (bois et fibres à zéro) et l'absence d'un partenaire pendant plus d'un an, avec deux sauvegardes/rechargements intermédiaires.
