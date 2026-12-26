@@ -1,0 +1,53 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const E = require('./engine.js');
+
+function villageWithAnimal(animal) {
+  return {
+    faction: 'blue',
+    pop: 20,
+    food: 18,
+    wood: 100,
+    security: 90,
+    buildings: { garden: 1, kitchen: 1, warehouse: 1 },
+    animals: [animal],
+    people: Array.from({ length: 20 }, (_, i) => ({
+      id: 'resident-' + (i + 1),
+      name: 'Habitant ' + (i + 1),
+      role: 'ordinary',
+      job: 'rest',
+      health: 100,
+      fatigue: 0,
+      skill: 2,
+      traits: [],
+      skills: {}
+    }))
+  };
+}
+
+test('AI food reserve planning counts the species cost of a legacy animal type', () => {
+  const actor = villageWithAnimal({
+    id: 'legacy-stork',
+    type: 'stork',
+    health: 100,
+    trust: 60,
+    fatigue: 0,
+    available: true,
+    missionId: null
+  });
+
+  const jobs = E.allocateAI(actor);
+
+  // 20 residents require a base safety reserve of 30 food over the full
+  // planning horizon; the stork adds 0.8 * 6 = 4.8. With 18 food,
+  // the AI must prioritize one additional gardener.
+  assert.equal(jobs.gardener, 6);
+  assert.equal(jobs.gatherer, 4);
+});
+
+test('AI food reserve planning uses the same demand for current and legacy animal identities', () => {
+  const legacy = villageWithAnimal({ id: 'legacy-stork', type: 'stork', health: 100, trust: 60, fatigue: 0, available: true });
+  const current = villageWithAnimal({ id: 'current-stork', species: 'stork', health: 100, trust: 60, fatigue: 0, available: true });
+
+  assert.deepEqual(E.allocateAI(legacy), E.allocateAI(current));
+});
