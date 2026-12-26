@@ -4,7 +4,7 @@ const E=require('./engine.js');
 
 function settlement(person){
  return {
-  faction:'blue',pop:1,houses:0,food:100,wood:20,fibres:20,med:0,tools:0,
+  faction:'blue',pop:2,houses:0,food:100,wood:20,fibres:20,med:0,tools:0,
   health:100,morale:70,security:50,fatigue:0,buildings:{},people:[person]
  };
 }
@@ -14,7 +14,7 @@ test('agriculture skill changes the real monthly food stock production',()=>{
  const result=E.monthly(actor,0,'blue',{});
  assert.equal(result.effectiveJobs.gardener,1.05);
  assert.equal(result.gardenFoodProd,5.25);
- assert.equal(actor.food,100-1+5.25);
+ assert.equal(actor.food,100-2+5.25);
 });
 
 test('observation skill changes real food, wood and fibre gathering',()=>{
