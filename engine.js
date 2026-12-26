@@ -1619,7 +1619,9 @@
       health:clamp(Number(p.health??100),0,100),
       traits:Array.isArray(p.traits)?p.traits.slice():[]
     }));
-    const animal=Array.isArray(owner.animals)?owner.animals.find(a=>String(a.id??a.animalId)===String(mission.animalId)):null;
+    const preparationData=preparation&&typeof preparation==='object'&&!Array.isArray(preparation)?preparation:{};
+    const animal=mission.animalId==null?null:(Array.isArray(owner.animals)?owner.animals.find(a=>String(a.id??a.animalId)===String(mission.animalId)):null);
+    const animalReservationValid=!!(animal&&String(animal.missionId)===String(mission.id));
     const security=holder.security==null?null:clamp(Number(holder.security)||0,0,100);
     return {ok:true,assessment:{
       missionId:mission.id,prisonerId:String(mission.prisonerId),
@@ -1633,14 +1635,14 @@
       averageFatigue:average(memberData.map(p=>p.fatigue)),
       averageHealth:average(memberData.map(p=>p.health)),
       targetSecurity:security,
-      animal:animal?{id:animal.id??animal.animalId??null,species:animal.species||animal.type||null}:null,
+      animal:animalReservationValid?{id:animal.id??animal.animalId??null,species:animal.species||animal.type||null}:null,
       preparation:{
-        equipment:preparation.equipment??null,
-        routePrepared:preparation.routePrepared===true,
-        diversionPrepared:preparation.diversionPrepared===true,
-        hideoutPrepared:preparation.hideoutPrepared===true
+        equipment:preparationData.equipment??null,
+        routePrepared:preparationData.routePrepared===true,
+        diversionPrepared:preparationData.diversionPrepared===true,
+        hideoutPrepared:preparationData.hideoutPrepared===true
       },
-      missingFactors:[...(security===null?['target_security']:[]),...(!animal&&mission.animalId!=null?['assigned_animal']:[])]
+      missingFactors:[...(security===null?['target_security']:[]),...(mission.animalId!=null&&!animalReservationValid?['assigned_animal']:[])]
     }};
   }
 
