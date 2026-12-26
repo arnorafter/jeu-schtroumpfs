@@ -3065,6 +3065,6 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Couverture :** trois civilisations ; chaque test utilise une faction détentrice distincte de la faction sauveteuse. Contrôle du mois d'arrivée, du maintien des réservations des deux éclaireurs et de l'intégrité de la main-d'œuvre.
 - **Fichier modifié :** `save_rescue_mission_roundtrip_three_factions.test.js`. Aucun changement du moteur ni des règles économiques.
 - **Commit de test :** `c228d912c41b7d84492b1695407a7bb3fd12c905`.
-- **Validation :** workflow complet #52010847548 déclenché sur ce commit exact ; checkout et installation Node.js 22 réussis ; exécution de la suite complète encore en cours au moment de cette note. Ne pas considérer V340 validée avant lecture du résultat final et du journal.
+- **Validation :** workflow complet [#52010847548](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52010847548) terminé en succès sur le commit exact `c228d912c41b7d84492b1695407a7bb3fd12c905` ; checkout et installation Node.js 22 réussis ; journal relu : **401 tests réussis, 0 échec, 0 ignoré**. Le nouveau scénario de reprise du trajet est inclus dans la suite complète.
 - **Suivi officiel :** aucun pourcentage ni statut global modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, paramètre de paiement ou facturation touché.
 - **Suite :** après résultat CI, corriger toute anomalie éventuelle, puis couvrir la reprise effective de la décision de patrouille, de la résolution et du retour avec attente de logement.
