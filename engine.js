@@ -1591,7 +1591,31 @@
     return {ok:true,mission,team:reservation.team,cost:{food:3},housingRemaining:housing-(Number(owner.pop)||0)};
   }
 
-  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,animalMissionProvisionCost,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  function chooseRescuePatrolTactic(mission,choiceId,monthIndex=0){
+    if(!mission||mission.kind!=='prisoner_rescue'||mission.status!=='awaiting_patrol_decision')
+      return {ok:false,reason:'no_patrol_decision'};
+    const tactics={
+      hide:{label:'Se cacher',description:'L’équipe privilégie le camouflage et évite la patrouille.'},
+      opening:{label:'Profiter d’une ouverture',description:'L’équipe profite d’un passage momentanément moins surveillé.'},
+      retreat:{label:'Battre en retraite',description:'L’équipe renonce à l’approche et rentre au village sans tenter la libération.'}
+    };
+    const tactic=tactics[choiceId];
+    if(!tactic)return {ok:false,reason:'invalid_choice'};
+    mission.rescueTactic=choiceId;
+    mission.rescueTacticLabel=tactic.label;
+    mission.tacticChosenMonth=Number(monthIndex)||0;
+    if(choiceId==='retreat'){
+      mission.status='retreating';
+      mission.remaining=1;
+      mission.retreating=true;
+    }else{
+      mission.status='awaiting_resolution';
+      mission.retreating=false;
+    }
+    return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
+  }
+
+  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,chooseRescuePatrolTactic,animalMissionProvisionCost,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
