@@ -2630,3 +2630,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Bloc 1 uniquement ; Bloc 2 fermé ; règles et coefficients préservés ; aucune dépense.**
 - **Rapport :** [LIVRAISON_BLOC1_V313_2026-12-26.md](../LIVRAISON_BLOC1_V313_2026-12-26.md).
 
+
+
+### Validation complémentaire V314 — simulation économique de cinq ans sur les trois factions · 26 décembre 2026 · 12 h 04 (Europe/Paris)
+
+- **Test ajouté :** `three_faction_five_year_economy_save_reload.test.js` (commit [1496fcc](https://github.com/arnorafter/jeu-schtroumpfs/commit/1496fcc34ea5a0375c1f83b39e2baec13a0fca0f)).
+- **Scénario :** 60 mois consécutifs pour les factions bleue, noire et filles ; économie mensuelle réelle, coûts d'entretien, production alimentaire/bois/fibres, constructions autonomes, contrôles de stocks finis et non négatifs et audit de main-d'œuvre à chaque mois.
+- **Persistance :** cinq checkpoints annuels ; sauvegarde/rechargement de l'ensemble du monde puis comparaison exacte des stocks et chantiers actifs avant/après restauration.
+- **Résultats mesurés :** chaque faction paie ses coûts d'entretien, produit les trois ressources contrôlées et démarre puis achève deux constructions au cours des cinq ans. Aucun stock négatif ni anomalie d'intégrité.
+- **Validation sur la tête courante de branche :** branche `develop/bloc1-v136`, commit [dc300cc](https://github.com/arnorafter/jeu-schtroumpfs/commit/dc300cc0ad4c11f84f48fec6b1c406983cec426f) ; suite complète **310/310 PASS, 0 échec**, Node.js 22 — [run 51935541688](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51935541688). Le test économique de cinq ans est inclus dans cette exécution finale.
+- **Avancement métier :** dernier relevé connu du classeur `maj69_2` : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Aucun statut métier clôturé par ce test de robustesse ; delta officiel **+0,00 point**.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun changement de moteur, aucune règle ni coefficient validé modifié. Aucune dépense. Aucun test manuel iPhone/Safari revendiqué.
+- **Suite proposée :** refaire le scénario sur des stocks de départ faibles et des pénuries saisonnières, puis vérifier que la reprise des constructions et des projets partagés ne contourne jamais les réserves protégées ; corriger le moteur uniquement si une anomalie est reproduite.
+
