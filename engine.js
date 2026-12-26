@@ -565,8 +565,17 @@
     watch:{name:'Tour de guet',wood:6,stone:5,fibres:0,duration:2,builders:1},
     house:{name:'Maison champignon',wood:8,stone:0,fibres:4,duration:2,builders:2}
   };
+  function quarantineUnknownAIConstruction(actor){
+    const construction=actor?.construction;
+    if(!construction||AI_BUILDING_PLANS[construction.id])return false;
+    actor.constructionIssues=Array.isArray(actor.constructionIssues)?actor.constructionIssues:[];
+    actor.constructionIssues.push({...construction,reason:'invalid_building'});
+    actor.construction=null;
+    return true;
+  }
   function startAIConstruction(actor){
     if(!actor||typeof actor!=='object')return {started:false,reason:'invalid_actor'};
+    quarantineUnknownAIConstruction(actor);
     if(actor.construction)return {started:false,reason:'construction_active'};
     const pop=Math.max(0,Number(actor.pop)||0), houses=Math.max(0,Number(actor.houses)||0);
     const people=Array.isArray(actor.people)?actor.people:[];
@@ -597,7 +606,10 @@
     const c=actor?.construction;
     if(!c)return {advanced:false,completed:false,reason:'no_construction'};
     const plan=AI_BUILDING_PLANS[c.id];
-    if(!plan)return {advanced:false,completed:false,reason:'unknown_building'};
+    if(!plan){
+      quarantineUnknownAIConstruction(actor);
+      return {advanced:false,completed:false,reason:'unknown_building',quarantined:true};
+    }
     const builders=Math.max(0,Number(activeBuilders)||0);
     if(builders<plan.builders)return {advanced:false,completed:false,reason:'builders_required',required:plan.builders,activeBuilders:builders,remaining:c.remaining};
     c.remaining=Math.max(0,(Number(c.remaining)||0)-1);
@@ -636,6 +648,7 @@
     return {ok:true,mission,team:selected,workCap,alreadyOnMission};
   }
   function allocateAI(actor){
+    quarantineUnknownAIConstruction(actor);
     const people=actor.people||(actor.people=[]);
     normalizePersonIdentityConflicts(actor);
     const pool=people.filter(p=>!p.missionId&&!p.identityConflict);
@@ -668,7 +681,7 @@
     // timber falls below a safe reserve; black gatherers already collect extra wood.
     // A low food reserve temporarily takes precedence over the second builder.
     let builderTarget=0;
-    if(actor.construction)builderTarget=2;
+    if(actor.construction&&AI_BUILDING_PLANS[actor.construction.id])builderTarget=2;
     else if(actor.faction==='black'&&woodStock<Math.max(18,population*1.2))builderTarget=1;
     else if(actor.faction!=='black'&&woodStock<Math.max(30,population*2.5))builderTarget=2;
     const animalFoodDemand=(actor.animals||[]).filter(a=>!a.missionId).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species||a.type]?.food??.5),0);
