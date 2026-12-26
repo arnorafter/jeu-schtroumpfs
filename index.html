@@ -71,7 +71,13 @@ function renderPrisonerControls(i,a){
  const captureLabel=canCapture?'Tenter une capture · 2 rations':'Capture indisponible · relation trop élevée';
  return `<div class="notice"><b>🕊️ Captures et retours</b><div class="item-foot"><button class="secondary" onclick="captureRival(${i})" ${canCapture?'':'disabled'}>${captureLabel}</button></div>
  ${heldByRival.length?heldByRival.map(x=>`<p class="small">🔒 ${esc(x.name||'Habitant')} · détenu chez ${esc(a.name)} <button class="secondary" onclick="releasePrisoner(${i},'${prisonerIdArg(x.id)}')">Libérer sans rançon</button></p>`).join(''):'<p class="small">Aucun de tes habitants n’est détenu par ce peuple.</p>'}
- ${heldByPlayer.length?heldByPlayer.map(x=>`<p class="small">🏠 ${esc(x.name||'Habitant')} · détenu dans ton village <button class="secondary" onclick="releaseCapturedResident(${i},'${prisonerIdArg(x.id)}')">Rendre à son peuple</button></p>`).join(''):'<p class="small">Tu ne détiens aucun habitant de ce peuple.</p>'}
+ ${heldByPlayer.length?heldByPlayer.map(x=>{
+   const prisonerId=String(x.id??x.personId);
+   const mission=(state.missions||[]).find(m=>m&&m.kind==='prisoner_rescue'&&String(m.prisonerId)===prisonerId&&m.targetFaction===a.faction);
+   const missionLabel=mission?(mission.status==='awaiting_resolution'?'Équipe arrivée · résolution du sauvetage à développer':`Équipe en route · ${mission.remaining} mois restants`):'';
+   return `<p class="small">🏠 ${esc(x.name||'Habitant')} · détenu dans ton village</p>${mission?`<p class="small">🧭 ${missionLabel}</p>`:`<div class="item-foot"><button class="secondary" onclick="launchRescue(${i},'${prisonerIdArg(prisonerId)}','cautious')" ${state.food<3?'disabled':''}>Sauvetage prudent · 3 mois</button><button class="secondary" onclick="launchRescue(${i},'${prisonerIdArg(prisonerId)}','rapid')" ${state.food<3?'disabled':''}>Sauvetage rapide · 2 mois</button></div>`}
+ `;
+ }).join(''):'<p class="small">Tu ne détiens aucun habitant de ce peuple.</p>'}
  </div>`;
 }
 function renderPane(){let p=$('#pane');if(tab==='village'){p.innerHTML=`<div class="section-head"><h3>Le cœur du village</h3><span class="pill">${names[state.faction]}</span></div><div class="cards"><div class="item"><h4>🥣 Cuisine commune</h4><p>Un cuisinier actif améliore le moral du village.</p><span class="pill">${state.buildings.kitchen||0} niveau · ${Math.round(((state.serviceLast||{}).kitchen||0)*100)} % de service</span></div><div class="item"><h4>🌱 Potager</h4><p>Chaque niveau augmente de 10 % la récolte alimentaire du village, en complément des habitants affectés au jardin et des bonus saisonniers.</p><span class="pill">${state.buildings.garden||0} niveau · +${Math.round((state.buildings.garden||0)*10)} % de récolte</span></div><div class="item"><h4>🧺 Entrepôt</h4><p>Le bâtiment augmente le stockage ; un responsable améliore encore l’organisation des réserves.</p><span class="pill">${Math.round(90+30*(state.buildings.warehouse||0)+15*((state.serviceLast||{}).warehouse||0))} rations max · ${Math.round(((state.serviceLast||{}).warehouse||0)*100)} % de service</span></div><div class="item"><h4>🛠️ Atelier</h4><p>Un artisan fabrique progressivement des outils.</p><span class="pill">${Math.round(((state.serviceLast||{}).workshop||0)*100)} % de service</span></div><div class="item"><h4>❤️ Infirmerie</h4><p>Un soigneur et des plantes médicinales accélèrent la récupération.</p><span class="pill">${Math.round(((state.serviceLast||{}).infirmary||0)*100)} % de service</span></div><div class="item"><h4>🛡️ Tour de guet</h4><p>Un garde améliore progressivement la sécurité du village.</p><span class="pill">Sécurité : ${Math.round(state.security||50)}/100</span></div><div class="item"><h4>🧭 Prochaine étape</h4><p>Explore la prairie ou la forêt profonde pour trouver des ressources supplémentaires.</p><button class="secondary" onclick="switchTab('map')">Voir la carte</button></div></div>`}
@@ -115,6 +121,17 @@ function finishMission(m){
 function advanceMissions(){
  (state.missions||[]).slice().forEach(m=>{
    if(m.pendingDecision||state.pendingEvent)return;
+   if(m.kind==='prisoner_rescue'){
+     if(m.status==='awaiting_resolution')return;
+     m.remaining=Math.max(0,(Number(m.remaining)||0)-1);
+     if(m.remaining<=0){
+       m.remaining=0;m.status='awaiting_resolution';m.arrivedMonth=mindex();
+       addlog(`L’équipe de sauvetage arrive chez ${m.targetName}. La résolution attend les décisions et règles de risque dédiées.`);
+     }else{
+       addlog(`L’équipe de sauvetage poursuit sa route vers ${m.targetName} : ${m.remaining} mois restants.`);
+     }
+     return;
+   }
    if(m.retreating){m.remaining--;if(m.remaining<=0)finishMission(m);return;}
    const members=m.team.map(i=>state.people[i]).filter(Boolean);
    const avgSkill=members.length?members.reduce((s,p)=>s+(p.skill||1),0)/members.length:1;
@@ -167,6 +184,19 @@ function releaseCapturedResident(i,id){
  addlog(`${result.resident.name||result.prisonerId} est rendu à la communauté ${owner.name}.`);
  render();popup('Libération effectuée',`${result.resident.name||'L’habitant'} retrouve son peuple. Ses données individuelles sont préservées.`);
 }
+function launchRescue(i,id,approach){
+ const holder=state.ai[i];if(!holder)return;
+ const result=window.SmurfEngine.startRescueMission(state,holder,id,approach,mindex());
+ if(!result.ok){
+  const messages={prisoner_not_found:'Cet habitant n’est plus détenu par ce peuple.',housing:'Ton village doit conserver une place libre pour accueillir l’habitant au retour.',provisions:'Il faut trois rations disponibles pour lancer le sauvetage.',mission_work_cap:'La capacité de travail est déjà entièrement mobilisée.',no_scouts:'Aucun éclaireur suffisamment disponible ne peut partir.',invalid_approach:'Cette approche n’est pas reconnue.',invalid_participants:'Les deux villages ne peuvent pas lancer cette expédition.'};
+  return popup('Sauvetage impossible',messages[result.reason]||'Les conditions de départ ne sont pas réunies.');
+ }
+ const names=result.team.map(p=>p.name||'un éclaireur').join(' et ');
+ addlog(`Une expédition de sauvetage part vers ${holder.name} par approche ${approach==='cautious'?'prudente':'rapide'} avec ${result.team.length} éclaireur(s).`);
+ render();
+ popup('Expédition de sauvetage lancée',`${names} part(ent) retrouver ${result.mission.prisonerId}. Durée prévue : ${result.mission.total} mois. Trois rations ont été engagées. L’issue ne sera pas décidée automatiquement tant que les règles de résolution ne sont pas validées.`);
+}
+
 function proposeTrade(i,give,receive,giveAmount,receiveAmount){const a=state.ai[i];if(!a?.known)return;const result=window.SmurfEngine.resolveTradeOffer(state,a,{give,receive,giveAmount,receiveAmount});if(!result.ok){return popup('Proposition impossible',result.reason==='sender_stock'?'Ton village ne possède pas assez de ressources pour cette offre.':'Cette proposition ne peut pas être envoyée.');}if(result.accepted){addlog(`Troc conclu avec ${a.name} : ${giveAmount} ${give} contre ${receiveAmount} ${receive}.`);render();popup('Accord commercial conclu',`Les ressources ont été échangées. La relation avec ${a.name} progresse.`);}else{addlog(`Le peuple ${a.name} refuse le troc proposé (${result.reason==='unavailable'?'ressources indisponibles':'offre jugée déséquilibrée'}).`);render();popup('Proposition refusée',result.reason==='unavailable'?'Le peuple ne dispose pas actuellement de la quantité demandée. Aucun stock n’a été révélé.':'Le peuple estime que l’échange n’est pas suffisamment équilibré. Aucune ressource n’a été transférée.');}}
 function selectAnimal(id){selectedAnimalId=selectedAnimalId===id?null:id;selectedRouteIndex=0;render();}
 function assignTrait(i,trait){const p=state?.people?.[i];if(!p)return;p.traits=trait?[trait]:[];addlog(`${p.name} révèle un trait : ${trait||'aucun'}.`);render()}
