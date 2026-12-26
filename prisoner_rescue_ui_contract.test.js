@@ -26,7 +26,7 @@ test('diplomacy screen offers both rescue approaches for a resident held by a ri
   assert.ok(html.includes('Sauvetage vers ${esc(m.targetName)}'));
   assert.ok(html.includes('patrouille rencontrée · décision requise'));
   assert.ok(html.includes('retour au village dans ${m.remaining} mois'));
-  assert.ok(html.includes('équipe arrivée, résolution en attente'));
+  assert.ok(html.includes('choix « ${esc(m.rescueTacticLabel||\'enregistré\')} » · résolution en attente'));
 });
 
 test('rescue launch UI calls the engine and reports the confirmed duration and provisions', () => {
