@@ -185,3 +185,30 @@ test('reciprocal exchange checks both housing capacities before moving either re
   assert.equal(blue.prisoners.length, 1);
   assert.equal(black.prisoners.length, 1);
 });
+
+test('captured resident and custody metadata survive a complete save and reload', () => {
+  const player = village('blue');
+  const rival = village('black');
+  const captured = E.resolveCapture(player, rival, -30, 11);
+  assert.equal(captured.ok, true);
+  const world = E.createSharedWorld(20261226, 'blue');
+  const state = {
+    ...player,
+    ai: [rival, village('girls')],
+    sharedWorld: world,
+    seed: 20261226,
+    missions: [],
+    eventQueue: [],
+    pendingEvent: null
+  };
+
+  const saved = E.serializeSaveState(state);
+  assert.equal(saved.ok, true, JSON.stringify(saved));
+  const loaded = E.parseSaveState(saved.serialized);
+  assert.equal(loaded.ok, true, JSON.stringify(loaded));
+  assert.deepEqual(loaded.state.prisoners, player.prisoners);
+  assert.deepEqual(loaded.state.ai[0].people, rival.people);
+  assert.equal(loaded.state.prisoners[0].resident.health, 73);
+  assert.equal(loaded.state.prisoners[0].resident.fatigue, 41);
+  assert.deepEqual(loaded.state.prisoners[0].resident.skills, { agriculture: 5, construction: 3 });
+});
