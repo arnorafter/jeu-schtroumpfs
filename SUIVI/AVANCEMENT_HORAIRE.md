@@ -2969,3 +2969,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Gouvernance :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié. Aucun fichier XLSX ni pourcentage officiel modifié. Aucune dépense ni activation de facturation. Aucun statut Render LIVE ni test physique iPhone/Safari revendiqué.
 - **Suite :** retrouver la formule validée de résolution du sauvetage dans les archives du projet ou formaliser explicitement ses coefficients avant d'implémenter le jet final. Vérifier ensuite que les IA utilisent le même résolveur et les mêmes choix.
 
+
+
+
+## V334 — préparation vérifiable du résolveur de sauvetage · 26 décembre 2026
+
+- **Code :** ajout de `buildRescueAssessment` dans `engine.js`. La fonction vérifie la mission et le captif, contrôle les réservations d'éclaireurs et expose les compétences, fatigue, santé, tactique, sécurité adverse, animal assigné et préparation.
+- **Prudence de conception :** aucun jet de réussite ni coefficient n'est inventé. Les valeurs de sécurité inconnues restent nulles et sont signalées dans `missingFactors`. L'évaluation est en lecture seule.
+- **Tests ajoutés :** `prisoner_rescue_assessment.test.js`, quatre scénarios (facteurs, état prématuré, captif absent, réservation invalide sans mutation).
+- **Fichiers modifiés :** `engine.js`, `prisoner_rescue_assessment.test.js`, `SUIVI/AVANCEMENT_HORAIRE.md`, `LIVRAISON_BLOC1_V334_2026-12-26.md`.
+- **Tests :** en attente du workflow GitHub Actions complet sur le commit de livraison.
+- **Suivi officiel :** aucun statut ni pourcentage modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique, paiement ou facturation modifié.
+- **Suite :** raccorder l'évaluation commune au résolveur final après validation des coefficients, puis réutiliser le même calcul pour les IA.
