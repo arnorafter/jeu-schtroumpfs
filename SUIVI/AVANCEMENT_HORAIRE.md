@@ -2938,3 +2938,19 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Gouvernance :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié au-delà des 3 rations déjà spécifiées pour le lancement. Aucune dépense ni activation de facturation. Aucun statut Render LIVE ni test physique iPhone/Safari revendiqué.
 - **Suite :** retrouver les règles validées de risque et d'intervention ; développer les choix de patrouille (se cacher, profiter d'une ouverture, battre en retraite) sans transformer une valeur non validée en règle du jeu.
 
+
+
+## V332 — accueil BD par civilisation et nouvelles non lues · 26 décembre 2026
+
+- **Accueil de nouvelle partie :** une bulle BD apparaît au démarrage, avec une voix propre au peuple : Schtroumpfette pour les bleus, chef noir pour les noirs, Saule pour le village des filles.
+- **Accueil à la reprise :** le message change de personnage et de ton : Grand Schtroumpf, éclaireur noir ou Tempête. Si un événement joueur est déjà en attente, l'accueil est présenté après sa résolution pour ne pas masquer une décision.
+- **Actualités non lues :** `addlog` enregistre désormais les événements dans une file `unreadNews` horodatée et sérialisée avec la partie. La bulle affiche au maximum les quatre plus récentes. La file est limitée à 30 entrées afin de préserver la taille des sauvegardes.
+- **Actions autonomes des IA :** trocs, accords, visites, aides et projets communs passent désormais par le même journal de partie ; ils peuvent donc apparaître dans les nouvelles depuis la dernière visite.
+- **Anciennes sauvegardes :** si la file n'existe pas, les quatre entrées récentes du journal sont reprises comme actualités initiales. À la fermeture de l'accueil après reprise, les nouvelles sont marquées lues et la sauvegarde existante est actualisée. Pour une nouvelle partie non encore sauvegardée, la lecture est conservée en mémoire jusqu'à la sauvegarde manuelle.
+- **Présentation :** la bulle possède un contour et une pointe de dialogue de style BD, adaptés à l'écran mobile et ordinateur.
+- **Tests :** nouveau fichier `welcome_bubble.test.js`, cinq scénarios couvrent les voix des trois peuples, l'accueil à la reprise, la limite de quatre nouvelles, la mise à jour de la sauvegarde, le journal des actions IA et le cycle sauvegarde/reprise.
+- **Validation complète sur le commit testé** `91b465514bb05343d7cd2237779fca8b349508be` : [GitHub Actions #51987522539](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51987522539) — **359 tests réussis, 0 échec, 0 ignoré**. Le journal confirme les cinq scénarios d'accueil et de persistance.
+- **Suivi métier :** aucun fichier XLSX ni pourcentage officiel modifié. La copie de suivi à la racine du dépôt reste antérieure à la version Maj70 retrouvée dans la bibliothèque ; les versions seront rapprochées avant de modifier les statuts et le taux global.
+- **Gouvernance :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié. Aucune dépense ni activation de facturation. Aucun statut Render LIVE ni test physique iPhone/Safari revendiqué.
+- **Suite :** reprendre la progression du sauvetage : incidents de patrouille et choix cliquables, en s'appuyant sur les règles de confrontation familiales du classeur. Les probabilités de résolution restent à vérifier avant de coder le résultat final.
+
