@@ -16,8 +16,8 @@ Aucun changement du moteur, des règles de recherche, des coefficients ou de l'�
 
 Commit de test : [1b8ec466f0b1536e729d252eea67e52ce8e95d98](https://github.com/arnorafter/jeu-schtroumpfs/commit/1b8ec466f0b1536e729d252eea67e52ce8e95d98).
 
-- Régressions ciblées : [run 51934437281](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51934437281), terminé avec succès.
-- Suite complète : [run 51934437342](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51934437342), encore en cours lors de la rédaction. Aucun PASS complet n'est revendiqué tant que ce run n'est pas terminé.
+- Régressions ciblées : **244/244 PASS, 0 échec** ([run 51934437281](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51934437281)).
+- Suite complète : **303/303 PASS, 0 échec** ([run 51934437342](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51934437342)). Le nouveau scénario est le test 285 de la suite complète et le test 241 de la régression ciblée.
 
 ## Résultats précédents validés
 
