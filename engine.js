@@ -567,7 +567,7 @@
   };
   function quarantineUnknownAIConstruction(actor){
     const construction=actor?.construction;
-    if(!construction||construction.source!=='ai'||AI_BUILDING_PLANS[construction.id])return false;
+    if(!construction||AI_BUILDING_PLANS[construction.id])return false;
     actor.constructionIssues=Array.isArray(actor.constructionIssues)?actor.constructionIssues:[];
     actor.constructionIssues.push({...construction,reason:'invalid_building'});
     actor.construction=null;
@@ -575,7 +575,6 @@
   }
   function startAIConstruction(actor){
     if(!actor||typeof actor!=='object')return {started:false,reason:'invalid_actor'};
-    quarantineUnknownAIConstruction(actor);
     if(actor.construction)return {started:false,reason:'construction_active'};
     const pop=Math.max(0,Number(actor.pop)||0), houses=Math.max(0,Number(actor.houses)||0);
     const people=Array.isArray(actor.people)?actor.people:[];
@@ -597,7 +596,7 @@
       actor.wood=Math.max(0,(Number(actor.wood)||0)-plan.wood);
       actor.stone=Math.max(0,(Number(actor.stone)||0)-plan.stone);
       actor.fibres=Math.max(0,(Number(actor.fibres)||0)-plan.fibres);
-      actor.construction={id,name:plan.name,remaining:plan.duration,total:plan.duration,source:'ai'};
+      actor.construction={id,name:plan.name,remaining:plan.duration,total:plan.duration};
       return {started:true,id,name:plan.name,cost:{wood:plan.wood,stone:plan.stone,fibres:plan.fibres},duration:plan.duration,builders:plan.builders};
     }
     return {started:false,reason:candidates.length?'resources':'no_need'};
@@ -648,7 +647,6 @@
     return {ok:true,mission,team:selected,workCap,alreadyOnMission};
   }
   function allocateAI(actor){
-    quarantineUnknownAIConstruction(actor);
     const people=actor.people||(actor.people=[]);
     normalizePersonIdentityConflicts(actor);
     const pool=people.filter(p=>!p.missionId&&!p.identityConflict);
