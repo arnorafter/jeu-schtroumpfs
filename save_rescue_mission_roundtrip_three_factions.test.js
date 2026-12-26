@@ -63,3 +63,32 @@ test('rescue mission state survives save/load checkpoints for all three civiliza
     }
   }
 });
+
+
+test('a travelling rescue mission continues its journey after loading for each civilization',()=>{
+  const targets={blue:'black',black:'girls',girls:'blue'};
+  for(const faction of ['blue','black','girls']){
+    const {owner,holder}=rescueWorld(faction,'travelling');
+    const target=targets[faction];
+    holder.faction=target;
+    holder.prisoners[0].ownerFaction=faction;
+    holder.prisoners[0].captorFaction=target;
+    owner.missions[0].targetFaction=target;
+    const state={...owner,ai:[holder],seed:20261226,month:12,year:2};
+    const saved=E.serializeSaveState(state);
+    assert.equal(saved.ok,true,faction+' save before travel');
+    const loaded=E.parseSaveState(saved.serialized);
+    assert.equal(loaded.ok,true,faction+' reload before travel');
+    const restored=loaded.state;
+    const mission=restored.missions[0];
+    const context={factions:[restored,restored.ai[0]],monthIndex:13};
+    const first=E.advanceAIRescueMission(restored,mission,context,()=>.1);
+    assert.equal(first.status,'travelling',faction+' first resumed month');
+    assert.equal(mission.remaining,1,faction+' remaining after first resumed month');
+    const second=E.advanceAIRescueMission(restored,mission,{...context,monthIndex:14},()=>.1);
+    assert.equal(second.status,'awaiting_patrol_decision',faction+' arrival after reload');
+    assert.equal(mission.arrivedMonth,14,faction+' arrival month');
+    assert.ok(restored.people.slice(0,2).every(p=>p.missionId===mission.id),faction+' scouts stay assigned');
+    assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[],faction+' workforce after resumed travel');
+  }
+});
