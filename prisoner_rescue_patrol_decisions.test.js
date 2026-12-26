@@ -47,3 +47,29 @@ test('invalid or duplicate rescue patrol decisions do not alter the mission',()=
   assert.deepEqual(E.chooseRescuePatrolTactic(m,'opening',12),{ok:false,reason:'no_patrol_decision'});
   assert.equal(JSON.stringify(m),chosen);
 });
+
+
+test('a chosen rescue patrol tactic survives saving and reloading the campaign',()=>{
+  const m=mission();
+  E.chooseRescuePatrolTactic(m,'hide',11);
+  const state={
+    faction:'blue',name:'Village bleu',pop:4,houses:3,food:9,wood:10,fibres:10,stone:10,
+    people:[
+      {id:'s1',name:'Éclaireur 1',job:'scout',health:100,fatigue:15,skill:4,missionId:m.id},
+      {id:'s2',name:'Éclaireur 2',job:'scout',health:100,fatigue:20,skill:3,missionId:m.id},
+      {id:'p3',name:'Habitant 3',job:'gardener',health:100,fatigue:0,skill:2},
+      {id:'p4',name:'Habitant 4',job:'gatherer',health:100,fatigue:0,skill:2}
+    ],
+    missions:[m],prisoners:[],ai:[],seed:1234,year:1,month:0,
+    sharedWorld:E.createSharedWorld(1234,'blue'),eventQueue:[],pendingEvent:null,log:[]
+  };
+  const saved=E.serializeSaveState(state);
+  assert.equal(saved.ok,true,JSON.stringify(saved));
+  const loaded=E.parseSaveState(saved.serialized);
+  assert.equal(loaded.ok,true,JSON.stringify(loaded));
+  const restored=loaded.state.missions.find(x=>x.id===m.id);
+  assert.equal(restored.status,'awaiting_resolution');
+  assert.equal(restored.rescueTactic,'hide');
+  assert.equal(restored.rescueTacticLabel,'Se cacher');
+  assert.equal(restored.tacticChosenMonth,11);
+});
