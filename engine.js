@@ -1606,7 +1606,7 @@
     mission.tacticChosenMonth=Number(monthIndex)||0;
     if(choiceId==='retreat'){
       mission.status='retreating';
-      mission.remaining=1;
+      mission.remaining=Math.max(1,Math.floor(Number(mission.total)||Number(mission.remaining)||1));
       mission.retreating=true;
     }else{
       mission.status='awaiting_resolution';
