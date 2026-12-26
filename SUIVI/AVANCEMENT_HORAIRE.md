@@ -2954,3 +2954,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Gouvernance :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié. Aucune dépense ni activation de facturation. Aucun statut Render LIVE ni test physique iPhone/Safari revendiqué.
 - **Suite :** reprendre la progression du sauvetage : incidents de patrouille et choix cliquables, en s'appuyant sur les règles de confrontation familiales du classeur. Les probabilités de résolution restent à vérifier avant de coder le résultat final.
 
+
+
+## V333 — décisions de patrouille sur les missions de sauvetage · 26 décembre 2026
+
+- **Écart de livraison identifié :** le classeur Maj70 marque la tâche 438 « incidents de patrouille et décisions pendant un sauvetage » comme terminée, mais la branche réelle ne comportait ni les trois boutons ni le traitement de ces décisions. La carte et l'écran Diplomatie s'arrêtaient à « résolution en attente ». Aucun statut du classeur n'est modifié sur la seule base de ce constat.
+- **Arrivée chez le peuple détenteur :** la mission passe maintenant à `awaiting_patrol_decision`. L'écran Relations propose trois choix cliquables et familiaux : « Se cacher », « Profiter d'une ouverture », « Battre en retraite ».
+- **Camouflage / ouverture :** le choix est enregistré dans la mission (`rescueTactic`, libellé et mois de décision) et la mission passe à `awaiting_resolution`. L'écran Diplomatie et la carte affichent le choix. Aucun succès, échec ou libération n'est simulé à ce stade.
+- **Retraite :** la mission passe à `retreating`; le retour reprend la durée de trajet déjà prévue pour l'approche initiale (`mission.total`), sans nouveau coefficient de durée. À l'arrivée au village, les réservations des éclaireurs sont libérées et le prisonnier reste détenu.
+- **Sauvegarde :** le choix tactique est conservé dans la sauvegarde/reprise.
+- **Tests :** les tests vérifient les trois choix, le rejet des choix invalides ou répétés, l'arrivée et l'attente de décision, la retraite avec libération des éclaireurs, l'affichage sur la carte et la persistance du choix.
+- **Suite complète sur le commit testé** `024268a236578876db8d5612864f7c7e598cc55a` : [GitHub Actions #51988476403](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51988476403) — **366 tests réussis, 0 échec, 0 ignoré**.
+- **Limite volontaire :** le classeur précise que la réussite dépend des compétences, de la préparation, des animaux et de la sécurité adverse, mais les recherches dans les versions Maj70/Maj72 n'ont pas retrouvé de coefficients numériques détaillés. Le résolveur final probabiliste (succès/échec gradué, retour/libération du captif) reste à raccorder. Aucune probabilité ni pénalité de fatigue/blessure n'a été inventée.
+- **Gouvernance :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique validé modifié. Aucun fichier XLSX ni pourcentage officiel modifié. Aucune dépense ni activation de facturation. Aucun statut Render LIVE ni test physique iPhone/Safari revendiqué.
+- **Suite :** retrouver la formule validée de résolution du sauvetage dans les archives du projet ou formaliser explicitement ses coefficients avant d'implémenter le jet final. Vérifier ensuite que les IA utilisent le même résolveur et les mêmes choix.
+
