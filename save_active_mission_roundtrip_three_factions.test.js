@@ -34,6 +34,8 @@ test('active expedition save/load/return and post-return care stay coherent for 
   assert.equal(actor.animals[0].available,false);
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[],faction+' restored reservations');
 
+  const awayMonth=E.monthly(actor,0,faction,{});
+  assert.ok(awayMonth);
   const returned=E.advanceAIMissions(actor,{seed:3100,monthIndex:0},()=>0.5);
   assert.equal(returned.completed.length,1,faction+' returns once');
   assert.equal(actor.people[0].missionId,undefined);
@@ -44,7 +46,9 @@ test('active expedition save/load/return and post-return care stay coherent for 
 
   const care=E.careAnimals(actor);
   assert.equal(care.fed,1,faction+' companion receives care');
-  const economy=E.monthly(actor,1,faction,{});
+  const recovery=E.monthly(actor,1,faction,{});
+  assert.equal(recovery.injuriesTreated,1,faction+' infirmary resumes care');
+  const economy=E.monthly(actor,2,faction,{});
   assert.equal(economy.activeJobCounts.gardener,1,faction+' returned resident resumes work');
   assert.ok(economy.foodProd>0,faction+' production resumes');
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[],faction+' final integrity');
