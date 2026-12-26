@@ -3107,3 +3107,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement métier :** aucun pourcentage ni statut global modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Gouvernance :** aucun changement du moteur, des règles, coûts ou coefficients validés. Aucune dépense, activation de facturation ou modification des moyens de paiement.
 - **Suite immédiate :** faire exécuter ce nouveau test dans la suite complète dès qu'un workflow est disponible, lire le résultat réel et corriger toute anomalie avant de le considérer terminé.
+
+
+## V344 — validation du retour après attente prolongée · 26 décembre 2026
+
+- **État réel :** branche develop/bloc1-v136 vérifiée. Le commit de test 044a57bb21d4124f3af33033c5f9d001b16187d6 est bien suivi du workflow GitHub Actions [#52018293678](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52018293678), job full-node-test-suite terminé en succès. Le journal de ce job indique **403 tests, 403 réussis, 0 échec, 0 ignoré** sous Node.js 22. Le workflow utilise l'étape « Checkout exact branch commit » ; le run est associé au commit de test ci-dessus.
+- **Vérification précédente :** la suite sur le commit moteur/test 8520c3e1520819453b051b9c0d2c713d10e20b31 avait 402/402 tests réussis. Le nouveau test V343 est donc inclus dans le passage à 403 tests réussis.
+- **Scénario validé :** pour chacune des trois civilisations, quatre cycles successifs d'attente de logement avec sauvegarde/rechargement ; captif toujours détenu pendant l'attente, équipe libérée, aucune duplication, audit de main-d'œuvre propre ; retour unique après libération d'une place.
+- **Fichier de test ajouté :** save_rescue_mission_roundtrip_three_factions.test.js. Commit : 044a57bb21d4124f3af33033c5f9d001b16187d6. Aucun changement moteur dans cette livraison.
+- **État de progression :** aucun pourcentage modifié ; une couverture de régression est terminée et vérifiée, mais cela ne clôt pas le Bloc 1. Bloc 2 reste fermé.
+- **Prochaine tâche :** étendre les tests aux interactions entre plusieurs missions de sauvetage simultanées et vérifier qu'une même personne ou un même captif ne peut être engagé deux fois.
+- **Gouvernance :** aucun changement de règles, coûts ou coefficients validés ; aucune dépense, activation de facturation ou modification des paiements.
