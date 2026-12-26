@@ -3033,3 +3033,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation finale :** [GitHub Actions #51997284469](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51997284469), commit exact `7ab748f15096f03a0b3add6326ac236b86aa437e` — **394 tests réussis, 0 échec, 0 ignoré**. Node.js 22 sur GitHub Actions ; journal complet conservé dans l'artefact `bloc1-full-test-log`.
 - **Suivi officiel :** aucun pourcentage ni statut global modifié. Les coefficients de réussite des sauvetages restent provisoires et non validés. Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense ni modification de paiement.
 - **Prochain travail :** tester les sauvetages autonomes sur des campagnes longues où les factions peuvent subir simultanément pénuries alimentaires, blessures et logements saturés, sans toucher aux coefficients non validés.
+
+
+## V338 — résistance des sauvetages IA aux pénuries et aux blessures · 26 décembre 2026
+
+- **Périmètre :** Bloc 1 uniquement. Ajout du test d'intégration `ai_rescue_economy_stress.test.js`, sans modification du moteur ni des règles économiques.
+- **Prérequis de départ :** vérification du refus de lancer un sauvetage lorsque la réserve de nourriture est insuffisante, lorsque le logement est saturé ou lorsque les éclaireurs disponibles sont blessés/épuisés. Les ressources, les réservations et la détention doivent rester inchangées après un refus.
+- **Retour d'une mission :** scénario combinant nourriture à zéro, éclaireurs blessés et épuisés, et logement complet au retour. L'équipe est libérée, le captif reste détenu tant qu'il n'y a pas de place, puis rejoint son village dès qu'un logement se libère.
+- **Répétabilité :** 24 graines déterministes contrôlent l'absence de départ et l'absence de mutation quand les prérequis échouent.
+- **Validation complète :** GitHub Actions [run #51999343796](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51999343796), commit exact `6485df1c8c3f20c50aa6ad7d48ab86dcba7b244f` — **399 tests réussis, 0 échec, 0 ignoré** avec Node.js 22. Le journal complet est conservé dans l'artefact `bloc1-full-test-log`.
+- **Conclusion :** les cinq nouveaux tests passent. Aucun défaut moteur n'a été révélé ; aucune modification de code de production, de coefficient de sauvetage ou de règle économique n'est justifiée par ce contrôle.
+- **Suivi officiel :** aucun statut ni pourcentage global modifié ; aucune tâche du classeur n'est clôturée par ce seul ajout de couverture de test. Bloc 2 reste fermé. Aucune dépense ni activation de facturation.
+- **Suite :** poursuivre l'audit des effets économiques et sanitaires pendant les missions longues, puis vérifier les transitions de sauvegarde/reprise d'une mission de sauvetage en cours et en attente de logement.
