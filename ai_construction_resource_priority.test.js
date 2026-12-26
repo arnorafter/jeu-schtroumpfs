@@ -41,7 +41,7 @@ test('AI construction starts nothing when every candidate exceeds available stoc
 });
 
 test('AI construction uses exact affordability boundaries and never creates negative stocks', () => {
-  const actor = village({ health: 100, people: [], wood: 7, stone: 0, fibres: 3, tools: 10, security: 60 });
+  const actor = village({ health: 70, people: [{ id: 'patient-2', health: 60, illnessMonths: 1 }], wood: 7, stone: 0, fibres: 3, tools: 10, security: 60 });
   const result = E.startAIConstruction(actor);
   assert.equal(result.started, true);
   assert.equal(result.id, 'infirmary');
