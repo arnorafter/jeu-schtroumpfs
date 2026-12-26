@@ -394,7 +394,11 @@ test('shared projects do not catch up missed months and recover from zero-stock 
     let state=makeState(false,'SP-year-long-absence');
     for(let month=2;month<=6;month++){
       const result=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],month);
-      assert.deepEqual(result.paused,['SP-year-long-absence']);
+      if(month===2)assert.deepEqual(result.paused,['SP-year-long-absence']);
+      else assert.deepEqual(result.paused,[],'already-paused projects are not reported as newly paused again');
+      assert.deepEqual(result.advanced,[]);
+      assert.equal(state.sharedWorld.sharedProjects[0].status,'paused');
+      assert.equal(state.sharedWorld.sharedProjects[0].pauseReason,'participant_missing');
       assert.equal(state.sharedWorld.sharedProjects[0].progress,1);
     }
     state=checkpoint(state);
