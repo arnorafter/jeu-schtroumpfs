@@ -2670,3 +2670,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense. Aucun test manuel iPhone/Safari revendiqué.
 - **Suite :** examiner les transitions de construction lorsque plusieurs besoins urgents coexistent avec un projet commun, en conservant les réserves et sans changer les priorités métier validées.
 
+
+
+## V317 — besoin médical urgent et deux projets communs concurrents · 26 décembre 2026 · 12 h 31 (Europe/Paris)
+
+- **Test ajouté :** `three_faction_urgent_construction_shared_project_reserve.test.js`. Trois factions, construction urgente d'une infirmerie par l'IA bleue, puis deux projets communs sollicitant le même village au même mois.
+- **Contrôle économique :** l'infirmerie dépense exactement 7 bois et 3 fibres (stocks bleus 20/12 → 13/9). Le premier projet du registre avance ; le second est suspendu pour préserver les réserves. Les trois villages restent à au moins 12 bois et 8 fibres.
+- **Idempotence :** un second appel au même mois ne crée aucun débit ni progression supplémentaire. Le chantier d'infirmerie reste actif pendant le traitement diplomatique.
+- **Commit du test :** [a740618](https://github.com/arnorafter/jeu-schtroumpfs/commit/a740618eaefd85b0f5c929c7c4c7071a4d6f8a9a). **Rapport :** [LIVRAISON_BLOC1_V317_2026-12-26.md](../LIVRAISON_BLOC1_V317_2026-12-26.md).
+- **CI complète :** [run #51941553811](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51941553811) déclenchée sur le commit du test ; **état au relevé : queued**. Aucun PASS/FAIL n'est revendiqué avant la fin. Tests locaux non exécutés dans cet environnement.
+- **Code moteur, règles et coefficients :** inchangés. Cette livraison est un contrat de test ; aucun défaut moteur n'est déclaré.
+- **Progression métier :** dernier relevé connu du classeur `maj69_2` : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Aucune tâche métier clôturée ; delta officiel **+0,00 point**.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense ; aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** contrôler le résultat du workflow complet, corriger si nécessaire et relancer avant de déclarer ce scénario validé.
