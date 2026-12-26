@@ -589,7 +589,8 @@ test('simultaneous-project stock arbitration is bounded and exposes insertion-or
     assert.deepEqual(actors.map(actor=>[actor.wood,actor.fibres]).sort((a,b)=>a[0]-b[0]),[[12,8],[12,8],[13,9]],
       'the two selected participants contribute once and the third keeps its stock; no faction spends below reserve');
     assert.deepEqual(world.infrastructure,[],'no incomplete project creates infrastructure');
-    assert.deepEqual(world.sharedProjects.filter(p=>p.status==='active').length,1);
+    assert.equal(world.sharedProjects.filter(p=>p.status==='active').length,3,
+      'resource-paused projects remain active and resumable rather than being terminally suspended');
     assert.deepEqual(world.sharedProjects.filter(p=>p.pauseReason==='reserve').length,2);
     return result.advanced[0].id;
   });
