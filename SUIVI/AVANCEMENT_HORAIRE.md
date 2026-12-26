@@ -2683,3 +2683,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression métier :** dernier relevé connu du classeur `maj69_2` : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Aucune tâche métier clôturée ; delta officiel **+0,00 point**.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense ; aucun test manuel iPhone/Safari revendiqué.
 - **Prochaine action :** contrôler le résultat du workflow complet, corriger si nécessaire et relancer avant de déclarer ce scénario validé.
+
+
+
+## V318 — validation après correction du scénario de réserves · 26 décembre 2026 · 13 h 32 (Europe/Paris)
+
+- **Périmètre :** Bloc 1 — Personnages et économie uniquement. Bloc 2 reste fermé.
+- **État réel du dépôt :** dépôt public `arnorafter/jeu-schtroumpfs`, branche de travail `develop/bloc1-v136`. Le commit correctif contrôlé est [af10c011](https://github.com/arnorafter/jeu-schtroumpfs/commit/af10c0115a1a79c3ff15b85bab6d4d402fd27eb8).
+- **Correction validée :** le test `three_faction_urgent_construction_shared_project_reserve.test.js` attend désormais qu'un projet toujours non finançable reste signalé `paused` lors d'une nouvelle tentative au même mois. Il vérifie qu'il n'y a ni nouveau débit ni progression et contrôle les stocks des trois factions.
+- **Suite complète GitHub Actions :** [run #51948106922](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51948106922) — **314/314 PASS, 0 FAIL, 0 skipped**, Node.js 22. Le journal du job `full-node-test-suite` confirme les tests 1 à 314 et la sortie TAP finale `# pass 314 / # fail 0`. Le test ciblé est le n°309 et passe.
+- **Fichiers concernés par le correctif :** `three_faction_urgent_construction_shared_project_reserve.test.js` et le rapport `SUIVI/LIVRAISON_BLOC1_V317_2026-12-26.md`. Aucun changement du moteur, des règles ou coefficients validés.
+- **Travail de ce cycle :** vérification du commit, lecture du rapport V317, consultation du résultat et des logs du workflow complet, confirmation de la correction et consignation de la preuve. Aucun nouveau changement moteur n'a été nécessaire après le PASS intégral.
+- **Progression métier :** base documentée dans le rapport V317 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Delta officiel **+0,00 point** : cette validation technique ne clôt aucune tâche du classeur.
+- **Continuité documentaire :** `SUIVI/CONTINUITE_INTER_DISCUSSIONS.md` et `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md` ne sont pas présents sous ces chemins sur `main` (404). Le tableau de bord de la branche de travail et les rapports V315–V317 ont été utilisés comme éléments de continuité disponibles ; aucune décision manquante n'a été inventée.
+- **Aucune dépense, aucune activation de facturation, aucun changement des paramètres de paiement.** Aucun statut LIVE Render ni test manuel iPhone/Safari n'est revendiqué dans ce relevé.
+- **Prochaine tâche :** examiner les transitions de reprise des projets suspendus après reconstitution effective des ressources et ajouter un scénario ciblé si une lacune de couverture est identifiée ; conserver les seuils validés (12 bois / 8 fibres).
