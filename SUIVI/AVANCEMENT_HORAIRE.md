@@ -3068,3 +3068,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation :** workflow complet [#52010847548](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52010847548) terminé en succès sur le commit exact `c228d912c41b7d84492b1695407a7bb3fd12c905` ; checkout et installation Node.js 22 réussis ; journal relu : **401 tests réussis, 0 échec, 0 ignoré**. Le nouveau scénario de reprise du trajet est inclus dans la suite complète.
 - **Suivi officiel :** aucun pourcentage ni statut global modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, paramètre de paiement ou facturation touché.
 - **Suite :** après résultat CI, corriger toute anomalie éventuelle, puis couvrir la reprise effective de la décision de patrouille, de la résolution et du retour avec attente de logement.
+
+
+## V341 — reprise complète du sauvetage après sauvegardes intermédiaires · 26 décembre 2026
+
+- **État initial :** dépôt public confirmé ; branche de travail publiée `develop/bloc1-v136`. Suivi V340 et livraison V340 relus. V340 documente 401 tests réussis sur le commit `c228d912c41b7d84492b1695407a7bb3fd12c905`.
+- **Travail concret :** extension de `save_rescue_mission_roundtrip_three_factions.test.js` avec un scénario de bout en bout pour les trois civilisations. Après rechargement, le scénario choisit une tactique de patrouille, résout le sauvetage, sauvegarde/recharge le trajet retour, force un logement complet, vérifie que les éclaireurs sont libérés tandis que le captif reste détenu, sauvegarde/recharge l'attente, puis libère le captif après rétablissement d'une place.
+- **Fichier modifié :** `save_rescue_mission_roundtrip_three_factions.test.js`. Aucun changement du moteur, des règles économiques ou des coefficients.
+- **Commit de test :** `59ca8748e0787c238dc3fa597bc5c7f7b67ac2c7`.
+- **CI :** GitHub Actions run [#52017504932](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52017504932), workflow « Bloc 1 — full repository test suite », sur le commit exact ci-dessus. Checkout exact réussi et Node.js 22 installé. Au moment de cette entrée, l'étape « Run every repository test file » est encore en cours ; aucun résultat final ni nombre de tests n'est revendiqué. La livraison reste à confirmer jusqu'à lecture du statut final et du journal.
+- **Avancement métier :** aucun statut ni pourcentage modifié. Bloc 1 uniquement ; Bloc 2 fermé.
+- **Gouvernance :** aucun coût ou coefficient validé modifié ; aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- **Prochaine action :** lire le résultat final et le journal du run #52017504932. En cas d'échec, corriger le scénario, publier la correction et relancer la suite complète ; en cas de succès, conserver la preuve et poursuivre l'audit des autres issues du sauvetage après reprise.
