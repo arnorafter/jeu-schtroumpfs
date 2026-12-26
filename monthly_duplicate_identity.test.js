@@ -205,7 +205,7 @@ test('monthly treatment reports a zero-valued resident identity without losing i
 
 
 test('person assignment resolves a numeric resident identity passed as a string',()=>{
-  const actor={monthIndex:5,people:[{id:0,job:'rest',health:100,fatigue:0}]};
+  const actor={pop:2,monthIndex:5,people:[{id:0,job:'rest',health:100,fatigue:0}]};
   const result=E.assignPerson(actor,'0','gardener');
   assert.equal(result.ok,true);
   assert.equal(result.person.id,0);
