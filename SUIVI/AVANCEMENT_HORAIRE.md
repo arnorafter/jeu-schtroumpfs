@@ -1,3 +1,12 @@
+## V326 — validation CI confirmée · 26 décembre 2026
+
+- Suite complète [GitHub Actions #51983947061](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51983947061), job `full-node-test-suite` : **326/326 PASS, 0 échec, 0 ignoré**. Le journal confirme le checkout exact du commit moteur `e86f78c0a8cd8b428441ffbfb8d5a3228badff94` et les deux nouveaux tests (13 et 14) réussis.
+- Régressions affectations/repos [#51983947070](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51983947070) : SUCCESS.
+- La correction V326 est donc validée techniquement sur le commit moteur. Les tâches métier du classeur ne sont pas recalculées ; pourcentage conservé sans hausse artificielle.
+- Rapport : [LIVRAISON_BLOC1_V326](../LIVRAISON_BLOC1_V326_2026-12-26.md).
+
+---
+
 ## V326 — construction de l'infirmerie réservée aux habitants présents · 26 décembre 2026
 
 - **Correction :** `startAIConstruction` normalise les identités et ne déclenche plus la construction d'une infirmerie pour un habitant malade en expédition ou en conflit d'identité. Le diagnostic global de santé du village reste inchangé.
