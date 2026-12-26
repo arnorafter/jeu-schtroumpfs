@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 
 test('diplomacy screen offers both rescue approaches for a resident held by a rival', () => {
-  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1]).filter(source => source.trim());
   assert.ok(scripts.length > 0);
   scripts.forEach((source, index) => {
@@ -23,7 +23,7 @@ test('diplomacy screen offers both rescue approaches for a resident held by a ri
 
 test('rescue launch UI calls the engine and reports the confirmed duration and provisions', () => {
   const start = html.indexOf('function launchRescue(i,id,approach){');
-  const end = html.indexOf('\\nfunction proposeTrade', start);
+  const end = html.indexOf('\nfunction proposeTrade', start);
   assert.ok(start >= 0 && end > start, 'launchRescue function can be isolated');
   const source = html.slice(start, end);
   const state = { ai: [{ name: 'Village noir' }], food: 12 };
@@ -43,7 +43,7 @@ test('rescue launch UI calls the engine and reports the confirmed duration and p
 
 test('rescue missions progress monthly to arrival without being misread as ordinary resource expeditions', () => {
   const start = html.indexOf('function advanceMissions(){');
-  const end = html.indexOf('\\n\\nfunction score()', start);
+  const end = html.indexOf('\n\nfunction score()', start);
   assert.ok(start >= 0 && end > start, 'advanceMissions function can be isolated');
   const source = html.slice(start, end);
   const state = {
