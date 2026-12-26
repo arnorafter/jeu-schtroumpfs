@@ -2368,3 +2368,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Aucun coefficient ou règle validée modifié ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
 
 **Suite du Bloc 1 :** élargir les scénarios de sauvegarde/reprise aux événements différés, à la diplomatie et aux projets partagés en cours, puis traiter uniquement les défauts reproductibles.
+## V296 — reprise réelle de l'économie, des événements et de la coopération après rechargement · 26/12/2026 08:35 (Europe/Paris)
+
+- **Nouveau test :** `save_three_faction_resumed_worldplay.test.js` — monde bleu/noir/filles sauvegardé puis rechargé ; événement courant et file d'attente rejoués ; économie mensuelle exécutée dans les trois villages ; production alimentaire vérifiée ; coopération diplomatique active reprise et progression du projet commun noir/filles vérifiée ; second checkpoint ; audit final de la main-d'œuvre sans anomalie.
+- **CI complète :** 79 fichiers `*.test.js`, **289/289 PASS, 0 échec**, Node.js 22. [Run #51922541697](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51922541697). Commit testé `012b74c79a0064e0b33c76bbd3ff963cbef45635`.
+- **Render :** déploiement `dep-dcnnobmq1p3s73c5kn70` LIVE sur le commit testé.
+- **Classeur maj69_2 :** dernier relevé vérifié 438 tâches — 340 terminées, 18 en cours, 80 à faire ; `79,68036529680366 %`. Aucun statut métier clôturé ; delta officiel +0 point.
+- Aucun coefficient ou paramètre économique validé modifié. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; test manuel iPhone/Safari non revendiqué.
+
+**Suite :** étendre le scénario à la reprise de plusieurs mois et au cycle de vie des événements différés, tout en vérifiant que les projets partagés actifs ne progressent qu'une fois par échéance.
