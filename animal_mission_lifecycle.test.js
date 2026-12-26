@@ -319,7 +319,7 @@ test('save-load expedition return allows resident and numeric-zero animal to be 
  assert.equal(restored.animals[0].fatigue,27);
  assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
 
- const assigned=E.assignPerson(restored,'P-cycle-save','gardener');
+ const assigned=E.assignPerson(restored,'P-cycle-save','gardener'); console.log('DEBUG_ANIMAL_SAVE_ASSIGN',JSON.stringify(assigned),JSON.stringify(restored.people[0]));
  assert.equal(assigned.ok,true);
  assert.equal(restored.people[0].assignmentMonth,2);
  const month=E.monthly(restored,2,'blue',{});
@@ -412,7 +412,7 @@ test('three-month expedition preserves resident and animal reservations across m
    assert.equal(restored.people[0].injuryMonths,0);
    assert.equal(restored.people[0].missionId,undefined);
    assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
-   const assigned=E.assignPerson(restored,'P-long','gardener');
+   const assigned=E.assignPerson(restored,'P-long','gardener'); console.log('DEBUG_ANIMAL_LONG_ASSIGN',JSON.stringify(assigned),JSON.stringify(restored.people[0]));
    assert.equal(assigned.ok,true);
    const nextMonth=E.monthly(restored,4,'blue',{});
    assert.equal(nextMonth.activeJobCounts.gardener,1);
