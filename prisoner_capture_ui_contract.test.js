@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 test('diplomacy UI exposes capture and both prisoner return directions with valid script syntax', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1])
     .filter(source => source.trim());
 
@@ -15,7 +15,7 @@ test('diplomacy UI exposes capture and both prisoner return directions with vali
     assert.doesNotThrow(() => new vm.Script(source, { filename: 'index.html:inline-script-' + index }));
   });
   assert.match(html, /function renderPrisonerControls/);
-  assert.match(html, /onclick="captureRival\\(\\$\\{i\\}\\)"/);
+  assert.match(html, /onclick="captureRival\(\$\{i\}\)"/);
   assert.match(html, /function releasePrisoner/);
   assert.match(html, /function releaseCapturedResident/);
   assert.match(html, /resolvePrisonerRelease/);
