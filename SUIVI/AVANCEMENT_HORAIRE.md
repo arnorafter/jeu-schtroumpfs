@@ -1,3 +1,19 @@
+## V305 — trois projets bilatéraux simultanés et réserves cumulées · 26 décembre 2026 · 09 h 13 (Europe/Paris)
+
+- **Travail livré :** contrat d'intégration pour les trois projets simultanés bleue–noire, bleue–filles et noire–filles, achevés dans le même mois.
+- **Ressources cumulées :** chaque village contribue à deux projets. Avec 14 bois et 10 fibres au départ, les deux contributions sont débitées exactement une fois et chaque village conserve les réserves protégées de 12 bois et 8 fibres.
+- **Effets de fin :** chaque projet crée une infrastructure unique ; chaque village reçoit exactement deux bonus de relation (+5 par projet) et deux bonus de moral (+2 par projet), correspondant aux deux partenariats auxquels il participe.
+- **Persistance :** les trois projets achevés et leurs trois infrastructures passent ensemble par sauvegarde/rechargement ; le mois suivant ne déclenche aucun débit, bonus ou changement du registre.
+- **Commit test :** [93428c30](https://github.com/arnorafter/jeu-schtroumpfs/commit/93428c30a300a9ce076302ac8822c768f785de90).
+- **CI complète :** [run #51926543136](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51926543136) — **298/298 PASS, 0 échec**.
+- **Régressions ciblées :** [run #51926543121](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51926543121) — **SUCCESS**.
+- **Render :** code V305 confirmé **LIVE**, déploiement `dep-dcno9veu5ums73fcrmng`, SHA exact `93428c30a300a9ce076302ac8822c768f785de90`.
+- **Avancement métier :** base antérieure enregistrée : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**. Delta **+0,00 point** : aucun statut de tâche du classeur n'est clôturé par ce contrat de robustesse. Le classeur `maj69_2` n'a pas été récupéré pour un nouveau recalcul.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune règle économique ni aucun coefficient validé modifié. Aucune dépense. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** faire varier les niveaux de stocks et les ordres de projets sur plusieurs graines, afin de mesurer si l'ordre de traitement crée une priorité involontaire entre partenariats ; ne modifier aucune priorité métier sans règle explicitement validée.
+
+---
+
 ## V304 — portée factionnelle des infrastructures partagées · 26 décembre 2026 · 09 h 11 (Europe/Paris)
 
 - **Travail livré :** test d'intégration de `applySharedInfrastructure` pour vérifier l'effet réel d'une infrastructure achevée sur les trajets.
