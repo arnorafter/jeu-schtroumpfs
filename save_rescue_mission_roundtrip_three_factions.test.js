@@ -92,3 +92,60 @@ test('a travelling rescue mission continues its journey after loading for each c
     assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[],faction+' workforce after resumed travel');
   }
 });
+
+
+test('patrol choice, rescue resolution and housing-wait return all resume after save/load for each civilization',()=>{
+  const targets={blue:'black',black:'girls',girls:'blue'};
+  for(const faction of ['blue','black','girls']){
+    const {owner,holder}=rescueWorld(faction,'awaiting_patrol_decision');
+    const target=targets[faction];
+    holder.faction=target;
+    holder.prisoners[0].ownerFaction=faction;
+    holder.prisoners[0].captorFaction=target;
+    owner.missions[0].targetFaction=target;
+    owner.missions[0].remaining=1;
+    owner.missions[0].total=2;
+    const state={...owner,ai:[holder],seed:20261226,month:12,year:2};
+    const saved=E.serializeSaveState(state);
+    assert.equal(saved.ok,true,faction+' save before patrol choice');
+    const loaded=E.parseSaveState(saved.serialized);
+    assert.equal(loaded.ok,true,faction+' reload before patrol choice');
+    const restored=loaded.state;
+    const mission=restored.missions[0];
+    const selected=E.chooseRescuePatrolTactic(mission,'hide',13);
+    assert.equal(selected.ok,true,faction+' patrol choice');
+    assert.equal(mission.status,'awaiting_resolution');
+    const resolved=E.resolveRescueMission(restored,restored.ai[0],mission,13,0);
+    assert.equal(resolved.ok,true,faction+' rescue resolution');
+    assert.equal(resolved.outcome,'success');
+    assert.equal(mission.status,'returning');
+    assert.equal(restored.ai[0].prisoners.length,1,'captive remains detained until return');
+
+    const afterResolution=E.serializeSaveState(restored);
+    assert.equal(afterResolution.ok,true,faction+' save after resolution');
+    const resumed=E.parseSaveState(afterResolution.serialized);
+    assert.equal(resumed.ok,true,faction+' reload before return');
+    const returningState=resumed.state;
+    const returningMission=returningState.missions[0];
+    returningState.pop=returningState.houses*2;
+    const context={factions:[returningState,returningState.ai[0]],monthIndex:14};
+    const blocked=E.advanceAIRescueMission(returningState,returningMission,context,()=>.1);
+    assert.equal(blocked.reason,'housing',faction+' return waits for housing');
+    assert.equal(returningMission.status,'awaiting_housing');
+    assert.ok(returningState.people.slice(0,2).every(p=>!p.missionId),faction+' scouts released while waiting');
+    assert.equal(returningState.ai[0].prisoners.length,1,'captive remains detained while housing is full');
+
+    const waitingSave=E.serializeSaveState(returningState);
+    assert.equal(waitingSave.ok,true,faction+' save while waiting for housing');
+    const waitingLoad=E.parseSaveState(waitingSave.serialized);
+    assert.equal(waitingLoad.ok,true,faction+' reload while waiting for housing');
+    const ready=waitingLoad.state;
+    ready.pop--;
+    const finished=E.advanceAIRescueMission(ready,ready.missions[0],{factions:[ready,ready.ai[0]],monthIndex:15},()=>.1);
+    assert.equal(finished.status,'completed',faction+' completion after housing frees');
+    assert.equal(ready.ai[0].prisoners.length,0,faction+' captive released from holder');
+    assert.equal(ready.people.filter(p=>p.id===faction+'-captive').length,1,faction+' captive restored exactly once');
+    assert.ok(ready.people.slice(0,2).every(p=>!p.missionId),faction+' scouts remain available');
+    assert.deepEqual(E.auditWorkforceIntegrity(ready).issues,[],faction+' workforce after complete round trip');
+  }
+});
