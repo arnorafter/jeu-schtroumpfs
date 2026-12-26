@@ -35,3 +35,10 @@ Aucun pourcentage modifié. Dernière base cohérente connue : 438 tâches, 340 
 ## Suite
 
 Obtenir la validation GitHub Actions du SHA moteur exact, corriger toute régression, puis poursuivre la simulation des décisions de construction et des réserves des trois factions.
+
+
+## Validation GitHub Actions — confirmée
+
+La suite complète a été exécutée sur le commit moteur exact `e86f78c0a8cd8b428441ffbfb8d5a3228badff94` : [workflow #51983947061](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51983947061), job `full-node-test-suite` SUCCESS. Le journal confirme le checkout de ce SHA et les deux nouveaux tests (tests 13 et 14) réussis. Résultat : **326 tests, 326 réussis, 0 échec, 0 ignoré**.
+
+La suite ciblée des régressions d'affectation/repos [#51983947070](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51983947070) est également SUCCESS.
