@@ -667,7 +667,7 @@
     if(actor.construction)builderTarget=2;
     else if(actor.faction==='black'&&woodStock<Math.max(18,population*1.2))builderTarget=1;
     else if(actor.faction!=='black'&&woodStock<Math.max(30,population*2.5))builderTarget=2;
-    const animalFoodDemand=(actor.animals||[]).filter(a=>!a.missionId).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species]?.food??.5),0);
+    const animalFoodDemand=(actor.animals||[]).filter(a=>!a.missionId).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species||a.type]?.food??.5),0);
     // Companions are a real recurring food obligation. Trigger food protection early
     // enough to build a reserve before winter instead of waiting for a shortage.
     const foodSafetyThreshold=population*1.5+animalFoodDemand*6;
