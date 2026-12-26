@@ -31,7 +31,7 @@ function village(construction) {
 }
 
 test('unknown legacy construction is quarantined without losing its record or spending more resources', () => {
-  const damaged = { id: 'removed_building', name: 'Ancien bâtiment', remaining: 2, total: 3 };
+  const damaged = { id: 'removed_building', name: 'Ancien bâtiment', remaining: 2, total: 3, source: 'ai' };
   const actor = village(damaged);
   const before = { wood: actor.wood, stone: actor.stone, fibres: actor.fibres };
 
@@ -47,7 +47,7 @@ test('unknown legacy construction is quarantined without losing its record or sp
 });
 
 test('unknown construction does not reserve builder jobs and AI can resume normal planning', () => {
-  const actor = village({ id: 'removed_building', remaining: 2, total: 3 });
+  const actor = village({ id: 'removed_building', remaining: 2, total: 3, source: 'ai' });
 
   const jobs = E.allocateAI(actor);
 
@@ -60,11 +60,24 @@ test('unknown construction does not reserve builder jobs and AI can resume norma
 });
 
 test('starting a new AI project clears an invalid legacy construction instead of staying blocked', () => {
-  const actor = village({ id: 'removed_building', remaining: 1, total: 1 });
+  const actor = village({ id: 'removed_building', remaining: 1, total: 1, source: 'ai' });
 
   const result = E.startAIConstruction(actor);
 
   assert.notEqual(result.reason, 'construction_active');
   assert.equal(actor.construction, null);
   assert.equal(actor.constructionIssues[0].reason, 'invalid_building');
+});
+
+test('legacy player house projects are not quarantined as unknown AI buildings', () => {
+  const project = { id: 'mission-deferral-1', name: 'Maison champignon', remaining: 2, total: 2 };
+  const actor = village(project);
+
+  E.allocateAI(actor);
+
+  assert.equal(actor.construction, project);
+  assert.equal(actor.constructionIssues, undefined);
+  assert.equal(actor.construction.remaining, 2);
+  assert.equal(actor.construction.source, undefined);
+  assert.equal(actor.construction && E.advanceHouseConstruction(actor, 2).advanced, true);
 });
