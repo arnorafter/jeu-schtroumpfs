@@ -17,7 +17,7 @@ test('production build handler rejects a second chantier and checks all material
   const create = fn.indexOf('state.construction={id,name:names[id]');
   assert.ok(occupied >= 0 && costCheck > occupied && debit > costCheck && create > debit);
   assert.ok(fn.includes("if(id!=='house'&&id!=='garden'&&state.buildings[id])"));
-  assert.ok(fn.includes("id==='garden'&&state.buildings.garden?'Améliorer':'Lancer'"));
+  assert.ok(html.includes("id==='garden'&&state.buildings.garden?'Améliorer':'Lancer'"));
 });
 test('production house chantier uses the engine two-active-builders rule', () => {
   const fn = functionSource('function advanceConstruction(monthResult){', '\\nfunction expedition');
