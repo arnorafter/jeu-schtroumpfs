@@ -1,3 +1,18 @@
+## V299 — continuité exacte des trois factions après sauvegarde/rechargement · 26 décembre 2026 · 09 h 00 (Europe/Paris)
+
+- **Travail livré :** extension de `ten_year_diplomacy_world_simulation.test.js` avec un test de référence qui construit un monde partagé à trois factions, ouvre les contacts, crée un historique diplomatique, des traités actifs, un projet commun et une infrastructure, puis effectue une sauvegarde et un rechargement.
+- **Contrat vérifié :** égalité exacte du monde partagé (découvertes, observations, contacts, historique, traités, projets et infrastructures), conservation des deux villages IA et des habitants du village joueur ; comparaison du prochain tour diplomatique après rechargement avec une simulation continue utilisant la même graine aléatoire.
+- **Correction du test :** le premier passage CI a révélé que le parseur applique normalement les migrations additives V16 (état des bâtiments à 100 %) et du registre de recherche vide. Le test a été corrigé pour intégrer ces migrations attendues dans son état de référence ; aucun changement du moteur ni des règles de jeu.
+- **Commit final validé :** [e058803f](https://github.com/arnorafter/jeu-schtroumpfs/commit/e058803f5c02fed8527eb8be292f824cbf5e37d1). Le commit initial [54014c69](https://github.com/arnorafter/jeu-schtroumpfs/commit/54014c699378c67a0147e76027bdfc8f41aff9f4) a été remplacé par la correction de test ; son échec initial est conservé comme preuve de détection, non masqué.
+- **Validation finale :** suite complète du dépôt [run #51924992400](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51924992400) : **292/292 PASS, 0 échec**. Régressions ciblées Bloc 1 [run #51924992388](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51924992388) : **SUCCESS**.
+- **Render :** commit final V299 [e058803f](https://github.com/arnorafter/jeu-schtroumpfs/commit/e058803f5c02fed8527eb8be292f824cbf5e37d1) confirmé **LIVE**, déploiement `dep-dcno3c942hec73cdur4g`.
+- **Avancement officiel :** classeur `maj69_2` inchangé : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %** (affichage 79,6804 %). Delta officiel **+0,00 point** : aucun statut de tâche métier n'a été clôturé par ce test technique.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune règle économique ni aucun coefficient validé modifié. Aucun coût ni activation de facturation. Aucun test manuel iPhone/Safari revendiqué.
+- **État de référence du dépôt :** la branche de travail publiée reste `develop/bloc1-v136` (source de `engine.js` et des tests). La branche par défaut `main` est en retard (tableau V152 du 20/12/2026) et ne contient pas les fichiers de continuité `SUIVI/CONTINUITE_INTER_DISCUSSIONS.md` et `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md` ; aucune fusion vers `main` n'est effectuée implicitement.
+- **Prochaine action :** poursuivre les simulations comparatives sur plusieurs graines pour vérifier que les sauvegardes annuelles conservent aussi les projets communs en cours, leur progression et les réserves de ressources des deux partenaires. Ne pas annoncer de clôture métier avant preuve du classeur.
+
+---
+
 ## V298 — simulation décennale avec sauvegardes annuelles · 26 décembre 2026 · 09 h 40 (Europe/Paris)
 
 - **Travail livré dans le dépôt :** ajout d'un scénario d'intégration dans `ten_year_diplomacy_world_simulation.test.js` qui exécute 10 années de vie des trois factions (économie mensuelle, météo, missions animales, diplomatie autonome), avec une sauvegarde et un rechargement du monde partagé à chaque fin d'année.
