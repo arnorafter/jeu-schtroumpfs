@@ -277,3 +277,75 @@ test('shared infrastructure projects resume identically after save/reload across
     assert.deepEqual(resumedAgain.advanced,[],'seed '+seed+' no project receives a second monthly debit');
   }
 });
+
+
+test('paused shared projects resume safely after resource shortage, missing partner and ambiguous faction identity',()=>{
+  const makeProjectWorld=(actors,id='SP-resume')=>{
+    const world=E.createSharedWorld(88000,'blue');
+    world.sharedProjects=[{
+      id,type:'trail',playerFaction:'blue',partnerFaction:'black',
+      progress:1,required:3,status:'active',createdMonth:0,lastProgressMonth:1
+    }];
+    return world;
+  };
+  const saveReload=state=>{
+    const encoded=E.serializeSaveState(state);
+    assert.equal(encoded.ok,true,'paused project state serializes');
+    const decoded=E.parseSaveState(encoded.serialized);
+    assert.equal(decoded.ok,true,'paused project state reloads');
+    return decoded.state;
+  };
+
+  // Case 1: resource reserve pause survives a checkpoint and advances only after both partners recover.
+  {
+    const blue=settlement('blue',0),black=settlement('black',1);
+    for(const actor of [blue,black]){actor.wood=12;actor.fibres=8;}
+    const world=makeProjectWorld([blue,black],'SP-resource-resume');
+    let state={...blue,ai:[black],sharedWorld:world,seed:88001};
+    const first=E.advanceSharedProjects(world,[state,...state.ai],2);
+    assert.deepEqual(first.paused,['SP-resource-resume']);
+    assert.equal(world.sharedProjects[0].status,'active');
+    assert.equal(world.sharedProjects[0].pauseReason,'reserve');
+    state=saveReload(state);
+    for(const actor of [state,...state.ai]){actor.wood=20;actor.fibres=15;}
+    const resumed=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],3);
+    assert.deepEqual(resumed.advanced,[{id:'SP-resource-resume',progress:2,type:'trail'}]);
+    assert.equal(state.sharedWorld.sharedProjects[0].pauseReason,undefined);
+    assert.equal(state.sharedWorld.sharedProjects[0].progress,2);
+    assert.equal(state.wood,19);
+    assert.equal(state.fibres,14);
+    assert.equal(state.ai[0].wood,19);
+    assert.equal(state.ai[0].fibres,14);
+  }
+
+  // Case 2: a missing partner pauses the project; the saved project resumes when that faction returns.
+  {
+    const blue=settlement('blue',0);
+    const world=makeProjectWorld([blue],'SP-missing-resume');
+    let state={...blue,ai:[],sharedWorld:world,seed:88002};
+    const first=E.advanceSharedProjects(world,[state],2);
+    assert.deepEqual(first.paused,['SP-missing-resume']);
+    assert.equal(world.sharedProjects[0].status,'paused');
+    assert.equal(world.sharedProjects[0].pauseReason,'participant_missing');
+    state=saveReload(state);
+    state.ai=[settlement('black',1)];
+    const resumed=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],3);
+    assert.deepEqual(resumed.advanced,[{id:'SP-missing-resume',progress:2,type:'trail'}]);
+    assert.equal(state.sharedWorld.sharedProjects[0].status,'active');
+    assert.equal(state.sharedWorld.sharedProjects[0].pauseReason,undefined);
+  }
+
+  // Case 3: duplicate faction identity never chooses an arbitrary partner; uniqueness restores progress.
+  {
+    const blue=settlement('blue',0),black=settlement('black',1),duplicate=settlement('black',2);
+    const world=makeProjectWorld([blue,black,duplicate],'SP-ambiguous-resume');
+    const first=E.advanceSharedProjects(world,[blue,black,duplicate],2);
+    assert.deepEqual(first.paused,['SP-ambiguous-resume']);
+    assert.equal(world.sharedProjects[0].status,'paused');
+    assert.equal(world.sharedProjects[0].pauseReason,'participant_ambiguous');
+    const resumed=E.advanceSharedProjects(world,[blue,black],3);
+    assert.deepEqual(resumed.advanced,[{id:'SP-ambiguous-resume',progress:2,type:'trail'}]);
+    assert.equal(world.sharedProjects[0].status,'active');
+    assert.equal(world.sharedProjects[0].pauseReason,undefined);
+  }
+});
