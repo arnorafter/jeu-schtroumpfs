@@ -2991,3 +2991,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Tests :** suite complète GitHub Actions sur le commit exact `c9c72626916f928cd77c28d6a5bed1cec50e96e2` : [run #51991014888](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51991014888) — **370 réussis, 0 échec, 0 ignoré**. Les workflows ciblés provisions animales (#51991014955), identité animale (#51991015007) et recherche active (#51991014876) sont aussi en succès sur ce commit. Journaux complets et artefact `bloc1-full-test-log` disponibles.
 - **Suivi officiel :** aucun statut ni pourcentage modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût économique, paiement ou facturation modifié.
 - **Suite :** raccorder l'évaluation commune au résolveur final après validation des coefficients, puis réutiliser le même calcul pour les IA.
+
+
+## V335 — résolution et retour des missions de sauvetage · 26 décembre 2026
+
+- **Moteur :** ajout d'un résolveur commun réutilisable avec trois issues (réussite, réussite partielle, échec) et une chance bornée à partir des facteurs déjà relevés. Les coefficients sont explicitement provisoires et non validés.
+- **Retour :** le captif ne rejoint le village qu'au retour de l'équipe. Si le logement est devenu complet, les éclaireurs rentrent et sont libérés; l'accueil du captif attend une place disponible.
+- **Interface :** ajout du bouton de résolution après la décision de patrouille, de l'affichage du résultat et de la reprise d'accueil après construction d'un logement.
+- **Tests ajoutés :** 7 tests moteur et 2 tests de contrat interface. Validation complète en attente du workflow GitHub Actions sur le commit exact.
+- **Fichiers :** `engine.js`, `index.html`, `prisoner_rescue_resolution.test.js`, `prisoner_rescue_ui_contract.test.js`, présent suivi et livraison V335.
+- **Suite :** raccorder les décisions autonomes des deux factions IA au même résolveur, puis calibrer les coefficients sur des campagnes multi-graines.
+- **Suivi officiel :** aucun statut ni pourcentage modifié; Bloc 2 fermé. Aucun coût, paiement ou facturation modifié.

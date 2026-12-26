@@ -1646,6 +1646,64 @@
     }};
   }
 
+  // Calibration de prototype, explicitement non validée : les résultats sont déterministes
+  // pour un tirage fourni et partagés par le joueur et les civilisations IA.
+  const RESCUE_CALIBRATION={base:.50,cautious:.08,rapid:-.08,hide:.07,opening:.02,
+    explorationPerPoint:.035,observationPerPoint:.025,fatiguePerPoint:-.0012,
+    healthPerPoint:.001,securityPerPoint:-.003,animalBonus:.05,
+    minimum:.15,maximum:.85,partialBand:.15};
+  function rescueSuccessChance(a){
+    a=a||{};let chance=RESCUE_CALIBRATION.base;
+    chance+=a.approach==='cautious'?RESCUE_CALIBRATION.cautious:RESCUE_CALIBRATION.rapid;
+    chance+=a.tactic==='hide'?RESCUE_CALIBRATION.hide:RESCUE_CALIBRATION.opening;
+    chance+=(Number(a.averageExplorationSkill??a.averageSkill??3)-3)*RESCUE_CALIBRATION.explorationPerPoint;
+    chance+=(Number(a.averageObservationSkill??a.averageSkill??3)-3)*RESCUE_CALIBRATION.observationPerPoint;
+    chance+=Number(a.averageFatigue??0)*RESCUE_CALIBRATION.fatiguePerPoint;
+    chance+=(Number(a.averageHealth??75)-75)*RESCUE_CALIBRATION.healthPerPoint;
+    chance+=(Number(a.targetSecurity??50)-50)*RESCUE_CALIBRATION.securityPerPoint;
+    if(a.animal)chance+=RESCUE_CALIBRATION.animalBonus;
+    return clamp(chance,RESCUE_CALIBRATION.minimum,RESCUE_CALIBRATION.maximum);
+  }
+  function resolveRescueMission(owner,holder,mission,monthIndex=0,roll=Math.random()){
+    const checked=buildRescueAssessment(owner,holder,mission,mission?.preparation||{});
+    if(!checked.ok)return checked;
+    if(!Number.isFinite(Number(roll)))return {ok:false,reason:'invalid_roll'};
+    const chance=rescueSuccessChance(checked.assessment);
+    const draw=clamp(Number(roll),0,0.999999999);
+    const outcome=draw<chance?'success':draw<Math.min(.99,chance+RESCUE_CALIBRATION.partialBand)?'partial_success':'failure';
+    if(outcome!=='failure'){
+      const prisoner=holder.prisoners.find(p=>p&&String(p.id??p.personId)===String(mission.prisonerId)&&p.ownerFaction===owner.faction);
+      if(!prisoner)return {ok:false,reason:'prisoner_not_found'};
+      const room=canReceivePrisoner(owner,prisoner);if(!room.ok)return room;
+      mission.rescuedResidentName=prisoner.resident?.name||prisoner.name||'Habitant';
+    }
+    const team=(mission.team||[]).map(i=>owner.people[i]).filter(Boolean);
+    const fatigue=outcome==='success'?5:outcome==='partial_success'?12:18;
+    team.forEach(p=>{p.fatigue=clamp((Number(p.fatigue)||0)+fatigue,0,100);});
+    mission.status='returning';mission.outcome=outcome;mission.resolutionMonth=Number(monthIndex)||0;
+    mission.successChance=Number(chance.toFixed(3));mission.resolutionRoll=Number(draw.toFixed(6));
+    mission.remaining=outcome==='success'?1:2;mission.totalReturn=mission.remaining;
+    const event={type:'rescue_resolved',outcome,prisonerId:String(mission.prisonerId),
+      targetFaction:holder.faction||null,monthIndex:Number(monthIndex)||0,
+      successChance:mission.successChance,teamSize:team.length};
+    recordRelation(owner,event);recordRelation(holder,{...event,ownerFaction:owner.faction||null});
+    return {ok:true,outcome,successChance:mission.successChance,roll:mission.resolutionRoll,
+      remaining:mission.remaining,residentName:mission.rescuedResidentName||null,
+      fatigueApplied:fatigue,teamSize:team.length,assessment:checked.assessment};
+  }
+  function completeRescueReturn(owner,holder,mission,monthIndex=0){
+    if(!owner||!holder||owner===holder||!mission||mission.kind!=='prisoner_rescue'||
+      !['returning','awaiting_housing'].includes(mission.status))return {ok:false,reason:'rescue_not_returning'};
+    if(mission.outcome==='failure'){mission.status='completed';return {ok:true,outcome:'failure',resident:null};}
+    const prisonerId=String(mission.prisonerId);
+    const alreadyHome=(owner.people||[]).find(p=>String(p?.id??p?.personId)===prisonerId);
+    if(alreadyHome){mission.status='completed';return {ok:true,outcome:'already_returned',resident:alreadyHome};}
+    const released=resolvePrisonerRelease(owner,holder,prisonerId,{},monthIndex);
+    if(!released.ok){if(released.reason==='housing')mission.status='awaiting_housing';return released;}
+    mission.rescuedResidentId=String(released.prisonerId);mission.rescuedResidentName=released.resident?.name||mission.rescuedResidentName||'Habitant';
+    mission.status='completed';
+    return {ok:true,outcome:mission.outcome,resident:released.resident,prisonerId:released.prisonerId};
+  }
   function chooseRescuePatrolTactic(mission,choiceId,monthIndex=0){
     if(!mission||mission.kind!=='prisoner_rescue'||mission.status!=='awaiting_patrol_decision')
       return {ok:false,reason:'no_patrol_decision'};
@@ -1670,7 +1728,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,chooseRescuePatrolTactic,animalMissionProvisionCost,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

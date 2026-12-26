@@ -26,7 +26,7 @@ test('diplomacy screen offers both rescue approaches for a resident held by a ri
   assert.ok(html.includes('Sauvetage vers ${esc(m.targetName)}'));
   assert.ok(html.includes('patrouille rencontrée · décision requise'));
   assert.ok(html.includes('retour au village dans ${m.remaining} mois'));
-  assert.ok(html.includes('choix « ${esc(m.rescueTacticLabel||\'enregistré\')} » · résolution en attente'));
+  assert.ok(html.includes('choix « ${esc(m.rescueTacticLabel||\'enregistré\')} » · résolution prête'));
 });
 
 test('rescue launch UI calls the engine and reports the confirmed duration and provisions', () => {
@@ -108,4 +108,28 @@ test('a retreat returns the rescue team next month and frees every reserved scou
   assert.equal(state.people[0].missionId,undefined);
   assert.equal(state.people[1].missionId,undefined);
   assert.ok(log.some(x=>x.includes('rentre au village sans libérer')));
+});
+
+test('rescue resolution button and handler call the shared engine resolver',()=>{
+  assert.ok(html.includes('Résoudre le sauvetage'));
+  const start=html.indexOf('function resolveRescue(i,id){');
+  const end=html.indexOf('\nfunction chooseRescuePatrol',start);
+  assert.ok(start>=0&&end>start);
+  const source=html.slice(start,end);
+  assert.ok(source.includes('resolveRescueMission(state,holder,mission,mindex(),rand())'));
+  assert.ok(source.includes('completeRescueReturn(state,holder,mission,mindex())'));
+  assert.ok(source.includes('partial_success'));
+  assert.ok(source.includes('Sauvetage échoué'));
+});
+
+test('a resolved rescue keeps the team reserved until the return is complete',()=>{
+  const start=html.indexOf('function advanceMissions(){');
+  const end=html.indexOf('\n\nfunction score()',start);
+  const source=html.slice(start,end);
+  const state={pendingEvent:null,people:[{id:'s1',missionId:'r1'},{id:'s2',missionId:'r1'}],ai:[],missions:[{id:'r1',kind:'prisoner_rescue',status:'returning',outcome:'success',remaining:1,team:[0,1]}]};
+  const logs=[];
+  const window={SmurfEngine:{completeRescueReturn:(owner,holder,mission)=>{mission.status='completed';return {ok:true,outcome:'success',resident:{name:'Schtroumpf libéré'}};}}};
+  const advance=new Function('state','addlog','mindex','window',source+';return advanceMissions;')(state,x=>logs.push(x),()=>12,window);
+  advance();assert.equal(state.missions.length,0);assert.equal(state.people[0].missionId,undefined);assert.equal(state.people[1].missionId,undefined);
+  assert.ok(logs.some(x=>x.includes('Schtroumpf libéré')));
 });
