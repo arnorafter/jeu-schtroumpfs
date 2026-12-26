@@ -2343,3 +2343,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Bloc 1 uniquement ; Bloc 2 fermé ; aucun coefficient économique validé modifié ; aucune dépense ni activation de facturation.
 
 **Prochaine action :** poursuivre les essais d'intégration de sauvegarde/rechargement et le parcours joueur complet, puis vérifier les trois factions et les simulations longues sur le même HEAD.
+## V295 — sauvegarde, rechargement et retour de mission des trois factions · 26/12/2026 08:31 (Europe/Paris)
+
+- **Suite complète : 288 tests PASS, 0 échec**, sur HEAD `8a45c9336cac351095dfcd24e6dadb6a34bc60cb`. GitHub Actions [#51922124012](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51922124012), conclusion success.
+- **Parcours couvert :** expédition active sauvegardée/rechargée, réservations conservées, retour et libération de l'habitant et de l'animal, soins de l'animal, reprise de production du résident apte ; exécution pour bleu, noir et filles. Test additionnel de sauvegarde du monde partagé complet avec relations, projets communs, infrastructures, événements différés et second checkpoint.
+- **Corrections de fixtures :** projet partagé de test complété selon le schéma validé par le moteur ; scénario de retour recentré sur un résident apte à reprendre un métier physique. Aucune règle du moteur n'a été contournée et aucun test retiré.
+- **Render :** déploiement `dep-dcnnmhdckfvc73948qj0` confirmé LIVE sur le même HEAD.
+- **Classeur maj69_2 :** dernier relevé vérifié inchangé — 438 tâches, 340 terminées, 18 en cours, 80 à faire, 0 à valider, 0 bloquée ; `79,68036529680366 %`. Delta officiel `+0,00 point` : aucun statut métier clôturé.
+- Bloc 1 uniquement ; Bloc 2 fermé ; aucun coefficient économique validé modifié ; aucune dépense. Tests manuels iPhone/Safari non revendiqués.
+
+**Suite du travail :** poursuivre les scénarios d'économie mensuelle et d'interactions inter-factions après rechargement, puis étendre les tests multi-cycles sans modifier les règles validées.
