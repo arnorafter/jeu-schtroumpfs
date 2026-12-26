@@ -5,7 +5,7 @@ const E=require('./engine.js');
 function settlement(person){
  return {
   faction:'blue',pop:2,houses:0,food:100,wood:20,fibres:20,med:0,tools:0,
-  health:100,morale:70,security:50,fatigue:0,buildings:{},people:[person]
+  health:100,morale:70,security:50,fatigue:0,buildings:{warehouse:1},people:[person]
  };
 }
 
