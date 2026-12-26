@@ -76,6 +76,10 @@ def main():
                 "first_rows": rows[:2],
                 "last_rows": rows[-2:],
                 "keyword_hits": sorted(set(h.lower() for h in hits)),
+                "all_rows": rows if sh.attrib.get("name") in {
+                    "Tableau de bord", "Avancement détaillé", "Suivi avancement v48",
+                    "Clôture tâches v47", "Bilan livraison v48", "Règles du suivi",
+                } else None,
             })
     selected = [
         s for s in sheets
