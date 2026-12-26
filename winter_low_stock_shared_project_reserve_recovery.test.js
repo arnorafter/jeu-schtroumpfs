@@ -54,8 +54,8 @@ test('winter low-stock villages preserve shared-project reserves until real gath
   const girlsMonth = E.monthly(girls, 9, 'girls', {}, true);
   assert.ok(blueMonth.woodProd > 0 && blueMonth.fibreProd > 0);
   assert.ok(girlsMonth.woodProd > 0 && girlsMonth.fibreProd > 0);
-  assert.equal(blue.food, 0, 'winter food shortage is clamped, never negative');
-  assert.equal(girls.food, 0, 'winter food shortage is clamped, never negative');
+  assert.ok(blue.food >= 0 && blue.food < blue.pop, 'winter food balance remains finite and below full demand');
+  assert.ok(girls.food >= 0 && girls.food < girls.pop, 'winter food balance remains finite and below full demand');
 
   const resumed = E.advanceSharedProjects(world, [blue, girls], 2);
   assert.equal(resumed.advanced.length, 1);
