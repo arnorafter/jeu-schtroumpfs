@@ -47,7 +47,7 @@ test('complete three-faction world survives storage save, load and a second chec
   const state = {
     ...player,
     ai: [black, girls],
-    sharedWorld,
+    sharedWorld: world,
     seed: 20261226,
     eventQueue: [{ kind: 'village', title: 'Rain' }],
     pendingEvent: { kind: 'village', title: 'Harvest' },
