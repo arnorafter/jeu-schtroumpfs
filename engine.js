@@ -618,14 +618,14 @@
   }
   function reserveMissionTeam(actor,mission){
     if(!actor||!Array.isArray(actor.people)||!mission||mission.id==null||!Array.isArray(mission.team)||mission.team.length===0)return {ok:false,reason:'invalid_mission'};
-    normalizePersonIdentityConflicts(actor);
     const indexes=mission.team.map(Number);
     if(indexes.some((n,i)=>!Number.isInteger(n)||n<0||n>=actor.people.length||indexes.indexOf(n)!==i))return {ok:false,reason:'invalid_team'};
     const alreadyOnMission=actor.people.filter(p=>!!p.missionId&&!p.identityConflict).length;
     const workCap=Math.max(1,Math.floor((Number(actor.pop)||actor.people.length)*.6));
     if(alreadyOnMission+indexes.length>workCap)return {ok:false,reason:'mission_work_cap',workCap,alreadyOnMission};
     const selected=indexes.map(i=>actor.people[i]);
-    if(selected.some(p=>!p||p.identityConflict||p.missionId||effectiveJob(p)!=='scout'||!canWork(p,'scout')))return {ok:false,reason:'unavailable_team_member',workCap,alreadyOnMission};
+    const identityCounts=new Map();actor.people.forEach(p=>{const id=p?.id??p?.personId;if(id!=null&&String(id).trim()!=='')identityCounts.set(String(id),(identityCounts.get(String(id))||0)+1);});
+    if(selected.some(p=>{const id=p?.id??p?.personId;return !p||p.identityConflict||p.missionId||effectiveJob(p)!=='scout'||!canWork(p,'scout')||(id!=null&&(identityCounts.get(String(id))||0)>1);}))return {ok:false,reason:'unavailable_team_member',workCap,alreadyOnMission};
     if((actor.missions||[]).some(m=>m&&String(m.id)===String(mission.id)))return {ok:false,reason:'duplicate_mission'};
     selected.forEach(p=>{p.missionId=String(mission.id);});
     mission.team=indexes;
