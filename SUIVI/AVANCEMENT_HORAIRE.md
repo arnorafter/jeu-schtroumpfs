@@ -2580,3 +2580,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression métier :** dernier relevé maj69_2 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta +0,00 point.
 - Aucun changement de moteur, coefficient ou règle validée. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
 - **Continuité :** main affiche toujours V152 ; les deux fichiers de continuité demandés sont introuvables aux chemins indiqués sur main. Le suivi append-only de la branche develop/bloc1-v136 est mis à jour sans modifier main.
+
+
+### Validation finale V310 — 26 décembre 2026, 10h27
+
+- **Test recherche : PASS** — un projet sélectionné progresse selon le travail effectif des deux habitants ; sans projet actif, aucun habitant n'est compté comme chercheur actif et le projet ne progresse pas.
+- **Suite complète : 303/303 PASS, 0 échec**, Node.js 22 — [run 51934437342](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51934437342). Nouveau test : 285.
+- **Régressions ciblées : 244/244 PASS, 0 échec** — [run 51934437281](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51934437281). Nouveau test : 241.
+- **Commit du test :** [1b8ec46](https://github.com/arnorafter/jeu-schtroumpfs/commit/1b8ec466f0b1536e729d252eea67e52ce8e95d98). Rapport final : [V310](../LIVRAISON_BLOC1_V310_2026-12-26.md).
+- **Render :** le rapport V310 précédent est LIVE ; le tableau de bord contenant ce résultat final vient d'être actualisé et son déploiement est à vérifier.
+- Aucun changement de moteur, coefficient ou règle validée. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
