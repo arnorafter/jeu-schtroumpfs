@@ -2724,3 +2724,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression métier :** base documentée dans V318 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Delta officiel **+0,00 point** : couverture technique supplémentaire validée, mais aucune tâche métier du classeur n'est formellement clôturée.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense, aucune activation de facturation, aucun changement des paramètres de paiement. Aucun statut Render LIVE ni test manuel iPhone/Safari revendiqué.
 - **Prochaine action :** poursuivre avec un scénario de reprise sur plusieurs cycles mensuels et trois factions, en combinant sauvegardes annuelles, pénuries alternées et plusieurs projets concurrents ; n'intervenir sur le moteur que si un défaut reproductible apparaît.
+
+
+## V321 — amélioration répétable des potagers livrée et validée · 26 décembre 2026 · 13 h 47 (Europe/Paris)
+
+- **Fonctionnalité livrée dans l'interface jouable :** le joueur peut désormais améliorer le potager déjà construit au lieu de se heurter à un refus « bâtiment déjà construit ». Le bouton indique « Améliorer » ; le chantier conserve ses contrôles de coûts et d'occupation ; à l'achèvement, le niveau augmente de 1 et le journal affiche le nouveau niveau.
+- **Effet économique réel :** le moteur appliquait déjà +10 % de production alimentaire cultivée par niveau de potager. Le changement rend cette progression effectivement accessible au joueur. La cueillette sauvage n'est pas augmentée par ce bonus.
+- **Code :** [eef7d356](https://github.com/arnorafter/jeu-schtroumpfs/commit/eef7d356b40b1b9621db6c159d3279f07fadd874). **Test de non-régression :** [53a827f4](https://github.com/arnorafter/jeu-schtroumpfs/commit/53a827f4ccbc5b463ed49d7d8525ace435218f1c).
+- **CI complète :** [run #51949753399](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51949753399) — **316/316 PASS, 0 FAIL, 0 skipped**, Node.js 22. Une exécution intermédiaire a détecté une assertion de test placée dans la mauvaise portée ; le test a été corrigé et la suite complète a ensuite réussi.
+- **Livraison détaillée :** [LIVRAISON_BLOC1_V321_2026-12-26.md](../LIVRAISON_BLOC1_V321_2026-12-26.md).
+- **Progression métier :** base documentée dans V320 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Delta officiel **+0,00 point** : cette fonctionnalité n'est pas utilisée pour clôturer artificiellement une tâche du classeur maître.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, coefficient, seuil de réserve ou règle validée modifié. Aucune dépense. Aucun statut Render LIVE ni test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** poursuivre l'alignement entre les commandes visibles et les actions réellement réalisables, en ciblant les améliorations de bâtiments et leur cycle économique complet ; vérifier la sauvegarde/reprise de leur niveau après chaque chantier.
