@@ -2779,3 +2779,19 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Branches :** `develop/bloc1-v136` est 1 232 commits devant et 4 derrière `main` selon la comparaison effectuée ; aucune fusion automatique n'a été tentée.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense ni modification de facturation.
 - **Prochaine action :** lire et rapprocher le classeur de suivi présent dans le dépôt, puis poursuivre la validation d'une nouvelle partie et du cycle complet des bâtiments (construction, entretien, production, sauvegarde/rechargement).
+
+
+## V323 — coût mensuel cohérent pour les animaux des anciennes sauvegardes · 26 décembre 2026 · 18 h 21 (Europe/Paris)
+
+- **Défaut corrigé dans le moteur :** les anciennes sauvegardes peuvent identifier l'espèce d'un animal avec le champ historique `type`. Les fonctions d'expédition et de calcul des provisions acceptaient déjà `species` ou `type`, mais les soins mensuels ne lisaient que `species`. Un ancien animal risquait donc d'être nourri au tarif générique de 0,5 ration au lieu du coût réel de son espèce.
+- **Correction :** le coût mensuel consulte désormais `species`, puis le champ historique `type` si nécessaire. Les coûts définis par espèce restent inchangés.
+- **Tests ajoutés :** `animal_legacy_type_care.test.js` vérifie qu'une ancienne cigogne coûte bien 0,8 ration (0,79 ne suffit pas), et que le débit exact est identique au calcul des provisions d'expédition.
+- **Fichiers modifiés :** `engine.js` ; nouveau fichier `animal_legacy_type_care.test.js`.
+- **Commits :** correction moteur [78c35e4](https://github.com/arnorafter/jeu-schtroumpfs/commit/78c35e4eb5a7583bafb60543b2ea4c0c5f745199) ; tests [2e7dba3](https://github.com/arnorafter/jeu-schtroumpfs/commit/2e7dba394067403926b972be4d89c999a26fdd76).
+- **Contrôle ciblé :** workflow [#51981710644](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51981710644) — validation des provisions d'expédition réussie sur le commit moteur.
+- **Suite complète intermédiaire :** workflow [#51981710615](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51981710615), commit `78c35e4` — **319/319 PASS, 0 échec, 0 ignoré**.
+- **Suite complète finale :** workflow [#51981715631](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51981715631), commit exact `2e7dba394067403926b972be4d89c999a26fdd76` — **321/321 PASS, 0 échec, 0 ignoré**, Node.js 22.24.0 ; les deux nouveaux tests sont passés (tests n°36 et 37). Les journaux du runner confirment les 90 fichiers de test découverts et le résultat TAP final.
+- **Progression métier :** base de suivi inchangée — 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Delta officiel **+0,00 point** : cette correction de compatibilité et ses tests ne clôturent pas à eux seuls une tâche du classeur maître.
+- **Continuité et branches :** référentiel Bloc 1 et audits V2 relus. La branche de travail reste divergente de `main` (1 236 commits en avance, 4 en retard au contrôle) ; aucune fusion automatique. Le classeur `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx` est présent, mais son contenu n'a pas encore été extrait : c'est la priorité documentaire suivante.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune règle ou valeur de coût n'a été modifiée. Aucune dépense, facturation ou paramètre de paiement touché. Aucun déploiement Render LIVE ni test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** lire le classeur de suivi réellement présent dans le dépôt, le rapprocher du référentiel Bloc 1, puis vérifier un autre cycle économique réel (entretien, soins et production) sans modifier les coefficients validés.
