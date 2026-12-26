@@ -2657,7 +2657,9 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Rapport :** [LIVRAISON_BLOC1_V315_2026-12-26.md](../LIVRAISON_BLOC1_V315_2026-12-26.md).
 
 
-## V316 — reprise des projets communs en hiver avec stocks minimaux · 26 décembre 2026
+## V316 — reprise des projets communs en hiver avec stocks minimaux
+
+- **Rapport détaillé :** [LIVRAISON_BLOC1_V316_2026-12-26.md](../LIVRAISON_BLOC1_V316_2026-12-26.md). · 26 décembre 2026
 
 - **Test ajouté :** `winter_low_stock_shared_project_reserve_recovery.test.js`. Deux villages commencent avec exactement 12 bois et 8 fibres ; le projet commun est d'abord suspendu pour préserver les réserves.
 - **Scénario saisonnier :** simulation du mois d'hiver (rendement alimentaire saisonnier minimal), puis production réelle de bois et de fibres par les cueilleurs ; le projet ne reprend qu'une fois les deux villages redevenus éligibles.
