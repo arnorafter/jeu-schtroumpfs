@@ -112,6 +112,8 @@ test('three-faction economy compounds real monthly production, upkeep and constr
     assert.ok(t.woodProduced > 0, faction + ' produced wood during the simulation');
     assert.ok(t.fibreProduced > 0, faction + ' produced fibres during the simulation');
     assert.ok(t.constructionStarts > 0, faction + ' autonomously started construction');
+    assert.ok(t.constructionCompletions > 0, faction + ' completed at least one construction during the five-year simulation');
+    assert.ok(t.constructionCompletions <= t.constructionStarts, faction + ' cannot complete more constructions than it started');
   }
   console.log('FIVE-YEAR THREE-FACTION ECONOMY', JSON.stringify(totals));
 });
