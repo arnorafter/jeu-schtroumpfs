@@ -747,3 +747,29 @@ test('seasonal harvest calculations use real assigned residents and preserve fac
     }
   }
 });
+
+
+test('research progress advances only for residents assigned to a real active project',()=>{
+  const actor=settlement('blue',0);
+  actor.food=100;
+  actor.research={projects:[{id:'research-seasonal-tools',progress:2}],activeProjectId:'research-seasonal-tools',unlocks:[]};
+  actor.people.forEach((person,index)=>{
+    person.job=index<2?'research':'rest';
+    person.fatigue=0;person.health=100;person.skill=2;
+  });
+  const result=E.monthly(actor,0,'blue',{},false);
+  assert.equal(result.activeResearchProjectId,'research-seasonal-tools');
+  assert.equal(result.activeJobCounts.research,2);
+  assert.ok(result.researchProgress>0);
+  assert.ok(Math.abs(actor.research.projects[0].progress-(2+result.researchProgress))<1e-9,
+    'only effective research work is added to the selected project');
+
+  actor.research.activeProjectId=null;
+  const before=actor.research.projects[0].progress;
+  const noProject=E.monthly(actor,1,'blue',{},false);
+  assert.equal(noProject.activeResearchProjectId,null);
+  assert.equal(noProject.researchProgress,0);
+  assert.equal(noProject.activeJobCounts.research,0);
+  assert.equal(actor.research.projects[0].progress,before,
+    'research residents are not counted as active workers without a selected project');
+});
