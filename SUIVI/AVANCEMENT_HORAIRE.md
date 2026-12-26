@@ -2329,3 +2329,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Aucun coefficient économique validé modifié. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ni activation de facturation.
 
 **Suite :** contrôle fonctionnel navigateur sur le parcours joueur complet (nouvelle partie, affectations, expédition avec compagnon, retour, sauvegarde et rechargement), puis correction de tout défaut reproductible.
+
+## V294 — suite complète verte et sécurisation du lancement des missions · 26/12/2026 08:19 (Europe/Paris)
+
+- **Suite complète :** 76 fichiers de test Node.js, **286/286 PASS, 0 échec** sur le commit testé `97b558aade323ddc95c8504bee8da5697cfe4f63`. Run [51920783137](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51920783137), conclusion success.
+- **Régressions ciblées :** affectations/repos 231/231 PASS ([51920783140](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51920783140)) ; cycle animal et lancement joueur 36/36 PASS ([51920783150](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51920783150)) ; recherche active/simulation longue 25/25 PASS ([51920783170](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51920783170)).
+- **Correctifs moteur/UI :** API `suggestFoodReassignments` non mutative ; API `reserveMissionTeam` atomique contrôlant identités, disponibilité et plafond partagé de 60 % ; lancement joueur relié à ce contrôle ; explication claire des anciens métiers inconnus ; erreurs de sauvegarde/rechargement liées aux réservations différenciées ; cache service worker v64.
+- **Workflow durable :** `.github/workflows/full-suite.yml` exécute tous les `*.test.js` avec Node 22 et conserve le journal complet en artefact. Aucun test retiré pour obtenir le vert.
+- **GitHub :** dépôt vérifié public. Branche `develop/bloc1-v136`, HEAD `97b558aade323ddc95c8504bee8da5697cfe4f63`.
+- **Render :** déploiement `dep-dcnngjq9lscs73c03q5g` confirmé LIVE sur le même commit.
+- **Classeur maj69_2 :** 438 tâches — 340 terminées, 18 en cours, 80 à faire, 0 à valider, 0 bloquée ; pondération **79,68036529680366 %**. Aucune tâche métier clôturée ; delta officiel **+0,00 point**. Répartition visuelle : vert 77,63 %, bleu 4,11 %, jaune 18,26 %.
+- **Limite :** tests automatisés validés ; pas de test manuel iPhone/Safari revendiqué.
+- Bloc 1 uniquement ; Bloc 2 fermé ; aucun coefficient économique validé modifié ; aucune dépense ni activation de facturation.
+
+**Prochaine action :** poursuivre les essais d'intégration de sauvegarde/rechargement et le parcours joueur complet, puis vérifier les trois factions et les simulations longues sur le même HEAD.
