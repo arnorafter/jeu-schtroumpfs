@@ -2558,3 +2558,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - La première exécution V309 a échoué car le test appelait `allocateAI()`, qui modifiait les affectations avant le calcul. Ce défaut était dans le scénario de test, pas dans le moteur.
 - Test corrigé pour appeler `monthly()` avec les affectations préparées inchangées : commit [ad30ed5](https://github.com/arnorafter/jeu-schtroumpfs/commit/ad30ed546a75791260db5fdd8faceda3fadb2c9a).
 - Nouvelle suite complète [51933775858](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775858) et régressions [51933775863](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775863) : exécutions relancées, résultats non encore disponibles. Les échecs de la première tentative restent documentés ; aucun PASS V309 n'est revendiqué.
+
+
+### Validation finale V309 — 26 décembre 2026, 10h21
+
+- **Test saisonnier avec habitants affectés : PASS** — 12 mois × 3 factions ; effectifs actifs, rendements, bonus printanier des filles, cueillette hivernale et plafonds de stocks vérifiés.
+- **Suite complète : 302/302 PASS, 0 échec**, Node.js 22 — [run 51933775858](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775858). Le nouveau test apparaît en test 284.
+- **Régressions ciblées : 243/243 PASS, 0 échec** — [run 51933775863](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775863).
+- **Commit du test corrigé :** [ad30ed5](https://github.com/arnorafter/jeu-schtroumpfs/commit/ad30ed546a75791260db5fdd8faceda3fadb2c9a). **Rapport final :** [V309](../LIVRAISON_BLOC1_V309_2026-12-26.md).
+- **Render :** déploiement documentaire dep-dcnp9mb8570s738v3nv0 confirmé LIVE sur 68fd6d5ebc3c81486cbfb7b9af0380840de6acfa. Le commit de test V309 est intégré à cette version publiée.
+- **Progression métier :** dernier relevé du registre maj69_2 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta +0,00 point.
+- Aucun paramètre ni coefficient validé modifié ; Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
