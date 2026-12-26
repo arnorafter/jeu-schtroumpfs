@@ -1676,6 +1676,8 @@
       return {ok:false,reason:'rescue_not_ready'};
     if(!Array.isArray(owner.people)||!Array.isArray(holder.prisoners))
       return {ok:false,reason:'invalid_participants'};
+    if(mission.targetFaction!=null&&String(mission.targetFaction)!==String(holder.faction??''))
+      return {ok:false,reason:'wrong_target_faction'};
     const prisoner=holder.prisoners.find(p=>p&&String(p.id??p.personId)===String(mission.prisonerId)&&p.ownerFaction===owner.faction);
     if(!prisoner)return {ok:false,reason:'prisoner_not_found'};
     const expectedHolder=mission.targetFaction??prisoner.captorFaction;
