@@ -15,7 +15,7 @@ function actorWithResearcher(project=true) {
 }
 
 test('research is a valid assignable non-physical job', () => {
-  const actor=actorWithResearcher(false);
+  const actor=actorWithResearcher(true);
   const result=E.assignPerson(actor,0,'research');
   assert.equal(result.ok,true);
   assert.equal(E.effectiveJob(actor.people[0]),'research');
