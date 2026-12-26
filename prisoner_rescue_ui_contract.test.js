@@ -19,6 +19,8 @@ test('diplomacy screen offers both rescue approaches for a resident held by a ri
   assert.ok(html.includes('function launchRescue(i,id,approach)'));
   assert.ok(html.includes('startRescueMission(state,holder,id,approach,mindex())'));
   assert.match(html, /Équipe arrivée · résolution du sauvetage à développer/);
+  assert.match(html, /Sauvetage vers \\${esc\\(m.targetName\\)}/);
+  assert.match(html, /équipe arrivée, résolution en attente/);
 });
 
 test('rescue launch UI calls the engine and reports the confirmed duration and provisions', () => {
