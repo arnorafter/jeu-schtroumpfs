@@ -24,6 +24,8 @@ test('diplomacy screen offers both rescue approaches for a resident held by a ri
   assert.ok(html.includes('chooseRescuePatrol(${i},\'${prisonerIdArg(prisonerId)}\',\'retreat\')'));
   assert.ok(html.includes('chooseRescuePatrolTactic(mission,choice,mindex())'));
   assert.ok(html.includes('Sauvetage vers ${esc(m.targetName)}'));
+  assert.ok(html.includes('patrouille rencontrée · décision requise'));
+  assert.ok(html.includes('retour au village dans ${m.remaining} mois'));
   assert.ok(html.includes('équipe arrivée, résolution en attente'));
 });
 
