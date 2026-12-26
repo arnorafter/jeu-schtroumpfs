@@ -3095,3 +3095,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement métier :** pourcentage et registre inchangés ; aucune tâche métier clôturée par anticipation. Bloc 1 uniquement ; Bloc 2 fermé.
 - **Gouvernance :** aucun seuil, coût ou coefficient économique validé modifié. Aucune dépense, facturation ou modification de paiement.
 - **Prochaine action :** lire le résultat et les journaux du run #52017832988 ; si un nouvel échec survient, corriger avant toute clôture.
+
+
+## V343 — attente de logement prolongée et retour exactement une fois · 26 décembre 2026
+
+- **État initial vérifié :** branche publiée develop/bloc1-v136. La suite complète du run [#52017832988](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52017832988) est terminée en succès sur le commit de code/test 8520c3e1520819453b051b9c0d2c713d10e20b31 : **402 tests réussis, 0 échec, 0 ignoré** (Node.js 22). Les contrôles ciblés identité animale, provisions animales, identité mensuelle, anciennes régressions et recherche active sont également terminés en succès.
+- **Travail concret :** ajout dans save_rescue_mission_roundtrip_three_factions.test.js d'un scénario qui maintient un captif en attente de logement pendant quatre mois successifs, avec sauvegarde et rechargement à chaque mois, pour chacune des trois civilisations.
+- **Vérifications ajoutées :** le captif reste chez la faction détentrice tant que le village est complet ; aucun habitant en double n'apparaît ; l'équipe de sauvetage reste libérée ; l'audit de main-d'œuvre reste propre ; après libération d'une place, le captif revient une seule fois et une seconde tentative de retour est refusée.
+- **Commit de test :** 044a57bb21d4124f3af33033c5f9d001b16187d6.
+- **Validation de cette nouvelle extension :** le commit est publié sur la branche. La recherche GitHub des exécutions associées à ce commit n'a pas encore retourné de workflow ; le scénario ajouté n'est donc pas encore déclaré validé. Le résultat 402/402 ci-dessus concerne le commit précédent et ne couvre pas ce nouveau scénario.
+- **Avancement métier :** aucun pourcentage ni statut global modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Gouvernance :** aucun changement du moteur, des règles, coûts ou coefficients validés. Aucune dépense, activation de facturation ou modification des moyens de paiement.
+- **Suite immédiate :** faire exécuter ce nouveau test dans la suite complète dès qu'un workflow est disponible, lire le résultat réel et corriger toute anomalie avant de le considérer terminé.
