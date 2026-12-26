@@ -349,3 +349,76 @@ test('paused shared projects resume safely after resource shortage, missing part
     assert.equal(world.sharedProjects[0].pauseReason,undefined);
   }
 });
+
+
+test('shared projects do not catch up missed months and recover from zero-stock pauses across annual checkpoints',()=>{
+  const makeState=(withPartner=true,id='SP-long-pause')=>{
+    const blue=settlement('blue',0);
+    const black=withPartner?settlement('black',1):null;
+    const world=E.createSharedWorld(99001,'blue');
+    world.sharedProjects=[{
+      id,type:'trail',playerFaction:'blue',partnerFaction:'black',
+      progress:1,required:3,status:'active',createdMonth:0,lastProgressMonth:1
+    }];
+    return {...blue,ai:black?[black]:[],sharedWorld:world,seed:99001};
+  };
+  const checkpoint=state=>{
+    const saved=E.serializeSaveState(state);
+    assert.equal(saved.ok,true,'long-pause checkpoint serializes');
+    const loaded=E.parseSaveState(saved.serialized);
+    assert.equal(loaded.ok,true,'long-pause checkpoint reloads');
+    return loaded.state;
+  };
+
+  // A true zero-stock shortage is distinct from a protected-reserve pause and never creates negative stocks.
+  {
+    const state=makeState(true,'SP-zero-stock');
+    state.wood=0;state.fibres=0;
+    state.ai[0].wood=0;state.ai[0].fibres=0;
+    const paused=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],2);
+    assert.deepEqual(paused.paused,['SP-zero-stock']);
+    assert.equal(state.sharedWorld.sharedProjects[0].pauseReason,'resources');
+    assert.equal(state.sharedWorld.sharedProjects[0].progress,1);
+    assert.equal(state.wood,0);assert.equal(state.fibres,0);
+    assert.equal(state.ai[0].wood,0);assert.equal(state.ai[0].fibres,0);
+    const resumedState=checkpoint(state);
+    for(const actor of [resumedState,...resumedState.ai]){actor.wood=30;actor.fibres=20;}
+    const resumed=E.advanceSharedProjects(resumedState.sharedWorld,[resumedState,...resumedState.ai],3);
+    assert.deepEqual(resumed.advanced,[{id:'SP-zero-stock',progress:2,type:'trail'}]);
+    assert.equal(resumedState.wood,29);assert.equal(resumedState.fibres,19);
+    assert.equal(resumedState.ai[0].wood,29);assert.equal(resumedState.ai[0].fibres,19);
+  }
+
+  // A missing partner is absent for a full year and multiple save/reload checkpoints.
+  {
+    let state=makeState(false,'SP-year-long-absence');
+    for(let month=2;month<=6;month++){
+      const result=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],month);
+      assert.deepEqual(result.paused,['SP-year-long-absence']);
+      assert.equal(state.sharedWorld.sharedProjects[0].progress,1);
+    }
+    state=checkpoint(state);
+    for(let month=7;month<=12;month++){
+      const result=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],month);
+      assert.deepEqual(result.advanced,[]);
+      assert.equal(state.sharedWorld.sharedProjects[0].status,'paused');
+      assert.equal(state.sharedWorld.sharedProjects[0].progress,1);
+    }
+    state=checkpoint(state);
+    for(let month=13;month<=14;month++){
+      const result=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],month);
+      assert.deepEqual(result.advanced,[]);
+      assert.equal(state.sharedWorld.sharedProjects[0].progress,1);
+    }
+    state.ai=[settlement('black',1)];
+    const resumed=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],15);
+    assert.deepEqual(resumed.advanced,[{id:'SP-year-long-absence',progress:2,type:'trail'}],
+      'returning partner advances one stage, never receives retroactive catch-up');
+    assert.equal(state.sharedWorld.sharedProjects[0].status,'active');
+    assert.equal(state.sharedWorld.sharedProjects[0].progress,2);
+    assert.equal(state.wood,89);assert.equal(state.fibres,54);
+    assert.equal(state.ai[0].wood,89);assert.equal(state.ai[0].fibres,54);
+    const sameMonth=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],15);
+    assert.deepEqual(sameMonth.advanced,[],'the resumed stage cannot be charged twice in the same month');
+  }
+});
