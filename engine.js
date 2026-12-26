@@ -567,7 +567,7 @@
   };
   function quarantineUnknownAIConstruction(actor){
     const construction=actor?.construction;
-    if(!construction||AI_BUILDING_PLANS[construction.id])return false;
+    if(!construction||construction.source!=='ai'||AI_BUILDING_PLANS[construction.id])return false;
     actor.constructionIssues=Array.isArray(actor.constructionIssues)?actor.constructionIssues:[];
     actor.constructionIssues.push({...construction,reason:'invalid_building'});
     actor.construction=null;
@@ -597,7 +597,7 @@
       actor.wood=Math.max(0,(Number(actor.wood)||0)-plan.wood);
       actor.stone=Math.max(0,(Number(actor.stone)||0)-plan.stone);
       actor.fibres=Math.max(0,(Number(actor.fibres)||0)-plan.fibres);
-      actor.construction={id,name:plan.name,remaining:plan.duration,total:plan.duration};
+      actor.construction={id,name:plan.name,remaining:plan.duration,total:plan.duration,source:'ai'};
       return {started:true,id,name:plan.name,cost:{wood:plan.wood,stone:plan.stone,fibres:plan.fibres},duration:plan.duration,builders:plan.builders};
     }
     return {started:false,reason:candidates.length?'resources':'no_need'};
@@ -607,8 +607,8 @@
     if(!c)return {advanced:false,completed:false,reason:'no_construction'};
     const plan=AI_BUILDING_PLANS[c.id];
     if(!plan){
-      quarantineUnknownAIConstruction(actor);
-      return {advanced:false,completed:false,reason:'unknown_building',quarantined:true};
+      const quarantined=quarantineUnknownAIConstruction(actor);
+      return {advanced:false,completed:false,reason:'unknown_building',...(quarantined?{quarantined:true}:{})};
     }
     const builders=Math.max(0,Number(activeBuilders)||0);
     if(builders<plan.builders)return {advanced:false,completed:false,reason:'builders_required',required:plan.builders,activeBuilders:builders,remaining:c.remaining};
@@ -681,7 +681,7 @@
     // timber falls below a safe reserve; black gatherers already collect extra wood.
     // A low food reserve temporarily takes precedence over the second builder.
     let builderTarget=0;
-    if(actor.construction&&AI_BUILDING_PLANS[actor.construction.id])builderTarget=2;
+    if(actor.construction)builderTarget=2;
     else if(actor.faction==='black'&&woodStock<Math.max(18,population*1.2))builderTarget=1;
     else if(actor.faction!=='black'&&woodStock<Math.max(30,population*2.5))builderTarget=2;
     const animalFoodDemand=(actor.animals||[]).filter(a=>!a.missionId).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species||a.type]?.food??.5),0);
