@@ -3080,3 +3080,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement métier :** aucun statut ni pourcentage modifié. Bloc 1 uniquement ; Bloc 2 fermé.
 - **Gouvernance :** aucun coût ou coefficient validé modifié ; aucune dépense, activation de facturation ou modification des paramètres de paiement.
 - **Prochaine action :** lire le résultat final et le journal du run #52017504932. En cas d'échec, corriger le scénario, publier la correction et relancer la suite complète ; en cas de succès, conserver la preuve et poursuivre l'audit des autres issues du sauvetage après reprise.
+
+
+## V342 — correction de l'intégrité de mission pendant l'attente de logement · 26 décembre 2026
+
+- **Contrôle de départ :** branche publiée `develop/bloc1-v136` confirmée. Suivi historique relu. Le run V341 [#52017504932](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52017504932) est terminé en échec sur le commit de test `59ca8748e0787c238dc3fa597bc5c7f7b67ac2c7` : **401 réussis, 1 échec, 0 ignoré**.
+- **Cause identifiée dans le journal :** le scénario révélait une incohérence réelle. Lorsque le sauvetage arrivait au village complet, le moteur libérait bien les éclaireurs mais conservait leurs index dans `mission.team`. L'audit d'intégrité considérait alors que la mission réservait encore ces personnages, et refusait la sauvegarde avec `invalid_workforce_reservations`.
+- **Correction moteur publiée :** dans le passage vers `awaiting_housing`, le moteur libère l'équipe et vide désormais `mission.team`. Les éclaireurs sont disponibles et la mission conserve son captif en attente ; l'état peut être sauvegardé sans fausse réservation.
+- **Test renforcé :** assertion explicite que `mission.team` est vide lorsque les éclaireurs sont libérés ; message d'échec enrichi pour afficher le motif exact d'une sauvegarde refusée.
+- **Fichiers modifiés :** `engine.js`, `save_rescue_mission_roundtrip_three_factions.test.js`.
+- **Commits :** moteur `7878fa9fa430a54c44772da75869b472c27b0b93` ; test `8520c3e1520819453b051b9c0d2c713d10e20b31`.
+- **Revalidation ciblée :** workflows identité animale [#52017824071](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52017824071) et provisions animales [#52017824162](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52017824162) terminés en succès sur le commit moteur. Les workflows de régression mensuelle, affectations/repos et recherche active ont été lancés également.
+- **Suite complète :** run [#52017832988](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52017832988), déclenché sur le commit final de test `8520c3e1520819453b051b9c0d2c713d10e20b31`. Au moment de cette entrée, le job a commencé mais le résultat final n'est pas encore disponible. Aucun succès global n'est revendiqué.
+- **Avancement métier :** pourcentage et registre inchangés ; aucune tâche métier clôturée par anticipation. Bloc 1 uniquement ; Bloc 2 fermé.
+- **Gouvernance :** aucun seuil, coût ou coefficient économique validé modifié. Aucune dépense, facturation ou modification de paiement.
+- **Prochaine action :** lire le résultat et les journaux du run #52017832988 ; si un nouvel échec survient, corriger avant toute clôture.
