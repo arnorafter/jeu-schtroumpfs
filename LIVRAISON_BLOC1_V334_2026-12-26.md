@@ -19,7 +19,7 @@ Périmètre : Bloc 1 — Personnages et économie.
 - `SUIVI/AVANCEMENT_HORAIRE.md`
 
 ## Validation
-Le workflow complet GitHub Actions doit être exécuté sur le commit exact de cette livraison. Aucun test n'est annoncé comme réussi avant son résultat final.
+Suite complète GitHub Actions sur le commit exact `c9c72626916f928cd77c28d6a5bed1cec50e96e2` : [run #51991014888](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51991014888) — **370 tests réussis, 0 échec, 0 ignoré**. Les workflows ciblés animaux, identité animale et recherche active ont également terminé en succès sur le même commit.
 
 ## Gouvernance
 - Aucune tâche du classeur n'est clôturée par cette livraison.
