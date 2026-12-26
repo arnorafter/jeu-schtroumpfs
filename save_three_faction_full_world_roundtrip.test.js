@@ -41,7 +41,7 @@ test('complete three-faction world survives storage save, load and a second chec
     { a: 'blue', b: 'girls', score: 22, history: [{ month: 5, type: 'visit' }], treaties: [], lastActionMonth: 19 },
     { a: 'black', b: 'girls', score: 14, history: [], treaties: [], lastActionMonth: 16 }
   ];
-  world.sharedProjects = [{ id: 'bridge-blue-black', type: 'bridge', partners: ['blue', 'black'], progress: 2 }];
+  world.sharedProjects = [{ id: 'bridge-blue-black', type: 'bridge', playerFaction: 'blue', partnerFaction: 'black', progress: 2, required: 4, status: 'active', createdMonth: 2, lastProgressMonth: 3 }];
   world.infrastructure = [{ id: 'bridge-1', type: 'bridge', from: 'clearing', to: 'north' }];
 
   const state = {
