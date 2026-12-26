@@ -22,7 +22,8 @@
     const domainSkill=hasDomainSkill?person.skills[domain]:null;
     let factor=hasDomainSkill?(0.95+(clamp(Number(domainSkill)||1,1,5)-1)*0.025):skillFactor(person?.skill);
     const traits=Array.isArray(person?.traits)?person.traits:[person?.traits].filter(Boolean);
-    for(const raw of traits){const key=String(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');const effect=TRAIT_EFFECTS[TRAIT_ALIASES[key]||key];if(effect)factor+=effect[job]??effect.all??0;}
+    const appliedTraits=new Set();
+    for(const raw of traits){const key=String(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');const canonical=TRAIT_ALIASES[key]||key;if(appliedTraits.has(canonical))continue;appliedTraits.add(canonical);const effect=TRAIT_EFFECTS[canonical];if(effect)factor+=effect[job]??effect.all??0;}
     return clamp(factor,.8,1.2);
   }
   function healthFactor(h){h=clamp(Number(h??100),0,100);return h>=75?1:h>=50?.9:h>=25?.7:0;}
