@@ -159,3 +159,57 @@ test('ten-year three-faction diplomacy and village economies survive annual save
     relations:(state.sharedWorld.aiRelations||[]).map(r=>({a:r.a,b:r.b,score:r.score,treaties:r.treaties.length,project:r.project||null}))
   }));
 });
+
+
+test('save/reload preserves the complete three-faction diplomatic world and identical next-turn behavior',()=>{
+  const factions=['blue','black','girls'];
+  const actors=factions.map((faction,index)=>settlement(faction,index));
+  const world=E.createSharedWorld(887766,'blue');
+  const allRegions=['meadow','deep','marsh','rock','cave','clearing'];
+  for(const faction of factions){
+    E.updateSharedWorldDiscovery(world,faction,allRegions,4,47);
+  }
+  const initialDiplomacy=E.advanceAIDiplomacy(actors,world,48,seeded(4488));
+  assert.equal((world.aiRelations||[]).length,3);
+  assert.ok(initialDiplomacy.contacts>=3);
+  for(const relation of world.aiRelations){
+    relation.history.push({type:'checkpoint',monthIndex:48});
+    relation.treaties.push({
+      type:'non_aggression',status:'active',startMonth:48,endMonth:59
+    });
+  }
+  world.sharedProjects=[{
+    id:'SP-persistence-check',type:'trail',playerFaction:'blue',partnerFaction:'girls',
+    progress:1,required:3,status:'active',createdMonth:40,lastProgressMonth:47
+  }];
+  world.infrastructure=[{
+    id:'INF-existing-check',type:'trail',partners:['blue','girls'],completedMonth:39
+  }];
+  const source={...actors[0],ai:actors.slice(1),sharedWorld:world,seed:887766};
+  const expected=JSON.parse(JSON.stringify(source));
+  const encoded=E.serializeSaveState(source);
+  assert.equal(encoded.ok,true,'three-faction world must serialize: '+JSON.stringify(encoded));
+  const decoded=E.parseSaveState(encoded.serialized);
+  assert.equal(decoded.ok,true,'three-faction world must reload: '+JSON.stringify(decoded));
+  assert.deepEqual(decoded.state.sharedWorld,expected.sharedWorld,
+    'discovery, sightings, contacts, diplomatic history, treaties, projects and infrastructure survive exactly');
+  assert.deepEqual(decoded.state.ai,expected.ai,
+    'both autonomous settlements retain their complete saved state');
+  assert.deepEqual(decoded.state.people,expected.people,
+    'player settlement residents survive the checkpoint');
+
+  const resumed=decoded.state;
+  const expectedAfter=JSON.parse(JSON.stringify(expected));
+  const expectedActors=[expectedAfter,...expectedAfter.ai];
+  const resumedActors=[resumed,...resumed.ai];
+  const nextExpected=E.advanceAIDiplomacy(expectedActors,expectedAfter.sharedWorld,49,seeded(99001));
+  const nextResumed=E.advanceAIDiplomacy(resumedActors,resumed.sharedWorld,49,seeded(99001));
+  assert.deepEqual(nextResumed,nextExpected,
+    'the first diplomatic turn after reload must match uninterrupted execution');
+  assert.deepEqual(resumed.sharedWorld,expectedAfter.sharedWorld,
+    'diplomatic world must remain behaviorally identical after the checkpoint');
+  assert.deepEqual(resumed.ai,expectedAfter.ai,
+    'autonomous factions must continue identically after the checkpoint');
+  assert.deepEqual(resumed.people,expectedAfter.people,
+    'player faction state must remain unchanged by the checkpoint');
+});
