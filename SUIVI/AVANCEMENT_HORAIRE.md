@@ -2698,3 +2698,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Continuité documentaire :** `SUIVI/CONTINUITE_INTER_DISCUSSIONS.md` et `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md` ne sont pas présents sous ces chemins sur `main` (404). Le tableau de bord de la branche de travail et les rapports V315–V317 ont été utilisés comme éléments de continuité disponibles ; aucune décision manquante n'a été inventée.
 - **Aucune dépense, aucune activation de facturation, aucun changement des paramètres de paiement.** Aucun statut LIVE Render ni test manuel iPhone/Safari n'est revendiqué dans ce relevé.
 - **Prochaine tâche :** examiner les transitions de reprise des projets suspendus après reconstitution effective des ressources et ajouter un scénario ciblé si une lacune de couverture est identifiée ; conserver les seuils validés (12 bois / 8 fibres).
+
+
+
+## V319 — reprise d'un projet commun après sauvegarde et rechargement · 26 décembre 2026
+
+- **Tâche concrète livrée dans le dépôt :** ajout de `shared_project_reserve_pause_save_reload_resume.test.js` pour couvrir une transition complète absente du scénario V316 : suspension pour réserves insuffisantes, sauvegarde sérialisée, rechargement, reconstitution effective des ressources, reprise au mois suivant, nouvelle sauvegarde/recharge, puis nouvelle tentative au même mois.
+- **Assertions couvertes :** le projet suspendu reste sérialisable et conserve son motif `reserve` et sa progression ; chaque partenaire reconstitue 1 bois et 1 fibre ; la contribution reprend sans passer sous 12 bois / 8 fibres ; le second appel après rechargement ne débite rien et ne fait pas progresser deux fois ; l'audit d'intégrité partagé reste vide.
+- **Commit de code :** [034bc517](https://github.com/arnorafter/jeu-schtroumpfs/commit/034bc51762a7daafce072d6c29ae8105ef55247e).
+- **Fichier ajouté :** `shared_project_reserve_pause_save_reload_resume.test.js`. Aucun changement du moteur, des règles, coûts ou coefficients validés.
+- **Validation :** le fichier a été relu depuis GitHub et le diff du commit vérifié. La tentative de clone local a échoué car l'environnement ne résout pas `github.com`. Aucune exécution locale n'est revendiquée. La consultation des exécutions GitHub Actions associées au commit ne retourne encore aucun workflow push ; **le nouveau test et la suite complète restent donc en attente d'exécution**. Le résultat 314/314 du commit précédent ne valide pas ce nouveau test.
+- **Progression métier :** base documentée dans V318 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Delta officiel **+0,00 point**, car un test ajouté non encore exécuté ne clôt pas une tâche métier.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense, aucune activation de facturation, aucun changement des paramètres de paiement. Aucun statut Render LIVE revendiqué.
+- **Prochaine action obligatoire :** obtenir une exécution réelle du test ajouté et de la suite complète sur le commit `034bc517`, corriger toute régression, puis seulement enregistrer la validation.
