@@ -518,3 +518,47 @@ test('completed shared infrastructure shortens routes only for its two partner f
   assert.equal(distance(unrelated,'meadow','deep'),4,
     'a faction outside the partnership receives no infrastructure bonus');
 });
+
+
+test('three simultaneous bilateral projects respect cumulative shared-village reserves and persist once',()=>{
+  const factions=['blue','black','girls'];
+  const actors=factions.map((faction,index)=>{
+    const actor=settlement(faction,index);
+    actor.wood=14;actor.fibres=10;actor.relation=35;actor.morale=70;
+    return actor;
+  });
+  const world=E.createSharedWorld(120028,'blue');
+  world.sharedProjects=[
+    {id:'SP-concurrent-blue-black',type:'bridge',playerFaction:'blue',partnerFaction:'black',progress:2,required:3,status:'active',createdMonth:0,lastProgressMonth:1},
+    {id:'SP-concurrent-blue-girls',type:'boardwalk',playerFaction:'blue',partnerFaction:'girls',progress:2,required:3,status:'active',createdMonth:0,lastProgressMonth:1},
+    {id:'SP-concurrent-black-girls',type:'trail',playerFaction:'black',partnerFaction:'girls',progress:2,required:3,status:'active',createdMonth:0,lastProgressMonth:1}
+  ];
+  const state={...actors[0],ai:actors.slice(1),sharedWorld:world,seed:120028};
+  const completed=E.advanceSharedProjects(world,[state,...state.ai],2);
+  assert.equal(completed.advanced.length,3,'all three bilateral projects advance in the same month');
+  assert.equal(completed.completed.length,3,'all three infrastructures are completed once');
+  assert.deepEqual(world.infrastructure.map(item=>item.id).sort(),[
+    'INF-SP-concurrent-black-girls','INF-SP-concurrent-blue-black','INF-SP-concurrent-blue-girls'
+  ]);
+  for(const actor of [state,...state.ai]){
+    assert.equal(actor.wood,12,actor.faction+' pays exactly two wood contributions');
+    assert.equal(actor.fibres,8,actor.faction+' pays exactly two fibre contributions');
+    assert.equal(actor.relation,40,actor.faction+' receives one +5 completion bonus per project it shares');
+    assert.equal(actor.morale,74,actor.faction+' receives one +2 morale bonus per completed project');
+  }
+  assert.deepEqual(E.auditSharedProjectIntegrity(state).issues,[],
+    'all completed projects have one matching infrastructure and unique identities');
+
+  const saved=E.serializeSaveState(state);
+  assert.equal(saved.ok,true,'three completed infrastructures serialize together');
+  const loaded=E.parseSaveState(saved.serialized);
+  assert.equal(loaded.ok,true,'three completed infrastructures reload together');
+  const resumed=loaded.state;
+  const before=JSON.parse(JSON.stringify(resumed));
+  const later=E.advanceSharedProjects(resumed.sharedWorld,[resumed,...resumed.ai],3);
+  assert.deepEqual(later,{advanced:[],completed:[],paused:[]});
+  assert.deepEqual(resumed.sharedWorld,before.sharedWorld,'completed infrastructure ledger is stable after reload');
+  assert.deepEqual([resumed.wood,resumed.fibres,resumed.relation,resumed.morale],
+    [before.wood,before.fibres,before.relation,before.morale]);
+  assert.deepEqual(resumed.ai,before.ai,'partner reserves and bonuses remain stable after reload');
+});
