@@ -1,3 +1,15 @@
+## V326 — construction de l'infirmerie réservée aux habitants présents · 26 décembre 2026
+
+- **Correction :** `startAIConstruction` normalise les identités et ne déclenche plus la construction d'une infirmerie pour un habitant malade en expédition ou en conflit d'identité. Le diagnostic global de santé du village reste inchangé.
+- **Tests ajoutés :** `ai_construction_medical_presence.test.js` — pas de construction/dépense pour un malade en mission ; construction maintenue pour un malade présent (7 bois, 3 fibres).
+- **Commit moteur :** [e86f78c0a8cd8b428441ffbfb8d5a3228badff94](https://github.com/arnorafter/jeu-schtroumpfs/commit/e86f78c0a8cd8b428441ffbfb8d5a3228badff94).
+- **CI :** aucun workflow associé au SHA moteur retourné au moment du contrôle. Validation en attente ; aucun succès n'est revendiqué et la tâche n'est pas clôturée.
+- **Avancement métier :** inchangé, 438 tâches (340 terminées, 18 en cours, 80 à faire), 79,6803652968 %. Bloc 1 seulement ; Bloc 2 fermé.
+- **Fichiers :** `engine.js`, `ai_construction_medical_presence.test.js`, rapport V326 et ce suivi.
+- **Suite :** contrôler le workflow CI du SHA moteur exact, corriger si nécessaire, puis poursuivre les tests de construction et de réserves des trois factions.
+
+---
+
 ## V324 — réserves alimentaires IA compatibles avec les animaux historiques · 26 décembre 2026 · 18 h 35 (Europe/Paris)
 
 - **Défaut corrigé :** la planification alimentaire de l'IA ne lisait que `species`, alors que les soins mensuels et les provisions d'expédition acceptent aussi le champ historique `type`. Une ancienne cigogne était donc sous-estimée à 0,5 ration au lieu du coût d'espèce de 0,8, ce qui pouvait retarder la priorité de production alimentaire.
