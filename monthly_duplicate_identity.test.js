@@ -181,7 +181,7 @@ test('legacy AI mission migration preserves a zero-valued animal identity',()=>{
 test('monthly treatment reports a zero-valued resident identity without losing it',()=>{
   const actor={
     faction:'blue',
-    pop:1,
+    pop:2,
     food:10,
     wood:0,
     fibres:0,
@@ -280,7 +280,8 @@ test('AI allocation clears stale jobs from quarantined duplicate identities and 
   assert.equal(actor.people[0].job,'rest');
   assert.equal(actor.people[1].job,'rest');
   assert.equal(jobs.builder||0,0);
-  assert.equal(jobs.gardener||0,0);
+  assert.equal(jobs.gardener||0,1,'the valid resident may receive the gardener slot; quarantined copies remain at rest');
+  assert.equal(jobs.gatherer||0,1);
   assert.equal(Object.values(jobs).reduce((sum,n)=>sum+n,0),2);
 });
 
