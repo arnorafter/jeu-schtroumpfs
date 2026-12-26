@@ -220,3 +220,60 @@ test('save/reload preserves the complete three-faction diplomatic world and iden
   assert.deepEqual(resumed.people,expectedAfter.people,
     'player faction state must remain unchanged by the checkpoint');
 });
+
+
+test('shared infrastructure projects resume identically after save/reload across twelve deterministic worlds',()=>{
+  const factions=['blue','black','girls'];
+  const projectPairs=[
+    {id:'SP-blue-black',type:'bridge',playerFaction:'blue',partnerFaction:'black'},
+    {id:'SP-blue-girls',type:'boardwalk',playerFaction:'blue',partnerFaction:'girls'},
+    {id:'SP-black-girls',type:'trail',playerFaction:'black',partnerFaction:'girls'}
+  ];
+  for(let seed=1;seed<=12;seed++){
+    const actors=factions.map((faction,index)=>{
+      const actor=settlement(faction,index);
+      actor.wood=90+seed;
+      actor.fibres=55+seed;
+      actor.relation=35;
+      return actor;
+    });
+    const world=E.createSharedWorld(70000+seed,'blue');
+    world.sharedProjects=projectPairs.map(project=>({
+      ...project,progress:1,required:3,status:'active',createdMonth:0,lastProgressMonth:1
+    }));
+    world.infrastructure=[];
+    const source={...actors[0],ai:actors.slice(1),sharedWorld:world,seed:70000+seed};
+    const expected=JSON.parse(JSON.stringify(source));
+    for(const village of [expected,...expected.ai]){
+      village.buildingCondition=Object.fromEntries(
+        Object.entries(village.buildings||{}).filter(([,level])=>Number(level)>0).map(([id])=>[id,100])
+      );
+      village.research={projects:[],activeProjectId:null,unlocks:[]};
+    }
+    const encoded=E.serializeSaveState(source);
+    assert.equal(encoded.ok,true,'seed '+seed+' project world must serialize');
+    const decoded=E.parseSaveState(encoded.serialized);
+    assert.equal(decoded.ok,true,'seed '+seed+' project world must reload');
+
+    const expectedActors=[expected,...expected.ai];
+    const resumedActors=[decoded.state,...decoded.state.ai];
+    const continuous=E.advanceSharedProjects(expected.sharedWorld,expectedActors,2);
+    const resumed=E.advanceSharedProjects(decoded.state.sharedWorld,resumedActors,2);
+    assert.deepEqual(resumed,continuous,'seed '+seed+' project progression must match');
+    assert.deepEqual(decoded.state.sharedWorld,expected.sharedWorld,'seed '+seed+' project/infrastructure ledger must match');
+    assert.deepEqual(decoded.state.ai,expected.ai,'seed '+seed+' autonomous partner reserves and histories must match');
+    assert.deepEqual(
+      [decoded.state.wood,decoded.state.fibres,decoded.state.relation],
+      [expected.wood,expected.fibres,expected.relation],
+      'seed '+seed+' player partner contribution must match'
+    );
+    assert.equal(resumed.advanced.length,3,'seed '+seed+' all three bilateral projects advance once');
+    assert.equal(decoded.state.sharedWorld.sharedProjects.every(project=>project.progress===2),true);
+    assert.equal(decoded.state.sharedWorld.infrastructure.length,0,'no infrastructure is completed prematurely');
+
+    const continuousAgain=E.advanceSharedProjects(expected.sharedWorld,expectedActors,2);
+    const resumedAgain=E.advanceSharedProjects(decoded.state.sharedWorld,resumedActors,2);
+    assert.deepEqual(resumedAgain,continuousAgain,'seed '+seed+' duplicate same-month calls must be idempotent');
+    assert.deepEqual(resumedAgain.advanced,[],'seed '+seed+' no project receives a second monthly debit');
+  }
+});
