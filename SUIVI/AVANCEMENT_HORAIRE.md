@@ -1,3 +1,17 @@
+## V308 — mise en quarantaine des projets partagés de type inconnu · 26 décembre 2026 · 14 h 27 (Europe/Paris)
+
+- **Défaut corrigé :** un projet partagé issu d'une ancienne sauvegarde ou d'un état altéré pouvait porter un type absent du registre. À son achèvement, le moteur tentait de lire sa définition inexistante après le prélèvement des ressources, ce qui pouvait interrompre le traitement du mois.
+- **Correction :** `advanceSharedProjects` place désormais ce projet en pause avec `pauseReason='invalid_project_type'` avant tout débit de bois/fibres, effet relation/moral ou création d'infrastructure. Les types valides conservent leur chemin d'exécution inchangé.
+- **Test ajouté :** `ten_year_diplomacy_world_simulation.test.js` vérifie le cas d'un projet inconnu proche de l'achèvement, l'état de quarantaine, l'absence de crash, l'absence de débit et l'absence d'effet diplomatique/infrastructure.
+- **Fichiers modifiés :** `engine.js`, `ten_year_diplomacy_world_simulation.test.js`.
+- **Commits :** moteur [9ed5b6c0](https://github.com/arnorafter/jeu-schtroumpfs/commit/9ed5b6c0592eb7b31f56f7cc1145997f67cb143b) ; test [52829c10](https://github.com/arnorafter/jeu-schtroumpfs/commit/52829c10d2082271ef4c6e8ad761c906df4f14fc).
+- **Tests :** les workflows lancés pour le commit moteur sont en cours à l'heure de ce relevé ; le test ajouté ensuite doit encore être validé sur un commit qui l'inclut. Aucun résultat PASS n'est revendiqué à ce stade.
+- **Avancement métier :** base enregistrée inchangée : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**. Delta **+0,00 point** : correction de robustesse et contrat de non-régression, sans clôture d'une tâche du classeur métier. Classeur source `maj69_2` non récupéré dans ce cycle.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, coefficient ou seuil validé modifié. Aucune dépense ni activation de facturation. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** faire tourner les stocks de départ réels des trois villages sur plusieurs années avec la production, la consommation, l'entretien et les événements normaux, puis vérifier les seuils de pénurie et la reprise économique sans modifier les règles validées.
+
+---
+
 ## V307 — dix ans de projets simultanés et sauvegardes annuelles · 26 décembre 2026 · 09 h 40 (Europe/Paris)
 
 - **Travail livré :** simulation de 120 mois avec les trois projets bilatéraux actifs en parallèle (bleue–noire, bleue–filles, noire–filles), et sauvegarde/rechargement à chacun des dix changements d'année.
