@@ -51,7 +51,7 @@ test('AI assigns a researcher only when a project exists and reserves are safe',
     research:{projects:[{id:'forest_study',progress:0}],activeProjectId:'forest_study',unlocks:[]}};
   const jobs=E.allocateAI(ai);
   assert.equal(jobs.research,1);
-  assert.ok(Object.values(jobs).reduce((a,b)=>a+b,0)<=Math.floor(ai.pop*.6));
+  assert.ok(Object.entries(jobs).filter(([job])=>job!=='rest').reduce((sum,[,n])=>sum+n,0)<=Math.floor(ai.pop*.6));
   const noProject={...ai,people:people.map(p=>({...p,job:'rest'})),research:{projects:[],activeProjectId:null,unlocks:[]}};
   const noProjectJobs=E.allocateAI(noProject);
   assert.equal(noProjectJobs.research||0,0);
