@@ -1144,7 +1144,7 @@
     return {launched:true,mission,target:pick.target,teamSize:team.length,provisions,animalProvisions,totalProvisions,animal:companion?.species||null};
   }
   function planAIRescueMission(actor,context={},random=Math.random){
-    if(!actor||!Array.isArray(actor.people)||(actor.missions||[]).length)return {launched:false,reason:'busy_or_cooldown'};
+    if(!actor||!Array.isArray(actor.people)||(actor.missions||[]).length||actor.missionCooldown>0)return {launched:false,reason:'busy_or_cooldown'};
     const holders=(context.factions||[]).filter(v=>v&&v!==actor&&Array.isArray(v.prisoners));
     const candidates=holders.flatMap(holder=>(holder.prisoners||[]).filter(p=>p&&p.ownerFaction===actor.faction).map(prisoner=>({holder,prisoner})));
     if(!candidates.length)return {launched:false,reason:'no_captive_to_rescue'};
@@ -1183,23 +1183,25 @@
     if(mission.status==='returning'){
       mission.remaining=Math.max(0,(Number(mission.remaining)||0)-1);
       if(mission.remaining>0)return {ok:true,status:mission.status,remaining:mission.remaining};
+      freeTeam();
       const returned=completeRescueReturn(actor,holder,mission,monthIndex);
       if(!returned.ok&&returned.reason==='housing'){mission.status='awaiting_housing';return returned;}
       if(!returned.ok)return returned;
-      freeTeam();mission.status='completed';
+      mission.status='completed';
+      actor.missionCooldown=1;
       actor.lastAIAction=returned.resident?`${returned.resident.name||'Un habitant'} est rentré au village après un sauvetage.`:'Une équipe est rentrée sans libérer le prisonnier.';
       return {ok:true,status:'completed',outcome:returned.outcome,resident:returned.resident||null};
     }
     if(mission.status==='awaiting_housing'){
       const returned=completeRescueReturn(actor,holder,mission,monthIndex);
       if(!returned.ok)return returned;
-      freeTeam();mission.status='completed';
+      freeTeam();mission.status='completed';actor.missionCooldown=1;
       actor.lastAIAction=`${returned.resident?.name||'Un habitant'} a retrouvé son village après rétablissement du logement.`;
       return {ok:true,status:'completed',outcome:returned.outcome,resident:returned.resident||null};
     }
     if(mission.status==='retreating'){
       mission.remaining=Math.max(0,(Number(mission.remaining)||0)-1);
-      if(mission.remaining===0){freeTeam();mission.status='completed';actor.lastAIAction='L’équipe IA a renoncé au sauvetage et est rentrée au village.';}
+      if(mission.remaining===0){freeTeam();mission.status='completed';actor.missionCooldown=1;actor.lastAIAction='L’équipe IA a renoncé au sauvetage et est rentrée au village.';}
       return {ok:true,status:mission.status,remaining:mission.remaining};
     }
     return {ok:false,reason:'unknown_rescue_status'};
