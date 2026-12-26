@@ -1,3 +1,19 @@
+## V306 — arbitrage des projets simultanés sous contrainte de réserves · 26 décembre 2026 · 09 h 38 (Europe/Paris)
+
+- **Travail livré :** test exhaustif des six permutations de l'ordre des trois projets bilatéraux (bleue–noire, bleue–filles, noire–filles), avec stocks initiaux de 13 bois et 9 fibres par village.
+- **Résultat vérifié :** chaque village ne peut financer qu'une seule contribution en plus de ses réserves protégées (12 bois / 8 fibres). Le premier projet éligible dans le tableau reçoit donc la contribution de ses deux participants ; les deux autres conservent leur état actif avec `pauseReason='reserve'` et restent reprenables. Aucun stock ne descend sous les réserves, aucune infrastructure n'est créée avant achèvement.
+- **Mesure de priorité :** les six permutations produisent les trois projets possibles comme premier projet avancé ; chacun reçoit la priorité dans deux ordres sur six. L'ordre du registre est donc bien le départage actuel en cas de ressources insuffisantes.
+- **Décision de périmètre :** aucun changement de règle ni de moteur d'arbitrage dans cette livraison. Un roulement de priorité modifierait la règle de jeu et doit être validé avant implémentation ; le comportement actuel est désormais explicite, reproductible et couvert par test.
+- **Commit de référence :** [9c096f94](https://github.com/arnorafter/jeu-schtroumpfs/commit/9c096f949a3fe7270396ee27cbd2e9cad865948a).
+- **CI complète :** [run #51929220417](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51929220417) — **299/299 PASS, 0 échec**.
+- **Régressions ciblées :** [run #51929220403](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51929220403) — **240/240 PASS, 0 échec**.
+- **Render :** code V306 confirmé **LIVE**, déploiement `dep-dcnolj3bc2fs73fgjcr0`, SHA exact `9c096f949a3fe7270396ee27cbd2e9cad865948a`.
+- **Avancement métier :** base antérieure enregistrée : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**. Delta **+0,00 point** : livraison de validation technique, aucune tâche métier du classeur clôturée. Le classeur `maj69_2` n'a pas été récupéré pour un nouveau recalcul.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coefficient, coût ou seuil de réserve validé modifié. Aucune dépense. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** poursuivre les tests de robustesse des sauvegardes multi-annuelles et de reprise des projets à réserve insuffisante ; préparer une comparaison simulée entre priorité actuelle et rotation équitable, sans activer cette dernière avant validation explicite.
+
+---
+
 ## V305 — trois projets bilatéraux simultanés et réserves cumulées · 26 décembre 2026 · 09 h 13 (Europe/Paris)
 
 - **Travail livré :** contrat d'intégration pour les trois projets simultanés bleue–noire, bleue–filles et noire–filles, achevés dans le même mois.
