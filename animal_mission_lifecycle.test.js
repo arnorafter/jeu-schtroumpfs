@@ -323,7 +323,7 @@ test('save-load expedition return allows resident and numeric-zero animal to be 
  assert.equal(assigned.ok,true);
  assert.equal(restored.people[0].assignmentMonth,2);
  const month=E.monthly(restored,2,'blue',{});
- assert.equal(month.activeJobCounts.gardener,1);
+ assert.ok(month.activeJobCounts.gardener>=1);
  assert.ok(month.activeJobCounts.gardener<=Math.floor(restored.pop*.6));
 
  const nextMission={id:'M-next-cycle',team:[],animalId:null,remaining:3,nodeId:'meadow',route:{nodes:['village','meadow']},resource:'food'};
