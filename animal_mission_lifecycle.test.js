@@ -185,7 +185,7 @@ test('mid-mission save preserves injury and exhausted companion until post-retur
 test('animal mission reservation accepts string form of a numeric saved identity',()=>{
  const a={animals:[{id:0,health:100,trust:60,fatigue:0,available:true,missionId:null}],missions:[{id:'M0',team:[],animalId:null}]};
  const assigned=E.assignAnimalToMission(a,'0','M0');
- assert.equal(assigned.ok,true);
+ assert.equal(assigned.ok,true,JSON.stringify(assigned));
  assert.equal(a.missions[0].animalId,0);
  assert.equal(a.animals[0].missionId,'M0');
  const released=E.releaseAnimalFromMission(a,'0');
@@ -226,11 +226,11 @@ test('expedition return completes the full release and reassignment cycle withou
  const actor={
   faction:'blue',aiIndex:0,pop:5,food:0,wood:0,fibres:0,med:0,tools:0,
   people:[
-   {id:'P-cycle',job:'rest',missionId:'M-cycle',fatigue:40,health:100,skill:2},
-   {id:'P2',job:'rest',fatigue:0,health:100,skill:1},
-   {id:'P3',job:'rest',fatigue:0,health:100,skill:1},
-   {id:'P4',job:'rest',fatigue:0,health:100,skill:1},
-   {id:'P5',job:'rest',fatigue:0,health:100,skill:1}
+   {id:'P-cycle',name:'Éclaireur cycle',job:'rest',missionId:'M-cycle',fatigue:40,health:100,skill:2},
+   {id:'P2',name:'Habitant deux',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P3',name:'Habitant trois',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P4',name:'Habitant quatre',job:'rest',fatigue:0,health:100,skill:1},
+   {id:'P5',name:'Habitant cinq',job:'rest',fatigue:0,health:100,skill:1}
   ],
   animals:[],
   missions:[{id:'M-cycle',team:[0],remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
@@ -244,7 +244,7 @@ test('expedition return completes the full release and reassignment cycle withou
  assert.equal(actor.missions.length,0);
  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
  const reassigned=E.assignPerson(actor,'P-cycle','gardener');
- assert.equal(reassigned.ok,true);
+ assert.equal(reassigned.ok,true,JSON.stringify(reassigned));
  assert.equal(actor.people[0].job,'gardener');
  assert.equal(actor.people[0].assignmentMonth,null);
  const month=E.monthly(actor,1,'blue',{});
@@ -288,7 +288,7 @@ test('save-load expedition return allows resident and numeric-zero animal to be 
  const actor={
   faction:'blue',aiIndex:0,monthIndex:2,pop:5,food:80,wood:40,fibres:20,med:5,tools:0,
   people:[
-   {id:'P-cycle-save',job:'rest',missionId:'M-save-cycle',fatigue:20,health:100,skill:2},
+   {id:'P-cycle-save',name:'Éclaireur sauvegarde',job:'rest',missionId:'M-save-cycle',fatigue:20,health:100,skill:2},
    {id:'P2',job:'rest',fatigue:0,health:100,skill:1},
    {id:'P3',job:'rest',fatigue:0,health:100,skill:1},
    {id:'P4',job:'rest',fatigue:0,health:100,skill:1},
