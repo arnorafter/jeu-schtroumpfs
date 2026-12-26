@@ -2810,7 +2810,7 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Prochaine action :** lire le classeur de suivi réellement présent dans le dépôt, le rapprocher du référentiel Bloc 1, puis vérifier un autre cycle économique réel (entretien, soins et production) sans modifier les coefficients validés.
 
 
-## V324 — correction des réserves animales des expéditions IA et audit du classeur maître · 26 décembre 2026 · 18 h 36 (Europe/Paris)
+## Complément V324 — correction des réserves animales des expéditions IA et audit du classeur maître · 26 décembre 2026 · 18 h 36 (Europe/Paris)
 
 - **Correction économique :** le planificateur d'expéditions IA calculait déjà le coût alimentaire des animaux au départ et excluait le compagnon envoyé de la réserve de soins du village. En revanche, pour les autres animaux restés au village, il ne lisait que `species`. Les sauvegardes historiques contenant uniquement `type` sous-estimaient donc la réserve alimentaire nécessaire. Le calcul utilise désormais `species || type`, comme le soin mensuel et les provisions de mission.
 - **Correction complémentaire exécutée par l'automatisation horaire :** le planificateur de métiers `allocateAI` tient aussi compte du tarif par espèce pour les animaux historiques. Commit [355eace](https://github.com/arnorafter/jeu-schtroumpfs/commit/355eace958d0028c1c9e266f571e556cabc35b23).
