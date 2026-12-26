@@ -2763,3 +2763,19 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression métier :** base documentée dans V320 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Delta officiel **+0,00 point** : cette fonctionnalité n'est pas utilisée pour clôturer artificiellement une tâche du classeur maître.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, coefficient, seuil de réserve ou règle validée modifié. Aucune dépense. Aucun statut Render LIVE ni test manuel iPhone/Safari revendiqué.
 - **Prochaine action :** poursuivre l'alignement entre les commandes visibles et les actions réellement réalisables, en ciblant les améliorations de bâtiments et leur cycle économique complet ; vérifier la sauvegarde/reprise de leur niveau après chaque chantier.
+
+
+## V322 — sauvegarde/rechargement et production réelle des potagers améliorés · 26 décembre 2026 · 18 h 17 (Europe/Paris)
+
+- **Tâche :** ajout de `garden_upgrade_save_reload_production.test.js` pour vérifier que le potager de niveau 2 survit à `serializeSaveState` / `parseSaveState`, puis augmente bien la production cultivée au cycle mensuel.
+- **Scénario :** deux jardiniers et un cueilleur actifs ; comparaison des niveaux 1 et 2 ; le bonus de potager ne doit pas augmenter la contribution de cueillette.
+- **Code moteur et règles :** inchangés. Cette livraison valide le cycle de la fonctionnalité V321, sans modifier les coûts ou coefficients.
+- **Correction du test :** deux premiers essais ont révélé une assertion flottante trop stricte (10.799999999999999 vs 10.8). Le test utilise désormais une tolérance de 1e-9 ; le troisième essai a réussi.
+- **Commit testé :** [0a739963](https://github.com/arnorafter/jeu-schtroumpfs/commit/0a739963a2fb4ca74f01dd082f47c2024219f682).
+- **Suite complète :** [GitHub Actions #51981169048](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51981169048) — **319/319 PASS, 0 FAIL, 0 skipped**, Node.js 22 ; le nouveau scénario est le test n°113.
+- **Rapport :** [LIVRAISON_BLOC1_V322_2026-12-26.md](../LIVRAISON_BLOC1_V322_2026-12-26.md).
+- **Progression métier :** base documentée 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**, delta officiel **+0,00 point**. Le test ne clôt aucune ligne métier.
+- **Continuité :** le classeur `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx` est bien présent à la racine de la branche (contrairement à ce qui a été indiqué dans le compte rendu précédent), mais son contenu reste à lire. Les deux fichiers markdown de continuité recherchés ne sont pas présents sous leurs chemins attendus.
+- **Branches :** `develop/bloc1-v136` est 1 232 commits devant et 4 derrière `main` selon la comparaison effectuée ; aucune fusion automatique n'a été tentée.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense ni modification de facturation.
+- **Prochaine action :** lire et rapprocher le classeur de suivi présent dans le dépôt, puis poursuivre la validation d'une nouvelle partie et du cycle complet des bâtiments (construction, entretien, production, sauvegarde/rechargement).
