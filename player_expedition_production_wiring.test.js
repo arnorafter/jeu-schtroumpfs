@@ -39,6 +39,6 @@ test('player mission return releases every crew reservation and numeric-zero ani
 });
 
 test('published service worker cache is versioned and includes the expedition entry points',()=>{
-  assert.match(sw,/const CACHE='foret-schtroumpfante-v41'/);
+  assert.match(sw,/const CACHE='foret-schtroumpfante-v64'/);
   assert.match(sw,/\['\.\/','\.\/index\.html','\.\/engine\.js','\.\/manifest\.webmanifest','\.\/icon\.svg'\]/);
 });
