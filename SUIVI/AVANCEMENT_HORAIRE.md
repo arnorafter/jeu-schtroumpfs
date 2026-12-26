@@ -1,3 +1,17 @@
+## V300 — projets communs persistants sur 12 mondes déterministes · 26 décembre 2026 · 09 h 01 (Europe/Paris)
+
+- **Travail livré :** extension de `ten_year_diplomacy_world_simulation.test.js` avec 12 graines déterministes et les trois projets bilatéraux (bleue–noire, bleue–filles, noire–filles) présents simultanément dans le monde partagé.
+- **Scénario :** chaque projet est en cours au moment de la sauvegarde. Après rechargement, les trois projets doivent progresser exactement une fois, avec la même progression, les mêmes réserves de bois/fibres, les mêmes historiques de relation et le même registre d'infrastructures que dans l'exécution continue.
+- **Contrôles supplémentaires :** aucune infrastructure n'est déclarée terminée prématurément ; un second appel au même mois est idempotent et ne débite pas une deuxième fois les ressources. Les 12 graines passent.
+- **Commit :** [dd72e4a9](https://github.com/arnorafter/jeu-schtroumpfs/commit/dd72e4a9a0c65993050e0ab47f26a7cb55e2ebaf).
+- **Validation :** suite complète [run #51925138076](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51925138076) : **293/293 PASS, 0 échec**. Régressions ciblées Bloc 1 [run #51925138052](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51925138052) : **SUCCESS**.
+- **Render :** commit V300 [dd72e4a9](https://github.com/arnorafter/jeu-schtroumpfs/commit/dd72e4a9a0c65993050e0ab47f26a7cb55e2ebaf) confirmé **LIVE**, déploiement `dep-dcno42om7kps738gtbt0`.
+- **Avancement officiel :** classeur `maj69_2` inchangé : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %** (affichage 79,6804 %). Delta officiel **+0,00 point** : aucun statut de tâche métier n'a été clôturé par ce test technique.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune règle économique ni aucun coefficient validé modifié. Aucun coût ni activation de facturation. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** poursuivre les simulations multi-annuelles avec projets en pause par manque de réserves, absence temporaire d'un partenaire ou doublon de faction ; vérifier la reprise exactement une fois après sauvegarde/rechargement et le maintien des réserves de sécurité. Ne pas annoncer de clôture métier avant preuve du classeur.
+
+---
+
 ## V299 — continuité exacte des trois factions après sauvegarde/rechargement · 26 décembre 2026 · 09 h 00 (Europe/Paris)
 
 - **Travail livré :** extension de `ten_year_diplomacy_world_simulation.test.js` avec un test de référence qui construit un monde partagé à trois factions, ouvre les contacts, crée un historique diplomatique, des traités actifs, un projet commun et une infrastructure, puis effectue une sauvegarde et un rechargement.
