@@ -45,7 +45,7 @@ test('active expedition save/load/return and post-return care stay coherent for 
   const care=E.careAnimals(actor);
   assert.equal(care.fed,1,faction+' companion receives care');
   const economy=E.monthly(actor,1,faction,{});
-  assert.equal(economy.activeJobCounts.gardener,1,faction+' returned resident resumes work');
+  assert.equal(economy.activeJobCounts.gardener,1,faction+' returned resident resumes work; state='+JSON.stringify({people:actor.people,missionCooldown:actor.missionCooldown,missions:actor.missions,counts:economy.activeJobCounts,pop:actor.pop}));
   assert.ok(economy.foodProd>0,faction+' production resumes');
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[],faction+' final integrity');
  }
