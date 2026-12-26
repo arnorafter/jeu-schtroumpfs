@@ -2871,7 +2871,7 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Prochaine action :** rapprocher les tâches 439–440 des livrables et tests exacts, puis poursuivre une tâche économique incomplète. Ne pas modifier le classeur XLSX avant résolution des instantanés divergents.
 
 
-## V327 — contrôle d'identité médicale et audit des sauvetages déclarés terminés · 26 décembre 2026
+## V328 — contrôle d'identité médicale et audit des sauvetages déclarés terminés · 26 décembre 2026
 
 - **Test ajouté :** `ai_construction_medical_presence.test.js` couvre désormais trois cas : malade en expédition, malade présent et malade placé en quarantaine par identité dupliquée. Dans le troisième cas, aucune infirmerie n'est lancée et aucun bois/fibre n'est débité.
 - **Échec intermédiaire traité sur la branche :** le premier contrôle complet du commit de test `2094a6c417bc885505a7dcb60f65aea980ce044a` a révélé quatre régressions dans la récupération des anciennes constructions IA et la préservation des chantiers joueur. Les commits suivants `761db57f8282f9f13b4f7517a8fc6da475f30b35` et `4f728d68615c01ebbfe497489bbabfab332fbbcd` ont limité la mise en quarantaine au cycle d'avancement des constructions IA, conservé la forme des sauvegardes et ajouté les assertions correspondantes. Les chantiers joueur ne sont plus confondus avec des bâtiments IA inconnus.
