@@ -41,7 +41,7 @@
       fibres:(actor.houses||0)*.02+(b.workshop||0)*.02+(b.infirmary||0)*.01
     };
   }
-  function normalizePersonIdentityConflicts(actor){
+  function normalizePersonIdentityConflicts(actor,strict=false){
     const people=Array.isArray(actor?.people)?actor.people:[];
     const identityGroups=new Map();
     people.forEach((p,i)=>{
@@ -50,11 +50,13 @@
       if(!identityGroups.has(id))identityGroups.set(id,[]);
       identityGroups.get(id).push(p);
     });
-    // If duplicate records disagree about mission availability, quarantine every
-    // copy. Otherwise keep the first record as the canonical resident.
+    // Manual selection may keep the first exact duplicate as canonical when no
+    // mission is involved. Monthly and AI allocation use strict quarantine:
+    // every duplicate copy is excluded from work and identity-sensitive effects.
     identityGroups.forEach(group=>{
-      const ambiguousMission=group.length>1&&group.some(p=>!!p.missionId);
-      group.forEach((p,index)=>{p.identityConflict=ambiguousMission||(index>0);});
+      const rawAliases=new Set(group.map(p=>typeof p.id+':'+String(p.id)));
+      const ambiguous=group.length>1&&(strict||rawAliases.size>1||group.some(p=>!!p.missionId));
+      group.forEach((p,index)=>{p.identityConflict=ambiguous||(index>0);});
     });
   }
   function monthly(actor, month, faction, jobs, isAI=false){
@@ -65,7 +67,7 @@
     const activeJobCounts=Object.fromEntries(keys.map(k=>[k,0]));
     let healthShortage=0;
     if(Array.isArray(actor.people)){
-      normalizePersonIdentityConflicts(actor);
+      normalizePersonIdentityConflicts(actor,true);
       actor.people.forEach(p=>{
         if(p.identityConflict)return;
         p.health=clamp(Number(p.health??actor.health??100),0,100);
@@ -607,7 +609,7 @@
   }
   function allocateAI(actor){
     const people=actor.people||(actor.people=[]);
-    normalizePersonIdentityConflicts(actor);
+    normalizePersonIdentityConflicts(actor,true);
     const pool=people.filter(p=>!p.missionId&&!p.identityConflict);
     // Quarantined duplicate identities must not retain stale jobs or appear in AI job totals.
     people.filter(p=>p.identityConflict).forEach(p=>p.job='rest');
