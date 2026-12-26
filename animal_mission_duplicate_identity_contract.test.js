@@ -112,3 +112,14 @@ test('legacy animalId identity remains releasable when id is absent',()=>{
   assert.equal(actor.missions[0].animalId,null);
   assert.equal(animal.fatigue,22);
 });
+
+test('reservation and release accept either stable alias while preserving the canonical id',()=>{
+  const animal={id:'canonical-owl',animalId:'legacy-owl',species:'owl',available:true,health:100,trust:80,fatigue:0};
+  const actor={animals:[animal],missions:[{id:'M11',animalId:null}]};
+  const assigned=E.assignAnimalToMission(actor,'legacy-owl','M11');
+  assert.equal(assigned.ok,true);
+  assert.equal(actor.missions[0].animalId,'canonical-owl');
+  assert.equal(E.releaseAnimalFromMission(actor,'legacy-owl'),animal);
+  assert.equal(animal.missionId,null);
+  assert.equal(actor.missions[0].animalId,null);
+});
