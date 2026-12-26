@@ -1,3 +1,18 @@
+## V304 — portée factionnelle des infrastructures partagées · 26 décembre 2026 · 09 h 11 (Europe/Paris)
+
+- **Travail livré :** test d'intégration de `applySharedInfrastructure` pour vérifier l'effet réel d'une infrastructure achevée sur les trajets.
+- **Cas vérifiés :** un sentier commun entre bleus et noirs réduit les deux sens du trajet prairie–forêt profonde de 4,00 à 3,52 pour les deux partenaires ; le village des filles et une faction extérieure ne reçoivent aucun bonus.
+- **Non-régression :** le graphe de routes de base reste inchangé après application des infrastructures. Le bonus est calculé sur une copie et ne modifie pas les trajets communs par effet de bord.
+- **Commit test :** [6e20c6da](https://github.com/arnorafter/jeu-schtroumpfs/commit/6e20c6da89094c0d31a4b7892fd7f84436a62e64).
+- **CI complète :** [run #51926355778](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51926355778) — **297/297 PASS, 0 échec**.
+- **Régressions ciblées :** [run #51926355781](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51926355781) — **SUCCESS**.
+- **Render :** commit V304 confirmé **LIVE**, déploiement `dep-dcno96bep20s73fivtlg`, SHA exact `6e20c6da89094c0d31a4b7892fd7f84436a62e64`.
+- **Avancement métier :** base antérieure enregistrée : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**. Delta **+0,00 point** : ce contrat valide une interaction déjà prévue, sans clôturer de tâche du classeur. Le classeur source `maj69_2` n'a pas été récupéré pour recalcul.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune règle économique, aucun coefficient et aucun coût modifiés. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** vérifier l'addition des contributions lorsque plusieurs projets simultanés sollicitent un même village, préserver les réserves cumulées, puis tester le registre d'infrastructures sur plusieurs sauvegardes annuelles.
+
+---
+
 ## V303 — verrouillage terminal des projets communs · 26 décembre 2026 · 09 h 10 (Europe/Paris)
 
 - **Défaut reproduit et corrigé :** un projet au statut `completed` n'était pas exclu de la boucle mensuelle ; il pouvait donc recevoir de nouveaux débits, refaire progresser son compteur, recréer une infrastructure et redistribuer les bonus de relation/moral. Le moteur ignore désormais définitivement les projets achevés.
