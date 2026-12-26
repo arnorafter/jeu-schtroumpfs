@@ -799,3 +799,17 @@ test('unknown shared project types are quarantined without charging village reso
   })),before,'quarantining an invalid legacy project must have no economic or diplomatic side effects');
   assert.deepEqual(world.infrastructure,[],'an unknown project must never create an undefined infrastructure');
 });
+
+
+test('malformed null entries in the shared project ledger do not interrupt valid projects',()=>{
+  const blue=settlement('blue',0),black=settlement('black',1);
+  const world=E.createSharedWorld(120032,'blue');
+  world.sharedProjects=[null,{
+    id:'SP-valid-after-null',type:'trail',playerFaction:'blue',partnerFaction:'black',
+    progress:0,required:3,status:'active',createdMonth:0,lastProgressMonth:1
+  }];
+  const result=E.advanceSharedProjects(world,[blue,black],2);
+  assert.deepEqual(result.advanced,[{id:'SP-valid-after-null',progress:1,type:'trail'}]);
+  assert.equal(blue.wood,89);assert.equal(blue.fibres,54);
+  assert.equal(black.wood,89);assert.equal(black.fibres,54);
+});
