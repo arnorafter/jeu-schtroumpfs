@@ -73,3 +73,52 @@ test('a chosen rescue patrol tactic survives saving and reloading the campaign',
   assert.equal(restored.rescueTacticLabel,'Se cacher');
   assert.equal(restored.tacticChosenMonth,11);
 });
+
+function rescueAssessmentFixture(){
+  const mission={id:'rescue-assessment-1',kind:'prisoner_rescue',status:'awaiting_resolution',rescueTactic:'hide',approach:'cautious',prisonerId:'captive-1',targetFaction:'black',team:[0,1],animalId:'stork-1'};
+  const owner={faction:'blue',people:[
+    {id:'scout-1',name:'Éclaireur 1',missionId:mission.id,skill:4,fatigue:20,health:90,skills:{exploration:5,observation:4,protection:3},traits:['prudent']},
+    {id:'scout-2',name:'Éclaireur 2',missionId:mission.id,skill:3,fatigue:40,health:80}
+  ],animals:[{id:'stork-1',species:'stork',missionId:mission.id}]};
+  const holder={faction:'black',security:65,prisoners:[{id:'captive-1',ownerFaction:'blue',name:'Captif'}]};
+  return {owner,holder,mission};
+}
+
+test('rescue assessment safely accepts null preparation',()=>{
+  const {owner,holder,mission}=rescueAssessmentFixture();
+  const result=E.buildRescueAssessment(owner,holder,mission,null);
+  assert.equal(result.ok,true);
+  assert.deepEqual(result.assessment.preparation,{equipment:null,routePrepared:false,diversionPrepared:false,hideoutPrepared:false});
+  assert.equal(result.assessment.animal.id,'stork-1');
+  assert.deepEqual(result.assessment.missingFactors,[]);
+});
+
+test('rescue assessment rejects an animal not reserved by this mission',()=>{
+  const {owner,holder,mission}=rescueAssessmentFixture();
+  owner.animals[0].missionId='another-mission';
+  const result=E.buildRescueAssessment(owner,holder,mission,{});
+  assert.equal(result.ok,true);
+  assert.equal(result.assessment.animal,null);
+  assert.deepEqual(result.assessment.missingFactors,['assigned_animal']);
+});
+
+test('rescue assessment reports a missing assigned animal without blocking other factors',()=>{
+  const {owner,holder,mission}=rescueAssessmentFixture();
+  owner.animals=[];
+  const result=E.buildRescueAssessment(owner,holder,mission,{routePrepared:true,diversionPrepared:true});
+  assert.equal(result.ok,true);
+  assert.equal(result.assessment.targetSecurity,65);
+  assert.equal(result.assessment.preparation.routePrepared,true);
+  assert.equal(result.assessment.preparation.diversionPrepared,true);
+  assert.deepEqual(result.assessment.missingFactors,['assigned_animal']);
+});
+
+test('rescue assessment reports unknown target security as a missing factor',()=>{
+  const {owner,holder,mission}=rescueAssessmentFixture();
+  holder.security=null;
+  mission.animalId=null;
+  const result=E.buildRescueAssessment(owner,holder,mission,{});
+  assert.equal(result.ok,true);
+  assert.equal(result.assessment.targetSecurity,null);
+  assert.deepEqual(result.assessment.missingFactors,['target_security']);
+});
