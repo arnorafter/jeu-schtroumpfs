@@ -492,3 +492,29 @@ test('completed shared projects stay immutable after partner return, save/reload
   }}).issues.map(issue=>issue.code),['duplicate_shared_infrastructure'],
   'integrity audit rejects a duplicate logical infrastructure');
 });
+
+
+test('completed shared infrastructure shortens routes only for its two partner factions',()=>{
+  const world=E.createSharedWorld(120027,'blue');
+  world.infrastructure=[{
+    id:'INF-partner-only-trail',type:'trail',label:'Sentier balisé',emoji:'🪧',
+    edge:['meadow','deep'],factor:.88,partners:['blue','black'],completedMonth:6
+  }];
+  const baseline=JSON.parse(JSON.stringify(E.ROUTE_GRAPH));
+  const blueGraph=E.applySharedInfrastructure(E.ROUTE_GRAPH,world.infrastructure,'blue');
+  const blackGraph=E.applySharedInfrastructure(E.ROUTE_GRAPH,world.infrastructure,'black');
+  const girlsGraph=E.applySharedInfrastructure(E.ROUTE_GRAPH,world.infrastructure,'girls');
+  const distance=(graph,from,to)=>graph[from].find(edge=>edge.to===to).distance;
+
+  assert.equal(distance(blueGraph,'meadow','deep'),3.52);
+  assert.equal(distance(blueGraph,'deep','meadow'),3.52);
+  assert.equal(distance(blackGraph,'meadow','deep'),3.52);
+  assert.equal(distance(blackGraph,'deep','meadow'),3.52);
+  assert.equal(distance(girlsGraph,'meadow','deep'),4);
+  assert.equal(distance(girlsGraph,'deep','meadow'),4);
+  assert.deepEqual(E.ROUTE_GRAPH,baseline,'applying a shared route bonus must not mutate the common base graph');
+
+  const unrelated=E.applySharedInfrastructure(E.ROUTE_GRAPH,world.infrastructure,'unknown');
+  assert.equal(distance(unrelated,'meadow','deep'),4,
+    'a faction outside the partnership receives no infrastructure bonus');
+});
