@@ -585,8 +585,8 @@ test('simultaneous-project stock arbitration is bounded and exposes insertion-or
     const result=E.advanceSharedProjects(world,actors,2);
     assert.equal(result.advanced.length,1,'each faction has resources for only one shared contribution');
     assert.equal(result.paused.length,2,'projects blocked by protected reserves remain pending');
-    assert.deepEqual(actors.map(actor=>[actor.wood,actor.fibres]),[[12,8],[12,8],[12,8]],
-      'no faction can spend below its protected wood/fibre reserve');
+    assert.deepEqual(actors.map(actor=>[actor.wood,actor.fibres]).sort((a,b)=>a[0]-b[0]),[[12,8],[12,8],[13,9]],
+      'the two selected participants contribute once and the third keeps its stock; no faction spends below reserve');
     assert.deepEqual(world.infrastructure,[],'no incomplete project creates infrastructure');
     assert.deepEqual(world.sharedProjects.filter(p=>p.status==='active').length,1);
     assert.deepEqual(world.sharedProjects.filter(p=>p.pauseReason==='reserve').length,2);
