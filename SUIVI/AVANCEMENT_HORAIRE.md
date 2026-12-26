@@ -2551,3 +2551,10 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression métier :** registre maj69_2 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta officiel +0,00 point.
 - **Aucune règle ni coefficient validé modifié.** Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
 - **Continuité :** le tableau de bord sur `main` est toujours ancien (V152) et les deux fichiers de continuité demandés n'ont pas été retrouvés à leurs chemins sur `main`. Le journal de cette branche s'arrêtait à V297 ; les relevés V308/V309 sont ajoutés en fin de fichier sans supprimer l'historique.
+
+
+### Rectificatif V309 — 26 décembre 2026, 10h20
+
+- La première exécution V309 a échoué car le test appelait `allocateAI()`, qui modifiait les affectations avant le calcul. Ce défaut était dans le scénario de test, pas dans le moteur.
+- Test corrigé pour appeler `monthly()` avec les affectations préparées inchangées : commit [ad30ed5](https://github.com/arnorafter/jeu-schtroumpfs/commit/ad30ed546a75791260db5fdd8faceda3fadb2c9a).
+- Nouvelle suite complète [51933775858](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775858) et régressions [51933775863](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775863) : exécutions relancées, résultats non encore disponibles. Les échecs de la première tentative restent documentés ; aucun PASS V309 n'est revendiqué.
