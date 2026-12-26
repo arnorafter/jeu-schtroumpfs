@@ -895,7 +895,7 @@
       if(id!=null&&id!==''&&identityCounts.get(String(id))>1){a.identityConflict=true;a.available=false;return;}
       if(a.identityConflict===true)a.identityConflict=false;
       if(a.missionId)return;
-      const need=ANIMAL_SPECIES[a.species]?.food??.5;
+      const need=ANIMAL_SPECIES[a.species||a.type]?.food??.5;
       if((actor.food||0)>=need){actor.food-=need;cost+=need;fed++;a.trust=clamp((a.trust??50)+2,0,100);a.health=clamp((a.health??100)+1,0,100);a.fatigue=clamp((a.fatigue||0)-10,0,100);}
       else {shortage++;a.trust=clamp((a.trust??50)-6,0,100);a.health=clamp((a.health??100)-3,0,100);a.fatigue=clamp((a.fatigue||0)+5,0,100);}
       a.available=a.health>=35&&a.trust>=25&&a.fatigue<85;
