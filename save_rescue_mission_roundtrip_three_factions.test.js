@@ -132,11 +132,12 @@ test('patrol choice, rescue resolution and housing-wait return all resume after 
     const blocked=E.advanceAIRescueMission(returningState,returningMission,context,()=>.1);
     assert.equal(blocked.reason,'housing',faction+' return waits for housing');
     assert.equal(returningMission.status,'awaiting_housing');
+    assert.deepEqual(returningMission.team,[],faction+' released team is removed from active mission');
     assert.ok(returningState.people.slice(0,2).every(p=>!p.missionId),faction+' scouts released while waiting');
     assert.equal(returningState.ai[0].prisoners.length,1,'captive remains detained while housing is full');
 
     const waitingSave=E.serializeSaveState(returningState);
-    assert.equal(waitingSave.ok,true,faction+' save while waiting for housing');
+    assert.equal(waitingSave.ok,true,faction+' save while waiting for housing: '+JSON.stringify(waitingSave));
     const waitingLoad=E.parseSaveState(waitingSave.serialized);
     assert.equal(waitingLoad.ok,true,faction+' reload while waiting for housing');
     const ready=waitingLoad.state;
