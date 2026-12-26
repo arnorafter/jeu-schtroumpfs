@@ -2539,3 +2539,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Aucun coefficient ou paramètre économique validé modifié. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; test manuel iPhone/Safari non revendiqué.
 
 **Suite :** poursuivre l'intégration événements différés sur plusieurs mois et contrôler les scénarios d'économie/stock et de sauvegarde autour des retours de mission.
+
+## V308–V309 — économie saisonnière des trois factions · 26 décembre 2026, 10h20 (Europe/Paris)
+
+- **V308 — contrôle validé :** les rendements des quatre saisons (printemps, été, automne, hiver), la spécialité printanière des filles, la spécialité bois des noirs et les plafonds de stocks sont couverts sur 12 mois pour les trois factions.
+- **CI V308 :** suite complète **301/301 PASS, 0 échec** ([run 51930194112](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51930194112)) ; régressions ciblées **242/242 PASS, 0 échec** ([run 51930194165](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51930194165)).
+- **V309 — test ajouté :** contrôle du même calcul saisonnier avec les habitants réellement affectés aux métiers (2 jardiniers, 3 cueilleurs, 1 bâtisseur) sur les 12 mois et les trois factions ; vérification des effectifs actifs, des rendements, des bonus de faction et des limites de stocks.
+- **Commit V309 :** [6c23d58](https://github.com/arnorafter/jeu-schtroumpfs/commit/6c23d58e02a8c6385611c76df41ede70cace91dd). Rapport : [LIVRAISON_BLOC1_V309_2026-12-26.md](../LIVRAISON_BLOC1_V309_2026-12-26.md).
+- **CI V309 :** suite complète [run 51933659480](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933659480) et régressions [run 51933659493](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933659493) encore en cours lors du relevé. Aucun PASS V309 revendiqué avant la fin des deux runs.
+- **Render :** déploiement `dep-dcnp8ulckfvc7395rlm0` confirmé LIVE sur le commit V309.
+- **Progression métier :** registre maj69_2 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta officiel +0,00 point.
+- **Aucune règle ni coefficient validé modifié.** Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
+- **Continuité :** le tableau de bord sur `main` est toujours ancien (V152) et les deux fichiers de continuité demandés n'ont pas été retrouvés à leurs chemins sur `main`. Le journal de cette branche s'arrêtait à V297 ; les relevés V308/V309 sont ajoutés en fin de fichier sans supprimer l'historique.
