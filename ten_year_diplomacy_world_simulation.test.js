@@ -543,7 +543,7 @@ test('three simultaneous bilateral projects respect cumulative shared-village re
   for(const actor of [state,...state.ai]){
     assert.equal(actor.wood,12,actor.faction+' pays exactly two wood contributions');
     assert.equal(actor.fibres,8,actor.faction+' pays exactly two fibre contributions');
-    assert.equal(actor.relation,40,actor.faction+' receives one +5 completion bonus per project it shares');
+    assert.equal(actor.relation,45,actor.faction+' receives one +5 completion bonus for each of its two completed projects');
     assert.equal(actor.morale,74,actor.faction+' receives one +2 morale bonus per completed project');
   }
   assert.deepEqual(E.auditSharedProjectIntegrity(state).issues,[],
