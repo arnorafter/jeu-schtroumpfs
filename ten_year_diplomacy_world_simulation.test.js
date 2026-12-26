@@ -715,3 +715,35 @@ test('seasonal village economy applies all four harvest yields and faction speci
   const blueSummer=rows.find(row=>row.faction==='blue'&&row.month===3);
   assert.ok(blueWinter.foodProd<blueSummer.foodProd,'winter harvest is lower than summer harvest');
 });
+
+
+test('seasonal harvest calculations use real assigned residents and preserve faction bonuses',()=>{
+  const factions=['blue','black','girls'];
+  const yields=[5,6,3,1];
+  for(const faction of factions){
+    for(let month=0;month<12;month++){
+      const actor=settlement(faction,0);
+      actor.food=30;actor.wood=30;actor.fibres=30;actor.fatigue=0;
+      actor.people.forEach((person,index)=>{
+        person.job=index<2?'gardener':index<5?'gatherer':index===5?'builder':'rest';
+        person.skill=2;person.health=100;person.fatigue=0;
+      });
+      const season=Math.floor(month/3);
+      const result=E.monthly(actor,month,faction,E.allocateAI(actor),true);
+      const workerFactor=0.9; // skill 2, no traits, full health and zero fatigue
+      const girlsSpringExtra=faction==='girls'&&season===0?2*workerFactor*0.33:0;
+      const expectedGarden=(2*workerFactor*yields[season]+girlsSpringExtra)*1.1;
+      const expectedGather=3*workerFactor*(season===3?2:1);
+      assert.equal(result.activeJobCounts.gardener,2,faction+' gardeners month '+month);
+      assert.equal(result.activeJobCounts.gatherer,3,faction+' gatherers month '+month);
+      assert.ok(Math.abs(result.gardenFoodProd-expectedGarden)<1e-9,
+        faction+' resident garden harvest month '+month);
+      assert.ok(Math.abs(result.foodProd-(expectedGarden+expectedGather))<1e-9,
+        faction+' resident total harvest month '+month);
+      assert.ok(actor.food>=0&&actor.wood>=0&&actor.fibres>=0,
+        faction+' resident-path stocks remain non-negative month '+month);
+      assert.ok(actor.food<=result.warehouseCap&&actor.wood<=result.woodCap&&actor.fibres<=result.fibreCap,
+        faction+' resident-path storage caps hold month '+month);
+    }
+  }
+});
