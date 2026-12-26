@@ -1,0 +1,33 @@
+name: Audit Bloc 1 tracking workbook
+
+on:
+  push:
+    branches:
+      - develop/bloc1-v136
+    paths:
+      - Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx
+      - scripts/audit_tracking_workbook.py
+      - .github/workflows/audit-tracking-workbook.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-workbook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch commit
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspect workbook without modifying it
+        run: python scripts/audit_tracking_workbook.py
+      - name: Preserve audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloc1-tracking-workbook-audit
+          path: workbook-audit.json
+          if-no-files-found: error
