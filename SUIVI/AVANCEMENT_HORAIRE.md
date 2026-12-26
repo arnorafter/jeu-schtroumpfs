@@ -1,3 +1,15 @@
+## V327 — récupération des chantiers IA invalides · 26 décembre 2026
+
+- **Défaut corrigé :** un identifiant de bâtiment IA inconnu pouvait laisser le chantier bloqué et empêcher toute nouvelle construction autonome.
+- **Correction :** à l'étape d'avancement IA, le chantier inconnu est archivé dans `constructionIssues` puis libéré. Aucun remboursement ou coût supplémentaire. Les projets de maisons du joueur restent gérés par leur propre mécanisme et ne sont pas mis en quarantaine.
+- **Tests ajoutés :** `ai_invalid_construction_recovery.test.js` — quatre tests couvrant la quarantaine, la libération des ouvriers, la reprise des constructions et la protection des projets du joueur.
+- **Validation complète :** [GitHub Actions #51984774583](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51984774583) — **331/331 PASS, 0 échec, 0 ignoré**. Les quatre nouveaux tests apparaissent PASS dans le journal.
+- **Rapport :** [LIVRAISON_BLOC1_V327](../LIVRAISON_BLOC1_V327_2026-12-26.md).
+- **Avancement métier :** inchangé : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**. Aucune clôture métier artificielle.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, seuil ou coefficient économique validé modifié. Aucune dépense ni activation de facturation.
+
+---
+
 ## V326 — validation CI confirmée · 26 décembre 2026
 
 - Suite complète [GitHub Actions #51983947061](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51983947061), job `full-node-test-suite` : **326/326 PASS, 0 échec, 0 ignoré**. Le journal confirme le checkout exact du commit moteur `e86f78c0a8cd8b428441ffbfb8d5a3228badff94` et les deux nouveaux tests (13 et 14) réussis.
