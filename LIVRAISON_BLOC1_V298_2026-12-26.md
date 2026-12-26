@@ -24,7 +24,7 @@ Le scénario vérifie sur 120 mois :
 ## Validation
 
 - Dernière suite complète certifiée avant V298 : **290 tests PASS, 0 échec**, run [#51922773127](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51922773127), sur le commit V297.
-- Pour le commit V298, aucun run GitHub Actions ni statut de contrôle n'est encore retourné au moment de ce relevé. Le nouveau test est donc en attente de validation ; aucun PASS n'est revendiqué.
+- Le commit V298 a été validé par les deux workflows GitHub Actions : [suite complète du dépôt #51923321364](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51923321364) et [régressions ciblées Bloc 1 #51923321361](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51923321361). Les jobs `full-node-test-suite` et `legacy-rest-regressions` sont terminés avec la conclusion `success`. Le nombre total de tests n'est pas indiqué dans le résumé du job ; il n'est pas extrapolé.
 
 ## Avancement officiel et périmètre
 
