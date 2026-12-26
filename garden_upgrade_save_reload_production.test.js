@@ -5,7 +5,7 @@ const E = require('./engine.js');
 function village(gardenLevel) {
   return {
     faction: 'blue',
-    pop: 4,
+    pop: 5,
     houses: 2,
     food: 20,
     wood: 30,
@@ -17,10 +17,10 @@ function village(gardenLevel) {
     morale: 70,
     fatigue: 0,
     buildings: { garden: gardenLevel },
-    people: Array.from({ length: 4 }, (_, index) => ({
+    people: Array.from({ length: 5 }, (_, index) => ({
       id: 'gardener-' + (index + 1),
       name: 'Jardinier ' + (index + 1),
-      job: 'gardener',
+      job: index < 2 ? 'gardener' : index === 2 ? 'gatherer' : 'rest',
       health: 100,
       fatigue: 0,
       skill: 2,
@@ -59,6 +59,7 @@ test('a completed garden upgrade survives save/reload and increases cultivated f
     'two active gardeners at skill 2 produce 10.8 cultivated food at garden level 2');
   assert.equal(baseline.gardenFoodProd, 9.9,
     'the same two gardeners produce 9.9 cultivated food at garden level 1');
-  assert.equal(upgraded.gatheredFoodProd, baseline.gatheredFoodProd,
-    'potager upgrades do not increase wild gathering');
+  assert.equal(upgraded.foodProd - upgraded.gardenFoodProd,
+    baseline.foodProd - baseline.gardenFoodProd,
+    'potager upgrades do not increase the gathering contribution');
 });
