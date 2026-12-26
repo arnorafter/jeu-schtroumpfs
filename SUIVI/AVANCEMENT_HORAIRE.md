@@ -1,3 +1,16 @@
+## V324 — réserves alimentaires IA compatibles avec les animaux historiques · 26 décembre 2026 · 18 h 35 (Europe/Paris)
+
+- **Défaut corrigé :** la planification alimentaire de l'IA ne lisait que `species`, alors que les soins mensuels et les provisions d'expédition acceptent aussi le champ historique `type`. Une ancienne cigogne était donc sous-estimée à 0,5 ration au lieu du coût d'espèce de 0,8, ce qui pouvait retarder la priorité de production alimentaire.
+- **Correction :** `engine.js` calcule désormais la demande avec `a.species || a.type`. Aucun tarif, seuil ou coefficient validé n'a changé.
+- **Tests ajoutés :** `ai_legacy_animal_food_reserve.test.js` vérifie le déclenchement de la priorité alimentaire pour une cigogne historique et l'équivalence des allocations entre identifiants modernes et historiques.
+- **Validation sur le SHA exact 355eace958d0028c1c9e266f571e556cabc35b23 :** suite complète [#51982888092](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51982888092) — **323/323 PASS, 0 échec, 0 ignoré** ; les journaux confirment le checkout du SHA et les deux nouveaux tests. Régressions Bloc 1 [#51982888155](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51982888155), identité animale [#51982888176](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51982888176), identité mensuelle [#51982888129](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51982888129), recherche active [#51982888209](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51982888209) et provisions animales [#51982888138](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51982888138) : tous SUCCESS.
+- **Fichiers modifiés :** `engine.js`, `ai_legacy_animal_food_reserve.test.js`, rapport `LIVRAISON_BLOC1_V324_2026-12-26.md`, présent relevé horaire.
+- **Avancement métier :** inchangé : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**, delta **+0,00 point**. Le classeur maître est présent mais son rapprochement reste à faire ; aucune tâche métier n'est clôturée par cette correction technique.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun test manuel iPhone/Safari ni déploiement Render revendiqué. Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- **Prochaine action :** lire et rapprocher le classeur maître, puis vérifier l'économie des trois factions à partir des stocks réels de nouvelle partie, sans changer les règles validées.
+
+---
+
 ## V309 — contrat de complétion de l'économie sur cinq ans · 26 décembre 2026 · 16 h 27 (Europe/Paris)
 
 - **Constat de départ :** le test de simulation économique sur cinq ans calculait bien les démarrages et achèvements de constructions pour les trois factions, mais ne faisait échouer le test que si aucun chantier ne démarrait. Une régression qui laisserait tous les chantiers bloqués après leur lancement pouvait donc passer.
