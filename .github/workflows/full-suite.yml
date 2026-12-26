@@ -1,0 +1,46 @@
+name: Bloc 1 — full repository test suite
+
+on:
+  push:
+    branches:
+      - develop/bloc1-v136
+    paths:
+      - 'engine.js'
+      - 'index.html'
+      - 'sw.js'
+      - '*.test.js'
+      - '.github/workflows/full-suite.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-node-test-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact branch commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run every repository test file
+        shell: bash
+        run: |
+          set -o pipefail
+          mapfile -t test_files < <(git ls-files '*.test.js' | sort)
+          echo "Discovered ${#test_files[@]} test files"
+          if [ "${#test_files[@]}" -eq 0 ]; then
+            echo "No test files found" >&2
+            exit 1
+          fi
+          node --test --test-concurrency=2 "${test_files[@]}" 2>&1 | tee full-suite.tap
+      - name: Preserve complete test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloc1-full-test-log
+          path: full-suite.tap
+          if-no-files-found: ignore
