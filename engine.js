@@ -57,7 +57,7 @@
       const rawAliases=new Set(group.map(p=>typeof p.id+':'+String(p.id)));
       const conflictFields=['name','job','role','missionId','health','fatigue','skill','illnessMonths','injuryMonths'];
       const signatures=new Set(group.map(p=>JSON.stringify(conflictFields.map(key=>p[key]??null))));
-      const ambiguous=group.length>1&&(group.some(p=>!!p.missionId)||signatures.size>1||(mode==='manual'&&rawAliases.size>1));
+      const ambiguous=group.length>1&&(group.some(p=>!!p.missionId)||mode==='ai'||(mode==='monthly'&&signatures.size>1)||(mode==='manual'&&rawAliases.size>1));
       group.forEach((p,index)=>{p.identityConflict=ambiguous||(index>0);});
     });
   }
@@ -611,7 +611,7 @@
   }
   function allocateAI(actor){
     const people=actor.people||(actor.people=[]);
-    normalizePersonIdentityConflicts(actor,true);
+    normalizePersonIdentityConflicts(actor,'ai');
     const pool=people.filter(p=>!p.missionId&&!p.identityConflict);
     // Quarantined duplicate identities must not retain stale jobs or appear in AI job totals.
     people.filter(p=>p.identityConflict).forEach(p=>p.job='rest');
