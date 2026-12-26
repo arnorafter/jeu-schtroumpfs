@@ -33,7 +33,7 @@
   // Legacy/unknown saved job labels are interpreted as rest without rewriting the saved value.
   function effectiveJob(personOrJob){const raw=typeof personOrJob==='string'?personOrJob:personOrJob?.job;return VALID_JOBS.has(raw)?raw:'rest';}
   function canWork(person,job=person?.job||'rest'){if(person?.identityConflict)return false;job=effectiveJob(job);const health=clamp(Number(person?.health??100),0,100);const fatigue=clamp(Number(person?.fatigue)||0,0,100);if(person?.missionId||job==='rest')return !person?.missionId;if(health<25||fatigue>=89)return false;if(PHYSICAL_JOBS.has(job)&&health<50)return false;if(PHYSICAL_JOBS.has(job)&&(Number(person?.injuryMonths)||0)>0)return false;return true;}
-  function assignPerson(actor,personRef,job){const p=typeof personRef==='number'?actor.people?.[personRef]:actor.people?.find(x=>String(x.id??x.personId)===String(personRef));if(!p)return {ok:false,reason:'person_not_found'};if(Array.isArray(actor.people))normalizePersonIdentityConflicts(actor);if(p.identityConflict)return {ok:false,reason:'duplicate_identity'};if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'].includes(job))return {ok:false,reason:'invalid_job'};if(job==='research'){const ledger=actor.research;const active=ledger&&Array.isArray(ledger.projects)&&ledger.projects.some(project=>project&&project.id===ledger.activeProjectId);if(!active)return {ok:false,reason:'no_active_research'};}if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};if(job!=='rest'){const people=Array.isArray(actor.people)?actor.people:[];const totalWorkCap=Math.floor((actor.pop??people.length)*.6);const missionWorkers=people.filter(person=>!!person.missionId&&!person.identityConflict).length;const workCap=Math.max(0,totalWorkCap-missionWorkers);const hasActiveResearch=!!(actor.research&&Array.isArray(actor.research.projects)&&actor.research.projects.some(project=>project&&project.id===actor.research.activeProjectId));const targetCandidate={...p,job};const candidates=people.map(person=>person===p?targetCandidate:person).filter(person=>!person.missionId&&!person.identityConflict&&effectiveJob(person)!=='rest'&&(effectiveJob(person)!=='research'||hasActiveResearch)&&canWork(person,effectiveJob(person))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));if(!candidates.slice(0,workCap).includes(targetCandidate))return {ok:false,reason:'workforce_capacity'};}p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
+  function assignPerson(actor,personRef,job){const p=typeof personRef==='number'?actor.people?.[personRef]:actor.people?.find(x=>String(x.id??x.personId)===String(personRef));if(!p)return {ok:false,reason:'person_not_found'};if(Array.isArray(actor.people))normalizePersonIdentityConflicts(actor,'manual');if(p.identityConflict)return {ok:false,reason:'duplicate_identity'};if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'].includes(job))return {ok:false,reason:'invalid_job'};if(job==='research'){const ledger=actor.research;const active=ledger&&Array.isArray(ledger.projects)&&ledger.projects.some(project=>project&&project.id===ledger.activeProjectId);if(!active)return {ok:false,reason:'no_active_research'};}if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};if(job!=='rest'){const people=Array.isArray(actor.people)?actor.people:[];const totalWorkCap=Math.floor((actor.pop??people.length)*.6);const missionWorkers=people.filter(person=>!!person.missionId&&!person.identityConflict).length;const workCap=Math.max(0,totalWorkCap-missionWorkers);const hasActiveResearch=!!(actor.research&&Array.isArray(actor.research.projects)&&actor.research.projects.some(project=>project&&project.id===actor.research.activeProjectId));const targetCandidate={...p,job};const candidates=people.map(person=>person===p?targetCandidate:person).filter(person=>!person.missionId&&!person.identityConflict&&effectiveJob(person)!=='rest'&&(effectiveJob(person)!=='research'||hasActiveResearch)&&canWork(person,effectiveJob(person))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));if(!candidates.slice(0,workCap).includes(targetCandidate))return {ok:false,reason:'workforce_capacity'};}p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
   function maintenance(actor){
     const b=actor.buildings||{};
     return {
@@ -41,7 +41,7 @@
       fibres:(actor.houses||0)*.02+(b.workshop||0)*.02+(b.infirmary||0)*.01
     };
   }
-  function normalizePersonIdentityConflicts(actor,strict=false){
+  function normalizePersonIdentityConflicts(actor,mode='monthly'){
     const people=Array.isArray(actor?.people)?actor.people:[];
     const identityGroups=new Map();
     people.forEach((p,i)=>{
@@ -55,7 +55,9 @@
     // every duplicate copy is excluded from work and identity-sensitive effects.
     identityGroups.forEach(group=>{
       const rawAliases=new Set(group.map(p=>typeof p.id+':'+String(p.id)));
-      const ambiguous=group.length>1&&(strict||rawAliases.size>1||group.some(p=>!!p.missionId));
+      const conflictFields=['name','job','role','missionId','health','fatigue','skill','illnessMonths','injuryMonths'];
+      const signatures=new Set(group.map(p=>JSON.stringify(conflictFields.map(key=>p[key]??null))));
+      const ambiguous=group.length>1&&(group.some(p=>!!p.missionId)||signatures.size>1||(mode==='manual'&&rawAliases.size>1));
       group.forEach((p,index)=>{p.identityConflict=ambiguous||(index>0);});
     });
   }
@@ -67,7 +69,7 @@
     const activeJobCounts=Object.fromEntries(keys.map(k=>[k,0]));
     let healthShortage=0;
     if(Array.isArray(actor.people)){
-      normalizePersonIdentityConflicts(actor,true);
+      normalizePersonIdentityConflicts(actor);
       actor.people.forEach(p=>{
         if(p.identityConflict)return;
         p.health=clamp(Number(p.health??actor.health??100),0,100);
