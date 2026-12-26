@@ -1,3 +1,16 @@
+## V298 — simulation décennale avec sauvegardes annuelles · 26 décembre 2026 · 09 h 40 (Europe/Paris)
+
+- **Travail livré dans le dépôt :** ajout d'un scénario d'intégration dans `ten_year_diplomacy_world_simulation.test.js` qui exécute 10 années de vie des trois factions (économie mensuelle, météo, missions animales, diplomatie autonome), avec une sauvegarde et un rechargement du monde partagé à chaque fin d'année.
+- **Contrôles du nouveau scénario :** conservation des trois factions après chaque rechargement ; intégrité de la main-d'œuvre ; stocks non négatifs ; bornes de santé/fatigue ; relations et traités cohérents ; contacts bilatéraux des trois paires ; poursuite d'actions diplomatiques après les dix rechargements.
+- **Commit du test :** [54dfffb1](https://github.com/arnorafter/jeu-schtroumpfs/commit/54dfffb1a528a4b36801e972d22bf8e92e623aff).
+- **Validation :** la dernière suite complète certifiée avant ce nouveau test reste **290/290 PASS** sur le commit V297 ([run #51922773127](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51922773127)). Le nouveau commit ne retourne pas encore de run GitHub Actions ni de statut de contrôle ; le nouveau scénario est donc **en attente de validation CI**. Aucun PASS n'est revendiqué pour V298.
+- **Render :** commit V298 [54dfffb1](https://github.com/arnorafter/jeu-schtroumpfs/commit/54dfffb1a528a4b36801e972d22bf8e92e623aff) confirmé **LIVE**, déploiement `dep-dcnnrqa9lscs73c0ehf0`.
+- **Avancement officiel :** classeur `maj69_2` inchangé : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %** (affichage 79,6804 %). Delta officiel **+0,00 point** : aucun statut de tâche métier n'a été clôturé par ce test technique.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coefficient économique ni règle validée modifié. Aucun coût ni activation de facturation. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** obtenir et lire le résultat CI de V298 ; corriger le scénario si un échec reproductible apparaît, puis élargir les tests de sauvegarde/reprise sur les projets partagés. Ne pas annoncer de clôture métier avant preuve du classeur.
+
+---
+
 ## Relevé horaire — 25 décembre 2026 · 08 h 57 (Europe/Paris)
 
 - **Chantier livré en code :** compatibilité des compagnons dont la fiche possède un identifiant canonique `id` et un ancien alias `animalId`. Réservation et libération résolvent désormais les deux clés ; collision entre fiches distinctes refusée sans mutation ; les références de mission historiques sont nettoyées à la libération.
