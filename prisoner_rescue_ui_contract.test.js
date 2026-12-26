@@ -14,10 +14,10 @@ test('diplomacy screen offers both rescue approaches for a resident held by a ri
     assert.doesNotThrow(() => new vm.Script(source, { filename: 'index.html:inline-script-' + index }));
   });
   assert.match(html, /function renderPrisonerControls/);
-  assert.match(html, /launchRescue\\(\\$\\{i\\},'\\$\\{prisonerIdArg\\(prisonerId\\)\\}','cautious'\\)/);
-  assert.match(html, /launchRescue\\(\\$\\{i\\},'\\$\\{prisonerIdArg\\(prisonerId\\)\\}','rapid'\\)/);
-  assert.match(html, /function launchRescue\\(i,id,approach\\)/);
-  assert.match(html, /startRescueMission\\(state,holder,id,approach,mindex\\(\\)\\)/);
+  assert.ok(html.includes("launchRescue(${i},'${prisonerIdArg(prisonerId)}','cautious')"));
+  assert.ok(html.includes("launchRescue(${i},'${prisonerIdArg(prisonerId)}','rapid')"));
+  assert.ok(html.includes('function launchRescue(i,id,approach)'));
+  assert.ok(html.includes('startRescueMission(state,holder,id,approach,mindex())'));
   assert.match(html, /Équipe arrivée · résolution du sauvetage à développer/);
 });
 
