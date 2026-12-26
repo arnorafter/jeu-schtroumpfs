@@ -2590,3 +2590,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Commit du test :** [1b8ec46](https://github.com/arnorafter/jeu-schtroumpfs/commit/1b8ec466f0b1536e729d252eea67e52ce8e95d98). Rapport final : [V310](../LIVRAISON_BLOC1_V310_2026-12-26.md).
 - **Render :** le rapport V310 précédent est LIVE ; le tableau de bord contenant ce résultat final vient d'être actualisé et son déploiement est à vérifier.
 - Aucun changement de moteur, coefficient ou règle validée. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
+
+
+## V311 — cycle de vie des constructions et sauvegardes · 26 décembre 2026, 11h31 (Europe/Paris)
+
+- **Test ajouté :** `building_construction_save_reload_lifecycle.test.js`. Couvre atelier IA (3 mois), maison IA (2 bâtisseurs) et maison joueur ; ressources débitées une fois, attente des bâtisseurs, sauvegarde/rechargement en cours, achèvement unique et absence de doublons.
+- **Correction du test :** première tentative 304/305 à cause d'une attente incorrecte : le moteur lançait ensuite une maison éligible après l'atelier. Le test vérifie maintenant ce comportement attendu et confirme que l'atelier n'est pas recréé. Aucun correctif moteur ni règle modifiée.
+- **CI finale : 305/305 PASS, 0 échec**, Node.js 22 — [run 51934969765](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51934969765).
+- **Commit testé :** [f78b6ec](https://github.com/arnorafter/jeu-schtroumpfs/commit/f78b6ec2574c111b50080b81bc38c5dac7a46fdd).
+- **Render :** déploiement `dep-dcnpejp5efls73e0armg` confirmé LIVE sur le même commit.
+- **Progression métier :** dernier relevé maj69_2 connu : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta officiel +0,00 point.
+- **Suite :** intégrer ces transitions dans une simulation multi-mois des trois factions, en vérifiant les constructions interrompues, la sauvegarde/reprise et les effets économiques après achèvement. Bloc 1 uniquement ; Bloc 2 fermé.
+- **Rapport :** [LIVRAISON_BLOC1_V311_2026-12-26.md](../LIVRAISON_BLOC1_V311_2026-12-26.md).
+
