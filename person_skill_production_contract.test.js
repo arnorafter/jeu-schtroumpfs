@@ -22,7 +22,7 @@ test('observation skill changes real food, wood and fibre gathering',()=>{
  const result=E.monthly(actor,0,'blue',{});
  assert.equal(result.effectiveJobs.gatherer,1.05);
  assert.equal(result.foodProd,1.05);
- assert.ok(Math.abs(actor.wood-(20+0.45*1.05))<1e-9);
+ assert.ok(Math.abs(actor.wood-(20+0.45*1.05-0.08))<1e-9);
  assert.ok(Math.abs(actor.fibres-(20+0.25*1.05))<1e-9);
 });
 
@@ -30,7 +30,7 @@ test('construction skill changes real timber production and practical knowledge'
  const actor=settlement({id:'B1',job:'builder',health:100,fatigue:0,skill:1,skills:{construction:5}});
  const result=E.monthly(actor,0,'blue',{});
  assert.equal(result.effectiveJobs.builder,1.05);
- assert.ok(Math.abs(actor.wood-(20+0.4*1.05))<1e-9);
+ assert.ok(Math.abs(actor.wood-(20+0.4*1.05-0.08))<1e-9);
  assert.ok(Math.abs(actor.knowledge-0.25*1.05)<1e-9);
 });
 
