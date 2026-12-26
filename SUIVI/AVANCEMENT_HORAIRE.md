@@ -2655,3 +2655,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression métier :** dernier relevé connu `maj69_2` : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta +0,00 point.
 - **Bloc 1 uniquement ; Bloc 2 fermé ; aucune dépense ; aucun test manuel iPhone/Safari revendiqué.**
 - **Rapport :** [LIVRAISON_BLOC1_V315_2026-12-26.md](../LIVRAISON_BLOC1_V315_2026-12-26.md).
+
+
+## V316 — reprise des projets communs en hiver avec stocks minimaux · 26 décembre 2026
+
+- **Test ajouté :** `winter_low_stock_shared_project_reserve_recovery.test.js`. Deux villages commencent avec exactement 12 bois et 8 fibres ; le projet commun est d'abord suspendu pour préserver les réserves.
+- **Scénario saisonnier :** simulation du mois d'hiver (rendement alimentaire saisonnier minimal), puis production réelle de bois et de fibres par les cueilleurs ; le projet ne reprend qu'une fois les deux villages redevenus éligibles.
+- **Contrôles :** stocks finis et non négatifs, réserves minimales de 12 bois / 8 fibres préservées après contribution, intégrité de la main-d'œuvre et absence de double prélèvement lors d'une seconde tentative dans le même mois.
+- **Correction des fixtures :** les assertions ont été adaptées aux rendements mensuels réels et à la main-d'œuvre active ; aucune modification du moteur, des règles ou coefficients validés.
+- **Validation :** branche `develop/bloc1-v136`, commit [37d2507](https://github.com/arnorafter/jeu-schtroumpfs/commit/37d2507e96d46ceb44859b08278e0a6c2540d61c), suite complète **313/313 PASS, 0 échec**, Node.js 22 — [workflow #51939237275](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51939237275).
+- **Progression métier :** dernier relevé connu `maj69_2` : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,68036529680366 %**. Ce test de robustesse ne clôt aucune tâche métier ; delta officiel **+0,00 point**.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune dépense. Aucun test manuel iPhone/Safari revendiqué.
+- **Suite :** examiner les transitions de construction lorsque plusieurs besoins urgents coexistent avec un projet commun, en conservant les réserves et sans changer les priorités métier validées.
+
