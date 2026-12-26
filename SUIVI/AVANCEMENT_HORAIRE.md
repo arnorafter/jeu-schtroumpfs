@@ -1,3 +1,18 @@
+## V302 — pénurie réelle et absence longue avec checkpoints annuels · 26 décembre 2026 · 09 h 06 (Europe/Paris)
+
+- **Travail livré :** extension de `ten_year_diplomacy_world_simulation.test.js` pour couvrir une pénurie réelle (bois et fibres à zéro) et l'absence d'un partenaire pendant plus d'un an, avec deux sauvegardes/rechargements intermédiaires.
+- **Pénurie réelle :** le projet reste à sa progression initiale, aucun stock ne devient négatif et aucun matériau n'est prélevé ; après restauration des stocks au-dessus des réserves protégées, le projet reprend avec un débit unique.
+- **Absence longue :** le projet reste suspendu et ne progresse pas pendant 13 mois d'absence. Après le retour du partenaire, il avance d'une seule étape au mois courant : aucun rattrapage rétroactif des mois manqués. Un second appel le même mois ne débite rien.
+- **Correction du test :** le premier passage a montré que `paused[]` signale la transition vers la suspension, pas chaque mois où le projet reste suspendu. Le test vérifie désormais la transition une seule fois puis l'état persistant ; aucune modification du moteur n'a été nécessaire.
+- **Commit code validé :** [4cf68177](https://github.com/arnorafter/jeu-schtroumpfs/commit/4cf681770a24312ece7820905cc4e2257980be60). Le commit initial [64e51402](https://github.com/arnorafter/jeu-schtroumpfs/commit/64e514025adc65c9540330c6f696d83a315d0f78) a exposé l'attente incorrecte et est conservé dans l'historique CI.
+- **Validation complète :** [run #51925809243](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51925809243) — **295/295 PASS, 0 échec**. Le nouveau contrat est le sous-test 277. Régressions ciblées [run #51925809313](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51925809313) — **SUCCESS**.
+- **Render :** code V302 [4cf68177](https://github.com/arnorafter/jeu-schtroumpfs/commit/4cf681770a24312ece7820905cc4e2257980be60) publié ; déploiement à vérifier ci-dessous.
+- **Avancement officiel :** classeur `maj69_2` inchangé : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %** (affichage 79,6804 %). Delta officiel **+0,00 point** : aucun statut de tâche métier n'a été clôturé par ce contrat de robustesse.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucune règle économique ni aucun coefficient validé modifié. Aucun coût ni activation de facturation. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** faire varier les stocks et les durées d'absence sur plusieurs graines, et vérifier les transitions lorsque le projet est achevé pendant que l'un des participants est absent ; maintenir l'idempotence mensuelle et l'intégrité du registre d'infrastructures. Ne pas annoncer de clôture métier avant preuve du classeur.
+
+---
+
 ## V301 — reprise sûre des projets communs suspendus · 26 décembre 2026 · 09 h 04 (Europe/Paris)
 
 - **Travail livré :** ajout d'un contrat dans `ten_year_diplomacy_world_simulation.test.js` couvrant trois causes de suspension et de reprise des projets partagés.
