@@ -1,3 +1,16 @@
+## V309 — contrat de complétion de l'économie sur cinq ans · 26 décembre 2026 · 16 h 27 (Europe/Paris)
+
+- **Constat de départ :** le test de simulation économique sur cinq ans calculait bien les démarrages et achèvements de constructions pour les trois factions, mais ne faisait échouer le test que si aucun chantier ne démarrait. Une régression qui laisserait tous les chantiers bloqués après leur lancement pouvait donc passer.
+- **Correction de test :** ajout de deux assertions par faction : au moins un chantier doit être effectivement achevé sur les cinq ans ; le nombre d'achèvements ne peut pas dépasser celui des démarrages.
+- **Résultat observé sur le commit testé :** bleu, noir et filles ont chacun démarré 2 constructions et en ont achevé 2. Dépenses cumulées d'entretien par faction : 113,88 bois et 15,52 fibres ; production cumulée de nourriture, bois et fibres positive pour chaque faction.
+- **Validation :** commit de test [04670266](https://github.com/arnorafter/jeu-schtroumpfs/commit/046702660adc9fe064c462211003ba595829ba78). Suite complète GitHub Actions [#51968008980](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51968008980) — **318/318 PASS, 0 échec**, Node.js 22 ; le journal confirme l'exécution du test renforcé et les métriques ci-dessus.
+- **Fichier modifié :** `three_faction_five_year_economy_save_reload.test.js`. Cette livraison renforce le contrat de non-régression sans changer les règles économiques du jeu.
+- **Avancement métier :** inchangé : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**, delta **+0,00 point**. Le classeur `maj69_2` est présent dans l'arborescence GitHub mais n'a pas été exploité ici pour recalculer le registre détaillé ; aucune tâche métier n'est clôturée par cette amélioration de test.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun changement de coût, seuil, coefficient ou paramètre de facturation ; aucune dépense.
+- **Prochaine action :** confronter les stocks initiaux de ce scénario aux valeurs réellement créées par une nouvelle partie dans l'interface publiée, puis étendre la simulation multi-annuelle avec reprise d'un projet commun mis en pause par les réserves, sans changer l'ordre de priorité validé.
+
+---
+
 ## V308 — protection des projets partagés contre les sauvegardes altérées · 26 décembre 2026 · 14 h 27 (Europe/Paris)
 
 - **Défaut corrigé :** un projet partagé issu d'une ancienne sauvegarde ou d'un état altéré pouvait porter un type absent du registre. À son achèvement, le moteur tentait de lire sa définition inexistante après le prélèvement des ressources, ce qui pouvait interrompre le traitement du mois.
