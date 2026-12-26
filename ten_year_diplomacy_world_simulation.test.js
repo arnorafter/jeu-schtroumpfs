@@ -599,3 +599,78 @@ test('simultaneous-project stock arbitration is bounded and exposes insertion-or
   assert.deepEqual(new Set(outcomes),new Set(base.map(project=>project.id)),
     'all three possible first-project priorities appear across the six permutations');
 });
+
+
+test('three concurrent shared projects complete exactly once across ten annual save/reload checkpoints',()=>{
+  const factions=['blue','black','girls'];
+  const actors=factions.map((faction,index)=>{
+    const actor=settlement(faction,index);
+    actor.wood=500;actor.fibres=500;actor.relation=35;actor.morale=70;
+    return actor;
+  });
+  const world=E.createSharedWorld(120030,'blue');
+  world.sharedProjects=[
+    {id:'SP-decade-blue-black',type:'bridge',playerFaction:'blue',partnerFaction:'black',progress:0,required:120,status:'active',createdMonth:0,lastProgressMonth:0},
+    {id:'SP-decade-blue-girls',type:'boardwalk',playerFaction:'blue',partnerFaction:'girls',progress:0,required:120,status:'active',createdMonth:0,lastProgressMonth:0},
+    {id:'SP-decade-black-girls',type:'trail',playerFaction:'black',partnerFaction:'girls',progress:0,required:120,status:'active',createdMonth:0,lastProgressMonth:0}
+  ];
+  let state={...actors[0],ai:actors.slice(1),sharedWorld:world,seed:120030};
+  let annualReloads=0;
+
+  for(let month=1;month<=120;month++){
+    const currentActors=[state,...state.ai];
+    const result=E.advanceSharedProjects(state.sharedWorld,currentActors,month);
+    assert.equal(result.advanced.length,3,'all three partnerships contribute in month '+month);
+    assert.equal(result.completed.length,month===120?3:0,'completion occurs only at the tenth-year boundary');
+    for(const project of state.sharedWorld.sharedProjects){
+      assert.equal(project.progress,month,'project progress survives each monthly transition');
+      assert.equal(project.status,month===120?'completed':'active');
+    }
+    for(const actor of currentActors){
+      assert.equal(actor.wood,500-month*2,actor.faction+' wood contribution total at month '+month);
+      assert.equal(actor.fibres,500-month*2,actor.faction+' fibre contribution total at month '+month);
+      assert.ok(actor.wood>=12&&actor.fibres>=8,'protected reserves remain intact');
+    }
+
+    if(month%12===0){
+      const saved=E.serializeSaveState(state);
+      assert.equal(saved.ok,true,'year '+(month/12)+' save serializes all three in-progress projects');
+      const loaded=E.parseSaveState(saved.serialized);
+      assert.equal(loaded.ok,true,'year '+(month/12)+' reload restores the shared world');
+      state=loaded.state;
+      const reloadedActors=[state,...state.ai];
+      assert.deepEqual(state.sharedWorld.sharedProjects.map(p=>[p.id,p.progress,p.status,p.lastProgressMonth]),
+        currentActors.length?[
+          ['SP-decade-blue-black',month,month===120?'completed':'active',month],
+          ['SP-decade-blue-girls',month,month===120?'completed':'active',month],
+          ['SP-decade-black-girls',month,month===120?'completed':'active',month]
+        ]:[]);
+      assert.equal(state.sharedWorld.infrastructure.length,month===120?3:0);
+      assert.deepEqual(reloadedActors.map(actor=>[actor.wood,actor.fibres]),currentActors.map(actor=>[actor.wood,actor.fibres]));
+      annualReloads++;
+    }
+  }
+
+  assert.equal(annualReloads,10,'ten annual checkpoints completed');
+  const actorsAfter=[state,...state.ai];
+  assert.equal(state.sharedWorld.infrastructure.length,3,'one infrastructure per bilateral project');
+  assert.deepEqual(state.sharedWorld.infrastructure.map(item=>item.id).sort(),[
+    'INF-SP-decade-black-girls','INF-SP-decade-blue-black','INF-SP-decade-blue-girls'
+  ]);
+  for(const actor of actorsAfter){
+    assert.equal(actor.relation,45,actor.faction+' receives exactly two bilateral completion bonuses');
+    assert.equal(actor.morale,74,actor.faction+' receives exactly two completion morale bonuses');
+    assert.equal(actor.diplomacyHistory.filter(entry=>entry.type==='shared_project_completed').length,2,
+      actor.faction+' records one completion for each of its two partnerships');
+  }
+  const stable=JSON.parse(JSON.stringify(state));
+  for(let month=121;month<=132;month++){
+    const result=E.advanceSharedProjects(state.sharedWorld,[state,...state.ai],month);
+    assert.deepEqual(result,{advanced:[],completed:[],paused:[]});
+  }
+  assert.deepEqual(state.sharedWorld,stable.sharedWorld,'no duplicate infrastructure after the decade and its following year');
+  assert.deepEqual([state,...state.ai].map(actor=>[actor.wood,actor.fibres,actor.relation,actor.morale,actor.diplomacyHistory]),
+    [stable,...stable.ai].map(actor=>[actor.wood,actor.fibres,actor.relation,actor.morale,actor.diplomacyHistory]),
+    'no extra resource debit or repeated completion history after the decade');
+  assert.deepEqual(E.auditSharedProjectIntegrity(state).issues,[]);
+});
