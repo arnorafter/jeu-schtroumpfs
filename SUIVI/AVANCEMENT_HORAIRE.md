@@ -2569,3 +2569,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Render :** déploiement documentaire dep-dcnp9mb8570s738v3nv0 confirmé LIVE sur 68fd6d5ebc3c81486cbfb7b9af0380840de6acfa. Le commit de test V309 est intégré à cette version publiée.
 - **Progression métier :** dernier relevé du registre maj69_2 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta +0,00 point.
 - Aucun paramètre ni coefficient validé modifié ; Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
+
+
+## V309 validée / V310 en validation — 26 décembre 2026, 10h26 (Europe/Paris)
+
+- **V309 — clôture technique confirmée :** test saisonnier avec habitants réellement affectés, 12 mois et trois factions. Suite complète **302/302 PASS, 0 échec** ([run 51933775858](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775858)) ; régressions ciblées **243/243 PASS, 0 échec** ([run 51933775863](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51933775863)).
+- **V310 — nouveau test :** progression de recherche avec deux habitants affectés à un projet réellement sélectionné ; progression égale au travail effectif ; absence de projet actif = aucun chercheur compté et aucune progression ajoutée.
+- **Commit test V310 :** [1b8ec46](https://github.com/arnorafter/jeu-schtroumpfs/commit/1b8ec466f0b1536e729d252eea67e52ce8e95d98). Rapport : [LIVRAISON_BLOC1_V310_2026-12-26.md](../LIVRAISON_BLOC1_V310_2026-12-26.md).
+- **CI V310 :** régressions ciblées [run 51934437281](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51934437281) terminées avec succès ; suite complète [run 51934437342](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51934437342) encore en cours lors de ce relevé. Aucun résultat global PASS n'est revendiqué avant la fin.
+- **Progression métier :** dernier relevé maj69_2 : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta +0,00 point.
+- Aucun changement de moteur, coefficient ou règle validée. Bloc 1 uniquement ; Bloc 2 fermé ; aucun frais ; aucun test manuel iPhone/Safari revendiqué.
+- **Continuité :** main affiche toujours V152 ; les deux fichiers de continuité demandés sont introuvables aux chemins indiqués sur main. Le suivi append-only de la branche develop/bloc1-v136 est mis à jour sans modifier main.
