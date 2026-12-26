@@ -7,7 +7,7 @@ function activeExpedition(faction){
   faction,aiIndex:0,pop:4,houses:2,food:100,wood:20,fibres:20,med:10,tools:0,
   morale:70,security:50,buildings:{infirmary:1},
   people:[
-   {id:faction+'-P1',name:'Éclaireur',job:'gardener',missionId:faction+'-M1',fatigue:80,health:70,injuryMonths:3,healthStatus:'injured',skill:1},
+   {id:faction+'-P1',name:'Éclaireur',job:'gardener',missionId:faction+'-M1',fatigue:40,health:90,injuryMonths:0,healthStatus:'healthy',skill:1},
    {id:faction+'-P2',name:'Soigneur',job:'healer',fatigue:80,health:100,skill:1},
    {id:faction+'-P3',name:'Repos 1',job:'rest',fatigue:0,health:100,skill:1},
    {id:faction+'-P4',name:'Repos 2',job:'rest',fatigue:0,health:100,skill:1}
