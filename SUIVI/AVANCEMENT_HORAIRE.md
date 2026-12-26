@@ -2617,3 +2617,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Bloc 1 uniquement ; Bloc 2 fermé ; règles et coefficients préservés ; aucune dépense.**
 - **Rapport :** [LIVRAISON_BLOC1_V312_2026-12-26.md](../LIVRAISON_BLOC1_V312_2026-12-26.md).
 
+
+
+## V313 — pénuries et priorités de construction · 26 décembre 2026, 11h37 (Europe/Paris)
+
+- **Test ajouté :** `ai_construction_resource_priority.test.js` — trois cas : priorité médicale non finançable avec repli vers le prochain projet abordable ; aucune dépense si aucun projet n'est finançable ; seuil exact de ressources sans stock négatif.
+- **Résultat :** suite complète **310/310 PASS, 0 échec**, Node.js 22 — [run 51935541688](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51935541688). Les trois nouveaux tests sont PASS.
+- **Commit testé :** [dc300cc](https://github.com/arnorafter/jeu-schtroumpfs/commit/dc300cc0ad4c11f84f48fec6b1c406983cec426f).
+- **Portée :** validation du moteur existant uniquement ; aucun changement de code moteur ou de règle. Le système de construction n'est pas présenté comme appliquant les réserves diplomatiques des projets communs.
+- **Progression métier :** dernier relevé maj69_2 connu : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; 79,68036529680366 %. Aucun statut métier clôturé ; delta +0,00 point.
+- **Suite :** audit des interactions entre chantiers, réserves des projets communs et économie mensuelle ; conserver les périmètres séparés et corriger uniquement une anomalie démontrée.
+- **Bloc 1 uniquement ; Bloc 2 fermé ; règles et coefficients préservés ; aucune dépense.**
+- **Rapport :** [LIVRAISON_BLOC1_V313_2026-12-26.md](../LIVRAISON_BLOC1_V313_2026-12-26.md).
+
