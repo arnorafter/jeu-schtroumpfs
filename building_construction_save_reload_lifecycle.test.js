@@ -83,7 +83,10 @@ test('AI building projects survive save/reload, wait for builders, complete once
     advanced: false, completed: false, reason: 'no_construction'
   });
   assert.deepEqual(state, stable, 'completed building cannot be applied a second time');
-  assert.equal(E.startAIConstruction(state).started, false, 'no duplicate workshop is started');
+  const nextProject = E.startAIConstruction(state);
+  assert.equal(nextProject.started, true);
+  assert.equal(nextProject.id, 'house', 'the completed workshop is not selected again; the next eligible project is a house');
+  assert.equal(state.buildings.workshop, 1, 'the completed workshop remains present exactly once');
 
   // A second construction exercises the house branch and its distinct two-builder rule.
   state = settlement({
