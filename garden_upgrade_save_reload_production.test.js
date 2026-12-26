@@ -55,9 +55,9 @@ test('a completed garden upgrade survives save/reload and increases cultivated f
   assert.equal(upgraded.gardenBonus, 1.2);
   assert.ok(upgraded.gardenFoodProd > baseline.gardenFoodProd,
     'the reloaded second level must improve cultivated harvest');
-  assert.equal(upgraded.gardenFoodProd, 10.8,
+  assert.ok(Math.abs(upgraded.gardenFoodProd - 10.8) < 1e-9,
     'two active gardeners at skill 2 produce 10.8 cultivated food at garden level 2');
-  assert.equal(baseline.gardenFoodProd, 9.9,
+  assert.ok(Math.abs(baseline.gardenFoodProd - 9.9) < 1e-9,
     'the same two gardeners produce 9.9 cultivated food at garden level 1');
   assert.equal(upgraded.foodProd - upgraded.gardenFoodProd,
     baseline.foodProd - baseline.gardenFoodProd,
