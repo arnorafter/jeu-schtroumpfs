@@ -1,3 +1,20 @@
+## V307 — dix ans de projets simultanés et sauvegardes annuelles · 26 décembre 2026 · 09 h 40 (Europe/Paris)
+
+- **Travail livré :** simulation de 120 mois avec les trois projets bilatéraux actifs en parallèle (bleue–noire, bleue–filles, noire–filles), et sauvegarde/rechargement à chacun des dix changements d'année.
+- **Progression :** les trois projets avancent d'une étape par mois et atteignent chacun 120/120 au mois 120. Chaque village finance deux contributions mensuelles ; avec 500 bois et 500 fibres au départ, les stocks finaux sont de 260 bois et 260 fibres par village. Les réserves de 12 bois et 8 fibres restent protégées.
+- **Persistance :** à chacun des dix checkpoints, les trois progressions, leur statut, le dernier mois de contribution et les stocks sont restaurés à l'identique. Au dixième anniversaire, trois infrastructures distinctes sont créées, une par partenariat.
+- **Bonus uniques :** chaque village reçoit deux bonus de relation (+5 par partenariat) et deux bonus de moral (+2 par partenariat), soit relation 45 et moral 74 dans ce scénario. L'historique enregistre exactement deux achèvements par village.
+- **Après achèvement :** douze mois supplémentaires ne déclenchent aucun débit, progression, bonus ni infrastructure supplémentaire ; l'audit d'intégrité reste vide.
+- **Commit test :** [7b691995](https://github.com/arnorafter/jeu-schtroumpfs/commit/7b69199504698d0edd7b7271723dd01a2063a8fd).
+- **CI complète :** [run #51929424874](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51929424874) — **300/300 PASS, 0 échec**.
+- **Régressions ciblées :** [run #51929424813](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/51929424813) — **241/241 PASS, 0 échec**.
+- **Render :** code V307 confirmé **LIVE**, déploiement `dep-dcnomhfb9u1s73e5kdp0`, SHA exact `7b69199504698d0edd7b7271723dd01a2063a8fd`.
+- **Avancement métier :** base antérieure enregistrée : 438 tâches, 340 terminées, 18 en cours, 80 à faire ; **79,6803652968 %**. Delta **+0,00 point** : validation technique multi-annuelle, aucune tâche métier du classeur clôturée. Le classeur `maj69_2` n'a pas été récupéré pour un nouveau recalcul.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé. Aucun coefficient, coût ou seuil de réserve validé modifié. Aucune dépense. Aucun test manuel iPhone/Safari revendiqué.
+- **Prochaine action :** faire évoluer les stocks selon la production et les dépenses réelles des villages sur plusieurs années, plutôt que des stocks de test élevés, puis vérifier la reprise des projets suspendus pour réserves insuffisantes après retour à un niveau finançable.
+
+---
+
 ## V306 — arbitrage des projets simultanés sous contrainte de réserves · 26 décembre 2026 · 09 h 38 (Europe/Paris)
 
 - **Travail livré :** test exhaustif des six permutations de l'ordre des trois projets bilatéraux (bleue–noire, bleue–filles, noire–filles), avec stocks initiaux de 13 bois et 9 fibres par village.
