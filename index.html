@@ -278,7 +278,7 @@ function traitEffectSummary(traits){
   const jobs={gardener:'Jardin',gatherer:'Cueillette',builder:'Construction',healer:'Soins',scout:'Exploration',cook:'Cuisine',artisan:'Atelier',steward:'Entrepôt',guard:'Garde',research:'Recherche'};
   const list=Array.isArray(traits)?traits:[];
   return list.map(raw=>{
-    const key=String(raw||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z]/g,'');
+    const key=String(raw||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
     const canonical=aliases[key]||key;
     const effect=effects[canonical];
     if(!effect)return null;
