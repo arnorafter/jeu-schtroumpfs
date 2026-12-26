@@ -3132,3 +3132,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement métier :** aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Gouvernance :** aucune règle économique, formule, coefficient, coût ou sauvegarde modifiés ; aucune dépense, facturation ou paramètre de paiement touché.
 - **Prochain travail :** valider le test automatisé sur GitHub Actions, puis développer une fonctionnalité métier Bloc 1 en s'appuyant strictement sur les décisions déjà validées, plutôt que multiplier les tests sans livraison jouable.
+
+
+## V346 — traits de personnalité sans cumul involontaire · 27 décembre 2026
+
+- **État initial :** branche publiée `develop/bloc1-v136` vérifiée ; continuité V245 et suivi V345 relus. La suite GitHub Actions [#52019947111](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52019947111) a terminé en succès sur le commit exact `7ee320d0d7afe356229520b460f639d91d3a1622` : **405/405 tests réussis, 0 échec, 0 ignoré**. Le journal confirme le checkout du SHA et Node.js 22.
+- **Défaut métier corrigé :** si une ancienne sauvegarde contient plusieurs copies d'un même trait, le moteur additionnait plusieurs fois son bonus de travail. Les alias français et anglais d'un même trait pouvaient également être cumulés.
+- **Correction moteur :** `personWorkFactor` applique maintenant chaque trait canonique une seule fois. Les traits réellement différents continuent de produire leurs effets respectifs ; aucun coefficient ni effet individuel n'a été modifié.
+- **Tests ajoutés :** `personality_trait_effects.test.js` couvre les doublons, les alias français/anglais et le cumul légitime de deux traits distincts.
+- **Commits :** moteur [874c4f452dbac6732b3c16a0d7900e90c63f69fa](https://github.com/arnorafter/jeu-schtroumpfs/commit/874c4f452dbac6732b3c16a0d7900e90c63f69fa) ; tests [81c0e7130bf5f426d7a34e6df1d3dedae1496d04](https://github.com/arnorafter/jeu-schtroumpfs/commit/81c0e7130bf5f426d7a34e6df1d3dedae1496d04).
+- **Validation :** le workflow de la suite complète n'est pas encore apparu pour le commit de tests au moment de ce relevé. La correction est publiée mais reste en attente de validation CI ; aucun succès de test n'est revendiqué pour V346.
+- **Fichiers modifiés :** `engine.js`, `personality_trait_effects.test.js`, présent suivi.
+- **Avancement métier :** pourcentage inchangé ; cette correction de cohérence ne clôt pas une tâche métier du registre. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Gouvernance :** aucune règle économique, coût, durée, coefficient validé, sauvegarde ou paramètre de paiement modifié. Aucune dépense ni activation de facturation.
+- **Prochaine action :** récupérer le résultat et les journaux CI du SHA exact des tests V346, corriger toute régression, puis poursuivre une fonctionnalité concrète des personnages/économie.
