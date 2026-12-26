@@ -224,7 +224,7 @@ test('AI expedition return releases an animal companion whose identity is numeri
 
 test('expedition return completes the full release and reassignment cycle without stale reservations',()=>{
  const actor={
-  faction:'blue',aiIndex:0,pop:5,food:0,wood:0,fibres:0,med:0,tools:0,
+  faction:'blue',aiIndex:0,pop:10,food:0,wood:0,fibres:0,med:0,tools:0,
   people:[
    {id:'P-cycle',name:'Éclaireur cycle',job:'rest',missionId:'M-cycle',fatigue:40,health:100,skill:2},
    {id:'P2',name:'Habitant deux',job:'rest',fatigue:0,health:100,skill:1},
@@ -286,7 +286,7 @@ test('numeric-zero animal companion reservation survives save/load and releases 
 
 test('save-load expedition return allows resident and numeric-zero animal to be reassigned to a new mission',()=>{
  const actor={
-  faction:'blue',aiIndex:0,monthIndex:2,pop:5,food:80,wood:40,fibres:20,med:5,tools:0,
+  faction:'blue',aiIndex:0,monthIndex:2,pop:10,food:80,wood:40,fibres:20,med:5,tools:0,
   people:[
    {id:'P-cycle-save',name:'Éclaireur sauvegarde',job:'rest',missionId:'M-save-cycle',fatigue:20,health:100,skill:2},
    {id:'P2',job:'rest',fatigue:0,health:100,skill:1},
@@ -319,7 +319,7 @@ test('save-load expedition return allows resident and numeric-zero animal to be 
  assert.equal(restored.animals[0].fatigue,27);
  assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
 
- const assigned=E.assignPerson(restored,'P-cycle-save','gardener'); console.log('DEBUG_ANIMAL_SAVE_ASSIGN',JSON.stringify(assigned),JSON.stringify(restored.people[0]));
+ const assigned=E.assignPerson(restored,'P-cycle-save','gardener');
  assert.equal(assigned.ok,true);
  assert.equal(restored.people[0].assignmentMonth,2);
  const month=E.monthly(restored,2,'blue',{});
@@ -350,7 +350,7 @@ test('save-load expedition return allows resident and numeric-zero animal to be 
 
 test('three-month expedition preserves resident and animal reservations across monthly save-load cycles and defers care until return',()=>{
  const actor={
-  faction:'blue',aiIndex:0,monthIndex:0,pop:5,food:120,wood:40,fibres:20,med:10,tools:0,
+  faction:'blue',aiIndex:0,monthIndex:0,pop:10,food:120,wood:40,fibres:20,med:10,tools:0,
   morale:70,security:50,buildings:{infirmary:1},
   people:[
    {id:'P-long',name:'Éclaireur',job:'scout',missionId:'M-long',fatigue:50,health:70,injuryMonths:4,healthStatus:'injured',skill:2},
@@ -412,7 +412,7 @@ test('three-month expedition preserves resident and animal reservations across m
    assert.equal(restored.people[0].injuryMonths,0);
    assert.equal(restored.people[0].missionId,undefined);
    assert.deepEqual(E.auditWorkforceIntegrity(restored).issues,[]);
-   const assigned=E.assignPerson(restored,'P-long','gardener'); console.log('DEBUG_ANIMAL_LONG_ASSIGN',JSON.stringify(assigned),JSON.stringify(restored.people[0]));
+   const assigned=E.assignPerson(restored,'P-long','gardener');
    assert.equal(assigned.ok,true);
    const nextMonth=E.monthly(restored,4,'blue',{});
    assert.equal(nextMonth.activeJobCounts.gardener,1);
