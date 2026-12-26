@@ -74,8 +74,8 @@ function renderPrisonerControls(i,a){
  ${heldByPlayer.length?heldByPlayer.map(x=>{
    const prisonerId=String(x.id??x.personId);
    const mission=(state.missions||[]).find(m=>m&&m.kind==='prisoner_rescue'&&String(m.prisonerId)===prisonerId&&m.targetFaction===a.faction);
-   const missionLabel=mission?(mission.status==='awaiting_resolution'?'Équipe arrivée · résolution du sauvetage à développer':`Équipe en route · ${mission.remaining} mois restants`):'';
-   return `<p class="small">🏠 ${esc(x.name||'Habitant')} · détenu dans ton village</p>${mission?`<p class="small">🧭 ${missionLabel}</p>`:`<div class="item-foot"><button class="secondary" onclick="launchRescue(${i},'${prisonerIdArg(prisonerId)}','cautious')" ${state.food<3?'disabled':''}>Sauvetage prudent · 3 mois</button><button class="secondary" onclick="launchRescue(${i},'${prisonerIdArg(prisonerId)}','rapid')" ${state.food<3?'disabled':''}>Sauvetage rapide · 2 mois</button></div>`}
+   const missionLabel=mission?(mission.status==='awaiting_patrol_decision'?'Patrouille rencontrée · décision nécessaire':mission.status==='awaiting_resolution'?`Décision « ${mission.rescueTacticLabel||'choix enregistré'} » · résolution finale à effectuer`:mission.status==='retreating'?'Retraite engagée · retour dans un mois':`Équipe en route · ${mission.remaining} mois restants`):'';
+   return `<p class="small">🏠 ${esc(x.name||'Habitant')} · détenu dans ton village</p>${mission?`<p class="small">🧭 ${missionLabel}</p>${mission.status==='awaiting_patrol_decision'?`<p class="small">Une patrouille surveille le passage. Choisis comment l’équipe agit :</p><div class="item-foot"><button class="secondary" onclick="chooseRescuePatrol(${i},'${prisonerIdArg(prisonerId)}','hide')">Se cacher</button><button class="secondary" onclick="chooseRescuePatrol(${i},'${prisonerIdArg(prisonerId)}','opening')">Profiter d’une ouverture</button><button class="secondary" onclick="chooseRescuePatrol(${i},'${prisonerIdArg(prisonerId)}','retreat')">Battre en retraite</button></div>`:''}`:`<div class="item-foot"><button class="secondary" onclick="launchRescue(${i},'${prisonerIdArg(prisonerId)}','cautious')" ${state.food<3?'disabled':''}>Sauvetage prudent · 3 mois</button><button class="secondary" onclick="launchRescue(${i},'${prisonerIdArg(prisonerId)}','rapid')" ${state.food<3?'disabled':''}>Sauvetage rapide · 2 mois</button></div>`}
  `;
  }).join(''):'<p class="small">Tu ne détiens aucun habitant de ce peuple.</p>'}
  </div>`;
@@ -122,11 +122,20 @@ function advanceMissions(){
  (state.missions||[]).slice().forEach(m=>{
    if(m.pendingDecision||state.pendingEvent)return;
    if(m.kind==='prisoner_rescue'){
-     if(m.status==='awaiting_resolution')return;
+     if(m.status==='awaiting_patrol_decision'||m.status==='awaiting_resolution')return;
+     if(m.status==='retreating'){
+       m.remaining=Math.max(0,(Number(m.remaining)||0)-1);
+       if(m.remaining<=0){
+         (m.team||[]).forEach(i=>{const p=state.people[i];if(p&&p.missionId===m.id)delete p.missionId;});
+         state.missions=state.missions.filter(x=>x.id!==m.id);
+         addlog(`L’équipe de sauvetage rentre au village sans libérer ${m.prisonerId}. Les éclaireurs sont de nouveau disponibles.`);
+       }
+       return;
+     }
      m.remaining=Math.max(0,(Number(m.remaining)||0)-1);
      if(m.remaining<=0){
-       m.remaining=0;m.status='awaiting_resolution';m.arrivedMonth=mindex();
-       addlog(`L’équipe de sauvetage arrive chez ${m.targetName}. La résolution attend les décisions et règles de risque dédiées.`);
+       m.remaining=0;m.status='awaiting_patrol_decision';m.arrivedMonth=mindex();
+       addlog(`L’équipe de sauvetage arrive chez ${m.targetName} et repère une patrouille. Le choix tactique est nécessaire.`);
      }else{
        addlog(`L’équipe de sauvetage poursuit sa route vers ${m.targetName} : ${m.remaining} mois restants.`);
      }
@@ -197,6 +206,17 @@ function launchRescue(i,id,approach){
  popup('Expédition de sauvetage lancée',`${names} part(ent) retrouver ${result.mission.prisonerId}. Durée prévue : ${result.mission.total} mois. Trois rations ont été engagées. L’issue ne sera pas décidée automatiquement tant que les règles de résolution ne sont pas validées.`);
 }
 
+function chooseRescuePatrol(i,id,choice){
+ const holder=state.ai[i];if(!holder)return;
+ const mission=(state.missions||[]).find(m=>m&&m.kind==='prisoner_rescue'&&String(m.prisonerId)===String(id)&&m.targetFaction===holder.faction);
+ const result=window.SmurfEngine.chooseRescuePatrolTactic(mission,choice,mindex());
+ if(!result.ok)return popup('Décision indisponible',result.reason==='invalid_choice'?'Cette approche n’est pas reconnue.':'Aucune décision de patrouille n’attend ton choix.');
+ if(choice==='retreat')addlog(`L’équipe choisit de battre en retraite chez ${holder.name}. Le retour est engagé.`);
+ else addlog(`L’équipe choisit « ${result.label.toLowerCase()} » face à la patrouille chez ${holder.name}. La résolution du sauvetage reste à effectuer.`);
+ render();
+ if(choice==='retreat')popup('Retraite décidée','L’équipe rentrera au village le mois prochain. Le prisonnier reste détenu et les éclaireurs seront libérés à leur retour.');
+ else popup('Approche enregistrée',`L’équipe a choisi : ${result.label}. La résolution finale devra tenir compte des compétences, de la fatigue, du risque et de la sécurité adverse.`);
+}
 function proposeTrade(i,give,receive,giveAmount,receiveAmount){const a=state.ai[i];if(!a?.known)return;const result=window.SmurfEngine.resolveTradeOffer(state,a,{give,receive,giveAmount,receiveAmount});if(!result.ok){return popup('Proposition impossible',result.reason==='sender_stock'?'Ton village ne possède pas assez de ressources pour cette offre.':'Cette proposition ne peut pas être envoyée.');}if(result.accepted){addlog(`Troc conclu avec ${a.name} : ${giveAmount} ${give} contre ${receiveAmount} ${receive}.`);render();popup('Accord commercial conclu',`Les ressources ont été échangées. La relation avec ${a.name} progresse.`);}else{addlog(`Le peuple ${a.name} refuse le troc proposé (${result.reason==='unavailable'?'ressources indisponibles':'offre jugée déséquilibrée'}).`);render();popup('Proposition refusée',result.reason==='unavailable'?'Le peuple ne dispose pas actuellement de la quantité demandée. Aucun stock n’a été révélé.':'Le peuple estime que l’échange n’est pas suffisamment équilibré. Aucune ressource n’a été transférée.');}}
 function selectAnimal(id){selectedAnimalId=selectedAnimalId===id?null:id;selectedRouteIndex=0;render();}
 function assignTrait(i,trait){const p=state?.people?.[i];if(!p)return;p.traits=trait?[trait]:[];addlog(`${p.name} révèle un trait : ${trait||'aucun'}.`);render()}
