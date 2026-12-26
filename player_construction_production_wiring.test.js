@@ -16,7 +16,8 @@ test('production build handler rejects a second chantier and checks all material
   const debit = fn.indexOf('Object.entries(costs).forEach');
   const create = fn.indexOf('state.construction={id,name:names[id]');
   assert.ok(occupied >= 0 && costCheck > occupied && debit > costCheck && create > debit);
-  assert.ok(fn.includes("if(id!=='house'&&state.buildings[id])"));
+  assert.ok(fn.includes("if(id!=='house'&&id!=='garden'&&state.buildings[id])"));
+  assert.ok(fn.includes("id==='garden'&&state.buildings.garden?'Améliorer':'Lancer'"));
 });
 test('production house chantier uses the engine two-active-builders rule', () => {
   const fn = functionSource('function advanceConstruction(monthResult){', '\\nfunction expedition');
@@ -40,4 +41,13 @@ test('production save loader preserves the remaining chantier progress rather th
   assert.ok(loader.includes('state.construction=state.construction||null'));
   assert.ok(!loader.includes('state.construction.remaining='));
   assert.ok(!loader.includes('state.construction.total='));
+});
+
+
+test('production garden construction can upgrade an existing potager and increments its level on completion', () => {
+  const buildFn = functionSource('function build(id){', '\\nfunction advanceConstruction');
+  const advanceFn = functionSource('function advanceConstruction(monthResult){', '\\nfunction expedition');
+  assert.ok(buildFn.includes("id!=='house'&&id!=='garden'&&state.buildings[id]"));
+  assert.ok(advanceFn.includes('state.buildings[c.id]=(Number(state.buildings[c.id])||0)+1'));
+  assert.ok(advanceFn.includes("c.id==='garden'?` Niveau ${state.buildings[c.id]}.`:''"));
 });
