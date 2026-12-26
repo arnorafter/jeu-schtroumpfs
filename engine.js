@@ -1317,6 +1317,9 @@
         delete project.pauseReason;
       }
       if(project.status!=='active')continue;
+      // A damaged or legacy save may contain an unknown project type. Quarantine it before
+      // touching either village's resources; never let a missing definition crash the month.
+      if(!SHARED_PROJECT_TYPES[project.type]){project.status='paused';project.pauseReason='invalid_project_type';paused.push(project.id);continue;}
       if(ambiguous){project.status='paused';project.pauseReason='participant_ambiguous';paused.push(project.id);continue;}
       if(!a||!b){project.status='paused';project.pauseReason='participant_missing';paused.push(project.id);continue;}
       if((a.wood||0)<1||(a.fibres||0)<1||(b.wood||0)<1||(b.fibres||0)<1){project.pauseReason='resources';paused.push(project.id);continue;}
