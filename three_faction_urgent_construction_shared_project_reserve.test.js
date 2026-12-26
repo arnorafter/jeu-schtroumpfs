@@ -67,9 +67,15 @@ test('urgent infirmary construction cannot bypass protected reserves when two sh
 
   const repeated = E.advanceSharedProjects(world, [blue, black, girls], 1);
   assert.deepEqual(repeated.advanced, []);
-  assert.deepEqual(repeated.paused, []);
+  // A still-unaffordable project remains reported as paused on retry; this is
+  // not a second debit or progression event.
+  assert.deepEqual(repeated.paused, ['blue-girls-bridge']);
   assert.equal(world.sharedProjects[0].progress, 1);
   assert.equal(world.sharedProjects[1].progress, 0);
   assert.equal(blue.wood, 12);
   assert.equal(blue.fibres, 8);
+  assert.equal(black.wood, 12);
+  assert.equal(black.fibres, 8);
+  assert.equal(girls.wood, 13);
+  assert.equal(girls.fibres, 9);
 });
