@@ -669,6 +669,7 @@
     const hasInfirmary=(actor.buildings?.infirmary||0)>0;
     // Reserve one workforce slot only when a resident currently in the village can receive monthly care.
     // Residents away on missions are excluded by the treatment phase and must not consume this slot.
+    // During active medical recovery, preserve the established allocation order; health must not reshuffle scarce healer/food roles.
     const reserveHealer=medicalNeed&&hasInfirmary;
     const population=actor.pop||people.length;
     let gardenerTarget=Math.ceil(population*.25);
