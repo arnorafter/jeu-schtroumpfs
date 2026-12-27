@@ -3569,3 +3569,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Déploiement :** Render confirme le commit `d5ae25eb93f3758b8bb19ecf5d176608f516766a` LIVE sur `https://jeu-schtroumpfs.onrender.com`. Le service reste lié à `develop/bloc1-v136` avec déploiement automatique existant ; aucune modification d'offre ou de facturation.
 - **Limites maintenues :** les personnages ne se déplacent pas encore librement ; les voix ne sont pas des doublages officiels ; le laboratoire est visible mais pas encore constructible comme bâtiment physique. Pas de test manuel sur iPhone/PC.
 - **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
+
+
+## Contrôle horaire — 27 décembre 2026, 21:27
+
+- Dépôt public confirmé : `arnorafter/jeu-schtroumpfs`; branche de travail publiée : `develop/bloc1-v136`.
+- Tête réelle lue via Git refs : `b69a664c6166fbdd4e3d2dc10aa6d7525425d644`.
+- Continuité relue : `README.md`, `SUIVI/AVANCEMENT_HORAIRE.md` (historique jusqu'à V377), rapport `SUIVI/LIVRAISON_BLOC1_V377_2026-12-27.md`. Le rapport V377 confirme les limites restantes : déplacements libres des personnages non livrés, laboratoire physique non constructible, essais réels iPhone/PC non réalisés.
+- Contrôle CI du SHA exact de tête : aucun workflow push associé et aucun statut combiné publié au moment du contrôle. Les résultats V377 antérieurs ne sont pas extrapolés à cette tête.
+- Les workflows existants ont été repérés dans `.github/workflows`, dont `full-suite.yml` et `bloc1-regressions.yml`. L'interface de connexion disponible ne fournit pas d'action de déclenchement manuel des workflows ; aucun lancement ni résultat de test n'est revendiqué.
+- Aucun code n'a été modifié pendant ce contrôle : les fichiers applicatifs récupérés ne fournissent pas, à eux seuls, une base de test reproductible permettant de choisir une correction sans risquer de contredire le code effectivement à la tête. Aucun pourcentage n'est modifié.
+- Bloc 1 uniquement ; Bloc 2 reste fermé. Aucun coût, paiement ou paramètre de facturation touché.
+- Prochaine action : récupérer le code et les tests du commit de tête dans un environnement exécutable ou disposer du déclenchement Actions, puis traiter le parcours de première partie et valider sur le SHA exact.
