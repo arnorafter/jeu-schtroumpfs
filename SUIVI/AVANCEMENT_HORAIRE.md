@@ -1,3 +1,13 @@
+## V353 — validation complète du contrat compétence avant santé · 27 décembre 2026
+
+- **État réel au démarrage :** branche de travail publiée `develop/bloc1-v136` confirmée. Dernier commit de l'historique récupéré par recherche GitHub : [39ba8cbd](https://github.com/arnorafter/jeu-schtroumpfs/commit/39ba8cbd61ccaf2750df72e91fc5ab49ed335ac9). Le fichier de suivi et le moteur ont été relus. Aucun fichier de continuité séparé n'est présent à la racine dans les emplacements vérifiés.
+- **Validation V352 récupérée :** le workflow complet [#52062274509](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52062274509) est terminé avec SUCCESS. Le journal du job `full-node-test-suite` confirme le checkout exact du commit `e970c7d7df2938c9c6f44cdf521210393f697a87`, puis **417 tests réussis, 0 échec, 0 ignoré**.
+- **Scénarios confirmés dans `ai_health_allocation.test.js` :** santé départage deux profils identiques hors besoin médical ; fatigue reste prioritaire ; en période de récupération médicale le départage santé ne bouleverse pas l'ordre établi ; la compétence générale reste prioritaire sur un léger avantage de santé.
+- **Contrôle du moteur :** relecture de `allocateAI` dans `engine.js` confirme l'ordre fatigue, rôle, facteur de travail/compétence métier, compétence générale, puis santé uniquement si `medicalNeed` est faux. Le plafond collectif de 60 % et les priorités de production/soins restent inchangés.
+- **Fichiers modifiés pendant cette exécution :** aucun fichier de code. Seul le présent journal de suivi est complété pour transformer le résultat différé de V352 en validation vérifiée.
+- **Prochaine tâche Bloc 1 :** auditer les cas limites de capacité de travail quand une partie de la population est en mission, notamment la cohérence entre `actor.pop`, résidents présents et places déjà occupées par les équipes en expédition. Avant tout changement moteur, construire un test de référence et préserver le plafond collectif de 60 %.
+- **Avancement métier :** aucun pourcentage modifié : cette exécution clôt la validation de V352, elle ne clôt pas une nouvelle tâche de conception. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, facturation ni paramètre de paiement touché.
+
 ## V352 — préciser la priorité compétence avant santé · 27 décembre 2026
 
 - **État réel au démarrage :** branche `develop/bloc1-v136` confirmée. Dernier relevé V351 et moteur consultés ; aucun fichier `CONTINUITE.md` à la racine ni `SUIVI/CONTINUITE.md` dans le dépôt. La branche ne présente qu'une seule branche de travail publiée correspondant à la demande.
