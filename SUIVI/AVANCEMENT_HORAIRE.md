@@ -1,3 +1,19 @@
+## V370 — empêcher une ancienne expédition de libérer le compagnon d'une autre mission · 27 décembre 2026
+
+- **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête au début de l'intervention : `195b3682a7a4269935085fa75756585bd451643e`. Suivi V369 et référentiel Bloc 1 relus.
+- **Défaut corrigé :** une mission terminée issue d'une sauvegarde incohérente pouvait pointer vers un compagnon désormais réservé à une autre mission ; la libération pouvait alors annuler la réservation active.
+- **Code :** `engine.js`, `releaseAnimalFromMission` reçoit maintenant l'identifiant de mission attendu et refuse toute libération si la réservation réelle ne correspond pas. Le retour IA transmet l'identifiant de sa mission.
+- **Test :** scénario d'ancienne mission terminée pointant vers un animal réservé à une autre mission ; la réservation, la disponibilité et la fatigue du compagnon restent intactes.
+- **Commits :** moteur `3d933fda9a94f14b6f5be90ba12a49db196ddcda` ; commit final testé `28ebfd08577ba1c57e6bd8560bf7d5f1abf5a14b`.
+- **Suite complète** [#52135973560](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135973560) SUCCESS sur le SHA exact, checkout vérifié : **450/450**, 0 échec, 0 ignoré.
+- **Provisions expéditions** [#52135973568](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135973568) SUCCESS : **45/45**, 0 échec, 0 ignoré.
+- **Identité mensuelle** [#52135973581](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135973581) SUCCESS : **78/78**, 0 échec, 0 ignoré.
+- **Affectations/repos** [#52135973542](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135973542) SUCCESS : **266/266**, 0 échec, 0 ignoré.
+- **Identité animale ciblée :** #52135968761 SUCCESS sur le commit moteur.
+- **Périmètre :** pourcentage officiel inchangé ; Bloc 2 fermé ; aucun tarif ou coefficient économique modifié ; aucune dépense engagée.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V370_2026-12-27.md`.
+- **Prochaine priorité :** vérifier l'intégrité des missions/compagnons dans les sauvegardes des trois factions et les retours des expéditions joueur après incidents successifs.
+
 ## V369 — appliquer le retard météo aux expéditions IA · 27 décembre 2026
 
 - **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête avant intervention : `1ee5b0e4056e9ca76775e405bf2a1708b4d80c0c`. Suivi V368 et référentiel Bloc 1 relus.
