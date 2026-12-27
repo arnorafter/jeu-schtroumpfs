@@ -83,7 +83,7 @@
       // Do not reserve a workforce slot or add fatigue for research when no real project is selected.
       const candidates=available.filter(p=>effectiveJob(p)!=='rest'&&(effectiveJob(p)!=='research'||hasActiveResearchForWork)&&canWork(p,effectiveJob(p))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));
       // A village can sustain active work for at most 60% of its residents in one month.
-      const totalWorkCap=Math.floor((actor.pop??actor.people.length)*.6);
+      const totalWorkCap=workforceLimit(actor.pop,actor.people.length);
       const missionWorkers=actor.people.filter(p=>!!p.missionId&&!p.identityConflict).length;
       // Expedition members are already active workers. Count them against the same
       // 60% ceiling so the village does not silently overwork everyone left behind.
