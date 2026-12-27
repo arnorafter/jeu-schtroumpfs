@@ -98,7 +98,7 @@ test('welcome and first-time tutorials can be spoken with French browser voices'
     'window.currentNarrator={speaker:voice.speaker,message:voice.message}',
     'onclick="speakCurrentNarrator()">🔊 Écouter le personnage',
     'onclick="speakCurrentNarrator()">🔊 Écouter',
-    '@keyframes smurf-bob'
+    '@keyframes resident-wander'
   ]) assert.ok(html.includes(token), 'missing narration or animation hook: '+token);
 });
 
