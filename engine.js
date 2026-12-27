@@ -637,7 +637,7 @@
     const indexes=mission.team.map(Number);
     if(indexes.some((n,i)=>!Number.isInteger(n)||n<0||n>=actor.people.length||indexes.indexOf(n)!==i))return {ok:false,reason:'invalid_team'};
     const alreadyOnMission=actor.people.filter(p=>!!p.missionId&&!p.identityConflict).length;
-    const workCap=Math.max(1,Math.floor((Number(actor.pop)||actor.people.length)*.6));
+    const workCap=Math.max(0,Math.floor((Number(actor.pop??actor.people.length)||0)*.6));
     if(alreadyOnMission+indexes.length>workCap)return {ok:false,reason:'mission_work_cap',workCap,alreadyOnMission};
     const selected=indexes.map(i=>actor.people[i]);
     const identityCounts=new Map();actor.people.forEach(p=>{const id=p?.id??p?.personId;if(id!=null&&String(id).trim()!=='')identityCounts.set(String(id),(identityCounts.get(String(id))||0)+1);});
