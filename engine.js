@@ -230,11 +230,15 @@
     const animals=Array.isArray(state?.animals)?state.animals:[];
     const animalIds=new Map();
     animals.forEach((animal,index)=>{
-      const id=animal?.id??animal?.animalId;
-      if(id==null||id==='')return;
-      const identity=String(id);
-      if(animalIds.has(identity))issues.push({code:'duplicate_animal_identity',animalId:id,index,firstIndex:animalIds.get(identity)});
-      else animalIds.set(identity,index);
+      const identities=[animal?.id,animal?.animalId].filter(value=>value!=null&&String(value).trim()!=='').map(String);
+      const conflicts=new Map();
+      identities.forEach(identity=>{
+        if(animalIds.has(identity))conflicts.set(identity,animalIds.get(identity));
+      });
+      if(conflicts.size){
+        conflicts.forEach((firstIndex,identity)=>issues.push({code:'duplicate_animal_identity',animalId:identity,index,firstIndex}));
+      }
+      identities.forEach(identity=>{if(!animalIds.has(identity))animalIds.set(identity,index);});
     });
     missions.forEach(mission=>{
       if(!mission||mission.id==null)return;
