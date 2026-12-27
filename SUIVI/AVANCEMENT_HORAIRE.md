@@ -3546,3 +3546,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Priorité suivante :** faire évoluer l'écran du prototype vers un village illustré avec bâtiments visibles et interactifs, puis ajouter les dialogues audio et étendre les tutoriels aux événements, décisions et rencontres.
 
 - **Résultat final confirmé :** la suite complète #52164634245 sur le commit `26758328d05301f77437efaac8d576aa559b7d3d` est SUCCESS ; les trois nouveaux tests de tutoriels contextuels sont validés avec les tests existants.
+
+
+## V377 — village visuel interactif · 27 décembre 2026
+
+- **État réel au démarrage :** branche `develop/bloc1-v136`, tête `983796518164bef0e95934764da539e312c80f80`. Relecture de l'application, du moteur et du suivi.
+- **Travail concret :** transformation de la clairière du village en scène de petites constructions stylisées, avec chemins et reliefs ; huit lieux visibles et interactifs : maisons, cantine, potagers, réserves, atelier, laboratoire, infirmerie et tour de guet. Les états des bâtiments existants reflètent les données réelles de la sauvegarde. Chaque lieu déclenche une explication au premier clic et permet d'accéder à l'activité associée.
+- **Fichiers :** `index.html`, `contextual_tutorials.test.js`.
+- **Commits applicatifs :** `40b553af2bbe44dde0f18de453f85775d003202b` et `8196a6ee9d150d4a1bae7e5092caff298072d7af`. Test dédié final : `e8898aee99bdff649938e3c057305769e7e3e277`.
+- **Tests :** la suite sur le commit intermédiaire `9b73eb11f3436a3d622ee4c620ae214b0a46a0f3` a détecté une erreur dans le test ajouté (fonction de rendu isolée mais non appelée), corrigée dans `e8898aee99bdff649938e3c057305769e7e3e277`. Sur le commit applicatif `8196a6ee9d150d4a1bae7e5092caff298072d7af`, provisions animales et recherche active SUCCESS ; affectations/repos et suite complète encore en cours au relevé. Suite complète sur le commit final du test encore en attente. Aucun succès global annoncé avant confirmation.
+- **Limites explicites :** laboratoire visible mais son bâtiment physique n'est pas encore constructible ; les recherches restent dans l'onglet Recherche. Pas encore d'illustrations artistiques détaillées, d'animations de déplacement ni de voix audio françaises. Tests navigateur iPhone/PC et déploiement Render non vérifiés.
+- **Avancement officiel :** inchangé, aucun pourcentage ni dénominateur modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût ou paramètre de facturation touché.
+- **Prochaine étape :** récupérer les résultats CI exacts, puis développer des Schtroumpfs animés dans la clairière et rendre la cantine et le laboratoire pleinement fonctionnels dans la simulation.
