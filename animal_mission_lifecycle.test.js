@@ -563,3 +563,27 @@ test('animal identity aliases that collide across records are rejected as ambigu
  assert.equal(E.releaseAnimalFromMission(actor,'legacy-collision'),null);
  assert.equal(JSON.stringify(actor),before,'ambiguous aliases must not mutate either record');
 });
+
+
+test('AI expedition preserves numeric-zero companion identity through reservation and return',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,health:100,
+  people:Array.from({length:10},(_,i)=>({id:'AI-ZERO-'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
+  animals:[{id:0,species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null}],
+  knownNodes:['village','clearing'],
+  routeGraph:{village:[{to:'meadow',distance:0.1,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:0.1,terrain:'meadow',quality:1}]},
+  localNodes:{meadow:{id:'meadow',res:'wood',stock:20,discovered:false},clearing:{id:'clearing',res:'food',stock:20,discovered:true}}
+ };
+ const launched=E.planAIMission(actor,{seed:1,season:'spring',weather:'calm',monthIndex:0},()=>0);
+ assert.equal(launched.launched,true);
+ assert.equal(launched.mission.animalId,0,'numeric-zero identity must be persisted on the mission');
+ assert.equal(actor.animals[0].missionId,launched.mission.id);
+ assert.equal(actor.animals[0].available,false);
+ actor.wood=0;actor.fibres=0;
+ launched.mission.remaining=0;launched.mission.retreating=true;
+ const returned=E.advanceAIMissions(actor,{seed:1,monthIndex:1},()=>0.5);
+ assert.equal(returned.completed.length,1);
+ assert.equal(actor.animals[0].missionId,null);
+ assert.equal(actor.animals[0].available,true);
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
