@@ -1,3 +1,16 @@
+## V371 — sécuriser le retour du compagnon d'une expédition joueur · 27 décembre 2026
+
+- **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête avant intervention : `9b7430a6bd9605c0dc96634a86c901486eba9bde`. Suivi, référentiel Bloc 1 et rapport V370 relus.
+- **Défaut corrigé :** le retour d'une expédition joueur n'utilisait pas le contrôle d'identifiant de mission ajouté en V370 ; une mission ancienne incohérente pouvait libérer un compagnon réservé par une autre mission.
+- **Code :** `index.html`, `finishMission` transmet désormais l'identifiant de mission à `releaseAnimalFromMission`.
+- **Test :** `player_expedition_production_wiring.test.js` exige cette transmission et conserve les contrôles de libération de l'équipe et de nettoyage de mission.
+- **Commit final testé :** `3d14a4e12a692f8be4fa2ba29cee8aab163c6e15`.
+- **Suite complète** [#52136964895](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52136964895) SUCCESS : **450/450**, 0 échec, 0 ignoré.
+- **Affectations/repos** [#52136964783](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52136964783) SUCCESS : **266/266**, 0 échec, 0 ignoré.
+- **Périmètre :** pourcentage officiel inchangé ; Bloc 2 fermé ; règles économiques gelées ; aucune dépense.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V371_2026-12-27.md`.
+- **Prochaine priorité :** audit des annulations/retours après incidents successifs et de l'intégrité des réservations de l'équipe joueur dans les trois factions.
+
 ## V370 — empêcher une ancienne expédition de libérer le compagnon d'une autre mission · 27 décembre 2026
 
 - **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête au début de l'intervention : `195b3682a7a4269935085fa75756585bd451643e`. Suivi V369 et référentiel Bloc 1 relus.
