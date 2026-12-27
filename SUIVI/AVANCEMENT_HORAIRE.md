@@ -1,3 +1,19 @@
+## V368 — provisionner les compagnons lors des retards d'expédition · 27 décembre 2026
+
+- **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête avant intervention : `e384800ef70d1566d0b8ff8b9755f0704a7be3e9`. Suivi V367 et référentiel Bloc 1 relus. Suite précédente : 442/442.
+- **Défaut :** les provisions des animaux étaient calculées au départ sur la durée estimée, mais pas complétées lorsqu'un détour ou la météo ajoutait un mois.
+- **Correction moteur :** ajout de `chargeExpeditionAnimalExtension`, avec calcul selon l'espèce, contrôle du stock, débit et mise à jour des provisions cumulées. Les décisions retardantes sont refusées si la ration manque ; l'IA choisit alors de poursuivre sans délai.
+- **Correction joueur :** le retard météo ne prolonge plus la mission sans sécuriser d'abord la ration animale. En cas de stock insuffisant, l'échéance initiale est conservée et le journal le signale.
+- **Tests ajoutés :** retard provisionné, refus sans stock, mission sans animal, repli IA sans ration, météo côté joueur.
+- **Commit final testé :** `129ee2a063c254390736e7be288777472a7541e7` ; SHA exact confirmé dans les logs.
+- **Suite complète** [#52135313424](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135313424) SUCCESS : **447/447**, 0 échec, 0 ignoré.
+- **Expéditions** [#52135313499](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135313499) SUCCESS : **42/42**, 0 échec, 0 ignoré.
+- **Affectations/repos** [#52135313447](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135313447) SUCCESS : **263/263**, 0 échec, 0 ignoré.
+- **Identité mensuelle** [#52135313533](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135313533) SUCCESS : **75/75**, 0 échec, 0 ignoré.
+- **Périmètre :** progression officielle inchangée ; Bloc 2 fermé ; aucun tarif/coefficient gelé modifié ; aucune dépense engagée.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V368_2026-12-27.md`.
+- **Prochaine priorité :** audit bout en bout des expéditions des trois factions : durée, retards, incidents répétés, provisions et retour du compagnon.
+
 ## V367 — préserver l'identifiant animal numérique zéro dans les expéditions IA · 27 décembre 2026
 
 - **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête au démarrage : `4c75362f3508ca529cfe4f9365285e8375217032`. Suivi V366 et référentiel Bloc 1 relus. Suite précédente #52132980120 SUCCESS : 441/441.
