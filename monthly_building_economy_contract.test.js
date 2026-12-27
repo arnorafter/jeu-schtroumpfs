@@ -41,3 +41,25 @@ test('staffed buildings apply their service effects and report their coverage',(
  assert.equal(actor.security,51.5);
  assert.equal(actor.serviceLast.watch,1);
 });
+
+test('negative house and building counts cannot create wood or fibres through negative upkeep',()=>{
+ const actor={houses:-4,buildings:{garden:-2,kitchen:-3,warehouse:-1,workshop:-5,infirmary:-2,watch:-4}};
+ assert.deepEqual(E.maintenance(actor),{wood:0,fibres:0});
+});
+
+test('non-finite house and building counts cannot create negative upkeep',()=>{
+ const actor={houses:Infinity,buildings:{garden:NaN,kitchen:-1,warehouse:Infinity,workshop:undefined,infirmary:-2,watch:NaN}};
+ assert.deepEqual(E.maintenance(actor),{wood:0,fibres:0});
+});
+
+test('monthly economy does not credit resources from negative building upkeep',()=>{
+ const actor={
+  faction:'blue',pop:0,houses:-2,food:20,wood:20,fibres:20,med:0,tools:0,
+  health:100,morale:70,security:50,fatigue:0,
+  buildings:{garden:-1,kitchen:-1,warehouse:0,workshop:-2,infirmary:-1,watch:0}
+ };
+ const result=E.monthly(actor,0,'blue',{});
+ assert.deepEqual(result.upkeep,{wood:0,fibres:0});
+ assert.equal(actor.wood,20);
+ assert.equal(actor.fibres,20);
+});
