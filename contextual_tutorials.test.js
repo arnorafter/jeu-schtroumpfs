@@ -97,7 +97,7 @@ test('welcome and first-time tutorials can be spoken with French browser voices'
   for (const token of [
     'function speakCurrentNarrator()',
     "utterance.lang='fr-FR'",
-    'speechSynthesis.getVoices()',
+    'synthesis.getVoices()',
     'window.currentNarrator={speaker:voice.speaker,message:voice.message}',
     'class="secondary narrator-play" onclick="speakCurrentNarrator()">🔊 Écouter le personnage',
     'class="secondary narrator-play" onclick="speakCurrentNarrator()">🔊 Écouter',
