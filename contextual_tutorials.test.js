@@ -68,7 +68,7 @@ test('village scene displays eight interactive places and keeps their real state
     buildings: { kitchen: 1, garden: 2, warehouse: 1, workshop: 0 },
   })();
   for (const id of ['homes','kitchen','garden','warehouse','workshop','laboratory','infirmary','watch']) {
-    assert.ok(render.includes('onclick="openVillagePlace(\\'' + id + '\\')"'), 'missing interactive village place: '+id);
+    assert.ok(render.includes('onclick="openVillagePlace(' + "'" + id + "'" + ')"'), 'missing interactive village place: '+id);
   }
   assert.match(render, /Cantine/);
   assert.match(render, /Laboratoire/);
