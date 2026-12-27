@@ -923,10 +923,11 @@
   function careAnimals(actor){
     const animals=actor.animals||[]; let fed=0,shortage=0,cost=0;
     const identityCounts=new Map();
-    animals.forEach(a=>{const id=a?.id??a?.animalId;if(id!=null&&id!=='')identityCounts.set(String(id),(identityCounts.get(String(id))||0)+1);});
+    const identityKeys=animal=>[animal?.id,animal?.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String);
+    animals.forEach(animal=>identityKeys(animal).forEach(id=>identityCounts.set(id,(identityCounts.get(id)||0)+1)));
     animals.forEach(a=>{
-      const id=a?.id??a?.animalId;
-      if(id!=null&&id!==''&&identityCounts.get(String(id))>1){a.identityConflict=true;a.available=false;return;}
+      const keys=identityKeys(a);
+      if(keys.some(id=>identityCounts.get(id)>1)){a.identityConflict=true;a.available=false;return;}
       if(a.identityConflict===true)a.identityConflict=false;
       if(a.missionId)return;
       const need=ANIMAL_SPECIES[a.species||a.type]?.food??.5;
