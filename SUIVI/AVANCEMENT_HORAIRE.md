@@ -1,3 +1,14 @@
+## V352 — préciser la priorité compétence avant santé · 27 décembre 2026
+
+- **État réel au démarrage :** branche `develop/bloc1-v136` confirmée. Dernier relevé V351 et moteur consultés ; aucun fichier `CONTINUITE.md` à la racine ni `SUIVI/CONTINUITE.md` dans le dépôt. La branche ne présente qu'une seule branche de travail publiée correspondant à la demande.
+- **Validation différée de V351 :** le workflow complet [#52056474358](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52056474358) est maintenant terminé avec SUCCESS sur le commit exact `ab13eac0d35eae04027280ab2aba37f239c0327a`. Le journal confirme le checkout de ce SHA et **416 tests réussis, 0 échec, 0 ignoré**. La correction du scénario de test V351 est donc validée.
+- **Tâche V352 :** ajout d'un test de contrat dans `ai_health_allocation.test.js` : à fatigue et rôle identiques, une compétence générale nettement supérieure doit continuer à primer sur un petit avantage de santé. Cela documente explicitement l'ordre de tri du moteur : fatigue, adéquation du rôle, facteur de travail/compétence, compétence générale, puis santé comme dernier départage uniquement hors besoin médical.
+- **Fichier modifié :** `ai_health_allocation.test.js` ; commit [e970c7d7](https://github.com/arnorafter/jeu-schtroumpfs/commit/e970c7d7df2938c9c6f44cdf521210393f697a87).
+- **Contrôle de cohérence :** lecture du comparateur réel dans `allocateAI` ; le nouveau scénario utilise deux candidats au-dessus du seuil médical, même fatigue et même rôle, avec une différence de compétence. Aucun code moteur, seuil, coefficient, plafond de 60 % ou règle économique n'a été changé.
+- **Tests V352 :** aucun workflow Actions n'est associé au commit `e970c7d7df2938c9c6f44cdf521210393f697a87` dans les recherches par événements push, pull_request et workflow_dispatch ; aucun journal de test n'est donc disponible pour ce nouveau test. Il n'est pas déclaré réussi. Les tests complets verts de V351 ne couvrent pas ce commit ajouté ensuite.
+- **Prochaine étape obligatoire :** obtenir une exécution réelle du test ajouté sur le commit `e970c7d7df2938c9c6f44cdf521210393f697a87` (workflow GitHub existant si déclenché par les règles du dépôt, sinon exécution locale dans un environnement contenant le moteur et l'ensemble des tests), puis corriger tout échec et relancer la suite complète.
+- **Avancement métier :** aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, facturation ni paramètre de paiement touché.
+
 ## V351 — isoler le départage santé hors situation médicale · 27 décembre 2026
 
 - **État réel au démarrage :** branche publiée `develop/bloc1-v136` confirmée. Dernier commit métier antérieur : [39ba8cbd](https://github.com/arnorafter/jeu-schtroumpfs/commit/39ba8cbd61ccaf2750df72e91fc5ab49ed335ac9). Les décisions de continuité restent celles consignées dans ce suivi et les commentaires de `engine.js` ; aucun fichier de continuité séparé n'est présent à `SUIVI/CONTINUITE.md`.
