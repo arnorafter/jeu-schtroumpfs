@@ -1172,7 +1172,7 @@
     if((actor.food||0)<foodReserve)return {launched:false,reason:'reserve_food'};
     actor.food=Math.max(0,(actor.food||0)-totalProvisions);
     const id=`AI${actor.aiIndex||0}-${(actor.expeditionsLaunched||0)+1}`;
-    const mission={id,nodeId:pick.target,resource:pick.node.res,team,remaining:pick.route.months,total:pick.route.months,route:pick.route,terrain:pick.route.terrain,risk:pick.route.risk,animalId:companion?.id||null,incidents:[],provisions,animalProvisions,totalProvisions,launchedAt:context.monthIndex||0};
+    const mission={id,nodeId:pick.target,resource:pick.node.res,team,remaining:pick.route.months,total:pick.route.months,route:pick.route,terrain:pick.route.terrain,risk:pick.route.risk,animalId:companion?.id??companion?.animalId??null,incidents:[],provisions,animalProvisions,totalProvisions,launchedAt:context.monthIndex||0};
     team.forEach(i=>{actor.people[i].missionId=id;});
     actor.missions.push(mission);
     if(companion){
