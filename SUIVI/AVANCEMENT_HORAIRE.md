@@ -3544,3 +3544,5 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **À ne pas sur-vendre :** le village illustré animé, le laboratoire et la cantine comme bâtiments interactifs, et les voix audio françaises ne sont pas encore livrés. Cette intervention n'est pas la transformation visuelle finale.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé ; pourcentage officiel inchangé ; aucun coût ni paramètre de facturation touché.
 - **Priorité suivante :** faire évoluer l'écran du prototype vers un village illustré avec bâtiments visibles et interactifs, puis ajouter les dialogues audio et étendre les tutoriels aux événements, décisions et rencontres.
+
+- **Résultat final confirmé :** la suite complète #52164634245 sur le commit `26758328d05301f77437efaac8d576aa559b7d3d` est SUCCESS ; les trois nouveaux tests de tutoriels contextuels sont validés avec les tests existants.
