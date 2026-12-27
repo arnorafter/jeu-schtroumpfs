@@ -1,3 +1,15 @@
+## V364 — éviter la fausse quarantaine d'un animal dont les deux alias sont identiques · 27 décembre 2026
+
+- **État réel :** branche publiée vérifiée ; la livraison V363 a été confirmée sur le commit testé `de4da13d2079c155ce70220d1d24f6d7714f4c56` avec 431/431 tests réussis et 254/254 contrôles affectations/repos réussis.
+- **Défaut fonctionnel corrigé :** le même doublon interne `id === animalId` était encore compté deux fois dans `careAnimals`. Un animal pouvait donc être mis en quarantaine par les soins mensuels alors qu'aucun autre animal ne partageait son identité.
+- **Correction moteur :** déduplication des alias à l'intérieur de chaque enregistrement avant de compter les identités partagées entre animaux. Les collisions entre animaux distincts restent mises en quarantaine.
+- **Test de non-régression ajouté :** `animal_identity_cross_alias_care.test.js` vérifie que l'animal est nourri, conserve sa disponibilité et reçoit ses soins sans conflit lorsque `id` et `animalId` sont identiques.
+- **Fichiers modifiés :** `engine.js` (commit moteur `08a38e8e1a3eb490f0a3d384b299ae2dbc7b6006`) ; `animal_identity_cross_alias_care.test.js` (commit testé `6fe73f1edcd1a42e7c66a8541a4d564eb574fd7c`).
+- **Validation ciblée :** workflow [#52129515439](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52129515439) SUCCESS sur le commit moteur `08a38e8e1a3eb490f0a3d384b299ae2dbc7b6006` ; journal : **18 tests réussis, 0 échec, 0 ignoré**.
+- **Validation complète :** workflow [#52129519757](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52129519757) SUCCESS sur le commit exact `6fe73f1edcd1a42e7c66a8541a4d564eb574fd7c`, confirmé par le checkout du journal ; **432 tests réussis, 0 échec, 0 ignoré**.
+- **Avancement métier :** pourcentage inchangé ; les deux corrections d'alias renforcent l'intégrité technique des animaux et de leurs sauvegardes, sans clôturer une phase métier entière. Bloc 1 uniquement, Bloc 2 fermé. Aucun coût, facturation ou paramètre de paiement touché.
+- **Prochain travail :** reprendre l'audit des personnages et de l'économie selon le référentiel Bloc 1 ; vérifier les réservations d'expédition, les identifiants legacy et les charges récurrentes sans modifier les coefficients gelés.
+
 ## V363 — fiabiliser les identifiants animaux répétés dans une même sauvegarde · 27 décembre 2026
 
 - **État réel :** branche publiée `develop/bloc1-v136` vérifiée. Le correctif précédent V362 est confirmé : workflows complets, identité animale et affectations/repos SUCCESS sur le commit `dba7c87dd298dbcb2b838eb3b64720e3a93352fb`. La suite complète de ce commit contient 430 tests réussis, 0 échec, 0 ignoré ; les contrôles ciblés rapportent respectivement 18/18 et 253/253.
