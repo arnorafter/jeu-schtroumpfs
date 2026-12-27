@@ -72,9 +72,12 @@ test('village scene displays eight interactive places and keeps their real state
   }
   assert.match(render, /Cantine/);
   assert.match(render, /Laboratoire/);
-  assert.match(render, /Terrain à bâtir/);
-  assert.ok(html.includes('.houses{grid-template-columns:repeat(2,minmax(0,1fr))'),
-    'the village scene must reflow to two columns on narrow screens');
+  assert.match(render, /À bâtir/);
+  assert.match(render, /<svg class="comic-landscape"/);
+  assert.match(render, /class="comic-hotspot/);
+  assert.match(render, /PLANCHE 1/);
+  assert.ok(html.includes('.comic-hotspot{position:absolute'), 'places are laid out in an illustrated scene, not a grid of cards');
+  assert.ok(html.includes('.village{min-height:440px;padding:0;background:#f8edc9'), 'village is framed as an inked comic panel');
 });
 
 test('each village place opens a first-visit explanation before its detail', () => {
@@ -96,8 +99,12 @@ test('welcome and first-time tutorials can be spoken with French browser voices'
     "utterance.lang='fr-FR'",
     'speechSynthesis.getVoices()',
     'window.currentNarrator={speaker:voice.speaker,message:voice.message}',
-    'onclick="speakCurrentNarrator()">🔊 Écouter le personnage',
-    'onclick="speakCurrentNarrator()">🔊 Écouter',
+    'class="secondary narrator-play" onclick="speakCurrentNarrator()">🔊 Écouter le personnage',
+    'class="secondary narrator-play" onclick="speakCurrentNarrator()">🔊 Écouter',
+    'window.speechSynthesis.resume()',
+    'utterance.onstart=()=>setStatus(\'Lecture en cours…\')',
+    'utterance.onerror=(event)=>',
+    'aria-live="polite"',
     '@keyframes resident-wander'
   ]) assert.ok(html.includes(token), 'missing narration or animation hook: '+token);
 });
@@ -161,4 +168,40 @@ test('welcome dialog tracks the actual iOS Safari visual viewport and keeps its 
   assert.ok(modal.indexOf('<div class="welcome-content">') < modal.indexOf('<div class="welcome-actions">'), 'the pinned action area follows the independently scrollable content');
   assert.match(modal, /Entrer dans le village/);
   assert.match(modal, /Être accompagné/);
+});
+
+
+test('character narration starts on tap and reports start, completion and playback errors', () => {
+  const start = html.indexOf('function speakCurrentNarrator(){');
+  const end = html.indexOf('function stopCharacterVoice()', start);
+  assert.ok(start >= 0 && end > start, 'narration function can be isolated');
+  const source = html.slice(start, end);
+  const spoken = [];
+  const status = { textContent: '' };
+  const button = { textContent: '' };
+  const synth = {
+    cancelled: 0, resumed: 0,
+    getVoices: () => [{lang:'fr-FR'}],
+    cancel(){this.cancelled++}, resume(){this.resumed++},
+    speak(utterance){spoken.push(utterance)}
+  };
+  class Utterance { constructor(message){this.message=message;} }
+  const fakeWindow = {currentNarrator:{speaker:'Schtroumpfette',message:'Bienvenue au village !'},speechSynthesis:synth};
+  const document = {querySelector(selector){return selector==='#narration-status'?status:button;}};
+  const popupMessages=[];
+  const speak = new Function('window','SpeechSynthesisUtterance','document','popup',source+';return speakCurrentNarrator;')(fakeWindow,Utterance,document,(...args)=>popupMessages.push(args));
+  speak();
+  assert.equal(spoken.length,1);
+  assert.equal(spoken[0].message,'Bienvenue au village !');
+  assert.equal(spoken[0].lang,'fr-FR');
+  assert.equal(synth.cancelled,1);
+  assert.equal(synth.resumed,1);
+  assert.equal(status.textContent,'Démarrage de la voix…');
+  spoken[0].onstart();
+  assert.equal(status.textContent,'Lecture en cours…');
+  spoken[0].onend();
+  assert.equal(status.textContent,'Lecture terminée.');
+  spoken[0].onerror({error:'not-allowed'});
+  assert.match(status.textContent,/réessayer/);
+  assert.equal(popupMessages.length,1);
 });
