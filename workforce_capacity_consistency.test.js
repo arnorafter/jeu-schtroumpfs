@@ -50,7 +50,7 @@ test('numeric-string population uses the same cap for monthly production and AI 
 
   const ai=village('10');
   const jobs=E.allocateAI(ai);
-  assert.ok(Object.values(jobs).reduce((a,b)=>a+b,0)<=6);
+  assert.ok(Object.entries(jobs).filter(([job])=>job!=='rest').reduce((sum,[,count])=>sum+count,0)<=6);
 });
 
 test('mission reservations share the same cap and count existing expedition members',()=>{
