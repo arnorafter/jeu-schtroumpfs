@@ -36,3 +36,9 @@ Fichier modifié : `index.html`.
 
 ## Prochaine priorité produit
 Tester la première partie sur téléphone et PC, puis transformer les explications des onglets Habitants, Construire et Explorer en instructions contextuelles courtes. Corriger ensuite les obstacles du parcours réel faction → affectation → production → chantier → mois → événement → sauvegarde/reprise.
+
+## Retour de validation et correction de compatibilité
+- Première suite complète sur le commit initial du guide `628ac7b192b7870e807aaeee73c60e484b9c6029` : **450/451**, échec du test existant `welcome_bubble.test.js`. Le test vérifie les voix de bienvenue des trois factions. Les trois workflows ciblés (affectations/repos, provisions animales, recherche active) étaient SUCCESS sur ce SHA.
+- Cause : le test isole `showWelcome` sans charger `showGuide`. Le nouveau parcours appelait directement cette fonction dans le contexte isolé, et avait simplifié les voix factionnelles.
+- Correction publiée dans `index.html`, commit `6fb6335ec323b2326815f89afc7725d161c223e5` : restauration des trois voix d'accueil et du message de reprise ; le démarrage ouvre le guide dans l'application réelle, tout en conservant le message de bienvenue comme solution de compatibilité dans le contexte isolé du test.
+- Relance automatique sur le commit exact `6fb6335ec323b2326815f89afc7725d161c223e5` : affectations/repos #52163580858 ; provisions animaux #52163580829 ; recherche active #52163580884 ; suite complète #52163580854. Statuts au dernier contrôle : encore en cours/queued. Aucun résultat final n'est revendiqué à ce stade.
