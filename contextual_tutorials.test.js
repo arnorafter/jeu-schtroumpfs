@@ -205,3 +205,18 @@ test('character narration starts on tap and reports start, completion and playba
   assert.match(status.textContent,/réessayer/);
   assert.equal(popupMessages.length,1);
 });
+
+test('new-game welcome is a four-case comic with the three named guides and a clear objective', () => {
+  const start = html.indexOf('function showWelcome(');
+  const end = html.indexOf('function closeWelcome(', start + 1);
+  assert.ok(start >= 0 && end > start);
+  const source = html.slice(start, end);
+  for (const token of ['welcome-comic', 'PLANCHE 1', 'Case 1 · Grand Schtroumpf',
+    'Case 2 · Schtroumpfette', 'Case 3 · Schtroumpf à lunettes',
+    'Case 4 · À toi de jouer', 'welcome-panel-goal']) {
+    assert.ok(source.includes(token), 'missing comic introduction element: ' + token);
+  }
+  assert.equal((source.match(/<article class="welcome-panel/g) || []).length, 4,
+    'the introduction contains exactly four illustrated cases');
+  assert.ok(html.includes('.welcome-comic{display:grid'), 'comic panels have a responsive layout');
+});
