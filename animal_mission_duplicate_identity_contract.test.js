@@ -156,5 +156,5 @@ test('mission-side legacy alias shared by multiple animals is not rewritten by a
   const parsed=E.parseSaveState(JSON.stringify(state));
   assert.equal(parsed.ok,false);
   assert.equal(parsed.reason,'invalid_workforce_reservations');
-  assert.ok(parsed.issues.some(issue=>issue.code==='orphan_animal_reservation'));
+  assert.ok(parsed.issues.some(issue=>issue.code==='duplicate_animal_identity'&&issue.animalId==='owl-legacy-duplicate'));
 });
