@@ -32,3 +32,18 @@ test('manual assignment respects a zero workforce capacity for a one-resident vi
  assert.equal(result.reason,'workforce_capacity');
  assert.equal(actor.people[0].job,'rest');
 });
+
+test('expedition reservation cannot bypass a zero workforce capacity in a one-resident village',()=>{
+ const actor=oneResident();
+ actor.people[0].job='scout';
+ actor.people[0].role='scout';
+ const mission={id:'too-small-expedition',team:[0]};
+ const before=JSON.stringify(actor.people);
+ const result=E.reserveMissionTeam(actor,mission);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,'mission_work_cap');
+ assert.equal(result.workCap,0);
+ assert.equal(result.alreadyOnMission,0);
+ assert.equal(actor.people[0].missionId,undefined);
+ assert.equal(JSON.stringify(actor.people),before);
+});
