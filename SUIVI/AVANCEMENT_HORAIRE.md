@@ -3517,3 +3517,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Vérification :** trois occurrences attendues remplacées ; aucune règle économique ni donnée de partie modifiée. La recherche des exécutions Actions pour ce SHA et l'événement push ne renvoyait aucune exécution à l'heure du relevé. Tests automatisés/browser non revendiqués comme réussis.
 - **Suivi :** rapport V374 ajouté. Pourcentage officiel inchangé. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût ni paramètre de paiement touché.
 - **Prochain travail :** valider de bout en bout la première partie (affectation, production, chantier, mois, événement, sauvegarde/reprise) et corriger en priorité tout blocage empêchant réellement de jouer.
+
+## V375 — guide de première partie et aide permanente · 27 décembre 2026
+- **Retour joueur :** première prise en main jugée peu esthétique, peu intuitive et insuffisamment expliquée. Priorité produit réorientée vers l'ergonomie et l'accompagnement du joueur.
+- **État vérifié :** dépôt `arnorafter/jeu-schtroumpfs`, branche `develop/bloc1-v136`. Tête avant code : `087c31b75885dd9f125ec2aa0cfce86f808c25a5`. README, consignes de déploiement, `index.html`, `engine.js`, suivi et rapport V374 relus.
+- **Livraison visible :** `index.html` ajoute un bouton « Aide » permanent et un guide de première partie en cinq étapes : comprendre l'interface et les réserves ; affecter les habitants ; comprendre la production et l'entretien ; construire avec les bons matériaux et bâtisseurs ; terminer le mois et sauvegarder. Les raccourcis ouvrent les onglets correspondants. Guide adapté au mobile, réouvrable après démarrage et reprise de sauvegarde.
+- **Commit code :** `628ac7b192b7870e807aaeee73c60e484b9c6029`. **Rapport :** `SUIVI/LIVRAISON_BLOC1_V375_2026-12-27.md`, commit `923bb03838f2c9fd8e9417309e15730066a5d692`.
+- **Contrôles statiques :** bouton aide, fonction du guide, cinq étapes, navigation des raccourcis, conservation de la fermeture d'accueil et du branchement de sauvegarde vérifiés avant publication.
+- **GitHub Actions sur le SHA exact du code** : régressions affectations/repos #52163469264 ; provisions animaux #52163469312 ; recherche active #52163469334 ; suite complète #52163469337. Les quatre étaient encore en cours au relevé ; aucun succès final n'est revendiqué. Tests navigateur réels non exécutés.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé ; pourcentage officiel inchangé ; aucun coût, coefficient, paiement ou paramètre de facturation modifié.
+- **Prochaine priorité :** tester l'expérience sur téléphone et PC ; clarifier directement les onglets Habitants, Construire et Explorer, puis vérifier le parcours faction → affectation → production → chantier → mois → événement → sauvegarde/reprise.
