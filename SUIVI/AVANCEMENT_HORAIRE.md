@@ -1,3 +1,14 @@
+## V373 — rendre le démarrage du prototype clairement orienté jeu · 27 décembre 2026
+
+- **Priorité utilisateur réaffirmée :** obtenir un jeu auquel jouer maintenant, et non accumuler des retouches techniques invisibles.
+- **État vérifié :** branche `develop/bloc1-v136`; interface publiée dans `index.html`. La boucle déjà câblée comprend choix de faction, affectations, constructions, exploration, passage des mois, événements et sauvegarde locale.
+- **Changement visible :** l'écran d'accueil ne qualifie plus le jeu de « Démo de conception ». Il indique concrètement les actions disponibles et précise que la sauvegarde reste sur l'appareil.
+- **Commit interface :** `430e2812f8ac27cb77d907d8961b7d8627a57128`.
+- **Suivi :** rapport `SUIVI/LIVRAISON_BLOC1_V373_2026-12-27.md`, commit `cb2d8067954d7d65f3e8f18ac57598cfe4ee2b18`.
+- **Tests :** le workflow Bloc 1 surveille bien `index.html`, mais aucune exécution associée au commit interface n'est remontée au moment de ce relevé. Tests navigateur/iPhone non exécutés ; ne pas revendiquer une validation.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé ; pourcentage inchangé ; aucun équilibrage, paiement ou facturation modifié.
+- **Prochaine priorité :** parcours de première partie guidé et test de bout en bout (faction → affectation → récolte → chantier → mois → événement → sauvegarde/rechargement), afin de livrer une boucle de jeu concrète plutôt que des retouches de robustesse.
+
 ## V372 — refuser la libération d'un compagnon sans mission propriétaire active · 27 décembre 2026
 
 - **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête au début de l'intervention : `11aeacf3c9b7ab875e7112f4feafd3e19eac0466`. Suivi horaire, référentiel Bloc 1 et rapport V371 relus.
