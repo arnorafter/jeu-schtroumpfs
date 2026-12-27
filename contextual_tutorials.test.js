@@ -142,3 +142,17 @@ test('village resident renderer handles an empty population and large villages s
   assert.equal((htmlResult.match(/class="smurf-person"/g)||[]).length, 12);
   assert.match(htmlResult, /\+3 autres habitants/);
 });
+
+
+test('welcome modal remains scrollable and its actions stay reachable on mobile viewports', () => {
+  assert.match(html, /modalback welcome-backdrop/, 'welcome overlay uses its mobile-safe layout');
+  assert.match(html, /\.welcome-backdrop\\{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto/);
+  assert.match(html, /\.welcome-bubble\\{[^}]*max-height:calc\(100dvh - 48px\);overflow-y:auto/);
+  assert.match(html, /-webkit-overflow-scrolling:touch/);
+  const start = html.indexOf("$('#modalroot').innerHTML='<div class=\"modalback welcome-backdrop\"><div class=\"modal welcome-bubble\">");
+  const end = html.indexOf("function speakCurrentNarrator()", start);
+  assert.ok(start >= 0 && end > start, 'welcome modal markup is present');
+  const modal = html.slice(start, end);
+  assert.match(modal, /Entrer dans le village/);
+  assert.match(modal, /Être accompagné/);
+});
