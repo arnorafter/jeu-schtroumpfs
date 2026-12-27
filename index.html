@@ -70,7 +70,7 @@ function renderVillageScene(){
   {id:'infirmary',emoji:'❤️',name:'Infirmerie',state:(b.infirmary||0)>0?'En activité':'Terrain à bâtir',built:(b.infirmary||0)>0},
   {id:'watch',emoji:'🛡️',name:'Tour de guet',state:(b.watch||0)>0?'En activité':'Terrain à bâtir',built:(b.watch||0)>0}
  ];
- return places.map(p=>\`<button class="village-place \${p.built?'built':'available'} \${p.lab?'lab':''}" data-place="\${p.id}" aria-label="\${p.name} : \${p.state}" onclick="openVillagePlace('\${p.id}')"><span class="place-building"><span class="place-roof"></span><span class="place-facade"><span class="place-art">\${p.emoji}</span></span></span><span class="place-name">\${p.name}</span><span class="place-state">\${p.state}</span></button>\`).join('')+'<div class="village-caption">Un village à faire grandir · touche un bâtiment pour découvrir son rôle</div>';
+ return places.map(p=>`<button class="village-place ${p.built?'built':'available'} ${p.lab?'lab':''}" data-place="${p.id}" aria-label="${p.name} : ${p.state}" onclick="openVillagePlace('${p.id}')"><span class="place-building"><span class="place-roof"></span><span class="place-facade"><span class="place-art">${p.emoji}</span></span></span><span class="place-name">${p.name}</span><span class="place-state">${p.state}</span></button>`).join('')+'<div class="village-caption">Un village à faire grandir · touche un bâtiment pour découvrir son rôle</div>';
 }
 function openVillagePlace(id){
  const b=state.buildings||{};
