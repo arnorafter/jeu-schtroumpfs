@@ -1,3 +1,14 @@
+## V374 — introduction de première partie en quatre cases · 27 décembre 2026
+
+- **État réel au démarrage :** dépôt public, branche `develop/bloc1-v136`, tête initiale `97a262d3e94cb6786040bada0a38169ab27aa684`. README, suivi horaire, rapport V373, interface, moteur, tests d'onboarding et workflows existants relus.
+- **Livraison visible :** `index.html` présente désormais une nouvelle partie sous forme de quatre cases responsives : Grand Schtroumpf accueille, Schtroumpfette présente les trois peuples, Schtroumpf à lunettes explique les actions et menaces, puis une case formule l'objectif. L'écran de reprise d'une sauvegarde reste distinct.
+- **Tests :** `contextual_tutorials.test.js` vérifie les quatre cases et les personnages. Deux assertions historiques du même fichier ont été réalignées sur le rendu actuel (`Terrain à bâtir` et les hotspots `.village-place`). Après deux exécutions complètes intermédiaires en échec sur ces assertions obsolètes, la suite complète a réussi sur le SHA final `1e11dcc137e39d1b2d4275bd6c52887a144606ef` : **462/462, 0 échec, 0 ignoré** ([workflow #52181315830](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52181315830)).
+- **Autres contrôles ciblés :** régressions affectations/repos, provisions expéditions et recherche active : SUCCESS sur le commit applicatif `98f5693497c2dd8a127d54594b9c8fe57936fdef`.
+- **Fichiers modifiés :** `index.html`, `contextual_tutorials.test.js`, rapport `SUIVI/LIVRAISON_BLOC1_V374_2026-12-27.md`.
+- **Limite de validation :** aucun essai manuel sur iPhone/navigateur réel dans cette exécution. Les cases sont une mise en page HTML/CSS avec illustrations décoratives, pas des planches finales dessinées ni des voix enregistrées.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles et paramètres économiques inchangés ; pourcentage global inchangé ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** parcours d'intégration testable de bout en bout : faction → affectation → production → chantier → mois → événement → sauvegarde/rechargement ; puis montée en qualité des illustrations originales.
+
 ## V373 — rendre le démarrage du prototype clairement orienté jeu · 27 décembre 2026
 
 - **Priorité utilisateur réaffirmée :** obtenir un jeu auquel jouer maintenant, et non accumuler des retouches techniques invisibles.
