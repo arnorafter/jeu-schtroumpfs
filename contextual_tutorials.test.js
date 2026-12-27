@@ -73,7 +73,7 @@ test('village scene displays eight interactive places and keeps their real state
   assert.match(render, /Cantine/);
   assert.match(render, /Laboratoire/);
   assert.match(render, /Terrain à bâtir/);
-  assert.match(html, /\.houses\\{grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\)/,
+  assert.ok(html.includes('.houses{grid-template-columns:repeat(2,minmax(0,1fr))'),
     'the village scene must reflow to two columns on narrow screens');
 });
 
@@ -82,7 +82,7 @@ test('each village place opens a first-visit explanation before its detail', () 
   const end = html.indexOf('function closeVillagePlace(', start + 1);
   assert.ok(start >= 0 && end > start, 'building interaction can be isolated');
   const source = html.slice(start, end);
-  assert.match(source, /tutorialOnce\\('place_'\\+id/);
+  assert.ok(source.includes("tutorialOnce('place_'+id"));
   for (const id of ['homes','kitchen','garden','warehouse','workshop','laboratory','infirmary','watch']) {
     assert.ok(source.includes(id+':'), 'missing building explanation: '+id);
   }
