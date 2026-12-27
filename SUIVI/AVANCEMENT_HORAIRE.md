@@ -1,3 +1,18 @@
+## V369 — appliquer le retard météo aux expéditions IA · 27 décembre 2026
+
+- **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête avant intervention : `1ee5b0e4056e9ca76775e405bf2a1708b4d80c0c`. Suivi V368 et référentiel Bloc 1 relus.
+- **Écart corrigé :** le joueur subissait un retard météo à partir de 15 jours de ralentissement, mais l'IA ne l'appliquait pas à la durée de ses expéditions.
+- **Code :** `engine.js`, `advanceAIMissions) utilise maintenant la même estimation météo et le même seuil que le joueur. Le mois supplémentaire n'est ajouté qu'une fois et après sécurisation de la ration animale. Sans ration, pas de prolongation ni de débit indu.
+- **Tests :** ajout de deux tests sur le retard météo IA, avec et sans provisions supplémentaires.
+- **Commit final testé :** `c806e279a4b61694e60f9be6ae3fb661ad29764b`, SHA exact confirmé dans les logs.
+- **Suite complète** [#52135601761](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135601761) SUCCESS : **449/449**, 0 échec, 0 ignoré.
+- **Provisions expéditions** [#52135601595](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135601595) SUCCESS : **44/44**, 0 échec, 0 ignoré.
+- **Affectations/repos** [#52135601590](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135601590) SUCCESS : **265/265**, 0 échec, 0 ignoré.
+- **Identité mensuelle** [#52135601679](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52135601679) SUCCESS : **77/77**, 0 échec, 0 ignoré.
+- **Périmètre :** progression officielle inchangée ; Bloc 2 fermé ; aucun tarif/coefficient gelé modifié ; aucune dépense engagée.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V369_2026-12-27.md`.
+- **Prochaine priorité :** audit du retour et de la libération des compagnons après incidents successifs, trois factions et anciennes sauvegardes.
+
 ## V368 — provisionner les compagnons lors des retards d'expédition · 27 décembre 2026
 
 - **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête avant intervention : `e384800ef70d1566d0b8ff8b9755f0704a7be3e9`. Suivi V367 et référentiel Bloc 1 relus. Suite précédente : 442/442.
