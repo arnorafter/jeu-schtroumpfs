@@ -3631,3 +3631,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Rapport :** `SUIVI/LIVRAISON_BLOC1_V381_2026-12-27.md`.
 - **Limite :** aucune manipulation physique de l'iPhone ; le prochain retour utilisateur doit confirmer la géométrie réelle. Si le défaut persiste, mesurer les valeurs du viewport directement sur Safari au lieu de changer encore les hypothèses CSS.
 - **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
+
+
+## V382 — première scène en planche BD et narration vocale observable · 27 décembre 2026
+
+- **Retour utilisateur :** l'interface actuelle ne correspond pas à l'ambition BD ; le bouton « Écouter » ne donne aucun résultat.
+- **Scène :** remplacement de la grille de bâtiments par une première illustration SVG panoramique avec contours encrés, trame BD, sentier, arbres, bâtiments, deux personnages, bulle et huit hotspots interactifs. Les huit lieux conservent leurs actions existantes. Ce n'est qu'un premier socle visuel : pas encore une succession de planches richement illustrées.
+- **Voix :** relance explicite de la synthèse vocale, reprise du moteur, choix d'une voix française si disponible, retours de statut démarrage/lecture/fin et message d'erreur visible. Statut accessible via `aria-live`.
+- **Tests :** #52173267357 **461/461** ; #52173267351 SUCCESS ; #52173267353 SUCCESS ; #52173267385 SUCCESS. SHA applicatif `161812930e89dc449690e25f88d62766f7aa9c69`.
+- **Déploiement :** Render confirme le SHA applicatif LIVE.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V382_2026-12-27.md`.
+- **Limite :** la synthèse vocale est testée par simulation, pas sur le haut-parleur de l'iPhone ; la prochaine ouverture doit permettre d'observer le statut et toute erreur. Pas de test visuel physique iPhone.
+- **Bloc 1 uniquement ; Bloc 2 non commencé.** Aucune règle économique, donnée de sauvegarde ou mécanique moteur modifiée. Aucun coût ou changement de facturation.
