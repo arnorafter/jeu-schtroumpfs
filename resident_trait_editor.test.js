@@ -28,3 +28,26 @@ test('resident cards explain the existing prototype work affinities of selected 
   assert.match(html,/traitEffectSummary\(x\.traits\)/);
   assert.match(html,/gardener:'Jardin'.*research:'Recherche'/s);
 });
+
+test('trait affinity display resolves French accents and preserves negative métier effects',()=>{
+  const vm=require('node:vm');
+  const start=html.indexOf('function traitEffectSummary(traits){');
+  assert.notEqual(start,-1,'trait affinity formatter exists');
+  const end=html.indexOf('\\n}',start);
+  assert.notEqual(end,-1,'trait affinity formatter closes');
+  const source=html.slice(start,end+2);
+  const context={window:{SmurfEngine:{
+    TRAIT_EFFECTS:{
+      curious:{scout:.03,gatherer:.02,research:.02},
+      clumsy:{builder:-.03,artisan:-.03},
+      diligent:{all:.03}
+    },
+    TRAIT_ALIASES:{curieux:'curious',maladroit:'clumsy',travailleur:'diligent'}
+  }}};
+  const formatter=vm.runInNewContext('('+source+')',context);
+  assert.deepEqual(Array.from(formatter(['curieux','maladroit','travailleur','inconnu'])),[
+    'curieux : Exploration, Cueillette, Recherche',
+    'maladroit : Construction, Atelier',
+    'travailleur : tous les métiers'
+  ]);
+});
