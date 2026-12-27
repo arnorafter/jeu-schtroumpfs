@@ -3607,3 +3607,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Rapport détaillé :** `SUIVI/LIVRAISON_BLOC1_V379_2026-12-27.md`.
 - **Vérification restante :** demander à l'utilisateur de recharger sur iPhone et de confirmer que la carte défile et que le bouton final est accessible ; aucun appareil physique n'a été piloté par cette exécution.
 - **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
+
+
+## V380 — actions d'accueil fixes et accessibles sur iPhone · 27 décembre 2026
+
+- **Retour utilisateur :** la capture après V379 montrait toujours les boutons masqués par Safari. La première correction avait seulement rendu le contenu défilant, sans séparer le pied d'actions de la zone scrollable.
+- **Correction réelle :** carte d'accueil limitée à `100svh` (repli `100vh`), disposition en colonne ; texte et actualités dans `.welcome-content` défilant ; trois actions sorties dans `.welcome-actions` fixe et pleine largeur sur mobile, cibles tactiles 44 px minimum.
+- **Fichiers modifiés :** `index.html`, `contextual_tutorials.test.js`. Aucun changement du moteur, de l'économie, des règles ou des sauvegardes.
+- **Validation :** suite complète #52170328125 sur SHA `3a4e9a91d6683a07c55bcbd0a4b068b80e64441c` : **460 réussis / 0 échec / 0 ignoré**. Le nouveau test de séparation du texte défilant et des actions fixes est passé.
+- **Déploiement :** Render confirme le SHA `3a4e9a91d6683a07c55bcbd0a4b068b80e64441c` LIVE.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V380_2026-12-27.md`.
+- **Limite :** pas de contrôle direct de l'interface Safari sur l'appareil physique ; demander à l'utilisateur de rouvrir le site et vérifier que les boutons restent visibles pendant que le texte défile.
+- **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
