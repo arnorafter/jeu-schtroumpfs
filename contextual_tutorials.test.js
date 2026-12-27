@@ -101,3 +101,44 @@ test('welcome and first-time tutorials can be spoken with French browser voices'
     '@keyframes smurf-bob'
   ]) assert.ok(html.includes(token), 'missing narration or animation hook: '+token);
 });
+
+
+test('village inhabitants are rendered as named animated residents with their actual jobs', () => {
+  const start = html.indexOf('function renderVillageResidents()');
+  const end = html.indexOf('function renderVillageScene(', start + 1);
+  assert.ok(start >= 0 && end > start, 'resident renderer can be isolated');
+  const source = html.slice(start, end);
+  const state = { people: [
+    { name: 'Jardinier', emoji: '🌱', job: 'gardener' },
+    { name: '<Farceur>', emoji: '🎭', job: 'gatherer', missionId: 'mission-1' }
+  ] };
+  const render = new Function('state', 'esc', 'effectiveJob', 'jobName',
+    source + '; return renderVillageResidents;'
+  )(state, value => String(value).replace(/[&<>"']/g, ch =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])),
+    person => person.job, job => ({gardener:'Jardin',gatherer:'Cueillette'}[job] || job))();
+  assert.match(render, /Jardinier/);
+  assert.match(render, /Jardin/);
+  assert.match(render, /&lt;Farceur&gt;/);
+  assert.match(render, /En expédition/);
+  assert.match(render, /aria-label=/);
+  assert.ok(html.includes('function renderVillageResidents()'));
+  assert.ok(html.includes("$('#smurfs').innerHTML=renderVillageResidents()"));
+  assert.ok(html.includes('@keyframes resident-wander'));
+  assert.ok(html.includes('@media(prefers-reduced-motion:reduce)'));
+});
+
+test('village resident renderer handles an empty population and large villages safely', () => {
+  const start = html.indexOf('function renderVillageResidents()');
+  const end = html.indexOf('function renderVillageScene(', start + 1);
+  const source = html.slice(start, end);
+  const render = new Function('state', 'esc', 'effectiveJob', 'jobName',
+    source + '; return renderVillageResidents;'
+  );
+  const safe = value => String(value).replace(/[&<>"']/g, '');
+  assert.match(render({people:[]}, safe, ()=>'rest', x=>x)(), /premiers habitants/);
+  const people = Array.from({length:15}, (_,i)=>({name:'Habitant '+i,emoji:'🧑🏻‍🌾',job:'rest'}));
+  const htmlResult = render({people}, safe, ()=>'rest', x=>x)();
+  assert.equal((htmlResult.match(/class="smurf-person"/g)||[]).length, 12);
+  assert.match(htmlResult, /\+3 autres habitants/);
+});
