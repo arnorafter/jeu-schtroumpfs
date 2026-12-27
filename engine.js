@@ -836,6 +836,8 @@
     const option=expeditionDecisionOptions(mission,actor).find(x=>x.id===choiceId);
     if(!option) return {ok:false,reason:'choice_unavailable'};
     if(option.med && (actor.med||0)<option.med) return {ok:false,reason:'insufficient_medicine'};
+    const animalRation=option.delay>0?chargeExpeditionAnimalExtension(actor,mission,option.delay):{ok:true,cost:0};
+    if(!animalRation.ok)return animalRation;
     if(option.med) actor.med=Math.max(0,(actor.med||0)-option.med);
     const members=missionTeamIndexes(mission,actor).map(i=>actor.people[i]);
     members.forEach(p=>{
@@ -939,6 +941,19 @@
     const monthlyFood=ANIMAL_SPECIES[species]?.food??.5;
     const duration=Math.max(0,Math.ceil(Number(months)||0));
     return Number((monthlyFood*duration).toFixed(2));
+  }
+  function chargeExpeditionAnimalExtension(actor,mission,months=1){
+    const duration=Math.max(0,Math.ceil(Number(months)||0));
+    if(!duration||mission?.animalId==null)return {ok:true,cost:0};
+    const companion=(actor.animals||[]).find(animal=>[animal?.id,animal?.animalId].some(id=>id!=null&&String(id)===String(mission.animalId)));
+    if(!companion)return {ok:false,reason:'companion_missing'};
+    const cost=animalMissionProvisionCost(companion,duration);
+    const available=Math.max(0,Number(actor.food)||0);
+    if(available<cost)return {ok:false,reason:'insufficient_provisions',cost,available};
+    actor.food=Number((available-cost).toFixed(2));
+    mission.animalProvisions=Number(((Number(mission.animalProvisions)||0)+cost).toFixed(2));
+    mission.totalProvisions=Number(((Number(mission.totalProvisions)||0)+cost).toFixed(2));
+    return {ok:true,cost,foodRemaining:actor.food};
   }
   function careAnimals(actor){
     const animals=actor.animals||[]; let fed=0,shortage=0,cost=0;
@@ -1260,8 +1275,16 @@
         return;
       }
       const teamIndexes=missionTeamIndexes(m,actor);
-      if(m.pendingDecision){const choice=chooseAIExpeditionDecision(m,actor);if(choice)resolveExpeditionDecision(m,actor,choice);}
-      else {
+      if(m.pendingDecision){
+        const choice=chooseAIExpeditionDecision(m,actor);
+        if(choice){
+          const decision=resolveExpeditionDecision(m,actor,choice);
+          if(!decision.ok&&decision.reason==='insufficient_provisions'){
+            const fallback=expeditionDecisionOptions(m,actor).find(option=>option.id==='press_on');
+            if(fallback)resolveExpeditionDecision(m,actor,fallback.id);
+          }
+        }
+      } else {
         const members=teamIndexes.map(i=>actor.people[i]);
         const skill=members.length?members.reduce((n,p)=>n+(p.skill||1),0)/members.length:1;
         const fatigue=members.length?members.reduce((n,p)=>n+(p.fatigue||0),0)/members.length:0;
@@ -1850,7 +1873,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
