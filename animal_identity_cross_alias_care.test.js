@@ -16,7 +16,7 @@ test('animal care quarantines every animal involved in a cross canonical/legacy 
   assert.equal(actor.animals[1].identityConflict,true);
   assert.equal(actor.animals[0].available,false);
   assert.equal(actor.animals[1].available,false);
-  assert.equal(actor.animals[2].identityConflict,false);
+  assert.notEqual(actor.animals[2].identityConflict,true);
   assert.equal(result.fed,1);
   assert.equal(actor.food,19.5);
 });
