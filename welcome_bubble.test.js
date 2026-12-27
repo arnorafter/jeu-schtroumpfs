@@ -119,3 +119,18 @@ test('unread welcome news survive the game save and reload cycle', () => {
   assert.deepEqual(loaded.state.unreadNews,snapshot.unreadNews);
   assert.equal(loaded.state.newsSequence,4);
 });
+
+test('each of the three comic characters has an independent playable dialogue', () => {
+  const start = html.indexOf('function showWelcome(');
+  const end = html.indexOf('function closeWelcome(', start + 1);
+  const source = html.slice(start, end);
+  for (const [speaker, label] of [
+    ['Grand Schtroumpf', 'Écouter Grand Schtroumpf'],
+    ['Schtroumpfette', 'Écouter la Schtroumpfette'],
+    ['Schtroumpf à lunettes', 'Écouter le Schtroumpf à lunettes']
+  ]) {
+    assert.ok(source.includes(speaker), 'comic panel contains ' + speaker);
+    assert.ok(source.includes(label), 'comic panel exposes its own audio control: ' + speaker);
+  }
+  assert.match(html, /function selectCharacterNarrator\(speaker,message\)\{window\.currentNarrator=\{speaker:String\(speaker\),message:String\(message\)\};speakCurrentNarrator\(\);\}/);
+});
