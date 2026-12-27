@@ -3531,3 +3531,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Retour CI V375 :** première suite complète sur `628ac7b192b7870e807aaeee73c60e484b9c6029` : 450/451. Le test `welcome_bubble.test.js` a détecté la disparition du contexte de voix factionnelles lorsque `showWelcome` est isolé sans charger le guide. Trois suites ciblées étaient SUCCESS sur ce SHA.
 - **Correction :** commit `6fb6335ec323b2326815f89afc7725d161c223e5`, voix bleue/noire/Amazones et accueil de reprise restaurés ; l'application réelle ouvre le guide à la première partie, le test isolé conserve un accueil de repli compatible.
 - **Relance CI sur SHA exact** `6fb6335ec323b2326815f89afc7725d161c223e5` : affectations/repos #52163580858 ; provisions animaux #52163580829 ; recherche active #52163580884 ; suite complète #52163580854. Encore queued/in_progress au dernier contrôle ; résultat final à récupérer avant validation de la livraison.
+
+
+## V376 — introduction narrative et tutoriels contextuels · 27 décembre 2026
+- **Retour joueur :** le jeu doit devenir un univers immersif et vivant, pas un tableau de gestion. L'accueil doit expliquer le monde, les trois peuples, les dangers et le but de l'aventure ; chaque nouvelle mécanique doit être expliquée la première fois qu'elle apparaît.
+- **État vérifié :** dépôt `arnorafter/jeu-schtroumpfs`, branche `develop/bloc1-v136`, tête avant intervention `f3af4f749a05f821036a6687bd1b174b7f6df676`.
+- **Livraison :** introduction scénarisée par le personnage-guide de la faction, présentant Schtroumpfs bleus, noirs et Amazones, la forêt, Gargamel, Azraël, les Cracoucass et l'objectif de développement/exploration/protection.
+- **Tutoriels contextuels :** première ouverture des onglets Habitants, Construire, Explorer, Diplomatie et Recherche ; première construction par type ; première affectation par métier ; première expédition ; première recherche ; premier passage de mois. Le joueur valide l'explication avant que l'action reprenne ; les explications vues sont mémorisées dans la sauvegarde.
+- **Commits :** code `da4bed732a07816ca5c6e3b90b1762dd0d7670ee` ; test dédié `26758328d05301f77437efaac8d576aa559b7d3d` ; rapport `SUIVI/LIVRAISON_BLOC1_V376_2026-12-27.md` ajouté.
+- **Contrôles locaux du code :** script JavaScript syntaxiquement valide ; accueil isolé testé pour les trois factions ; comportement du tutoriel (pause, validation, mémorisation, non-répétition) simulé.
+- **GitHub Actions sur le commit code :** suite complète, affectations/repos, provisions animales et recherche active : tous SUCCESS sur `da4bed732a07816ca5c6e3b90b1762dd0d7670ee`. Suite complète #52164634245 déclenchée après ajout du test dédié : encore en cours au relevé, résultat à confirmer.
+- **À ne pas sur-vendre :** le village illustré animé, le laboratoire et la cantine comme bâtiments interactifs, et les voix audio françaises ne sont pas encore livrés. Cette intervention n'est pas la transformation visuelle finale.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 fermé ; pourcentage officiel inchangé ; aucun coût ni paramètre de facturation touché.
+- **Priorité suivante :** faire évoluer l'écran du prototype vers un village illustré avec bâtiments visibles et interactifs, puis ajouter les dialogues audio et étendre les tutoriels aux événements, décisions et rencontres.
