@@ -1,3 +1,13 @@
+## V361 — valider la suite complète et couvrir le retour par alias animal legacy · 27 décembre 2026
+
+- **État réel :** branche publiée `develop/bloc1-v136` relue ; tête au démarrage `c4a5fb02deba1be59df3a9bfc4d5ab65b081a0e1`. Le moteur, le suivi V360 et les contrats de libération/sauvegarde animale ont été examinés.
+- **Validation V360 :** workflow complet [#52111388692](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52111388692) SUCCESS sur le commit exact `c4a5fb02deba1be59df3a9bfc4d5ab65b081a0e1`. Journal : checkout du même SHA, **428 tests réussis, 0 échec, 0 ignoré**.
+- **Test de non-régression ajouté :** `animal_mission_release_duplicate_identity_contract.test.js` vérifie qu'un animal avec identifiant canonique et alias legacy peut être libéré via cet alias unique ; le lien mission est effacé, la fatigue de retour appliquée et l'animal redevient disponible selon les seuils existants.
+- **Fichier modifié :** `animal_mission_release_duplicate_identity_contract.test.js`. Commit : `14ab98475f3296f9af3fe74533b332acf04c6f72`. Aucun changement moteur ni règle économique.
+- **Validation de cette nouvelle livraison :** workflows complets #52115741760, identité animale #52115741778 et affectations/repos #52115741889 déclenchés sur le commit exact `14ab98475f3296f9af3fe74533b332acf04c6f72` ; ils sont encore QUEUED au moment de cette entrée. Résultats non revendiqués.
+- **Prochaine étape :** récupérer les trois résultats et journaux sur ce SHA ; poursuivre ensuite l'audit des alias croisés dans les retours et les sauvegardes.
+- **Avancement métier :** pourcentage inchangé ; un test de non-régression est ajouté, mais aucun lot fonctionnel n'est déclaré terminé par ce seul test. Bloc 1 uniquement, Bloc 2 fermé. Aucun coût, facturation ou paramètre de paiement touché.
+
 ## V360 — corriger l'assertion de non-régression des identités animales · 27 décembre 2026
 
 - **État réel :** branche `develop/bloc1-v136` vérifiée ; tête avant correction `5feecf1e730d8eb72c9c2cd55be6fc27aceb75f8`. L'entrée V359 et le moteur `careAnimals` ont été relus.
