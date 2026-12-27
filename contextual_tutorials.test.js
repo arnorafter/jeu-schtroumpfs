@@ -144,15 +144,18 @@ test('village resident renderer handles an empty population and large villages s
 });
 
 
-test('welcome modal remains scrollable and its actions stay reachable on mobile viewports', () => {
-  assert.ok(html.includes('.welcome-backdrop{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto'), 'welcome overlay scrolls on its own');
-  assert.ok(html.includes('.welcome-backdrop{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto'), 'welcome overlay scrolls on its own');
-  assert.ok(html.includes('max-height:calc(100dvh - 48px);overflow-y:auto'), 'welcome card is bounded by the dynamic viewport');
-  assert.ok(html.includes('-webkit-overflow-scrolling:touch'), 'touch scrolling is enabled');
+test('welcome introduction scrolls independently while its actions remain pinned above mobile browser controls', () => {
+  assert.ok(html.includes('.welcome-backdrop{display:flex;align-items:center;justify-content:center;height:100vh;box-sizing:border-box;overflow:hidden'), 'backdrop is constrained to the visible viewport');
+  assert.ok(html.includes('@supports(height:100svh){.welcome-backdrop{height:100svh}}'), 'small viewport height accounts for expanded mobile browser controls');
+  assert.ok(html.includes('.welcome-bubble{position:relative;width:100%;height:calc(100vh - 24px);max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden'), 'welcome card is a bounded vertical layout');
+  assert.ok(html.includes('.welcome-content{flex:1 1 auto;min-height:0;overflow-y:auto'), 'only the introduction area scrolls');
+  assert.ok(html.includes('.welcome-actions{flex:0 0 auto;display:grid;grid-template-columns:1fr;gap:8px'), 'action footer does not scroll away');
+  assert.ok(html.includes('.welcome-actions button{width:100%;min-height:44px'), 'mobile actions have a usable touch target');
   const start = html.indexOf("$('#modalroot').innerHTML='<div class=\"modalback welcome-backdrop\"><div class=\"modal welcome-bubble\">");
   const end = html.indexOf("function speakCurrentNarrator()", start);
   assert.ok(start >= 0 && end > start, 'welcome modal markup is present');
   const modal = html.slice(start, end);
+  assert.match(modal, /<div class="welcome-content">[\\s\\S]*<div class="welcome-actions">/);
   assert.match(modal, /Entrer dans le village/);
   assert.match(modal, /Être accompagné/);
 });
