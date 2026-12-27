@@ -3654,3 +3654,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Rapport :** `SUIVI/LIVRAISON_BLOC1_V382_2026-12-27.md`.
 - **Limite :** la synthèse vocale est testée par simulation, pas sur le haut-parleur de l'iPhone ; la prochaine ouverture doit permettre d'observer le statut et toute erreur. Pas de test visuel physique iPhone.
 - **Bloc 1 uniquement ; Bloc 2 non commencé.** Aucune règle économique, donnée de sauvegarde ou mécanique moteur modifiée. Aucun coût ou changement de facturation.
+
+
+## V383 — dialogues individuels dans la planche d'accueil · 28 décembre 2026
+
+- **État vérifié au démarrage :** dépôt public ; branche `develop/bloc1-v136`, tête `5951734991d925ac2bf8d120250e659c718cf6af`. Continuité V374 et rapports V380–V382 relus. La scène V382 utilisait une synthèse vocale commune déclenchée depuis le bouton général, sans bouton individuel dans chaque case.
+- **Modification applicative :** `index.html` ajoute un contrôle de lecture à chacune des cases Grand Schtroumpf, Schtroumpfette et Schtroumpf à lunettes. Une fonction commune sélectionne explicitement la réplique et le personnage avant d'appeler la synthèse vocale existante. `welcome_bubble.test.js` ajoute un test de contrat des trois contrôles.
+- **Correction CI :** le premier run complet a échoué à cause des apostrophes dans les gestionnaires inline (`Unexpected identifier 'Grand'`). Les arguments ont été corrigés avec `&quot;`. La nouvelle exécution complète est verte.
+- **Tests finaux sur SHA exact `f126f91f9288f26c41334f0704476243300b293a` :** suite complète 463/463, 0 échec, 0 ignoré ([workflow #52188095971](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52188095971)); régressions Bloc 1 SUCCESS ([workflow #52188096060](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52188096060)); provisions d'animaux en expédition et validation de recherche active SUCCESS.
+- **Fichiers applicatifs modifiés :** `index.html`, `welcome_bubble.test.js`. Rapport détaillé : `SUIVI/LIVRAISON_BLOC1_V383_2026-12-28.md`.
+- **Déploiement :** Render LIVE pour `f126f91f9288f26c41334f0704476243300b293a` (`dep-dcoptqh42hec73dmk010`).
+- **Limite :** les boutons utilisent la synthèse vocale du navigateur et ses réglages de hauteur ; ils ne fournissent pas de véritables enregistrements de comédiens distincts. L'écoute réelle sur iPhone reste à valider.
+- **Périmètre :** Bloc 1 uniquement, Bloc 2 non commencé, règles et paramètres économiques inchangés, pourcentage officiel inchangé, aucune dépense ni modification de facturation.
+- **Prochaine priorité :** valider le parcours jouable de première partie de bout en bout (affectation, production, chantier, résolution mensuelle, sauvegarde et reprise).
