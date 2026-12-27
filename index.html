@@ -179,7 +179,7 @@ function advanceMissions(){
    const season=state.month<3?'spring':state.month<6?'summer':state.month<9?'autumn':'winter';
    const weatherRoll=rand();
    const weather=weatherRoll<.08?'storm':weatherRoll<.25?'rain':season==='winter'&&weatherRoll<.48?'snow':'calm';
-   if(m.route&&!m.weatherDelayApplied&&weather!=='calm'){const slowed=window.SmurfEngine.routeEstimate(m.route,weather);if(slowed.roundTripDays-(m.travelDays||m.route.roundTripDays)>=15){m.remaining+=1;m.weatherDelayApplied=true;addlog(`La météo (${weather}) ralentit le trajet vers ${m.destinationName} : un mois supplémentaire est nécessaire.`);}}
+   if(m.route&&!m.weatherDelayApplied&&weather!=='calm'){const slowed=window.SmurfEngine.routeEstimate(m.route,weather);if(slowed.roundTripDays-(m.travelDays||m.route.roundTripDays)>=15){const ration=window.SmurfEngine.chargeExpeditionAnimalExtension(state,m,1);if(ration.ok){m.remaining+=1;m.weatherDelayApplied=true;addlog(`La météo (${weather}) ralentit le trajet vers ${m.destinationName} : un mois supplémentaire est nécessaire. Provision animale complémentaire : ${ration.cost}.`);}else{m.weatherDelayApplied=true;addlog(`La météo ralentit le trajet vers ${m.destinationName}, mais les provisions supplémentaires manquent : l’équipe maintient son échéance initiale.`);}}}
    const outcome=window.SmurfEngine.resolveTravelMonth(m,{scoutSkill:avgSkill,teamFatigue:avgFatigue,weather},rand);
    m.risk=outcome.risk;
    if(outcome.incident){
