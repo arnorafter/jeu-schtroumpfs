@@ -29,8 +29,11 @@ Répondre au retour du joueur : le jeu doit donner l'impression d'entrer dans un
 - La suite complète sur le commit intermédiaire de test `9b73eb11f3436a3d622ee4c620ae214b0a46a0f3` a révélé un défaut dans le test lui-même : le test récupérait la fonction de rendu sans l'appeler. Le code de l'application n'était pas en cause dans cet échec.
 - Le test a été corrigé pour appeler effectivement `renderVillageScene()`.
 - Sur le commit applicatif `8196a6ee9d150d4a1bae7e5092caff298072d7af`, les workflows ciblés provisions animales et recherche active sont SUCCESS ; affectations/repos et suite complète étaient encore en cours au relevé.
-- La suite complète sur le commit exact de correction du test `e8898aee99bdff649938e3c057305769e7e3e277` est en attente d'exécution au moment de ce rapport. Aucun succès global n'est revendiqué avant son résultat.
-- Tests navigateur réels iPhone/PC et déploiement Render non vérifiés dans cette livraison.
+- Après correction du test isolé et de la syntaxe du rendu, la suite complète #52165712604 sur le commit exact `d5ae25eb93f3758b8bb19ecf5d176608f516766a` est SUCCESS : **457/457 réussis, 0 échec, 0 ignoré**.
+- Les workflows ciblés provisions animales (#52165689422), affectations/repos (#52165689365) et recherche active (#52165689343) sont SUCCESS sur le commit applicatif `2a30e51b9636cde73f51e232d8fdcb62b6d27ffd`.
+- Les échecs intermédiaires venaient de défauts détectés et corrigés : invocation manquante dans le test de rendu, syntaxe de template littéral, accès à `window` dans les tests isolés et assertion du clic sur les identifiants de lieux. Le commit final a repassé la suite complète.
+- Déploiement Render vérifié : le commit `d5ae25eb93f3758b8bb19ecf5d176608f516766a` est LIVE sur le site statique `https://jeu-schtroumpfs.onrender.com`, service lié à la branche `develop/bloc1-v136`.
+- Tests navigateur réels iPhone/PC non exécutés ; la mise en page responsive et le comportement de la synthèse vocale sont couverts par vérifications de code et tests automatisés, mais restent à essayer sur appareils.
 
 ## Limites et prochaine priorité
 - Cette livraison est une première scène interactive stylisée, pas encore une illustration artistique détaillée ni un village animé avec des personnages qui se déplacent.
