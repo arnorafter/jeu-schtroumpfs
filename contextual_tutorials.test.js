@@ -56,3 +56,35 @@ test('new-game introduction explains the three peoples, threats and objective', 
     assert.ok(source.includes(phrase), 'introduction is missing: ' + phrase);
   }
 });
+
+
+test('village scene displays eight interactive places and keeps their real state', () => {
+  const start = html.indexOf('function renderVillageScene()');
+  const end = html.indexOf('function openVillagePlace(', start + 1);
+  assert.ok(start >= 0 && end > start, 'village renderer can be isolated');
+  const source = html.slice(start, end);
+  const render = new Function('state', source + '; return renderVillageScene;')({
+    houses: 8,
+    buildings: { kitchen: 1, garden: 2, warehouse: 1, workshop: 0 },
+  });
+  for (const id of ['homes','kitchen','garden','warehouse','workshop','laboratory','infirmary','watch']) {
+    assert.match(render, new RegExp('openVillagePlace\\(' + id + '\\)'));
+  }
+  assert.match(render, /Cantine/);
+  assert.match(render, /Laboratoire/);
+  assert.match(render, /Terrain à bâtir/);
+  assert.match(html, /\.houses\\{grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\)/,
+    'the village scene must reflow to two columns on narrow screens');
+});
+
+test('each village place opens a first-visit explanation before its detail', () => {
+  const start = html.indexOf('function openVillagePlace(');
+  const end = html.indexOf('function closeVillagePlace(', start + 1);
+  assert.ok(start >= 0 && end > start, 'building interaction can be isolated');
+  const source = html.slice(start, end);
+  assert.match(source, /tutorialOnce\\('place_'\\+id/);
+  for (const id of ['homes','kitchen','garden','warehouse','workshop','laboratory','infirmary','watch']) {
+    assert.ok(source.includes(id+':'), 'missing building explanation: '+id);
+  }
+  assert.match(source, /switchTab/);
+});
