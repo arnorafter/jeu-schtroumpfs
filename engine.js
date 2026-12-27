@@ -328,8 +328,15 @@
       const identityKeys=animalIdentityKeys(animal);
       const canonicalIdentity=animal.id??animal.animalId;
       if(!mission||canonicalIdentity==null)return;
+      // Never let iteration order choose a winner when a legacy alias belongs
+      // to more than one animal record. Ambiguous saves remain invalid for the
+      // integrity audit instead of silently moving a reservation.
+      const aliasesAreUnique=identityKeys.every(key=>animals.filter(candidate=>candidate&&animalIdentityKeys(candidate).includes(key)).length===1);
+      if(!aliasesAreUnique)return;
       if(mission.animalId==null&&!missions.some(other=>other&&other!==mission&&other.animalId!=null&&identityKeys.includes(String(other.animalId))))mission.animalId=canonicalIdentity;
       if(identityKeys.includes(String(mission.animalId))) {
+        const matchingAnimals=animals.filter(candidate=>candidate&&animalIdentityKeys(candidate).includes(String(mission.animalId)));
+        if(matchingAnimals.length!==1||matchingAnimals[0]!==animal)return;
         mission.animalId=canonicalIdentity;
         animal.available=false;
       }
