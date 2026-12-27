@@ -1,3 +1,13 @@
+## V362 — détecter les collisions entre identifiants animaux canoniques et legacy · 27 décembre 2026
+
+- **État réel :** dépôt et branche publiée `develop/bloc1-v136` vérifiés. Tête au démarrage : `e8d49c6d4c84e336406f56e73ea691f8b16e7536`. Les fichiers de continuité disponibles (README, suivi, moteur et tests de réservation/libération/sauvegarde) ont été relus.
+- **Validation précédente confirmée :** la suite complète #52115741760 est SUCCESS sur le commit exact `14ab98475f3296f9af3fe74533b332acf04c6f72`, avec checkout de ce SHA et **429 tests réussis, 0 échec**.
+- **Défaut fonctionnel corrigé :** l'audit d'intégrité des sauvegardes ne recensait auparavant que l'identifiant prioritaire `id ?? animalId`. Deux animaux pouvaient donc partager un alias legacy même si leurs identifiants canoniques étaient distincts. L'audit recense maintenant les deux identifiants non vides et signale chaque alias partagé comme `duplicate_animal_identity`.
+- **Test de régression ajouté :** une sauvegarde où deux animaux distincts partagent un `animalId` legacy est rejetée avec le code attendu. Fichiers modifiés : `engine.js` (commit `71d5729c25a00f7339304bd8126f104f21009873`) et `save_animal_reservation_integrity.test.js` (commit `0afa785dd7285d9d6d883b99fc4e12dc3bc54224`).
+- **Tests :** les workflows déclenchés sur le commit moteur `71d5729c25a00f7339304bd8126f104f21009873` étaient encore en cours au contrôle. La suite complète et le contrôle affectations/repos sur le commit final `0afa785dd7285d9d6d883b99fc4e12dc3bc54224` sont QUEUED. Aucun succès n'est revendiqué pour cette livraison tant que les journaux du SHA final n'ont pas été vérifiés.
+- **Prochaine étape :** récupérer les résultats et journaux de la suite complète et du contrôle ciblé sur le SHA final ; corriger toute régression éventuelle. Ensuite, étendre l'audit aux chemins de migration/retour qui manipulent les alias legacy.
+- **Avancement métier :** pourcentage inchangé ; ce contrôle de sauvegarde n'est pas compté comme lot fonctionnel complet avant validation. Bloc 1 uniquement, Bloc 2 fermé. Aucun coût, facturation ou paramètre de paiement touché.
+
 ## V361 — valider la suite complète et couvrir le retour par alias animal legacy · 27 décembre 2026
 
 - **État réel :** branche publiée `develop/bloc1-v136` relue ; tête au démarrage `c4a5fb02deba1be59df3a9bfc4d5ab65b081a0e1`. Le moteur, le suivi V360 et les contrats de libération/sauvegarde animale ont été examinés.
