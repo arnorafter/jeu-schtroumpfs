@@ -660,7 +660,7 @@
     let used=0;
     const take=(count,job)=>{
       const n=Math.max(0,Math.min(count,maxWork-used,pool.length));
-      pool.sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||((b.role===job?1:0)-(a.role===job?1:0))||personWorkFactor(b,job)-personWorkFactor(a,job)||(Number(b.skill)||1)-(Number(a.skill)||1));
+      pool.sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||((b.role===job?1:0)-(a.role===job?1:0))||(Number(b.health??100)-Number(a.health??100))||personWorkFactor(b,job)-personWorkFactor(a,job)||(Number(b.skill)||1)-(Number(a.skill)||1));
       const eligible=pool.filter(p=>canWork(p,job));
       const chosen=eligible.slice(0,n);
       chosen.forEach(p=>{p.job=job;pool.splice(pool.indexOf(p),1);});used+=chosen.length;
