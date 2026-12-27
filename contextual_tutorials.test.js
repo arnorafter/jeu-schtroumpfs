@@ -144,10 +144,14 @@ test('village resident renderer handles an empty population and large villages s
 });
 
 
-test('welcome introduction scrolls independently while its actions remain pinned above mobile browser controls', () => {
-  assert.ok(html.includes('.welcome-backdrop{display:flex;align-items:center;justify-content:center;height:100vh;box-sizing:border-box;overflow:hidden'), 'backdrop is constrained to the visible viewport');
-  assert.ok(html.includes('@supports(height:100svh){.welcome-backdrop{height:100svh}}'), 'small viewport height accounts for expanded mobile browser controls');
-  assert.ok(html.includes('.welcome-bubble{position:relative;width:100%;height:calc(100vh - 24px);max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden'), 'welcome card is a bounded vertical layout');
+test('welcome dialog tracks the actual iOS Safari visual viewport and keeps its actions visible', () => {
+  assert.ok(html.includes('top:var(--welcome-vv-top,0px);height:var(--welcome-vv-height,100vh)'), 'overlay uses the visible viewport top and height');
+  assert.ok(html.includes('height:calc(var(--welcome-vv-height,100vh) - 24px)'), 'dialog height follows the visible viewport');
+  assert.ok(html.includes('function syncWelcomeViewport()'), 'visual viewport synchronizer exists');
+  assert.ok(html.includes('window.visualViewport.addEventListener(\'resize\',syncWelcomeViewport)'), 'dialog updates when Safari chrome changes viewport size');
+  assert.ok(html.includes('window.visualViewport.addEventListener(\'scroll\',syncWelcomeViewport)'), 'dialog follows visual viewport offset changes');
+  assert.ok(html.includes('attachWelcomeViewport();'), 'viewport synchronization starts when welcome dialog opens');
+  assert.ok(html.includes('detachWelcomeViewport();'), 'viewport listeners are removed when dialog closes');
   assert.ok(html.includes('.welcome-content{flex:1 1 auto;min-height:0;overflow-y:auto'), 'only the introduction area scrolls');
   assert.ok(html.includes('.welcome-actions{flex:0 0 auto;display:grid;grid-template-columns:1fr;gap:8px'), 'action footer does not scroll away');
   assert.ok(html.includes('.welcome-actions button{width:100%;min-height:44px'), 'mobile actions have a usable touch target');
