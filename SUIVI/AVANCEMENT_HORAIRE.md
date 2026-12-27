@@ -1,3 +1,18 @@
+## V367 — préserver l'identifiant animal numérique zéro dans les expéditions IA · 27 décembre 2026
+
+- **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête au démarrage : `4c75362f3508ca529cfe4f9365285e8375217032`. Suivi V366 et référentiel Bloc 1 relus. Suite précédente #52132980120 SUCCESS : 441/441.
+- **Défaut corrigé :** lors de la création d'une mission IA, `companion?.id||null` transformait l'identifiant numérique `0` en `null`. L'animal pouvait être réservé sans rester correctement référencé dans la mission.
+- **Code :** `engine.js`, fonction `planAIMission` : remplacement par une sélection nullish de l'identifiant canonique ou legacy. Aucun coût ni règle de réservation modifié.
+- **Test :** ajout d'un scénario complet de départ, réservation, retour et libération d'un compagnon IA ayant l'identifiant `0`.
+- **Commits :** moteur `7c462a51d26d9e3356006d932ad15b9a277729ed` ; code + test `a916ce0a5c8ee6e5a8e76433e188d3578942b536`.
+- **Suite complète :** [#52133701239](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52133701239) SUCCESS sur le SHA exact `a916ce0a5c8ee6e5a8e76433e188d3578942b536), checkout vérifié : **442/442**, 0 échec, 0 ignoré.
+- **Régressions affectations/repos :** [#52133701262](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52133701262) SUCCESS : **258/258**, 0 échec, 0 ignoré.
+- **Provisions expéditions :** [#52133701228](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52133701228) SUCCESS : **37/37**, 0 échec, 0 ignoré.
+- **Identité animale ciblée :** #52133695968 SUCCESS sur le commit moteur.
+- **Périmètre :** pourcentage officiel inchangé ; Bloc 2 fermé ; aucun coefficient gelé ni paramètre de facturation touché.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V367_2026-12-27.md`.
+- **Prochaine priorité :** auditer les durées réelles de trajet et les provisions prépayées lorsqu'un incident ou la météo prolonge une expédition, sans modifier les règles de rationnement sans validation.
+
 ## V366 — empêcher les charges négatives d'entretien de créditer des ressources · 27 décembre 2026
 
 - **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête avant intervention : `210d84af8982ce7155e55ac470149edbc2767f17`. Suivi V365 et référentiel Bloc 1 relus. Suite précédente #52131022780 SUCCESS : 438/438.
