@@ -587,3 +587,44 @@ test('AI expedition preserves numeric-zero companion identity through reservatio
  assert.equal(actor.animals[0].available,true);
  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
 });
+
+
+test('expedition delay prepays one additional month for its assigned animal',()=>{
+ const a=actor();
+ a.food=10;
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions[0].animalId='A1';
+ a.missions[0].remaining=2;
+ a.missions[0].pendingDecision={incident:'detour'};
+ a.missions[0].animalProvisions=1;
+ a.missions[0].totalProvisions=3;
+ const result=E.resolveExpeditionDecision(a.missions[0],a,'safe_detour');
+ assert.equal(result.ok,true);
+ assert.equal(a.food,9.5);
+ assert.equal(a.missions[0].animalProvisions,1.5);
+ assert.equal(a.missions[0].totalProvisions,3.5);
+ assert.equal(a.missions[0].remaining,2,'one delay month offsets this month of travel progress');
+});
+
+test('expedition delay is rejected without charging or extending when animal provisions are unavailable',()=>{
+ const a=actor();
+ a.food=0;
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions[0].animalId='A1';
+ a.missions[0].remaining=2;
+ a.missions[0].pendingDecision={incident:'detour'};
+ const before=JSON.stringify({food:a.food,mission:a.missions[0]});
+ const result=E.resolveExpeditionDecision(a.missions[0],a,'safe_detour');
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,'insufficient_provisions');
+ assert.equal(JSON.stringify({food:a.food,mission:a.missions[0]}),before);
+});
+
+test('animal-free expedition delays do not charge animal provisions',()=>{
+ const a=actor();
+ a.food=10;a.missions[0].animalId=null;a.missions[0].remaining=2;
+ a.missions[0].pendingDecision={incident:'detour'};
+ const result=E.resolveExpeditionDecision(a.missions[0],a,'safe_detour');
+ assert.equal(result.ok,true);
+ assert.equal(a.food,10);
+});
