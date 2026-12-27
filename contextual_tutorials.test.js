@@ -88,3 +88,14 @@ test('each village place opens a first-visit explanation before its detail', () 
   }
   assert.match(source, /switchTab/);
 });
+
+
+test('welcome and first-time tutorials can be spoken with French browser voices', () => {
+  assert.match(html, /function speakCurrentNarrator\\(\\)/);
+  assert.match(html, /utterance\.lang='fr-FR'/);
+  assert.match(html, /speechSynthesis\.getVoices\\(\\)/);
+  assert.match(html, /window\.currentNarrator=\\{speaker:voice\.speaker,message:voice\.message\\}/);
+  assert.match(html, /onclick="speakCurrentNarrator\\(\\)">🔊 Écouter le personnage/);
+  assert.match(html, /onclick="speakCurrentNarrator\\(\\)">🔊 Écouter/);
+  assert.match(html, /@keyframes smurf-bob/);
+});
