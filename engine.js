@@ -38,9 +38,16 @@
   function assignPerson(actor,personRef,job){const matches=typeof personRef==='number'?(actor.people?.[personRef]?[actor.people[personRef]]:[]):(actor.people||[]).filter(x=>[x?.id,x?.personId].some(id=>id!=null&&String(id)===String(personRef)));if(matches.length>1)return {ok:false,reason:'duplicate_identity'};const p=matches[0];if(!p)return {ok:false,reason:'person_not_found'};if(Array.isArray(actor.people))normalizePersonIdentityConflicts(actor,'manual');if(p.identityConflict)return {ok:false,reason:'duplicate_identity'};if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'].includes(job))return {ok:false,reason:'invalid_job'};if(job==='research'){const ledger=actor.research;const active=ledger&&Array.isArray(ledger.projects)&&ledger.projects.some(project=>project&&project.id===ledger.activeProjectId);if(!active)return {ok:false,reason:'no_active_research'};}if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};if(job!=='rest'){const people=Array.isArray(actor.people)?actor.people:[];const totalWorkCap=workforceLimit(actor.pop,people.length);const missionWorkers=people.filter(person=>!!person.missionId&&!person.identityConflict).length;const workCap=Math.max(0,totalWorkCap-missionWorkers);const hasActiveResearch=!!(actor.research&&Array.isArray(actor.research.projects)&&actor.research.projects.some(project=>project&&project.id===actor.research.activeProjectId));const targetCandidate={...p,job};const candidates=people.map(person=>person===p?targetCandidate:person).filter(person=>!person.missionId&&!person.identityConflict&&effectiveJob(person)!=='rest'&&(effectiveJob(person)!=='research'||hasActiveResearch)&&canWork(person,effectiveJob(person))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));if(!candidates.slice(0,workCap).includes(targetCandidate))return {ok:false,reason:'workforce_capacity'};}p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
   function maintenance(actor){
     const b=actor.buildings||{};
+    // Invalid negative or non-finite save values must never turn upkeep into
+    // a resource grant. Valid building counts and their frozen coefficients
+    // retain the exact existing monthly costs.
+    const count=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,n):0;};
+    const houses=count(actor.houses);
+    const garden=count(b.garden),kitchen=count(b.kitchen),warehouse=count(b.warehouse);
+    const workshop=count(b.workshop),infirmary=count(b.infirmary),watch=count(b.watch);
     return {
-      wood:(actor.houses||0)*.12+(b.garden||0)*.08+(b.kitchen||0)*.08+(b.warehouse||0)*.08+(b.workshop||0)*.12+(b.infirmary||0)*.08+(b.watch||0)*.12,
-      fibres:(actor.houses||0)*.02+(b.workshop||0)*.02+(b.infirmary||0)*.01
+      wood:houses*.12+garden*.08+kitchen*.08+warehouse*.08+workshop*.12+infirmary*.08+watch*.12,
+      fibres:houses*.02+workshop*.02+infirmary*.01
     };
   }
   function normalizePersonIdentityConflicts(actor,mode='monthly'){
