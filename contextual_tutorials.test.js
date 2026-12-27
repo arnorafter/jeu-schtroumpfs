@@ -155,7 +155,7 @@ test('welcome introduction scrolls independently while its actions remain pinned
   const end = html.indexOf("function speakCurrentNarrator()", start);
   assert.ok(start >= 0 && end > start, 'welcome modal markup is present');
   const modal = html.slice(start, end);
-  assert.match(modal, /<div class="welcome-content">[\\s\\S]*<div class="welcome-actions">/);
+  assert.ok(modal.indexOf('<div class="welcome-content">') < modal.indexOf('<div class="welcome-actions">'), 'the pinned action area follows the independently scrollable content');
   assert.match(modal, /Entrer dans le village/);
   assert.match(modal, /Être accompagné/);
 });
