@@ -308,22 +308,31 @@
       if(!Array.isArray(mission.team))mission.team=[];
       if(!mission.team.includes(index))mission.team.push(index);
     });
+    const animalIdentityKeys=animal=>[animal?.id,animal?.animalId].filter(value=>value!=null&&String(value).trim()!=='').map(String);
     missions.forEach(m=>{
       if(!m||m.id==null||m.animalId==null||byId.get(String(m.id))!==m)return;
-      const id=String(m.animalId);
-      const matches=animals.filter(a=>a&&String(a.id??a.animalId)===id);
+      const legacyIdentity=String(m.animalId);
+      const matches=animals.filter(a=>a&&animalIdentityKeys(a).includes(legacyIdentity));
       if(matches.length!==1)return;
       const animal=matches[0];
       if(animal.missionId==null)animal.missionId=String(m.id);
-      if(String(animal.missionId)===String(m.id))animal.available=false;
+      if(String(animal.missionId)===String(m.id)){
+        const canonicalIdentity=animal.id??animal.animalId;
+        if(canonicalIdentity!=null)m.animalId=canonicalIdentity;
+        animal.available=false;
+      }
     });
     animals.forEach(animal=>{
       if(animal?.missionId==null)return;
       const mission=byId.get(String(animal.missionId));
-      const id=animal.id??animal.animalId;
-      if(!mission||id==null)return;
-      if(mission.animalId==null&&!missions.some(other=>other&&other!==mission&&String(other.animalId)===String(id)))mission.animalId=id;
-      if(String(mission.animalId)===String(id))animal.available=false;
+      const identityKeys=animalIdentityKeys(animal);
+      const canonicalIdentity=animal.id??animal.animalId;
+      if(!mission||canonicalIdentity==null)return;
+      if(mission.animalId==null&&!missions.some(other=>other&&other!==mission&&other.animalId!=null&&identityKeys.includes(String(other.animalId))))mission.animalId=canonicalIdentity;
+      if(identityKeys.includes(String(mission.animalId))) {
+        mission.animalId=canonicalIdentity;
+        animal.available=false;
+      }
     });
   }
   // Validate shared projects and their infrastructure before accepting a persisted world.
