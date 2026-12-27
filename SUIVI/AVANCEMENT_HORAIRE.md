@@ -1,3 +1,14 @@
+## V348 — résultat final des tests de production mensuelle · 27 décembre 2026
+
+- **Code testé :** commit [7ae2bbb3](https://github.com/arnorafter/jeu-schtroumpfs/commit/7ae2bbb3882a48d470622a2b1778066f72c35ac2), fichier `person_skill_production_contract.test.js`.
+- **Suite complète :** workflow [#52038040845](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52038040845), job `full-node-test-suite` — SUCCESS ; journal : checkout exact du commit `7ae2bbb3882a48d470622a2b1778066f72c35ac2`, **413 tests réussis, 0 échec, 0 ignoré**.
+- **Régressions ciblées :** workflow [#52038040804](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52038040804), job `legacy-rest-regressions` — SUCCESS ; journal : **249 tests réussis, 0 échec, 0 ignoré**.
+- **Résultat fonctionnel :** les tests confirment que les traits ont un effet sur la production réelle du mois ; les alias français/canoniques du même trait ne se cumulent pas ; la fatigue et la santé continuent de réduire la production après application des traits.
+- **Fichiers modifiés pour cette tâche :** `person_skill_production_contract.test.js` ; suivi `SUIVI/AVANCEMENT_HORAIRE.md). Aucun changement moteur ni coefficient : cette livraison ferme le contrat de test d'intégration, pas un rééquilibrage.
+- **Avancement métier :** aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, facturation ou paramètre de paiement modifié.
+- **Prochaine tâche :** poursuivre l'audit des profils individuels et de leur affectation par l'IA : vérifier qu'elle privilégie bien les compétences et traits utiles au métier sans ignorer la fatigue, la santé ni le plafond collectif de travail.
+
+
 ## V348 — vérification des traits dans la production mensuelle réelle · 27 décembre 2026
 
 - **Tâche Bloc 1 :** étendre le contrat de production des compétences pour vérifier que les traits de personnalité affectent bien la production mensuelle réelle, et pas uniquement l'indicateur de profil.
