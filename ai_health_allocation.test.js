@@ -11,7 +11,7 @@ function village(people){
 
 test('AI prefers the healthier resident when fatigue, role and skills are equal',()=>{
   const actor=village([
-    {id:'less-healthy',name:'Moins robuste',role:'gardener',job:'rest',fatigue:20,health:75,skill:3},
+    {id:'less-healthy',name:'Moins robuste',role:'gardener',job:'rest',fatigue:20,health:95,skill:3},
     {id:'healthy',name:'Robuste',role:'gardener',job:'rest',fatigue:20,health:100,skill:3}
   ]);
   const jobs=Engine.allocateAI(actor);
