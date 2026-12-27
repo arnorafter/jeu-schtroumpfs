@@ -1,3 +1,16 @@
+## V365 — sécuriser les identités canoniques et legacy des personnages · 27 décembre 2026
+
+- **État réel :** branche `develop/bloc1-v136` vérifiée ; tête au démarrage `c3476d587bcd93273feaba650368e0cb08c30b03`. Suivi V364 et référentiel Bloc 1 relus. La suite précédente #52130627895 est confirmée à 433/433 sur le commit exact `063a572a1de876066734f1b32ae7314499f76a9d`.
+- **Défaut corrigé :** l'audit des personnages ne contrôlait que `id ?? personId`. Deux personnages pouvaient partager un alias legacy `personId` tout en ayant des identifiants canoniques différents.
+- **Correction moteur :** `auditWorkforceIntegrity` contrôle les deux alias avec déduplication locale ; `normalizePersonIdentityConflicts` met tous les personnages touchés par une collision croisée en quarantaine ; `assignPerson` refuse les alias ambigus et accepte un alias legacy unique sans remplacer l'identifiant canonique.
+- **Tests ajoutés :** nouveau fichier `person_identity_cross_alias.test.js`, cinq scénarios couvrant collision de sauvegarde, alias identiques sur un seul personnage, quarantaine IA, refus d'affectation ambiguë sans mutation et affectation par alias legacy unique.
+- **Fichiers code :** `engine.js` (commit moteur `cc1671ebc2269f8ad9f729f8dd6f2ecc36f1c9ec`) ; `person_identity_cross_alias.test.js` (commit final testé `18343377328db55192246e6f617d624992bb9f0e`).
+- **Suite complète finale :** [workflow #52131022780](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52131022780) SUCCESS sur le SHA exact `18343377328db55192246e6f617d624992bb9f0e`, confirmé par le journal de checkout ; 114 fichiers de tests, **438 réussis, 0 échec, 0 ignoré**.
+- **Contrôles ciblés sur le commit moteur :** identité animale #52131017701 SUCCESS (18/18) ; suite complète #52131017704 SUCCESS (433/433) ; recherche active #52131017715 SUCCESS (25/25) ; affectations/repos #52131017750 SUCCESS (254/254) ; provisions en expédition #52131017784 SUCCESS (36/36) ; régression mensuelle personnages #52131017707 SUCCESS (70/70). Journaux vérifiés.
+- **Cohérence :** aucun coût, coefficient, seuil économique ou paramètre gelé modifié. Avancement métier officiel inchangé ; Bloc 2 fermé ; aucun paiement ou paramètre de facturation touché.
+- **Prochain travail :** audit des coûts mensuels des animaux en expédition et des charges d'exploitation des bâtiments, conformément au référentiel Bloc 1.
+- **Rapport détaillé :** `SUIVI/LIVRAISON_BLOC1_V365_2026-12-27.md`.
+
 ## V364 — éviter la fausse quarantaine d'un animal dont les deux alias sont identiques · 27 décembre 2026
 
 - **État réel :** branche publiée vérifiée ; la livraison V363 a été confirmée sur le commit testé `de4da13d2079c155ce70220d1d24f6d7714f4c56` avec 431/431 tests réussis et 254/254 contrôles affectations/repos réussis.
