@@ -3581,3 +3581,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Aucun code n'a été modifié pendant ce contrôle : les fichiers applicatifs récupérés ne fournissent pas, à eux seuls, une base de test reproductible permettant de choisir une correction sans risquer de contredire le code effectivement à la tête. Aucun pourcentage n'est modifié.
 - Bloc 1 uniquement ; Bloc 2 reste fermé. Aucun coût, paiement ou paramètre de facturation touché.
 - Prochaine action : récupérer le code et les tests du commit de tête dans un environnement exécutable ou disposer du déclenchement Actions, puis traiter le parcours de première partie et valider sur le SHA exact.
+
+
+## V378 — habitants visibles et animés dans la clairière · 27 décembre 2026
+
+- **État réel au démarrage :** branche `develop/bloc1-v136`, tête `70cc0fe6de4aa50a06fc58579f720a606b7fab52`. Relecture de `README.md`, du suivi, de V377, de `index.html` et de `engine.js`.
+- **Travail concret :** remplacement des pictogrammes anonymes par les vrais habitants de `state.people`, avec nom, métier effectif ou statut « En expédition ». Jusqu'à douze résidents sont affichés, avec compteur des habitants supplémentaires. Animation légère différenciée et respect de la préférence système de réduction des mouvements. Noms/métiers échappés pour sécuriser le HTML.
+- **Fichiers modifiés :** `index.html`, `contextual_tutorials.test.js`. Aucun changement du moteur, de l'économie, des règles, des coûts ou du format de sauvegarde.
+- **Défaut détecté puis corrigé :** le premier test de grande population a révélé que le compteur des habitants masqués utilisait la longueur de la chaîne HTML au lieu du nombre d'habitants visibles. Correction dans `a74f89ad226359ac583a96aafe5fcd2be097d921`.
+- **Validation exacte sur SHA `a74f89ad226359ac583a96aafe5fcd2be097d921` :** suite complète #52167836967 SUCCESS, **459 réussis / 0 échec / 0 ignoré** ; affectations/repos #52167836875 SUCCESS ; provisions animales #52167836950 SUCCESS ; recherche active #52167836919 SUCCESS.
+- **Déploiement :** Render confirme le commit `a74f89ad226359ac583a96aafe5fcd2be097d921` LIVE sur le site lié à `develop/bloc1-v136`.
+- **Limites :** pas encore de déplacements libres entre bâtiments ni d'animations de travail propres à chaque métier ; pas de test manuel sur appareils iPhone/PC.
+- **Prochaine priorité :** faire apparaître les activités réelles des habitants à la cantine, aux potagers et à l'atelier, puis relier leurs déplacements à ces lieux.
+- **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
