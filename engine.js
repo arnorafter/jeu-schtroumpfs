@@ -230,7 +230,7 @@
     const animals=Array.isArray(state?.animals)?state.animals:[];
     const animalIds=new Map();
     animals.forEach((animal,index)=>{
-      const identities=[animal?.id,animal?.animalId].filter(value=>value!=null&&String(value).trim()!=='').map(String);
+      const identities=[...new Set([animal?.id,animal?.animalId].filter(value=>value!=null&&String(value).trim()!=='').map(String))];
       const conflicts=new Map();
       identities.forEach(identity=>{
         if(animalIds.has(identity))conflicts.set(identity,animalIds.get(identity));
