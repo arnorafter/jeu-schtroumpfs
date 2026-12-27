@@ -29,3 +29,22 @@ test('AI keeps fatigue priority ahead of the health tie-break',()=>{
   assert.equal(actor.people.find(p=>p.id==='rested').job,'gardener');
   assert.equal(actor.people.find(p=>p.id==='tired-healthy').job,'rest');
 });
+
+test('medical recovery preserves established AI allocation order instead of using health as a tie-break',()=>{
+  function selected(healthA,healthB){
+    const people=Array.from({length:25},(_,i)=>({
+      id:'resident-'+i,role:i<2?'gardener':'ordinary',job:'rest',
+      fatigue:0,health:100,skill:3,skills:{},traits:[]
+    }));
+    people[0].health=healthA;
+    people[1].health=healthB;
+    people[24].health=60;
+    people[24].illnessMonths=4;
+    const actor=village(people);
+    actor.pop=25;
+    actor.buildings={infirmary:1,garden:1};
+    Engine.allocateAI(actor);
+    return people.slice(0,2).find(p=>p.job==='gardener')?.id;
+  }
+  assert.equal(selected(75,100),selected(100,75));
+});
