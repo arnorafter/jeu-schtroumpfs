@@ -35,3 +35,17 @@ test('animal records without mission reservations remain valid',()=>{
  const state={people:[],missions:[],animals:[{id:'A1',missionId:null}]};
  assert.equal(E.parseSaveState(JSON.stringify(state)).ok,true);
 });
+
+test('save validation rejects collisions across canonical and legacy animal aliases',()=>{
+ const state={
+  people:[],
+  missions:[{id:'M1',team:[],animalId:'A1'}],
+  animals:[
+   {id:'A1',animalId:'legacy-shared',missionId:'M1',available:false},
+   {id:'A2',animalId:'legacy-shared',missionId:null,available:true}
+  ]
+ };
+ const result=E.parseSaveState(JSON.stringify(state));
+ assert.equal(result.ok,false);
+ assert.ok(result.issues.some(x=>x.code==='duplicate_animal_identity'&&x.animalId==='legacy-shared'));
+});
