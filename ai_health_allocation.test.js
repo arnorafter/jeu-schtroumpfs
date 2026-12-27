@@ -48,3 +48,13 @@ test('medical recovery preserves established AI allocation order instead of usin
   }
   assert.equal(selected(75,100),selected(100,75));
 });
+
+test('AI keeps skill priority ahead of the health tie-break',()=>{
+  const actor=village([
+    {id:'skilled',name:'Très compétent',role:'gardener',job:'rest',fatigue:20,health:95,skill:5},
+    {id:'healthier',name:'En meilleure santé',role:'gardener',job:'rest',fatigue:20,health:100,skill:1}
+  ]);
+  Engine.allocateAI(actor);
+  assert.equal(actor.people.find(p=>p.id==='skilled').job,'gardener');
+  assert.equal(actor.people.find(p=>p.id==='healthier').job,'rest');
+});
