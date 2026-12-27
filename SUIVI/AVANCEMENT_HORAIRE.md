@@ -1,3 +1,14 @@
+## V348 — vérification des traits dans la production mensuelle réelle · 27 décembre 2026
+
+- **Tâche Bloc 1 :** étendre le contrat de production des compétences pour vérifier que les traits de personnalité affectent bien la production mensuelle réelle, et pas uniquement l'indicateur de profil.
+- **Tests ajoutés dans** `person_skill_production_contract.test.js` : comparaison production réelle d'un cueilleur neutre/curieux ; équivalence entre traits français et canonique en présence de doublons ; maintien de l'effet réducteur de la fatigue et de la santé après bonus de personnalité.
+- **Code moteur :** aucun coefficient ni règle n'a été changé. Le chantier vérifie l'intégration déjà implémentée de `personWorkFactor` dans le calcul mensuel, sans rééquilibrage non validé.
+- **Commit :** [7ae2bbb3](https://github.com/arnorafter/jeu-schtroumpfs/commit/7ae2bbb3882a48d470622a2b1778066f72c35ac2) — fichier modifié : `person_skill_production_contract.test.js`.
+- **Tests :** Node.js local 22.16.0 est présent, mais le clone local a échoué car la résolution réseau vers github.com n'est pas disponible dans cet environnement. Les workflows GitHub existants ont été déclenchés automatiquement sur le commit exact : #52038040804 Bloc 1 — régressions affectations et repos: in_progress; #52038040845 Bloc 1 — full repository test suite: in_progress. Ils sont encore en cours au moment de ce relevé ; les journaux ne sont pas encore téléchargeables (BlobNotFound transitoire). Aucun succès n'est annoncé avant le statut final et la lecture des logs.
+- **Avancement métier :** aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût ni changement de facturation.
+- **Prochaine étape :** récupérer les résultats et les journaux des deux workflows, corriger tout échec puis relancer ; ensuite poursuivre les tests d'intégration de la fatigue et des compétences sur la production réelle.
+
+
 ## V347 — test comportemental des affinités de personnalité · 27 décembre 2026
 
 - **Travail réalisé :** renforcement du test du panneau des traits. Le test exécute réellement le formateur d'affinités extrait de l'interface, avec un moteur de test isolé, au lieu de vérifier uniquement la présence de quelques chaînes dans le HTML.
