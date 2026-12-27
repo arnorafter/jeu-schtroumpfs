@@ -927,7 +927,7 @@
   function careAnimals(actor){
     const animals=actor.animals||[]; let fed=0,shortage=0,cost=0;
     const identityCounts=new Map();
-    const identityKeys=animal=>[animal?.id,animal?.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String);
+    const identityKeys=animal=>[...new Set([animal?.id,animal?.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String))];
     animals.forEach(animal=>identityKeys(animal).forEach(id=>identityCounts.set(id,(identityCounts.get(id)||0)+1)));
     animals.forEach(a=>{
       const keys=identityKeys(a);
