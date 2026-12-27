@@ -3266,3 +3266,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement métier :** pourcentage inchangé ; cette correction de cohérence ne clôt pas une tâche métier du registre. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Gouvernance :** aucune règle économique, coût, durée, coefficient validé, sauvegarde ou paramètre de paiement modifié. Aucune dépense ni activation de facturation.
 - **Prochaine action :** récupérer le résultat et les journaux CI du SHA exact des tests V346, corriger toute régression, puis poursuivre une fonctionnalité concrète des personnages/économie.
+
+
+## V356 — vérifier le plafond avec une population déclarée différente du registre · 27 décembre 2026
+
+- **État réel au démarrage :** dépôt public confirmé ; branche de travail publiée `develop/bloc1-v136`. Le registre V355 et le moteur `engine.js` ont été relus. La V355 rapporte une suite complète verte sur le commit `ef1caa158069ba5fa943fd92ba69f003725b45a8` (422/422), mais ce résultat ne valide pas les changements de cette exécution.
+- **Tâche Bloc 1 :** compléter la couverture du plafond de main-d'œuvre lorsque la population déclarée (`actor.pop`) diffère du nombre de fiches de résidents. Cette distinction est importante : le plafond validé est calculé sur la population du village, et non sur la taille du tableau `people`.
+- **Test ajouté :** dans `workforce_capacity_consistency.test.js`, nouveau scénario couvrant `pop = 5` avec 10 fiches : trois affectations manuelles maximum, trois travailleurs mensuels maximum, et réservation d'expédition respectant les trois places totales dont une déjà occupée.
+- **Fichier modifié :** `workforce_capacity_consistency.test.js` — commit `85094417be5d1d1ae441840ca9eb705fd1efca2d`.
+- **Résultat de validation :** le commit est bien créé sur `develop/bloc1-v136`. La recherche des exécutions Actions pour ce SHA et l'événement `push` ne retourne aucune exécution. L'outil GitHub disponible ne propose pas de déclenchement manuel (`workflow_dispatch`) ; aucun résultat CI ni journal n'est donc disponible pour ce nouveau commit. Le test n'est pas déclaré réussi et V356 reste en attente de validation. Le code moteur n'a pas été modifié.
+- **Pourcentage :** inchangé. Aucun avancement pondéré n'est revendiqué tant que le nouveau test n'a pas été exécuté et vérifié.
+- **Prochaine étape :** faire exécuter le workflow complet sur `85094417be5d1d1ae441840ca9eb705fd1efca2d`, contrôler le SHA réellement testé et le journal ; corriger toute régression avant clôture. Bloc 1 uniquement ; Bloc 2 non commencé. Aucun coût, facturation ni paramètre de paiement touché.
