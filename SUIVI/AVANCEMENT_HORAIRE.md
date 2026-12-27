@@ -3619,3 +3619,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Rapport :** `SUIVI/LIVRAISON_BLOC1_V380_2026-12-27.md`.
 - **Limite :** pas de contrôle direct de l'interface Safari sur l'appareil physique ; demander à l'utilisateur de rouvrir le site et vérifier que les boutons restent visibles pendant que le texte défile.
 - **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
+
+
+## V381 — mesure de la zone réellement visible de Safari iOS · 27 décembre 2026
+
+- **Retour utilisateur :** la capture après V380 montrait encore la fenêtre sous la barre inférieure Safari ; les actions étaient invisibles. Les hauteurs CSS `100svh` / `100vh` ne correspondaient donc pas à la zone visible dans sa configuration.
+- **Correction réelle :** lecture de `window.visualViewport.height` et `offsetTop` à l'ouverture, mise à jour des variables CSS de la modale lors des événements `resize` et `scroll` du viewport visuel, retrait des écouteurs à la fermeture. Le texte continue de défiler séparément des actions fixes.
+- **Fichiers modifiés :** `index.html`, `contextual_tutorials.test.js`. Aucun changement du moteur, de l'économie, des règles ou des sauvegardes.
+- **Validation :** suite complète #52171048948 sur SHA `1e3487c171ba86897f760bf462ea07cc214aa2ac` : **460 réussis / 0 échec**.
+- **Déploiement :** Render confirme ce SHA LIVE.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V381_2026-12-27.md`.
+- **Limite :** aucune manipulation physique de l'iPhone ; le prochain retour utilisateur doit confirmer la géométrie réelle. Si le défaut persiste, mesurer les valeurs du viewport directement sur Safari au lieu de changer encore les hypothèses CSS.
+- **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
