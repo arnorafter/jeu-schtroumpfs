@@ -31,6 +31,12 @@ test('save validation rejects duplicate animal identities',()=>{
  assert.ok(result.issues.some(x=>x.code==='duplicate_animal_identity'));
 });
 
+test('save validation accepts identical canonical and legacy aliases on one animal',()=>{
+ const state={people:[],missions:[],animals:[{id:'A1',animalId:'A1',missionId:null,available:true}]};
+ const result=E.parseSaveState(JSON.stringify(state));
+ assert.equal(result.ok,true,JSON.stringify(result.issues||result));
+});
+
 test('animal records without mission reservations remain valid',()=>{
  const state={people:[],missions:[],animals:[{id:'A1',missionId:null}]};
  assert.equal(E.parseSaveState(JSON.stringify(state)).ok,true);
