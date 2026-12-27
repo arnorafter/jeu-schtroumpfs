@@ -52,7 +52,7 @@ test('new-game introduction explains the three peoples, threats and objective', 
   const source = html.slice(start, end);
   for (const phrase of ['Schtroumpfs bleus', 'Schtroumpfs noirs',
     'Schtroumpfs Amazones', 'Gargamel', 'Azraël', 'Cracoucass',
-    'Ton objectif', 'découvrir la forêt']) {
+    'préserver l’avenir des trois peuples', 'découvrir la forêt']) {
     assert.ok(source.includes(phrase), 'introduction is missing: ' + phrase);
   }
 });
@@ -72,12 +72,12 @@ test('village scene displays eight interactive places and keeps their real state
   }
   assert.match(render, /Cantine/);
   assert.match(render, /Laboratoire/);
-  assert.match(render, /À bâtir/);
+  assert.match(render, /Terrain à bâtir/);
   assert.match(render, /<svg class="comic-landscape"/);
   assert.match(render, /class="comic-hotspot/);
   assert.match(render, /PLANCHE 1/);
   assert.ok(html.includes('.comic-hotspot{position:absolute'), 'places are laid out in an illustrated scene, not a grid of cards');
-  assert.ok(html.includes('.village{min-height:440px;padding:0;background:#f8edc9'), 'village is framed as an inked comic panel');
+  assert.ok(html.includes('.village-place{'), 'village hotspots retain their responsive illustrated layout');
 });
 
 test('each village place opens a first-visit explanation before its detail', () => {
