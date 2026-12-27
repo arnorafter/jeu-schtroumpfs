@@ -3558,3 +3558,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Limites explicites :** laboratoire visible mais son bâtiment physique n'est pas encore constructible ; les recherches restent dans l'onglet Recherche. Pas encore d'illustrations artistiques détaillées, d'animations de déplacement ni de voix audio françaises. Tests navigateur iPhone/PC et déploiement Render non vérifiés.
 - **Avancement officiel :** inchangé, aucun pourcentage ni dénominateur modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût ou paramètre de facturation touché.
 - **Prochaine étape :** récupérer les résultats CI exacts, puis développer des Schtroumpfs animés dans la clairière et rendre la cantine et le laboratoire pleinement fonctionnels dans la simulation.
+
+
+### V377 — compléments d'immersion et validation finale · 27 décembre 2026
+
+- **Voix des personnages :** ajout d'un bouton « Écouter » sur l'accueil et les tutoriels de première découverte. La lecture utilise la synthèse vocale française du navigateur ; la hauteur varie selon le personnage (Schtroumpfette, Grand Schtroumpf, Schtroumpf à lunettes, etc.). Il s'agit de voix de synthèse locales disponibles sur l'appareil, pas de doublages officiels. Commit applicatif : `c8291bc21b9d4f8739df64bf379eb21d2f008c45`.
+- **Vie du village :** légère animation de balancement sur les Schtroumpfs visibles dans la clairière. Commit de compatibilité des tests isolés : `2a30e51b9636cde73f51e232d8fdcb62b6d27ffd`.
+- **Corrections vérifiées :** les essais CI intermédiaires ont révélé et permis de corriger les défauts de template littéral, de contexte `window` absent dans les tests isolés et de correspondance des clics sur les lieux.
+- **Validation finale :** suite complète #52165712604 sur le commit exact `d5ae25eb93f3758b8bb19ecf5d176608f516766a` : **457/457 réussis, 0 échec, 0 ignoré**. Trois workflows ciblés (provisions animales, affectations/repos, recherche active) SUCCESS sur le commit applicatif `2a30e51b9636cde73f51e232d8fdcb62b6d27ffd`.
+- **Déploiement :** Render confirme le commit `d5ae25eb93f3758b8bb19ecf5d176608f516766a` LIVE sur `https://jeu-schtroumpfs.onrender.com`. Le service reste lié à `develop/bloc1-v136` avec déploiement automatique existant ; aucune modification d'offre ou de facturation.
+- **Limites maintenues :** les personnages ne se déplacent pas encore librement ; les voix ne sont pas des doublages officiels ; le laboratoire est visible mais pas encore constructible comme bâtiment physique. Pas de test manuel sur iPhone/PC.
+- **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
