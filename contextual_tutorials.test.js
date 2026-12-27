@@ -101,7 +101,7 @@ test('welcome and first-time tutorials can be spoken with French browser voices'
     'window.currentNarrator={speaker:voice.speaker,message:voice.message}',
     'class="secondary narrator-play" onclick="speakCurrentNarrator()">🔊 Écouter le personnage',
     'class="secondary narrator-play" onclick="speakCurrentNarrator()">🔊 Écouter',
-    'window.speechSynthesis.resume()',
+    'synthesis.resume()',
     'utterance.onstart=()=>setStatus(\'Lecture en cours…\')',
     'utterance.onerror=(event)=>',
     'aria-live="polite"',
