@@ -673,3 +673,24 @@ test('AI weather delay is not added when the companion ration cannot be paid',()
  assert.equal(a.food,0);
  assert.equal(a.missions[0].animalProvisions,1);
 });
+
+
+test('stale expedition return cannot release an animal reserved by another mission',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:0,wood:0,fibres:0,
+  people:[{id:'P1',missionId:'M1',fatigue:20,skill:1,health:100}],
+  animals:[{id:'A1',species:'squirrel',health:100,trust:60,fatigue:15,available:false,missionId:'M2'}],
+  missions:[
+   {id:'M1',team:[0],animalId:'A1',remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'},
+   {id:'M2',team:[],animalId:'A1',remaining:2,nodeId:'meadow',route:{nodes:[]},resource:'wood'}
+  ],
+  knownNodes:['village','clearing','meadow'],
+  localNodes:{clearing:{id:'clearing',stock:0,discovered:true},meadow:{id:'meadow',stock:0,discovered:true}}
+ };
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(result.completed.length,1);
+ assert.equal(actor.animals[0].missionId,'M2','the live reservation must remain untouched');
+ assert.equal(actor.animals[0].available,false);
+ assert.equal(actor.animals[0].fatigue,15,'a stale return must not apply return fatigue');
+ assert.equal(actor.missions.some(m=>m.id==='M2'),true);
+});
