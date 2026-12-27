@@ -1,3 +1,12 @@
+## V347 — test comportemental des affinités de personnalité · 27 décembre 2026
+
+- **Travail réalisé :** renforcement du test du panneau des traits. Le test exécute réellement le formateur d'affinités extrait de l'interface, avec un moteur de test isolé, au lieu de vérifier uniquement la présence de quelques chaînes dans le HTML.
+- **Cas vérifiés :** alias français accentué (« curieux »), effet positif sur plusieurs métiers, effet négatif (« maladroit »), trait général (« travailleur ») et trait inconnu ignoré. Les valeurs du moteur de jeu ne sont pas modifiées.
+- **Fichier modifié :** `resident_trait_editor.test.js`.
+- **Validation :** workflow complet lancé sur le commit exact [9b2b39b3](https://github.com/arnorafter/jeu-schtroumpfs/commit/9b2b39b3afa60793b83c01072d76f2f6273061fd), run [#52030988043](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52030988043). Résultat final à confirmer après exécution ; ne pas assimiler le lancement du workflow à une réussite.
+- **Périmètre et progression :** Bloc 1 uniquement. Aucun pourcentage métier modifié ; aucune règle économique ni valeur d'équilibrage retouchée. Bloc 2 fermé. Aucun coût ni changement de facturation.
+- **Prochaine tâche :** vérifier et consolider la cohérence des effets de personnalité entre moteur, fiches habitants et calcul réel de production, puis couvrir les interactions avec des tests d'intégration.
+
 ## V346 — affinités des traits visibles sur les fiches habitants · 27 décembre 2026
 
 - **Amélioration jouable :** la fiche de chaque habitant présente désormais les métiers associés à ses traits de personnalité. Les libellés français (y compris les accents) sont reliés aux effets déjà définis dans le moteur ; les métiers sont affichés avec leurs noms compréhensibles dans l'interface.
