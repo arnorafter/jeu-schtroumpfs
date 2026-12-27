@@ -123,3 +123,38 @@ test('reservation and release accept either stable alias while preserving the ca
   assert.equal(animal.missionId,null);
   assert.equal(actor.missions[0].animalId,null);
 });
+
+
+test('legacy alias shared by multiple animals is never migrated to an arbitrary mission owner',()=>{
+  const state={
+    faction:'blue',
+    people:[],
+    animals:[
+      {id:'owl-canonical-1',animalId:'owl-legacy-shared',species:'owl',available:false,health:90,trust:75,fatigue:10,missionId:'M-ambiguous'},
+      {id:'owl-canonical-2',animalId:'owl-legacy-shared',species:'owl',available:false,health:80,trust:65,fatigue:15,missionId:'M-ambiguous'}
+    ],
+    missions:[{id:'M-ambiguous',team:[],animalId:null}],
+    ai:[]
+  };
+  const parsed=E.parseSaveState(JSON.stringify(state));
+  assert.equal(parsed.ok,false);
+  assert.equal(parsed.reason,'invalid_workforce_reservations');
+  assert.ok(parsed.issues.some(issue=>issue.code==='orphan_animal_reservation'));
+});
+
+test('mission-side legacy alias shared by multiple animals is not rewritten by array order',()=>{
+  const state={
+    faction:'blue',
+    people:[],
+    animals:[
+      {id:'owl-canonical-a',animalId:'owl-legacy-duplicate',species:'owl',available:false,health:90,trust:75,fatigue:10,missionId:null},
+      {id:'owl-canonical-b',animalId:'owl-legacy-duplicate',species:'owl',available:false,health:80,trust:65,fatigue:15,missionId:null}
+    ],
+    missions:[{id:'M-ambiguous-side',team:[],animalId:'owl-legacy-duplicate'}],
+    ai:[]
+  };
+  const parsed=E.parseSaveState(JSON.stringify(state));
+  assert.equal(parsed.ok,false);
+  assert.equal(parsed.reason,'invalid_workforce_reservations');
+  assert.ok(parsed.issues.some(issue=>issue.code==='orphan_animal_reservation'));
+});
