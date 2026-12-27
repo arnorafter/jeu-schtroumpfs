@@ -49,3 +49,26 @@ test('animals sharing a legacy alias are both quarantined during care',()=>{
   assert.ok(actor.animals.every(animal=>animal.identityConflict===true&&animal.available===false));
   assert.equal(actor.food,20);
 });
+
+test('animal care restores an animal after its legacy identity collision is removed',()=>{
+  const actor={
+    food:20,
+    animals:[
+      {id:'owl-canonical',animalId:'legacy-shared',species:'owl',available:true,health:90,trust:70,fatigue:10},
+      {id:'stork-canonical',animalId:'legacy-shared',species:'stork',available:true,health:90,trust:70,fatigue:10}
+    ]
+  };
+  E.careAnimals(actor);
+  assert.ok(actor.animals.every(animal=>animal.identityConflict===true));
+  assert.ok(actor.animals.every(animal=>animal.available===false));
+
+  actor.animals.pop();
+  const result=E.careAnimals(actor);
+  assert.equal(result.fed,1);
+  assert.equal(result.shortage,0);
+  assert.equal(result.cost,0.5);
+  assert.equal(actor.food,19.5);
+  assert.equal(actor.animals[0].identityConflict,false);
+  assert.equal(actor.animals[0].available,true);
+  assert.equal(actor.animals[0].trust,72);
+});
