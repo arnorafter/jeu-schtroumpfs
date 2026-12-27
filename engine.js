@@ -992,7 +992,7 @@
     if(mission)mission.animalId=animalIdentity;
     return {ok:true,animal,mission:mission||null};
   }
-  function releaseAnimalFromMission(actor,animalId){
+  function releaseAnimalFromMission(actor,animalId,expectedMissionId=null){
     if(animalId==null||String(animalId).trim()==='')return null;
     const matches=(actor.animals||[]).filter(a=>a&&[a.id,a.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(animalId)));
     // Never release an arbitrary record when a persisted identity is ambiguous.
@@ -1000,6 +1000,8 @@
     const animal=matches[0];
     const animalIdentity=animal.id??animal.animalId;
     const missionId=animal.missionId==null?null:String(animal.missionId);
+    // A stale mission record must never release a companion reserved by another expedition.
+    if(expectedMissionId!=null&&missionId!==String(expectedMissionId))return null;
     const identityKeys=[animal.id,animal.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String);
     if(missionId!==null)(actor.missions||[]).forEach(m=>{if(m&&String(m.id)===missionId&&m.animalId!=null&&identityKeys.includes(String(m.animalId)))m.animalId=null;});
     animal.missionId=null;animal.fatigue=clamp((animal.fatigue||0)+12,0,100);animal.available=animal.health>=35&&animal.trust>=25&&animal.fatigue<85;return animal;
@@ -1310,7 +1312,7 @@
         if(context.sharedWorld){const worldResult=updateSharedWorldDiscovery(context.sharedWorld,actor.faction,m.route?.nodes||[m.nodeId],context.year||1,context.monthIndex||0);actor.lastWorldDiscoveries=worldResult;actor.knownRivals=[...(context.sharedWorld.sightingsBy?.[actor.faction]||[])];actor.contactedRivals=[...(context.sharedWorld.contactsBy?.[actor.faction]||[])];}
         // Le compagnon et les éclaireurs rentrent; leur fatigue est individuelle.
         teamIndexes.forEach(i=>{const p=actor.people?.[i];if(p){delete p.missionId;p.fatigue=clamp((p.fatigue||0)-3,0,100);p.skill=clamp((p.skill||1)+.05,1,5);}});
-        if(m.animalId!=null)releaseAnimalFromMission(actor,m.animalId);
+        if(m.animalId!=null)releaseAnimalFromMission(actor,m.animalId,m.id);
         const offer=animalEncounter(actor,m.nodeId,random);
         if(offer&&(actor.food||0)>=(actor.pop||0)*1.2+2){const adopted=adoptAnimal(actor,offer);if(adopted.ok)actor.lastAIAction=`Expédition revenue : ${result.gain} ${result.resource||'ressources'} et rencontre avec un ${offer.name.toLowerCase()} accueilli.`;else actor.lastAIAction=`Expédition revenue : ${result.gain} ${result.resource||'ressources'}.`;}
         else actor.lastAIAction=`Expédition revenue de ${m.nodeId} : ${result.gain} ${result.resource||'ressources'} rapportées.`;
