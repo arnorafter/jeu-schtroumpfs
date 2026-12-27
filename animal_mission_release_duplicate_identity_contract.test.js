@@ -28,3 +28,16 @@ test('unique animal release clears its reservation and applies return fatigue',(
   assert.equal(result.available,true);
   assert.equal(actor.missions[0].animalId,null);
 });
+
+test('legacy animal alias releases its unique canonical reservation safely',()=>{
+  const actor={
+    animals:[{id:'owl-canonical',animalId:'owl-legacy',species:'owl',available:false,health:90,trust:70,fatigue:10,missionId:'M3'}],
+    missions:[{id:'M3',animalId:'owl-legacy'}]
+  };
+  const result=E.releaseAnimalFromMission(actor,'owl-legacy');
+  assert.equal(result,actor.animals[0]);
+  assert.equal(result.missionId,null);
+  assert.equal(result.fatigue,22);
+  assert.equal(result.available,true);
+  assert.equal(actor.missions[0].animalId,null);
+});
