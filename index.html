@@ -444,7 +444,7 @@ function showWelcome(){
   girls:{new:{speaker:'Saule',emoji:'🌳',tone:'bienveillante',message:'Bienvenue au village ! La forêt a beaucoup à nous apprendre. Avançons ensemble.'},resume:{speaker:'Tempête',emoji:'🏹',tone:'vive',message:'Te revoilà ! J’ai gardé un œil sur les sentiers. Voici ce qui s’est passé.'}}
  };
  const voice=(voices[state.faction]||voices.blue)[loadedFromSave?'resume':'new'];
- window.currentNarrator={speaker:voice.speaker,message:voice.message};
+ if(typeof window!=='undefined')window.currentNarrator={speaker:voice.speaker,message:voice.message};
  const news=Array.isArray(state.unreadNews)?state.unreadNews.slice(0,4):[];
  const newsMarkup=news.length?news.map(item=>'<div class="logrow">'+esc(item.text||'Un événement a été enregistré.')+'</div>').join(''):'<p class="small">Aucune nouvelle non lue pour le moment. Le village t’attend !</p>';
  const introduction=loadedFromSave?'<p>Les trois peuples poursuivent leur développement dans une forêt qui change avec les saisons. Consulte les nouvelles avant de reprendre tes décisions.</p>':'<div class="notice good story-intro"><b>Un monde à découvrir</b><p>Tu prends la tête d’un peuple qui doit bâtir un village, nourrir ses habitants, développer ses ateliers et son laboratoire, puis explorer une forêt immense. Les Schtroumpfs bleus, les Schtroumpfs noirs et les Schtroumpfs Amazones grandissent chacun de leur côté et peuvent se rencontrer.</p><p>La forêt cache des ressources, des animaux, des territoires inconnus et des dangers. Gargamel, Azraël et les Cracoucass peuvent menacer l’équilibre de ce monde. Il faudra apprendre à protéger ton peuple, nouer des relations et faire les bons choix.</p><p><b>Ton objectif :</b> faire prospérer ton peuple, découvrir la forêt, développer ses connaissances et ses défenses, puis contribuer à préserver l’avenir des trois peuples.</p></div>';
@@ -470,7 +470,7 @@ function tutorialOnce(key,speaker,emoji,title,message,action){
  state.tutorialsSeen=state.tutorialsSeen||{};
  if(state.tutorialsSeen[key]){if(action)action();return;}
  state.tutorialsSeen[key]=true;
- window.currentNarrator={speaker,message};
+ if(typeof window!=='undefined')window.currentNarrator={speaker,message};
  pendingTutorialAction=action||null;
  $('#modalroot').innerHTML='<div class="modalback tutorial-backdrop"><div class="modal tutorial-modal"><div class="season">'+emoji+' '+speaker+' · petit conseil</div><h2>'+title+'</h2><p>'+message+'</p><div class="modal-actions"><button class="secondary" onclick="speakCurrentNarrator()">🔊 Écouter</button><button onclick="continueTutorial()">Compris, je continue →</button></div></div></div>';
 }
