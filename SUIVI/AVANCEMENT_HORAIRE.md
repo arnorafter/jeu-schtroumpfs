@@ -3310,3 +3310,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Contrat identité animale [#52101880912](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52101880912) : SUCCESS sur le même commit ; **17/17 réussis, 0 échec, 0 ignoré**.
 - Les trois workflows ont terminé SUCCESS. L'échec initial de test sur 2fe02e9a est corrigé et ne subsiste pas sur le commit final testé.
 - V358 est donc validée techniquement. Le pourcentage général du Bloc 1 reste inchangé : aucune tâche de suivi ni aucun dénominateur n'a été recalculé dans cette livraison.
+
+## V359 — quarantaine des collisions entre identifiants canoniques et historiques · 27 décembre 2026
+
+- **État réel :** dépôt public et branche publiée `develop/bloc1-v136` confirmés. Le suivi V357 a été relu. La livraison V358 existe dans l'historique GitHub, mais son journal V357 consulté au démarrage ne contenait pas cette entrée ; les résultats annoncés précédemment doivent donc être distingués des preuves réellement récupérées pendant cette exécution.
+- **Anomalie constatée dans `careAnimals` :** le comptage ne portait que sur `id ?? animalId`. Une collision croisée — par exemple l'identifiant canonique d'un animal égal à l'ancien alias d'un autre — échappait au contrôle de soins. Les deux animaux pouvaient donc rester disponibles et recevoir des soins, alors que les fonctions de réservation détectent déjà plusieurs correspondances.
+- **Correction moteur publiée :** le contrôle compte désormais chaque identifiant non vide (`id` et `animalId`) et met en quarantaine tout animal dont au moins une clé est partagée. Les autres animaux continuent à recevoir leurs soins normalement.
+- **Tests ajoutés :** `animal_identity_cross_alias_care.test.js` couvre une collision entre le `id` d'un animal et le `animalId` d'un autre, ainsi qu'un alias historique partagé ; il vérifie aussi qu'un troisième animal non concerné reste soigné.
+- **Fichiers modifiés :** `engine.js` et `animal_identity_cross_alias_care.test.js`.
+- **Commits :** test `0f88188abaed8f3d0bcf6f1d6f4cc2b72fa7c93b` ; correction moteur `e85d0a1ab9daad2f2b0f7dc3d8b7165872732082`.
+- **Validation :** les workflows GitHub Actions ciblés ont été déclenchés sur le commit moteur `e85d0a1ab9daad2f2b0f7dc3d8b7165872732082`. Au moment de cette entrée, ils sont encore en cours ; la suite complète observée sur le commit de test `0f88188abaed8f3d0bcf6f1d6f4cc2b72fa7c93b` est également en cours. Aucun résultat SUCCESS n'est revendiqué avant la fin des exécutions.
+- **Prochaine étape :** récupérer le statut final et les journaux des workflows sur le commit moteur exact ; corriger toute régression et relancer la suite complète si nécessaire.
+- **Avancement métier :** pourcentage inchangé, aucune tâche du classeur ni aucun dénominateur recalculé. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, facturation ou paramètre de paiement touché.
