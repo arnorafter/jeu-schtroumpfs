@@ -1289,6 +1289,14 @@
         const skill=members.length?members.reduce((n,p)=>n+(p.skill||1),0)/members.length:1;
         const fatigue=members.length?members.reduce((n,p)=>n+(p.fatigue||0),0)/members.length:0;
         const weather=context.weather||'calm';
+        if(m.route&&!m.weatherDelayApplied&&weather!=='calm'){
+          const slowed=routeEstimate(m.route,weather);
+          if(slowed.roundTripDays-(m.travelDays||m.route.roundTripDays)>=15){
+            const ration=chargeExpeditionAnimalExtension(actor,m,1);
+            m.weatherDelayApplied=true;
+            if(ration.ok)m.remaining=Math.max(0,(Number(m.remaining)||0))+1;
+          }
+        }
         const outcome=resolveTravelMonth(m,{scoutSkill:skill,teamFatigue:fatigue,weather},random);
         m.risk=outcome.risk;
         if(outcome.incident){m.pendingDecision={incident:outcome.incident,weather};const choice=chooseAIExpeditionDecision(m,actor);if(choice)resolveExpeditionDecision(m,actor,choice);}
