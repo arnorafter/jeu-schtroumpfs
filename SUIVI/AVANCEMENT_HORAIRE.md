@@ -1,3 +1,14 @@
+## V351 — isoler le départage santé hors situation médicale · 27 décembre 2026
+
+- **État réel au démarrage :** branche publiée `develop/bloc1-v136` confirmée. Dernier commit métier antérieur : [39ba8cbd](https://github.com/arnorafter/jeu-schtroumpfs/commit/39ba8cbd61ccaf2750df72e91fc5ab49ed335ac9). Les décisions de continuité restent celles consignées dans ce suivi et les commentaires de `engine.js` ; aucun fichier de continuité séparé n'est présent à `SUIVI/CONTINUITE.md`.
+- **Résultat de la vérification V350 :** suite complète [#52050704398](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52050704398) échouée : 415/416, un seul échec dans `ai_health_allocation.test.js`. Les autres contrôles V350 sont SUCCESS. Le journal du job confirme que le test « AI prefers the healthier resident when fatigue, role and skills are equal » attendait `gardener` mais obtenait `rest`.
+- **Cause établie :** le test utilisait un résident à 75 de santé. Cette valeur déclenche correctement `medicalNeed` (santé inférieure à 90), donc la règle V350 neutralise le départage santé pour protéger les priorités de soin. L'attente du test ne correspondait pas au scénario « sans besoin médical » qu'il prétendait couvrir. Le moteur n'a pas été modifié.
+- **Correction du test :** santé du candidat moins robuste portée de 75 à 95, tout en conservant l'autre candidat à 100. Les deux candidats sont ainsi au-dessus du seuil médical ; le test vérifie réellement le départage santé en l'absence de besoin médical. Le test séparé de V350 continue de vérifier que ce départage est neutralisé en période de soins.
+- **Fichier modifié :** `ai_health_allocation.test.js` uniquement pour le code/test. Commit correctif [ab13eac0](https://github.com/arnorafter/jeu-schtroumpfs/commit/ab13eac0d35eae04027280ab2aba37f239c0327a).
+- **Tests après correction :** workflow complet GitHub Actions [#52056474358](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52056474358) déclenché sur le commit exact `ab13eac0d35eae04027280ab2aba37f239c0327a`. Au moment de ce relevé, le job `full-node-test-suite` est encore en file d'attente ; aucun résultat final n'est revendiqué. Aucun test local n'a été exécuté dans cette session.
+- **Prochaine étape obligatoire :** lire le résultat final et le journal du run #52056474358 ; si un test échoue, diagnostiquer et corriger avant toute nouvelle tâche.
+- **Avancement métier :** aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, facturation ou paramètre de paiement touché.
+
 ## V350 — préserver la priorité des soins pendant la reprise médicale · 27 décembre 2026
 
 - **État réel au démarrage :** branche publiée `develop/bloc1-v136` confirmée ; V349 était le dernier relevé. Le dépôt ne contient pas de `SUIVI/CONTINUITE.md` à cet emplacement ; décisions reprises du suivi et du moteur.
