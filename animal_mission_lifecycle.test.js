@@ -40,6 +40,13 @@ test('release clears both sides and leaves a valid save state',()=>{
 });
 
 
+test('mission-scoped release requires the active mission to still reference the companion',()=>{
+ const actor={animals:[{id:'A1',available:false,health:100,trust:60,fatigue:10,missionId:'M1'}],missions:[{id:'M1',animalId:null}]};
+ const before=JSON.stringify(actor);
+ assert.equal(E.releaseAnimalFromMission(actor,'A1','M1'),null);
+ assert.equal(JSON.stringify(actor),before,'orphaned reservation must not be released or fatigued');
+});
+
 test('duplicate resident index receives only one expedition decision effect',()=>{
  const a={people:[{id:'P1',missionId:'M1',fatigue:20,health:100}],med:0};
  const mission={id:'M1',team:[0,0],remaining:2,pendingDecision:{incident:'detour'}};
