@@ -72,3 +72,15 @@ test('player expedition success message discloses the prepaid team and animal pr
  assert.match(expedition,/Provisions débitées : \$\{provisions\} au total/);
  assert.match(expedition,/animalProvisions\} pour \$\{companion\.name\}/);
 });
+
+
+test('weather extension tops up one month of animal provisions before extending a player mission',()=>{
+ const start=html.indexOf('function advanceMissions(){');
+ const end=html.indexOf('\n }',start);
+ const advance=html.slice(start,end);
+ const charge=advance.indexOf('chargeExpeditionAnimalExtension(state,m,1)');
+ const extend=advance.indexOf('m.remaining+=1');
+ assert.ok(charge>=0,'weather extension must call the engine provision top-up');
+ assert.ok(extend>charge,'mission duration must only increase after the animal ration is secured');
+ assert.match(advance,/if\(ration\.ok\)/);
+});
