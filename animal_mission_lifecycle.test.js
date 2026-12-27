@@ -632,7 +632,7 @@ test('animal-free expedition delays do not charge animal provisions',()=>{
 
 test('AI expedition presses on instead of adding an unfunded animal delay',()=>{
  const a=actor();
- a.aiIndex=0;a.pop=4;a.food=0;a.wood=10;a.fibres=10;a.stone=10;a.med=0;
+ a.aiIndex=0;a.pop=4;a.food=1;a.wood=10;a.fibres=10;a.stone=10;a.med=0;
  a.people=[];
  a.animals[0].missionId='M1';a.animals[0].available=false;
  a.missions[0]={id:'M1',team:[],remaining:2,animalId:'A1',pendingDecision:{incident:'detour'},animalProvisions:1,totalProvisions:1,nodeId:'clearing',resource:'wood'};
@@ -641,7 +641,7 @@ test('AI expedition presses on instead of adding an unfunded animal delay',()=>{
  assert.equal(a.missions[0].pendingDecision,null,'AI must resolve the incident instead of remaining blocked');
  assert.equal(a.missions[0].lastDecision,'press_on');
  assert.equal(a.missions[0].remaining,1);
- assert.equal(a.food,0,'no unpaid ration may be charged');
+ assert.equal(a.food,1,'no unpaid ration may be charged');
  assert.equal(a.animals[0].missionId,'M1','the companion remains assigned until return');
  assert.equal(result.completed.length,0);
 });
