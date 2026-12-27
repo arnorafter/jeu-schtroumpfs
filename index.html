@@ -61,11 +61,12 @@ function seasonIndex(){return Math.floor(state.month/3)}function mindex(){return
 function renderVillageResidents(){
  const people=Array.isArray(state.people)?state.people:[];
  if(!people.length)return '<span class="resident-empty">Le village attend ses premiers habitants…</span>';
- const visible=people.slice(0,12).map(p=>{
+ const visiblePeople=people.slice(0,12);
+ const visible=visiblePeople.map(p=>{
   const job=p.missionId?'En expédition':jobName(effectiveJob(p));
   return '<span class="smurf-person" title="'+esc(p.name)+' · '+esc(job)+'" aria-label="'+esc(p.name)+' : '+esc(job)+'"><span class="smurf" aria-hidden="true">'+esc(p.emoji||'🧑🏻‍🌾')+'</span><span class="resident-meta"><b>'+esc(p.name||'Schtroumpf')+'</b><small>'+esc(job)+'</small></span></span>';
  }).join('');
- const remaining=people.length-visible.length;
+ const remaining=people.length-visiblePeople.length;
  return visible+(remaining>0?'<span class="resident-empty">+'+remaining+' autres habitants</span>':'');
 }
 function renderVillageScene(){
