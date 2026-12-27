@@ -1,3 +1,14 @@
+## V360 — corriger l'assertion de non-régression des identités animales · 27 décembre 2026
+
+- **État réel :** branche `develop/bloc1-v136` vérifiée ; tête avant correction `5feecf1e730d8eb72c9c2cd55be6fc27aceb75f8`. L'entrée V359 et le moteur `careAnimals` ont été relus.
+- **Résultat réel de V359 :** les cinq validations ciblées sur le commit moteur `e85d0a1ab9daad2f2b0f7dc3d8b7165872732082` sont SUCCESS. La suite complète #52108260248 a échoué : 427/428 réussis, un seul échec dans `animal_identity_cross_alias_care.test.js`.
+- **Cause exacte :** le test attendait `identityConflict === false` pour un troisième animal sans conflit. Le moteur laisse légitimement cette propriété non définie lorsqu'il n'y a pas de conflit ; le test vérifiait une représentation interne plus stricte que le contrat fonctionnel. Le contrôle `result.fed === 1` prouve déjà que le troisième animal reste éligible aux soins.
+- **Correction du test :** remplacer l'assertion stricte par `assert.notEqual(identityConflict, true)`, ce qui vérifie le contrat utile : le troisième animal n'est pas mis en quarantaine, sans exiger une propriété false artificiellement initialisée. Aucun changement moteur ni règle de jeu.
+- **Fichier modifié :** `animal_identity_cross_alias_care.test.js`. Commit de correction : `356e0848c652d10a54b0a92f96261dbb8f958a0a`.
+- **Validation :** le push déclenche le workflow complet existant `.github/workflows/full-suite.yml`. Le résultat final et le commit exact seront consignés après vérification des journaux ; aucun succès n'est revendiqué à ce stade.
+- **Prochaine étape :** récupérer le résultat complet sur le nouveau commit ; si succès, poursuivre l'audit des collisions d'identité sur les chemins de retour et de sauvegarde.
+- **Avancement métier :** pourcentage inchangé ; aucune tâche clôturée par cette correction d'assertion. Bloc 1 uniquement, Bloc 2 fermé. Aucun coût, facturation ou paramètre de paiement touché.
+
 ## V357 — migrer les anciennes identités animales vers l'identité canonique · 27 décembre 2026
 
 - **État réel au démarrage :** dépôt public confirmé, branche publiée `develop/bloc1-v136`. Le suivi V355, le moteur et les contrats d'identité animale ont été relus. La livraison V356 sur le plafond de main-d'œuvre est présente dans l'historique GitHub ; le workflow complet #52080828260 est SUCCESS sur le commit `85094417be5d1d1ae441840ca9eb705fd1efca2d` (424 tests).
