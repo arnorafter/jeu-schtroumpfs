@@ -33,7 +33,7 @@ test('trait affinity display resolves French accents and preserves negative mét
   const vm=require('node:vm');
   const start=html.indexOf('function traitEffectSummary(traits){');
   assert.notEqual(start,-1,'trait affinity formatter exists');
-  const end=html.indexOf('\\n}',start);
+  const end=html.indexOf('\n}',start);
   assert.notEqual(end,-1,'trait affinity formatter closes');
   const source=html.slice(start,end+2);
   const context={window:{SmurfEngine:{
