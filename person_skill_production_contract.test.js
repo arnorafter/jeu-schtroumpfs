@@ -40,3 +40,33 @@ test('care skill changes real monthly medicine production',()=>{
  assert.equal(result.effectiveJobs.healer,1.05);
  assert.ok(Math.abs(actor.med-0.2*1.05)<1e-9);
 });
+
+
+test('personality traits affect real monthly production, not only the profile score',()=>{
+ const neutral=settlement({id:'N1',job:'gatherer',health:100,fatigue:0,skill:1});
+ const curious=settlement({id:'C2',job:'gatherer',health:100,fatigue:0,skill:1,traits:['curieux']});
+ const neutralResult=E.monthly(neutral,0,'blue',{});
+ const curiousResult=E.monthly(curious,0,'blue',{});
+ assert.ok(curiousResult.effectiveJobs.gatherer>neutralResult.effectiveJobs.gatherer);
+ assert.ok(curiousResult.foodProd>neutralResult.foodProd);
+ assert.ok(curious.food>neutral.food);
+});
+
+test('duplicate French and canonical personality labels do not inflate monthly production',()=>{
+ const single=settlement({id:'C3',job:'gatherer',health:100,fatigue:0,skill:1,traits:['curieux']});
+ const duplicate=settlement({id:'C4',job:'gatherer',health:100,fatigue:0,skill:1,traits:['curieux','curious','curieux']});
+ const singleResult=E.monthly(single,0,'blue',{});
+ const duplicateResult=E.monthly(duplicate,0,'blue',{});
+ assert.equal(duplicateResult.effectiveJobs.gatherer,singleResult.effectiveJobs.gatherer);
+ assert.equal(duplicateResult.foodProd,singleResult.foodProd);
+ assert.equal(duplicate.food,single.food);
+});
+
+test('resident fatigue and health still reduce production after personality bonuses',()=>{
+ const rested=settlement({id:'R1',job:'gatherer',health:100,fatigue:0,skill:1,traits:['curieux']});
+ const tired=settlement({id:'T1',job:'gatherer',health:80,fatigue:80,skill:1,traits:['curieux']});
+ const restedResult=E.monthly(rested,0,'blue',{});
+ const tiredResult=E.monthly(tired,0,'blue',{});
+ assert.ok(tiredResult.effectiveJobs.gatherer<restedResult.effectiveJobs.gatherer);
+ assert.ok(tiredResult.foodProd<restedResult.foodProd);
+});
