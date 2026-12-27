@@ -3594,3 +3594,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Limites :** pas encore de déplacements libres entre bâtiments ni d'animations de travail propres à chaque métier ; pas de test manuel sur appareils iPhone/PC.
 - **Prochaine priorité :** faire apparaître les activités réelles des habitants à la cantine, aux potagers et à l'atelier, puis relier leurs déplacements à ces lieux.
 - **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
+
+
+## V379 — correction de la fenêtre d’accueil mobile · 27 décembre 2026
+
+- **État réel au démarrage :** branche `develop/bloc1-v136`, tête `1071f17f88195f115b78d662a6fe0e94d142a8d6`. Lecture de la continuité et du rapport V378 ; inspection de la capture iPhone et du code réel de `showWelcome()`.
+- **Défaut reproduit dans le code :** la modale d'accueil était centrée sans hauteur maximale ni défilement, ce qui plaçait les boutons de sortie hors de la zone visible sur petit écran.
+- **Correction concrète :** ajout d'un conteneur mobile défilant, gestion des zones de sécurité iOS, hauteur maximale basée sur `100dvh`, défilement tactile interne de la carte. Les boutons « Être accompagné » et « Entrer dans le village » sont conservés.
+- **Fichiers modifiés :** `index.html`, `contextual_tutorials.test.js`. Aucun changement du moteur, de l'économie, des règles, des sauvegardes ou des coûts.
+- **Validation :** suite complète #52168986730 sur SHA `0e1d32ba0abe0c752853ebf8b1785296fc5faaf0` : **460 réussis / 0 échec / 0 ignoré**. Le nouveau test mobile est passé.
+- **Déploiement :** Render confirme le commit `0e1d32ba0abe0c752853ebf8b1785296fc5faaf0` LIVE.
+- **Rapport détaillé :** `SUIVI/LIVRAISON_BLOC1_V379_2026-12-27.md`.
+- **Vérification restante :** demander à l'utilisateur de recharger sur iPhone et de confirmer que la carte défile et que le bouton final est accessible ; aucun appareil physique n'a été piloté par cette exécution.
+- **Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé.** Aucun coût, paiement ou paramètre de facturation touché.
