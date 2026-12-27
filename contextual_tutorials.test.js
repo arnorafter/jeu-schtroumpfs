@@ -66,7 +66,7 @@ test('village scene displays eight interactive places and keeps their real state
   const render = new Function('state', source + '; return renderVillageScene;')({
     houses: 8,
     buildings: { kitchen: 1, garden: 2, warehouse: 1, workshop: 0 },
-  });
+  })();
   for (const id of ['homes','kitchen','garden','warehouse','workshop','laboratory','infirmary','watch']) {
     assert.match(render, new RegExp('openVillagePlace\\(' + id + '\\)'));
   }
