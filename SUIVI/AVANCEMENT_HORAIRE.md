@@ -1,3 +1,5 @@
+- **Correction après retour CI :** le contrôle ciblé sur le commit intermédiaire `71d5729c25a00f7339304bd8126f104f21009873` a révélé un ancien test qui attendait le code générique `orphan_animal_reservation`. Avec la détection plus précise des deux alias, le résultat correct est `duplicate_animal_identity`. L'assertion existante a été mise à jour pour vérifier ce diagnostic explicite. Commit du test corrigé : `dba7c87dd298dbcb2b838eb3b64720e3a93352fb`. Le résultat du test ciblé sur ce dernier commit reste à récupérer.
+
 ## V362 — détecter les collisions entre identifiants animaux canoniques et legacy · 27 décembre 2026
 
 - **État réel :** dépôt et branche publiée `develop/bloc1-v136` vérifiés. Tête au démarrage : `e8d49c6d4c84e336406f56e73ea691f8b16e7536`. Les fichiers de continuité disponibles (README, suivi, moteur et tests de réservation/libération/sauvegarde) ont été relus.
