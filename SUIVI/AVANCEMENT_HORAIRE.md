@@ -1,3 +1,15 @@
+## V349 — départage des habitants par état de santé dans l'IA · 27 décembre 2026
+
+- **État du dépôt au départ :** branche publiée `develop/bloc1-v136` confirmée. Dernier commit antérieur à cette tâche : [39ba8cbd](https://github.com/arnorafter/jeu-schtroumpfs/commit/39ba8cbd61ccaf2750df72e91fc5ab49ed335ac9). Le fichier de continuité `CONTINUITE.md` n'existe pas à la racine ; les décisions et priorités ont donc été reprises du relevé de suivi et des commentaires du moteur.
+- **Tâche Bloc 1 :** améliorer le départage de l'IA lorsque deux habitants ont la même fatigue, le même rôle utile et des compétences comparables. L'habitant en meilleure santé est désormais préféré, ce qui évite d'exposer inutilement un résident fragile lorsque le choix est autrement équivalent.
+- **Règle conservée :** la fatigue reste prioritaire sur la santé ; le rôle recherché reste prioritaire avant le départage de santé ; les contrôles d'aptitude, de santé minimale, de blessure et le plafond collectif de 60 % restent inchangés. Aucun coefficient de production ni seuil n'a été modifié.
+- **Fichiers modifiés :** `engine.js` (tri de la sélection IA) et nouveau `ai_health_allocation.test.js` (deux tests : préférence de meilleure santé à fatigue égale ; fatigue toujours prioritaire sur la santé).
+- **Commits :** moteur [b65f555e](https://github.com/arnorafter/jeu-schtroumpfs/commit/b65f555eb29bf7fb15a9c0c9c2a172b9ba4e0448) ; tests [5c2ee11e](https://github.com/arnorafter/jeu-schtroumpfs/commit/5c2ee11ead1f957cabb5e3ac9a680710c674bc87).
+- **Validation :** les workflows GitHub Actions ont été déclenchés sur le commit exact `5c2ee11ead1f957cabb5e3ac9a680710c674bc87`. Les contrôles `active-research` (#52044099835) et `animal-mission-provisions` (#52044099829) sont SUCCESS. Au moment de ce relevé, `full-node-test-suite` (#52044099861), `legacy-rest-regressions` (#52044099845), `animal-identity` (#52044099855) et `monthly-identity` (#52044099971) sont encore en cours ; aucun résultat global n'est annoncé avant la fin et la lecture des journaux.
+- **Avancement métier :** aucun pourcentage modifié avant validation finale. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, facturation ou paramètre de paiement touché.
+- **Prochaine étape :** récupérer les statuts finaux et journaux de tous les workflows lancés sur `5c2ee11e`, corriger toute régression éventuelle et relancer les tests ; poursuivre ensuite l'audit de cohérence des affectations IA entre compétences, traits, fatigue et santé.
+ 
+
 ## V348 — résultat final des tests de production mensuelle · 27 décembre 2026
 
 - **Code testé :** commit [7ae2bbb3](https://github.com/arnorafter/jeu-schtroumpfs/commit/7ae2bbb3882a48d470622a2b1778066f72c35ac2), fichier `person_skill_production_contract.test.js`.
