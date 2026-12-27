@@ -148,7 +148,7 @@ test('welcome modal remains scrollable and its actions stay reachable on mobile 
   assert.match(html, /modalback welcome-backdrop/, 'welcome overlay uses its mobile-safe layout');
   assert.match(html, /\.welcome-backdrop\\{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto/);
   assert.match(html, /\.welcome-bubble\\{[^}]*max-height:calc\(100dvh - 48px\);overflow-y:auto/);
-  assert.match(html, /-webkit-overflow-scrolling:touch/);
+  assert.ok(html.includes('-webkit-overflow-scrolling:touch'), 'touch scrolling is enabled');
   const start = html.indexOf("$('#modalroot').innerHTML='<div class=\"modalback welcome-backdrop\"><div class=\"modal welcome-bubble\">");
   const end = html.indexOf("function speakCurrentNarrator()", start);
   assert.ok(start >= 0 && end > start, 'welcome modal markup is present');
