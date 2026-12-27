@@ -35,7 +35,7 @@
   function effectiveJob(personOrJob){const raw=typeof personOrJob==='string'?personOrJob:personOrJob?.job;return VALID_JOBS.has(raw)?raw:'rest';}
   function canWork(person,job=person?.job||'rest'){if(person?.identityConflict)return false;job=effectiveJob(job);const health=clamp(Number(person?.health??100),0,100);const fatigue=clamp(Number(person?.fatigue)||0,0,100);if(person?.missionId||job==='rest')return !person?.missionId;if(health<25||fatigue>=89)return false;if(PHYSICAL_JOBS.has(job)&&health<50)return false;if(PHYSICAL_JOBS.has(job)&&(Number(person?.injuryMonths)||0)>0)return false;return true;}
   function workforceLimit(population,fallbackCount=0){const raw=population??fallbackCount;const value=Number(raw);return Number.isFinite(value)?Math.max(0,Math.floor(value*.6)):0;}
-  function assignPerson(actor,personRef,job){const p=typeof personRef==='number'?actor.people?.[personRef]:actor.people?.find(x=>String(x.id??x.personId)===String(personRef));if(!p)return {ok:false,reason:'person_not_found'};if(Array.isArray(actor.people))normalizePersonIdentityConflicts(actor,'manual');if(p.identityConflict)return {ok:false,reason:'duplicate_identity'};if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'].includes(job))return {ok:false,reason:'invalid_job'};if(job==='research'){const ledger=actor.research;const active=ledger&&Array.isArray(ledger.projects)&&ledger.projects.some(project=>project&&project.id===ledger.activeProjectId);if(!active)return {ok:false,reason:'no_active_research'};}if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};if(job!=='rest'){const people=Array.isArray(actor.people)?actor.people:[];const totalWorkCap=workforceLimit(actor.pop,people.length);const missionWorkers=people.filter(person=>!!person.missionId&&!person.identityConflict).length;const workCap=Math.max(0,totalWorkCap-missionWorkers);const hasActiveResearch=!!(actor.research&&Array.isArray(actor.research.projects)&&actor.research.projects.some(project=>project&&project.id===actor.research.activeProjectId));const targetCandidate={...p,job};const candidates=people.map(person=>person===p?targetCandidate:person).filter(person=>!person.missionId&&!person.identityConflict&&effectiveJob(person)!=='rest'&&(effectiveJob(person)!=='research'||hasActiveResearch)&&canWork(person,effectiveJob(person))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));if(!candidates.slice(0,workCap).includes(targetCandidate))return {ok:false,reason:'workforce_capacity'};}p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
+  function assignPerson(actor,personRef,job){const matches=typeof personRef==='number'?(actor.people?.[personRef]?[actor.people[personRef]]:[]):(actor.people||[]).filter(x=>[x?.id,x?.personId].some(id=>id!=null&&String(id)===String(personRef)));if(matches.length>1)return {ok:false,reason:'duplicate_identity'};const p=matches[0];if(!p)return {ok:false,reason:'person_not_found'};if(Array.isArray(actor.people))normalizePersonIdentityConflicts(actor,'manual');if(p.identityConflict)return {ok:false,reason:'duplicate_identity'};if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'].includes(job))return {ok:false,reason:'invalid_job'};if(job==='research'){const ledger=actor.research;const active=ledger&&Array.isArray(ledger.projects)&&ledger.projects.some(project=>project&&project.id===ledger.activeProjectId);if(!active)return {ok:false,reason:'no_active_research'};}if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};if(job!=='rest'){const people=Array.isArray(actor.people)?actor.people:[];const totalWorkCap=workforceLimit(actor.pop,people.length);const missionWorkers=people.filter(person=>!!person.missionId&&!person.identityConflict).length;const workCap=Math.max(0,totalWorkCap-missionWorkers);const hasActiveResearch=!!(actor.research&&Array.isArray(actor.research.projects)&&actor.research.projects.some(project=>project&&project.id===actor.research.activeProjectId));const targetCandidate={...p,job};const candidates=people.map(person=>person===p?targetCandidate:person).filter(person=>!person.missionId&&!person.identityConflict&&effectiveJob(person)!=='rest'&&(effectiveJob(person)!=='research'||hasActiveResearch)&&canWork(person,effectiveJob(person))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));if(!candidates.slice(0,workCap).includes(targetCandidate))return {ok:false,reason:'workforce_capacity'};}p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
   function maintenance(actor){
     const b=actor.buildings||{};
     return {
@@ -48,19 +48,27 @@
     const identityGroups=new Map();
     people.forEach((p,i)=>{
       if(p.id==null)p.id=p.personId??((actor.faction||'village')+'-'+(i+1));
-      const id=String(p.id);
-      if(!identityGroups.has(id))identityGroups.set(id,[]);
-      identityGroups.get(id).push(p);
+      p.identityConflict=false;
+      const aliases=[...new Set([p.id,p.personId].filter(id=>id!=null&&String(id).trim()!=='').map(String))];
+      aliases.forEach(id=>{
+        if(!identityGroups.has(id))identityGroups.set(id,[]);
+        identityGroups.get(id).push(p);
+      });
     });
     // Manual selection may keep the first exact duplicate as canonical when no
-    // mission is involved. Monthly and AI allocation use strict quarantine:
-    // every duplicate copy is excluded from work and identity-sensitive effects.
+    // mission is involved. Monthly and AI allocation use strict quarantine.
+    // A collision across canonical/legacy aliases is always ambiguous: quarantine
+    // every affected resident instead of allowing array order to select a winner.
     identityGroups.forEach(group=>{
-      const rawAliases=new Set(group.map(p=>typeof p.id+':'+String(p.id)));
+      const uniqueGroup=[...new Set(group)];
+      if(uniqueGroup.length<2)return;
+      const crossAliasCollision=uniqueGroup.some(p=>p.id!=null&&p.personId!=null&&String(p.id)!==String(p.personId));
+      if(crossAliasCollision){uniqueGroup.forEach(p=>{p.identityConflict=true;});return;}
+      const rawAliases=new Set(uniqueGroup.map(p=>typeof p.id+':'+String(p.id)));
       const conflictFields=['name','job','role','missionId','health','fatigue','skill','illnessMonths','injuryMonths'];
-      const signatures=new Set(group.map(p=>JSON.stringify(conflictFields.map(key=>p[key]??null))));
-      const ambiguous=group.length>1&&(group.some(p=>!!p.missionId)||(mode==='monthly'&&signatures.size>1)||(mode==='manual'&&rawAliases.size>1));
-      group.forEach((p,index)=>{p.identityConflict=ambiguous||(index>0);});
+      const signatures=new Set(uniqueGroup.map(p=>JSON.stringify(conflictFields.map(key=>p[key]??null))));
+      const ambiguous=uniqueGroup.some(p=>!!p.missionId)||(mode==='monthly'&&signatures.size>1)||(mode==='manual'&&rawAliases.size>1);
+      uniqueGroup.forEach((p,index)=>{if(ambiguous||index>0)p.identityConflict=true;});
     });
   }
   function monthly(actor, month, faction, jobs, isAI=false){
@@ -212,11 +220,12 @@
     const missions=Array.isArray(state?.missions)?state.missions:[];
     const ids=new Map();
     people.forEach((person,index)=>{
-      const id=person?.id??person?.personId;
-      if(id==null||id==='')return;
-      const identity=String(id);
-      if(ids.has(identity))issues.push({code:'duplicate_person_identity',personId:id,index,firstIndex:ids.get(identity)});
-      else ids.set(identity,index);
+      const identities=[...new Set([person?.id,person?.personId].filter(id=>id!=null&&String(id).trim()!=='').map(String))];
+      identities.forEach(identity=>{
+        if(ids.has(identity)&&ids.get(identity)!==index){
+          issues.push({code:'duplicate_person_identity',personId:identity,index,firstIndex:ids.get(identity)});
+        }else if(!ids.has(identity))ids.set(identity,index);
+      });
     });
     const missionById=new Map();
     missions.forEach((mission,index)=>{
