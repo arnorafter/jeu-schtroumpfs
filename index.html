@@ -388,12 +388,16 @@ function resolveEvent(choice){let e=state.pendingEvent;if(!e)return;
 function showWelcome(){
  if(!state)return;
  if(state.pendingEvent||(state.eventQueue||[]).length){welcomeAfterEvents=true;return;}
- if(!loadedFromSave){showGuide(true);return;}
- const voices={blue:{speaker:'Grand Schtroumpf',emoji:'🧙',message:'Bon retour ! Voici les nouvelles du village.'},black:{speaker:'Éclaireur noir',emoji:'🔎',message:'Bon retour. Le clan a poursuivi ses activités.'},girls:{speaker:'Tempête',emoji:'🏹',message:'Bon retour ! Les sentiers sont sous surveillance.'}};
- const voice=voices[state.faction]||voices.blue;
+ const voices={
+  blue:{new:{speaker:'Schtroumpfette',emoji:'🌼',tone:'chaleureuse',message:'Bienvenue au village ! Ensemble, faisons grandir la clairière et veillons sur chacun.'},resume:{speaker:'Grand Schtroumpf',emoji:'🧙',tone:'sage',message:'Te revoilà ! Faisons le point sur ce qui s’est passé pendant ton absence.'}},
+  black:{new:{speaker:'Chef noir',emoji:'🌑',tone:'directe',message:'Bienvenue dans le clan. Restons attentifs, organisés et débrouillards.'},resume:{speaker:'Éclaireur noir',emoji:'🔎',tone:'vigilante',message:'Bon retour. J’ai surveillé les alentours et voici les nouvelles du clan.'}},
+  girls:{new:{speaker:'Saule',emoji:'🌳',tone:'bienveillante',message:'Bienvenue au village ! La forêt a beaucoup à nous apprendre. Avançons ensemble.'},resume:{speaker:'Tempête',emoji:'🏹',tone:'vive',message:'Te revoilà ! J’ai gardé un œil sur les sentiers. Voici ce qui s’est passé.'}}
+ };
+ const voice=(voices[state.faction]||voices.blue)[loadedFromSave?'resume':'new'];
+ if(!loadedFromSave&&typeof showGuide==='function'){showGuide(true);return;}
  const news=Array.isArray(state.unreadNews)?state.unreadNews.slice(0,4):[];
- const newsMarkup=news.length?news.map(item=>'<div class="logrow">'+esc(item.text||'Un événement a été enregistré.')+'</div>').join(''):'<p class="small">Aucune nouvelle non lue pour le moment.</p>';
- $('#modalroot').innerHTML='<div class="modalback"><div class="modal welcome-bubble"><div class="season">'+voice.emoji+' '+voice.speaker+'</div><h2>Bon retour au village !</h2><p>'+voice.message+'</p><div class="notice good"><b>Les nouvelles du village</b>'+newsMarkup+'</div><div class="modal-actions"><button class="secondary" onclick="showGuide()">Revoir le guide</button><button onclick="closeWelcome()">Continuer</button></div></div></div>';
+ const newsMarkup=news.length?news.map(item=>'<div class="logrow">'+esc(item.text||'Un événement a été enregistré.')+'</div>').join(''):'<p class="small">Aucune nouvelle non lue pour le moment. Le village t’attend !</p>';
+ $('#modalroot').innerHTML='<div class="modalback"><div class="modal welcome-bubble"><div class="season">'+voice.emoji+' '+voice.speaker+' · voix '+voice.tone+'</div><h2>'+(loadedFromSave?'Bon retour au village !':'Bienvenue dans la forêt !')+'</h2><p>'+voice.message+'</p><div class="notice good"><b>Les nouvelles du village</b>'+newsMarkup+'</div><p class="small">'+(news.length?news.length+' nouvelle(s) non lue(s) affichée(s), sur un maximum de quatre.':'Les prochains événements importants seront conservés ici.')+'</p><div class="modal-actions"><button class="secondary" onclick="showGuide()">Revoir le guide</button><button onclick="closeWelcome()">Continuer</button></div></div></div>';
 }
 function showGuide(firstStart=false){
  if(!state)return;
