@@ -3302,3 +3302,11 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation complémentaire :** workflow affectations/repos sur le commit moteur ac1be5b4 #52101820320 SUCCESS : 249/249. La suite complète sur f7b9b418 #52101880906 était encore en cours au moment de cette entrée ; son résultat final doit être récupéré avant de considérer V358 comme entièrement validée.
 - **Prochaine étape :** récupérer le statut final et le journal complet de la suite sur f7b9b418, corriger toute régression éventuelle, puis poursuivre l'audit des collisions d'identifiants dans les anciennes sauvegardes sans modifier les règles économiques ou le plafond de travail.
 - **Avancement métier :** aucun pourcentage modifié avant validation complète. Bloc 1 uniquement ; Bloc 2 fermé. Aucun coût, facturation ni paramètre de paiement touché.
+
+### Validation finale V358 — 27 décembre 2026
+
+- Suite complète [#52101880906](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52101880906) : SUCCESS sur le commit exact f7b9b418c09acd97a73a4f323d345010244f5393 ; checkout confirmé dans le journal ; **426/426 réussis, 0 échec, 0 ignoré**.
+- Régressions ciblées affectations/repos [#52101880956](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52101880956) : SUCCESS sur le même commit ; **251/251 réussis, 0 échec, 0 ignoré**.
+- Contrat identité animale [#52101880912](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52101880912) : SUCCESS sur le même commit ; **17/17 réussis, 0 échec, 0 ignoré**.
+- Les trois workflows ont terminé SUCCESS. L'échec initial de test sur 2fe02e9a est corrigé et ne subsiste pas sur le commit final testé.
+- V358 est donc validée techniquement. Le pourcentage général du Bloc 1 reste inchangé : aucune tâche de suivi ni aucun dénominateur n'a été recalculé dans cette livraison.
