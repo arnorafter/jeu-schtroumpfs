@@ -645,3 +645,31 @@ test('AI expedition presses on instead of adding an unfunded animal delay',()=>{
  assert.equal(a.animals[0].missionId,'M1','the companion remains assigned until return');
  assert.equal(result.completed.length,0);
 });
+
+
+test('AI weather delay extends the route only after one more animal ration is secured',()=>{
+ const a=actor();
+ a.aiIndex=0;a.pop=4;a.food=1;a.people=[];
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions=[{id:'M1',team:[],remaining:2,animalId:'A1',nodeId:'clearing',resource:'wood',route:{roundTripDays:60,weather:'calm',risk:0,months:2,nodes:['village','clearing']},animalProvisions:1,totalProvisions:1}];
+ a.localNodes={clearing:{id:'clearing',res:'wood',stock:10}};
+ E.advanceAIMissions(a,{seed:1,weather:'storm',monthIndex:1},()=>0.99);
+ assert.equal(a.missions[0].weatherDelayApplied,true);
+ assert.equal(a.missions[0].remaining,2,'weather adds one month while the normal monthly travel tick removes one');
+ assert.equal(a.food,0.5);
+ assert.equal(a.missions[0].animalProvisions,1.5);
+ assert.equal(a.missions[0].totalProvisions,1.5);
+});
+
+test('AI weather delay is not added when the companion ration cannot be paid',()=>{
+ const a=actor();
+ a.aiIndex=0;a.pop=4;a.food=0;a.people=[];
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions=[{id:'M1',team:[],remaining:2,animalId:'A1',nodeId:'clearing',resource:'wood',route:{roundTripDays:60,weather:'calm',risk:0,months:2,nodes:['village','clearing']},animalProvisions:1,totalProvisions:1}];
+ a.localNodes={clearing:{id:'clearing',res:'wood',stock:10}};
+ E.advanceAIMissions(a,{seed:1,weather:'storm',monthIndex:1},()=>0.99);
+ assert.equal(a.missions[0].weatherDelayApplied,true);
+ assert.equal(a.missions[0].remaining,1,'without the extra ration the mission keeps its original deadline');
+ assert.equal(a.food,0);
+ assert.equal(a.missions[0].animalProvisions,1);
+});
