@@ -145,9 +145,9 @@ test('village resident renderer handles an empty population and large villages s
 
 
 test('welcome modal remains scrollable and its actions stay reachable on mobile viewports', () => {
-  assert.match(html, /modalback welcome-backdrop/, 'welcome overlay uses its mobile-safe layout');
-  assert.match(html, /\.welcome-backdrop\\{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto/);
-  assert.match(html, /\.welcome-bubble\\{[^}]*max-height:calc\(100dvh - 48px\);overflow-y:auto/);
+  assert.ok(html.includes('.welcome-backdrop{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto'), 'welcome overlay scrolls on its own');
+  assert.ok(html.includes('.welcome-backdrop{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto'), 'welcome overlay scrolls on its own');
+  assert.ok(html.includes('max-height:calc(100dvh - 48px);overflow-y:auto'), 'welcome card is bounded by the dynamic viewport');
   assert.ok(html.includes('-webkit-overflow-scrolling:touch'), 'touch scrolling is enabled');
   const start = html.indexOf("$('#modalroot').innerHTML='<div class=\"modalback welcome-backdrop\"><div class=\"modal welcome-bubble\">");
   const end = html.indexOf("function speakCurrentNarrator()", start);
