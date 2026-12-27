@@ -1,3 +1,18 @@
+## V372 — refuser la libération d'un compagnon sans mission propriétaire active · 27 décembre 2026
+
+- **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête au début de l'intervention : `11aeacf3c9b7ab875e7112f4feafd3e19eac0466`. Suivi horaire, référentiel Bloc 1 et rapport V371 relus.
+- **Défaut corrigé :** même si l'animal porte encore le bon `missionId`, une réservation orpheline pouvait être libérée alors que la mission active ne référence plus cet animal. Cela pouvait masquer une incohérence de sauvegarde et appliquer une fatigue de retour sans propriétaire de mission valide.
+- **Code :** `engine.js`, `releaseAnimalFromMission` exige désormais, lorsque l'appel est lié à une mission attendue, qu'une mission de même identifiant référence effectivement l'identité canonique ou legacy du compagnon. Les appels historiques sans identifiant attendu conservent leur compatibilité.
+- **Test ajouté :** `animal_mission_lifecycle.test.js`, une réservation orpheline ne libère pas l'animal, ne modifie pas sa fatigue et ne change aucun état.
+- **Commits :** moteur `bc2faaa4ebd49bab71466db9904f9cc4c8ed607c` ; test et commit final validé `4bb207e31b1a0ac4b11c1a687f41878315949f0c`.
+- **Suite complète** [#52144364960](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52144364960) SUCCESS sur le SHA final : **451/451**, 0 échec, 0 ignoré.
+- **Régressions affectations/repos** [#52144364883](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52144364883) SUCCESS sur le SHA final.
+- **Identité mensuelle** [#52144364920](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52144364920) SUCCESS sur le SHA final.
+- **Provisions expéditions** [#52144364921](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52144364921) SUCCESS sur le SHA final.
+- **Périmètre :** pourcentage officiel inchangé ; Bloc 2 fermé ; règles économiques gelées ; aucune dépense ni modification de facturation.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V372_2026-12-27.md`.
+- **Prochaine priorité :** étendre les tests de cohérence des réservations joueur/IA aux restaurations et retours des trois factions, en particulier les identités legacy et les sauvegardes partiellement migrées.
+
 ## V371 — sécuriser le retour du compagnon d'une expédition joueur · 27 décembre 2026
 
 - **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête avant intervention : `9b7430a6bd9605c0dc96634a86c901486eba9bde`. Suivi, référentiel Bloc 1 et rapport V370 relus.
