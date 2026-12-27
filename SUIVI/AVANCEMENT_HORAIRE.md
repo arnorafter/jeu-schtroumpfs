@@ -1,3 +1,17 @@
+## V366 — empêcher les charges négatives d'entretien de créditer des ressources · 27 décembre 2026
+
+- **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête avant intervention : `210d84af8982ce7155e55ac470149edbc2767f17`. Suivi V365 et référentiel Bloc 1 relus. Suite précédente #52131022780 SUCCESS : 438/438.
+- **Défaut corrigé :** des quantités négatives de maisons ou bâtiments dans une sauvegarde pouvaient produire un coût d'entretien négatif, donc créditer artificiellement du bois et des fibres.
+- **Code :** `engine.js`, fonction `maintenance` : chaque quantité est maintenant convertie en nombre fini non négatif avant calcul. Les coefficients économiques existants sont inchangés.
+- **Tests :** trois tests ajoutés dans `monthly_building_economy_contract.test.js` pour quantités négatives, valeurs non finies et absence de crédit indu dans le cycle mensuel. Les trois tests économiques antérieurs sont conservés.
+- **Commits :** moteur `0c5cb0d46303086d44f0b651e487090b4bc18ab0` ; test final `9483e0223c7a14204540c71e136a3aaebea07fab`.
+- **Suite complète finale :** [#52132980120](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52132980120) SUCCESS sur le SHA exact `9483e0223c7a14204540c71e136a3aaebea07fab`, checkout vérifié dans le journal : **441/441**, 0 échec, 0 ignoré.
+- **Affectations/repos :** [#52132980068](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52132980068) SUCCESS sur le même SHA exact : **257/257**, 0 échec, 0 ignoré.
+- **Workflows ciblés sur le commit moteur :** identité animale #52132975846 (18/18), provisions expéditions #52132975869 (36/36), recherche active #52132975939 (25/25), identité mensuelle #52132975901 (70/70) : tous SUCCESS, journaux vérifiés.
+- **Périmètre :** aucun coefficient ou règle économique gelée modifié ; avancement officiel inchangé ; Bloc 2 fermé ; aucun paiement ou paramètre de facturation touché.
+- **Prochain travail :** vérifier le coût alimentaire prépayé des compagnons d'expédition par rapport à la durée effective des trajets, puis son intégration au retour de mission et à l'économie des trois factions.
+- **Rapport détaillé :** `SUIVI/LIVRAISON_BLOC1_V366_2026-12-27.md`.
+
 ## V365 — sécuriser les identités canoniques et legacy des personnages · 27 décembre 2026
 
 - **État réel :** branche `develop/bloc1-v136` vérifiée ; tête au démarrage `c3476d587bcd93273feaba650368e0cb08c30b03`. Suivi V364 et référentiel Bloc 1 relus. La suite précédente #52130627895 est confirmée à 433/433 sur le commit exact `063a572a1de876066734f1b32ae7314499f76a9d`.
