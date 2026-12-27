@@ -66,3 +66,24 @@ test('mission reservations share the same cap and count existing expedition memb
   assert.equal(second.workCap,6);
   assert.equal(second.alreadyOnMission,6);
 });
+
+
+test('declared population, not roster length, governs the shared cap and mission headroom',()=>{
+  const manual=village('5');
+  for(let i=5;i<10;i++) manual.people[i].job='rest';
+  const assigned=Array.from({length:5},(_,i)=>E.assignPerson(manual,'resident-'+i,'gardener'));
+  assert.equal(assigned.filter(r=>r.ok).length,3);
+  assert.equal(assigned[3].reason,'workforce_capacity');
+
+  const monthly=village('5','gardener');
+  const production=E.monthly(monthly,0,'blue',{});
+  assert.equal(Object.values(production.activeJobCounts).reduce((a,b)=>a+b,0),3);
+
+  const mission=village('5','scout');
+  mission.people[0].missionId='already-away';
+  const reservation=E.reserveMissionTeam(mission,{id:'one-slot-left',team:[1,2]});
+  assert.equal(reservation.ok,true);
+  assert.equal(reservation.workCap,3);
+  assert.equal(reservation.alreadyOnMission,1);
+  assert.equal(reservation.team.length,2);
+});
