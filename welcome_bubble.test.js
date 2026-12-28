@@ -363,7 +363,7 @@ test('the three real comic controls speak independently and closing the introduc
   const speakSource = extractFunction('speakCurrentNarrator', 'stopCharacterVoice');
   const stopSource = extractFunction('stopCharacterVoice', 'tutorialOnce');
   const closeSource = extractFunction('closeWelcome', 'popup');
-  assert.equal((welcome.match(/onclick="selectCharacterNarrator\\(/g) || []).length, 3,
+  assert.equal((welcome.match(/onclick="selectCharacterNarrator\(/g) || []).length, 3,
     'each comic panel exposes its own real audio control');
   assert.equal((welcome.match(/class="comic-voice-status"/g) || []).length, 3,
     'each audio control has its own live status region');
