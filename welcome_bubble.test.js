@@ -24,9 +24,10 @@ test('welcome bubble uses the right character and voice for all three civilizati
   const source = extractFunction('showWelcome', 'closeWelcome');
   for (const [faction, speaker] of [['blue','Schtroumpfette'],['black','Chef noir'],['girls','Saule']]) {
     const modal = { innerHTML: '' };
-    const show = new Function('window','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
+    const show = new Function('window','document','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
       source + '; return showWelcome;')(
-      {},
+      { addEventListener() {} },
+      { querySelector: () => null },
       { faction, pendingEvent: null, eventQueue: [], unreadNews: [] },
       false, false, () => {}, selector => modal, value => String(value), () => {}
     );
@@ -35,9 +36,10 @@ test('welcome bubble uses the right character and voice for all three civilizati
     assert.ok(modal.innerHTML.includes('Bienvenue dans la forêt'));
   }
   const resumed = { innerHTML: '' };
-  const showResume = new Function('window','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
+  const showResume = new Function('window','document','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
     source + '; return showWelcome;')(
-    {},
+    { addEventListener() {} },
+    { querySelector: () => null },
     { faction:'blue', pendingEvent:null, eventQueue:[], unreadNews:[] },
     true, false, () => {}, () => resumed, value => String(value), () => {}
   );
@@ -50,9 +52,10 @@ test('welcome bubble displays no more than four actually recorded unread news', 
   const source = extractFunction('showWelcome', 'closeWelcome');
   const modal = { innerHTML: '' };
   const unreadNews = Array.from({length:7},(_,i)=>({id:'n'+i,text:'Événement réel '+i}));
-  const show = new Function('window','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
+  const show = new Function('window','document','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
     source + '; return showWelcome;')(
-    {},
+    { addEventListener() {} },
+    { querySelector: () => null },
     { faction:'girls', pendingEvent:null, eventQueue:[], unreadNews },
     true, false, () => {}, () => modal, value => String(value), () => {}
   );
@@ -334,9 +337,10 @@ test('opening the welcome screen stops any narration left by the previous screen
   const events = [];
   const modal = { innerHTML: '' };
   const fakeWindow = { currentNarrator: { speaker:'Saule', message:'Ancienne réplique.' } };
-  const show = new Function('window','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
+  const show = new Function('window','document','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
     source + '; return showWelcome;')(
-      fakeWindow,
+      { ...fakeWindow, addEventListener() {} },
+      { querySelector: () => null },
       { faction:'blue', pendingEvent:null, eventQueue:[], unreadNews:[] },
       false, false, () => {}, () => modal, String,
       () => { events.push('stop'); fakeWindow.currentNarrator = null; }
