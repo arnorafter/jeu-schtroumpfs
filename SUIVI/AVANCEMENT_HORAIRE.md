@@ -4115,3 +4115,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Résultat :** le bandeau animé du village et la fiche « Organiser les habitants » distinguent désormais l'origine des personnages sans présenter les créations du prototype comme des personnages officiels. Les deux tests historiques du renderer restent compatibles ; la suite finale est verte.
 - **Clôture V410 :** tâche d'affichage et test de non-régression terminés et vérifiés. Le pourcentage officiel du Bloc 1 reste inchangé, car cette tâche ne clôt pas le bloc fonctionnel complet.
 - **Suite proposée :** audit du parcours de sauvegarde/rechargement des champs d'identité des habitants (faction, origine, rôle, traits et compétences), avec test de round-trip, avant tout changement de schéma.
+
+
+## V411 — identité de faction des nouveaux habitants · 28 décembre 2026, 18h36
+
+- **État initial vérifié :** dépôt public, droits push actifs ; branche publiée `develop/bloc1-v136`, tête initiale `b7ee5b8b00751c931852b621779ccf5812ac9a36`. Historique V410 et README relus. La suite V410 #52347898449 est SUCCESS sur le SHA exact `ba708d2f29f4264b820778f5a093a35728f7029e`, 499/499.
+- **Défaut reproduit dans le code :** `addResident()` attribuait systématiquement l'emoji bleu `🧢` lorsqu'un nouvel arrivant n'avait pas d'emoji fourni, y compris dans les villages noirs et Amazones. Il ne renseignait pas non plus l'origine du personnage, ce qui le faisait apparaître comme « Origine à documenter » dans la fiche des habitants.
+- **Correction moteur :** `engine.js` choisit maintenant l'identité visuelle par défaut selon la faction (`blue` 🧢, `black` 🌑, `girls` 🌸), en conservant la priorité d'un emoji explicitement fourni. Un nouvel arrivant créé par le jeu reçoit l'origine `adaptation_univers_jeu`; une origine explicite fournie reste prioritaire. Les rôles, affectations initiales, caractéristiques de travail, capacités de logement et règles d'arrivée restent inchangés.
+- **Tests ajoutés :** `new_resident_faction_identity.test.js` vérifie les trois factions, les emojis, l'origine par défaut, le maintien des champs explicites, la collision d'identifiant et le plafond de logement.
+- **Fichiers modifiés :** `engine.js`, nouveau `new_resident_faction_identity.test.js`.
+- **Commits :** moteur `e4296092e114166a22940037961e18b9dd355665`; test `e7afd6b95b853cea16ef7d4deee3a8acb71010c0`.
+- **CI ciblée :** provisions animaux #52349092403 SUCCESS sur le commit moteur `e4296092e114166a22940037961e18b9dd355665`. Les autres suites ciblées et la suite complète #52349092455 sur ce même SHA étaient encore en cours au contrôle.
+- **CI complète avec le nouveau test :** workflow #52349115587 déclenché sur le SHA exact `e7afd6b95b853cea16ef7d4deee3a8acb71010c0`; état `in_progress` au moment de cette entrée. Résultat final non revendiqué ; journaux à relever avant clôture.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune règle économique ni aucun coefficient modifié ; pourcentage officiel inchangé ; aucune dépense, facturation ou modification de paiement.
+- **Prochaine action :** consulter les statuts finaux et journaux des workflows sur les SHAs exacts, corriger toute régression révélée et relancer la suite complète si nécessaire.
