@@ -1,3 +1,12 @@
+## V402 — dernière validation sur la tête courante · 28 décembre 2026
+
+- Le workflow full-suite #52291010308 sur SHA `6fc3c572913ab8fc7292b260ea66948389a11224` a terminé en **FAILURE 483/486**. Le journal identifie trois régressions dans les tests de narration personnage : une assertion statique attendait l'ancien corps de `selectCharacterNarrator`, et deux harnais n'injectaient pas `stopCharacterVoice` après son passage au helper partagé. Le code de jeu utilise maintenant le helper commun.
+- Les tests `welcome_bubble.test.js` ont été corrigés dans les commits suivants : assertion statique alignée sur `stopCharacterVoice()`, injection explicite du helper dans les deux tests d'intégration. Le test de changement de personnage vérifie l'ordre arrêt vocal → nouvelle narration ; le test sans API vocale vérifie que le sélecteur reste sûr.
+- Tête vérifiée après ces corrections : `eddd9eccbe6eb0aa13491f57e6629ed9bd220801`. Full-suite #52291244406 sur ce SHA exact : checkout et setup Node.js 22 réussis ; exécution complète encore `in_progress` au dernier contrôle. Aucun résultat final revendiqué.
+- Les suites ciblées #52291010361 (affectations/repos) et #52291010440 (recherche active) sur le SHA antérieur `6fc3c572913ab8fc7292b260ea66948389a11224` ont réussi.
+- Prochaine action : relever le résultat et les journaux de #52291244406 ; corriger toute régression restante puis relancer la suite complète sur le nouveau SHA.
+- Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+
 ## V402 — validation complémentaire et état exact de la tête de branche · 28 décembre 2026
 
 - Run full-suite #52290868029 : **SUCCESS 486/486** sur le SHA exact `2b5488e988117019a2457415bdce79aa1a200a2a` ; journal TAP : 486 tests, 486 réussis, 0 échec, 0 annulation, 0 ignoré.
