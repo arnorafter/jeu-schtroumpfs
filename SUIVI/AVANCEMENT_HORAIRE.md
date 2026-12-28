@@ -3760,3 +3760,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Tests locaux :** Node.js 22.16.0 disponible, mais checkout du dépôt absent de l'environnement local ; les tests du fichier n'ont pas été lancés localement.
 - **Prochaine priorité :** tests runtime d'une boucle joueur réelle affectation → production → chantier → sauvegarde/reprise.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques validées et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+
+
+## V392 — corriger les assertions de production mensuelle · 28 décembre 2026
+
+- **État initial :** branche `develop/bloc1-v136`, tête `758f334a2f774881d59104b36d53705f37203e01`. Rapport V391 et journaux des workflows relus.
+- **Résultat intermédiaire V391 :** workflow régressions #52243184572 : 268/270. Deux assertions ajoutées demandaient `gatheredFoodProd`, variable interne absente du contrat de retour public de `monthly()`. Le moteur retourne `foodProd` et `gardenFoodProd` ; les calculs étaient présents, les assertions ne respectaient pas l'API.
+- **Correction :** les tests vérifient maintenant `foodProd` et `gardenFoodProd`, sans élargir l'API moteur.
+- **Commit correctif :** `ac75bb067af923dbeb1acee6c09bacc9db073205`.
+- **CI relancée sur le SHA exact :** suite complète #52243280894 et régressions affectations/repos #52243280881, toutes deux `queued` lors de la rédaction. Résultats finaux à confirmer.
+- **Prochaine priorité :** une fois les workflows verts, compléter le parcours joueur réel affectation → production → chantier → sauvegarde/reprise.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
