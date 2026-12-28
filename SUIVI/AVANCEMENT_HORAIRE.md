@@ -3689,3 +3689,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Tests :** le push déclenche la suite complète GitHub Actions et les régressions Bloc 1 selon leurs filtres. Statut final à vérifier ; aucun résultat n'est anticipé dans ce rapport.
 - **Prochaine priorité :** tests d'intégration du parcours de première partie avec production, chantier joueur, événement et sauvegarde/reprise.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+
+
+## V386 — correction des contrats de tests du cycle mensuel et de la narration · 28 décembre 2026
+
+- **État réel au démarrage :** branche `develop/bloc1-v136`, tête `27df4c760fa7663829f58ff07d164766cc3c8401`. Rapport V385 et historique complet relus. La suite V385 #52201710711 a échoué sur quatre tests (3 contrats mensuels, 1 assertion de sélecteur vocal) ; 463 réussis, 4 échoués, 0 ignoré.
+- **Diagnostic par journaux :** les trois tests mensuels cherchaient une fin de fonction `render` alors que `nextMonth` se termine avant `showEvent`. Le test vocal ne reflétait pas fidèlement le sélecteur réel `document.querySelector('.narrator-play, .comic-voice-button')`. Le moteur et les mécaniques mensuelles observés sont cohérents ; les assertions de test étaient mal délimitées.
+- **Corrections publiées :** `player_month_cycle_wiring.test.js` utilise désormais `showEvent` comme borne de fin ; `welcome_bubble.test.js` vérifie explicitement le sélecteur exact réellement employé.
+- **Commits :** `8c0ea046b92f8afaba2126735588e1d557be9d64` (contrats mensuels) puis `4ebe5e52d01ad6eca1bb686cc9ff66987f0a7836` (assertion narration). Tête relevée après écriture à confirmer dans le contrôle final.
+- **Tests :** le run antérieur #52201710711 est formellement en échec : 463/467 réussis, 4 échecs. Les deux fichiers corrigés sont poussés via l'API Contents. Aucun run de validation post-correction n'est encore remonté par l'API des runs pour le SHA de correction ; aucun succès n'est revendiqué. Node local non disponible dans cette exécution.
+- **Prochaine action :** relancer la suite complète sur le SHA final corrigé et vérifier le statut terminal et les journaux. Si le push API Contents ne déclenche pas les workflows (événement Actions non créé), il faudra déclencher le workflow existant avec une autorisation Actions write.
+- **Périmètre :** Bloc 1 uniquement ; aucun changement moteur, règles, économie ou sauvegardes ; Bloc 2 non commencé ; pourcentage officiel inchangé ; aucune dépense ni modification de facturation.
