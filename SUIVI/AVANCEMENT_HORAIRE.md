@@ -1,3 +1,14 @@
+## V416 — fiabiliser le stock des ressources au retour d'expédition · 28 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` présente ; continuité V415 relue. La correction V415 sur la propriété des réservations est conservée. Le moteur de retour d'expédition plafonnait bien la récolte à 5, mais une valeur sauvegardée `Infinity` produisait encore un gain de 5 et laissait le stock à `Infinity`, permettant de recréer des ressources à chaque retour.
+- **Correction moteur :** `resolveExpeditionReturn()` convertit désormais le stock en nombre fini non négatif avant le calcul du gain. Les stocks négatifs, NaN et infinis deviennent zéro ; les stocks finis conservent leur comportement, le plafond de récolte reste 5 et les stocks fractionnaires sont conservés à deux décimales. Une retraite ne consomme ni ne normalise le stock distant.
+- **Tests ajoutés :** `expedition_return_stock_integrity.test.js`, 5 tests couvrant le plafond normal, le stock fractionnaire, +Infinity, les valeurs négatives/NaN/-Infinity et la retraite sans consommation.
+- **Fichiers modifiés :** `engine.js` ; ajout de `expedition_return_stock_integrity.test.js` ; ce suivi.
+- **Commits :** moteur `3de1d7d3a16521b9766edb0aab4425754a86891b` ; tests `1d622a10f63d465d953406768e5807e30c8ac91d`.
+- **Validation complète :** GitHub Actions workflow #52388359689 : **SUCCESS — 521/521**, 0 échec, 0 annulation, 0 ignoré ; 130 fichiers de tests découverts. Les journaux vérifient le checkout exact du commit testé `1d622a10f63d465d953406768e5807e30c8ac91d`, Node.js 22, l'exécution complète et l'archivage des journaux.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles de production, coûts, plafonds de récolte et paramètres économiques inchangés. Pourcentage officiel non modifié : cette correction de robustesse ne clôt pas à elle seule un sous-ensemble fonctionnel du Bloc 1. Aucune facturation, dépense ou modification des paramètres de paiement.
+- **Prochain travail :** poursuivre la vérification intégrée du cycle d'expédition joueur et IA, en particulier les liens entre réservations, retour, fatigue et disponibilité de la main-d'œuvre au mois suivant.
+
 ## V415 — respecter la propriété des réservations d'équipe en mission · 28 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136`, continuité V414 relue. V414 est validée par le workflow complet #52378587814 : SUCCESS, checkout du SHA exact `e7dca2d033c8ec2ff5e6ea5e31df43b6ae6bb327`, Node.js 22, TAP 512/512.
