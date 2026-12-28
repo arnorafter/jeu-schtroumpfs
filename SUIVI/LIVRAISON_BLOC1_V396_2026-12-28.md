@@ -1,23 +1,25 @@
-# Livraison Bloc 1 — V396 : repli de portée de narration
+# Livraison Bloc 1 — V396/V398 : cycle de vie de la narration d’introduction
 
 Date : 28 décembre 2026  
 Branche : `develop/bloc1-v136`
 
-## Changement
-Le lecteur vocal de `index.html` utilise le document comme portée de repli lorsque le déclencheur ne trouve aucun panneau avec `closest()`, ou ne possède pas cette méthode. Cela évite de tenter un `querySelector` sur une portée nulle.
+## Changements livrés
+- Le lecteur vocal retombe sur `document` lorsque le déclencheur ne trouve aucun panneau avec `closest()`, ou ne possède pas cette méthode.
+- La fermeture de la planche d’accueil appelle systématiquement `stopCharacterVoice()`.
+- L’arrêt vocal annule la synthèse si la méthode du navigateur est disponible, puis efface `window.currentNarrator` pour empêcher la réutilisation accidentelle d’une ancienne réplique.
+- La routine d’arrêt est protégée lorsqu’aucun objet `window` n’existe.
 
-## Couverture présente sur la branche
-Le fichier `narration_scope_fallback.test.js` est présent sur la branche (blob `f2dac6d996ffacc905907b74cee0cfe91b893979`). Il couvre :
-- le retour `null` de `closest()` ;
-- un déclencheur sans méthode `closest` ;
-- la mise à jour du statut vocal au démarrage, pendant la lecture et à la fin ;
-- la restauration du libellé du bouton.
+## Tests
+- `narration_scope_fallback.test.js` couvre le retour nul de `closest()`, l’absence de méthode `closest`, ainsi que l’absence de région de statut accessible.
+- `welcome_bubble.test.js` vérifie la fermeture de l’introduction pendant une narration et l’annulation effective de la synthèse avec effacement du contexte du personnage.
+- Les erreurs intermédiaires de CI ont été corrigées : dépendance d’arrêt manquante dans les anciens harnais de fermeture, puis fragment de test dupliqué et mal formé. Aucun échec n’est masqué.
 
-## Validation
-La présence du test et du code est vérifiée sur la branche. Aucun workflow push n'est associé à la tête documentaire contrôlée `741236447deb91629f7dd66e19ccdeb930a2ea0c`. **La validation CI de V396 reste donc à obtenir** ; la réussite V395 (478/478) ne vaut pas validation de ce changement.
+## Validation finale
+- **Commit applicatif exact testé :** `232c3fd3fbc3db587d976201cd68ac939eaaae04` (SHA du checkout confirmé dans les logs).
+- **Suite complète** [workflow #52275866278](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52275866278) : SUCCESS, **483/483**, 0 échec, 0 annulation, 0 ignoré.
+- **Régressions affectations/repos** [#52275866220](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52275866220) : SUCCESS.
+- **Provisions expéditions** [#52275866214](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52275866214) : SUCCESS.
+- **Validation recherche active** [#52275866233](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52275866233) : SUCCESS.
 
 ## Périmètre
-Bloc 1 uniquement. Bloc 2 non commencé. Aucune règle économique, donnée de sauvegarde, dépense ou configuration de facturation modifiée. Pourcentage officiel inchangé.
-
-## Suite
-Obtenir une exécution complète de la CI sur un commit qui contient explicitement le code et ce test, puis vérifier le SHA exact dans les journaux.
+Bloc 1 uniquement. Bloc 2 non commencé. Aucune règle économique, sauvegarde ou valeur de progression officielle modifiée. Aucune dépense ni modification de facturation.
