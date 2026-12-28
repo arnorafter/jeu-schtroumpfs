@@ -28,7 +28,7 @@ function playerVillage() {
       id: `blue-${index + 1}`,
       name: `Habitant ${index + 1}`,
       job: 'rest',
-      skill: 3,
+      skill: 4,
       health: 100,
       fatigue: 0,
       traits: [],
