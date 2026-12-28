@@ -121,7 +121,7 @@ test('unread welcome news survive the game save and reload cycle', () => {
 });
 
 test('comic dialogue controls receive live narration feedback independently of tutorial controls', () => {
-  const start = html.indexOf('function speakCurrentNarrator()');
+  const start = html.indexOf('function speakCurrentNarrator(trigger){');
   const end = html.indexOf('function stopCharacterVoice()', start + 1);
   assert.ok(start >= 0 && end > start, 'narration function can be isolated');
   const source = html.slice(start, end);
@@ -145,5 +145,47 @@ test('each of the three comic characters has an independent playable dialogue', 
     assert.ok(source.includes(speaker), 'comic panel contains ' + speaker);
     assert.ok(source.includes(label), 'comic panel exposes its own audio control: ' + speaker);
   }
-  assert.match(html, /function selectCharacterNarrator\(speaker,message\)\{window\.currentNarrator=\{speaker:String\(speaker\),message:String\(message\)\};speakCurrentNarrator\(\);\}/);
+  assert.match(html, /function selectCharacterNarrator\(speaker,message,trigger\)\{window\.currentNarrator=\{speaker:String\(speaker\),message:String\(message\)\};speakCurrentNarrator\(trigger\);\}/);
+});
+
+test('comic voice feedback stays with the character button that was tapped', () => {
+  const start = html.indexOf('function speakCurrentNarrator(trigger){');
+  const end = html.indexOf('function stopCharacterVoice()', start + 1);
+  assert.ok(start >= 0 && end > start);
+  const source = html.slice(start, end);
+  const status = { textContent: '' };
+  const scope = {
+    querySelector(selector) {
+      assert.equal(selector, '.comic-voice-status, #narration-status');
+      return status;
+    }
+  };
+  const button = {
+    textContent: '🔊 Écouter la Schtroumpfette',
+    closest(selector) { assert.match(selector, /welcome-panel-copy/); return scope; }
+  };
+  const spoken = [];
+  const synthesis = {
+    getVoices: () => [{lang:'fr-FR'}],
+    cancel(){}, resume(){}, speak(utterance){spoken.push(utterance);}
+  };
+  class Utterance { constructor(message){this.message=message;} }
+  const fakeWindow = {
+    currentNarrator: {speaker:'Schtroumpfette',message:'Trois peuples vivent ici.'},
+    speechSynthesis: synthesis
+  };
+  const speak = new Function('window','SpeechSynthesisUtterance','document','popup',
+    source + ';return speakCurrentNarrator;')(
+      fakeWindow, Utterance, {querySelector(){return null;}}, () => {}
+    );
+  speak(button);
+  assert.equal(spoken.length,1);
+  assert.equal(status.textContent,'Démarrage de la voix…');
+  assert.equal(button.textContent,'🔊 Écouter la Schtroumpfette');
+  spoken[0].onstart();
+  assert.equal(status.textContent,'Lecture en cours…');
+  assert.equal(button.textContent,'🔊 Lecture en cours…');
+  spoken[0].onend();
+  assert.equal(status.textContent,'Lecture terminée.');
+  assert.equal(button.textContent,'🔊 Écouter la Schtroumpfette');
 });
