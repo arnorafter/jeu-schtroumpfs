@@ -303,6 +303,9 @@
     });
     return {issues};
   }
+  function hasInvalidMissionRecords(state){
+    return Array.isArray(state?.missions)&&state.missions.some(mission=>!mission||typeof mission!=='object'||Array.isArray(mission)||mission.id==null||String(mission.id).trim()==='');
+  }
   // Repair only unambiguous one-sided reservation links from older save formats.
   // Conflicting links are deliberately left untouched so the integrity audit rejects them.
   function migrateLegacyMissionReservations(state){
@@ -421,6 +424,8 @@
       if(snapshot.people!==undefined&&!Array.isArray(snapshot.people))return {ok:false,reason:'invalid_people'};
       if(snapshot.missions!==undefined&&!Array.isArray(snapshot.missions))return {ok:false,reason:'invalid_missions'};
       const hasInvalidMissionTeam=container=>Array.isArray(container?.missions)&&container.missions.some(mission=>mission&&mission.team!==undefined&&!Array.isArray(mission.team));
+      if(hasInvalidMissionRecords(snapshot))return {ok:false,reason:'invalid_mission_record'};
+      if((snapshot.ai||[]).some(hasInvalidMissionRecords))return {ok:false,reason:'invalid_ai_mission_record'};
       if(hasInvalidMissionTeam(snapshot))return {ok:false,reason:'invalid_mission_team'};
       if((snapshot.ai||[]).some(hasInvalidMissionTeam))return {ok:false,reason:'invalid_ai_mission_team'};
       if(snapshot.ai!==undefined&&!Array.isArray(snapshot.ai))return {ok:false,reason:'invalid_ai'};
@@ -479,6 +484,8 @@
       if((state.ai||[]).some(faction=>faction&&faction.research!==undefined&&(!faction.research||typeof faction.research!=='object'||Array.isArray(faction.research)||(faction.research.projects!==undefined&&!Array.isArray(faction.research.projects))||(faction.research.unlocks!==undefined&&!Array.isArray(faction.research.unlocks))||(faction.research.activeProjectId!==undefined&&faction.research.activeProjectId!==null&&typeof faction.research.activeProjectId!=='string'))))return {ok:false,reason:'invalid_ai_research'};
       if((state.ai||[]).some(faction=>faction&&faction.research!==undefined&&invalidResearchProjects(faction.research)))return {ok:false,reason:'invalid_ai_research'};
 
+      if(hasInvalidMissionRecords(state))return {ok:false,reason:'invalid_mission_record'};
+      if((state.ai||[]).some(hasInvalidMissionRecords))return {ok:false,reason:'invalid_ai_mission_record'};
       const hasInvalidMissionTeam=container=>Array.isArray(container?.missions)&&container.missions.some(mission=>mission&&mission.team!==undefined&&!Array.isArray(mission.team));
       if(hasInvalidMissionTeam(state))return {ok:false,reason:'invalid_mission_team'};
       if((state.ai||[]).some(hasInvalidMissionTeam))return {ok:false,reason:'invalid_ai_mission_team'};
