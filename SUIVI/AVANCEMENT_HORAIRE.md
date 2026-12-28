@@ -1,3 +1,13 @@
+## V404 — sécuriser les transitions d'écran et de narration · 28 décembre 2026
+
+- **Code :** `showWelcome()`, `tutorialOnce()` et `showGuide()` arrêtent la narration précédente via `stopCharacterVoice()` avant de remplacer l'écran et d'installer un nouveau contexte vocal.
+- **Tests :** ajout d'un test de transition vers l'accueil et renforcement du scénario des tutoriels ; le parcours vérifie l'arrêt de la voix, la restauration des contrôles et le rejet des événements vocaux tardifs.
+- **Échecs intermédiaires documentés :** #52292486366 (stub de viewport/document absent), #52292662993 et #52293195427 (harnais qui englobait la déclaration réelle du helper et masquait l'espion), #52292901882 (échappement de parenthèse incorrect dans une regex). Les journaux ont été consultés et les tests corrigés.
+- **Validation finale :** [workflow complet #52293412808](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52293412808), checkout du SHA exact `f1355fe668e760f1a27448c320860f2a9197ff7e` : **SUCCESS — 489/489**, 0 échec, 0 annulation, 0 ignoré ; journal TAP vérifié.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V404_2026-12-28.md`.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et sauvegardes inchangées ; pourcentage officiel inchangé ; aucune dépense ni modification de facturation.
+- **Suite :** reprendre les scénarios fonctionnels des personnages et de l'économie : affectations, production mensuelle, réservations et chantiers.
+
 ## V402 — confirmation sur les derniers changements de code · 28 décembre 2026
 
 - La tête de code la plus récente avant les mises à jour documentaires est le SHA `4e4b922e114bcdd0186e481d7e5abd252453d98a`. La suite complète #52291378972 est **SUCCESS 487/487**, 0 échec, 0 annulation, 0 ignoré ; journal TAP récupéré.
