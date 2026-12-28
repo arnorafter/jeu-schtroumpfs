@@ -856,9 +856,13 @@
   // already-loaded runtime state idempotent while retaining valid resident indexes.
   function missionTeamIndexes(mission,actor){
     const people=Array.isArray(actor?.people)?actor.people:[];
+    if(mission?.id==null)return [];
+    const missionId=String(mission.id);
     const seen=new Set();
     return (Array.isArray(mission?.team)?mission.team:[]).filter(index=>{
       if(!Number.isInteger(index)||index<0||index>=people.length||seen.has(index))return false;
+      const person=people[index];
+      if(!person||String(person.missionId??'')!==missionId)return false;
       seen.add(index);return true;
     });
   }
