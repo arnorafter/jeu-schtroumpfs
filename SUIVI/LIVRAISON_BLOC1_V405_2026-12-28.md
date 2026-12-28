@@ -22,7 +22,7 @@ Nouveau test `animal_mission_provision_identity_guard.test.js` :
 - CI ciblées sur le commit moteur `29f13b664bc654233bf173219c2920f41ea48352` : full-suite #52311313626 SUCCESS ; affectations/repos #52311313437 SUCCESS ; identité animale #52311313436 SUCCESS ; recherche active #52311313397 SUCCESS ; provisions expédition #52311313714 SUCCESS ; identité mensuelle #52311313388 SUCCESS.
 - Première full-suite du test ajouté : #52311334400, SHA `3cc16f9b27ad9e10e83d81eb9d8e68f598a39199`, FAILURE 491/492. Le journal a isolé une attente de test erronée : coût du hibou attendu à 0,8 au lieu du coût réel existant de 0,5. Les 491 autres tests ont réussi.
 - Attente corrigée dans le test ; commit `827f857018fc6887e1c1a4f2bccacdd76c1e7b70`.
-- Relance full-suite #52311458451 sur ce SHA exact : checkout et installation Node.js 22 réussis ; exécution de la suite encore en cours à la rédaction de ce rapport. Aucun résultat final annoncé. Ce rapport devra être complété après consultation du statut et du journal final.
+- Relance full-suite #52311458451 sur le SHA exact `827f857018fc6887e1c1a4f2bccacdd76c1e7b70` : **SUCCESS — 492/492**, 121 fichiers de tests, 0 échec, 0 annulation, 0 ignoré. Le journal confirme le checkout du SHA exact, Node.js 22, l'exécution complète et le résumé TAP. Les étapes du job sont toutes terminées avec succès.
 
 ## Fichiers modifiés
 
