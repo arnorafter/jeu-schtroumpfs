@@ -4031,3 +4031,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers modifiés :** `engine.js`, nouveau `animal_mission_provision_identity_guard.test.js`, présent suivi et rapport V405.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles/coûts validés inchangés ; aucun pourcentage officiel modifié ; aucune dépense ni modification de facturation.
 - **Suite :** relever la fin de #52311458451 et son journal sur le SHA exact ; corriger toute régression éventuelle puis relancer la suite complète avant clôture V405.
+
+
+## V405 — validation finale de la suite complète · 28 décembre 2026
+
+- Full-suite #52311458451 : **SUCCESS 492/492**, 121 fichiers de tests, 0 échec, 0 annulation, 0 ignoré.
+- Checkout exact confirmé dans le journal : `827f857018fc6887e1c1a4f2bccacdd76c1e7b70`. Node.js 22 et toutes les étapes du job réussis ; résumé TAP récupéré et vérifié.
+- Le test de coût animal initialement erroné a été corrigé pour respecter le coefficient hibou existant (0,5). Aucun coefficient de jeu n'a été changé.
+- Rapport `SUIVI/LIVRAISON_BLOC1_V405_2026-12-28.md` complété avec le résultat final.
+- Tête de branche après les mises à jour documentaires : commit du rapport V405 (aucun code ni test modifié après le SHA testé).
+- Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé ; aucune dépense ni modification de facturation.
+- Prochaine priorité : poursuivre l'audit fonctionnel des coûts mensuels des animaux et de l'entretien des bâtiments, sans modifier les coefficients gelés.
