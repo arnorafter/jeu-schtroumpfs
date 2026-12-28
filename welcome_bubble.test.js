@@ -272,20 +272,12 @@ test('continuing a contextual tutorial stops its voice before closing and runnin
   const events = [];
   const modal = { innerHTML: 'tutorial' };
   const action = () => events.push('next-action');
-  const window = { currentNarrator: { speaker: 'Grand Schtroumpf', message: 'Conseil.' } };
-  const continueTutorial = new Function(
-    'pendingTutorialAction', '$', 'stopCharacterVoice', 'source',
-    'return function(){' + source + ';};'
-  );
-  let pendingTutorialAction = action;
   const run = new Function(
-    'getAction', '$', 'stopCharacterVoice', source + '; return continueTutorial;'
-  )(
-    () => pendingTutorialAction,
-    () => modal,
-    () => events.push('stop-voice')
-  );
+    'pendingTutorialAction', '$', 'stopCharacterVoice',
+    source + '; return continueTutorial;'
+  )(action, () => modal, () => events.push('stop-voice'));
   run();
   assert.deepEqual(events, ['stop-voice', 'next-action']);
   assert.equal(modal.innerHTML, '');
 });
+
