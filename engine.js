@@ -946,7 +946,13 @@
   function chargeExpeditionAnimalExtension(actor,mission,months=1){
     const duration=Math.max(0,Math.ceil(Number(months)||0));
     if(!duration||mission?.animalId==null)return {ok:true,cost:0};
-    const companion=(actor.animals||[]).find(animal=>[animal?.id,animal?.animalId].some(id=>id!=null&&String(id)===String(mission.animalId)));
+    const companions=(Array.isArray(actor.animals)?actor.animals:[]).filter(animal=>
+      animal&&[animal.id,animal.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(mission.animalId)));
+    // A persisted canonical/legacy alias can collide with another record.
+    // Never charge an arbitrary companion based on array order.
+    if(companions.length>1||companions.some(animal=>animal.identityConflict))
+      return {ok:false,reason:'duplicate_identity'};
+    const companion=companions[0];
     if(!companion)return {ok:false,reason:'companion_missing'};
     const cost=animalMissionProvisionCost(companion,duration);
     const available=Math.max(0,Number(actor.food)||0);
