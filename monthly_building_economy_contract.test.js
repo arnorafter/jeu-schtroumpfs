@@ -63,3 +63,26 @@ test('monthly economy does not credit resources from negative building upkeep',(
  assert.equal(actor.wood,20);
  assert.equal(actor.fibres,20);
 });
+
+
+test('monthly production normalizes month 12 to the first spring month',()=>{
+ const actor={pop:0,houses:0,food:0,wood:0,fibres:0,med:0,tools:0,health:100,morale:70,security:50,fatigue:0};
+ const result=E.monthly(actor,12,'blue',{gardener:1,gatherer:1});
+ assert.equal(result.gardenFoodProd,5);
+ assert.equal(result.gatheredFoodProd,1);
+ assert.equal(result.foodProd,6);
+ assert.equal(actor.food,6);
+});
+
+test('monthly production normalizes month -1 to the last winter month without losing faction specialties',()=>{
+ const blue={pop:0,houses:0,food:0,wood:0,fibres:0,med:0,tools:0,health:100,morale:70,security:50,fatigue:0};
+ const blueResult=E.monthly(blue,-1,'blue',{gardener:1,gatherer:1});
+ assert.equal(blueResult.gardenFoodProd,1);
+ assert.equal(blueResult.gatheredFoodProd,2);
+ assert.equal(blueResult.foodProd,3);
+
+ const amazons={pop:0,houses:0,food:0,wood:0,fibres:0,med:0,tools:0,health:100,morale:70,security:50,fatigue:0};
+ const amazonResult=E.monthly(amazons,-1,'girls',{gardener:1,gatherer:1});
+ assert.equal(amazonResult.gardenFoodProd,1);
+ assert.equal(amazonResult.foodProd,3);
+});
