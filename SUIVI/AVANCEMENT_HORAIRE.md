@@ -3677,3 +3677,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Limite :** les boutons utilisent la synthèse vocale du navigateur et ses réglages de hauteur ; ils ne fournissent pas de véritables enregistrements de comédiens distincts. L'écoute réelle sur iPhone reste à valider.
 - **Périmètre :** Bloc 1 uniquement, Bloc 2 non commencé, règles et paramètres économiques inchangés, pourcentage officiel inchangé, aucune dépense ni modification de facturation.
 - **Prochaine priorité :** valider le parcours jouable de première partie de bout en bout (affectation, production, chantier, résolution mensuelle, sauvegarde et reprise).
+
+
+## V385 — contrat de résolution mensuelle du village · 28 décembre 2026
+
+- **État initial :** tête de branche vérifiée `2556b1b8e1451cceb1e769f7812b1861df375558`. Continuité V380–V384, code de la boucle mensuelle et tests de construction/économie/sauvegarde relus.
+- **Travail concret :** ajout de `player_month_cycle_wiring.test.js` avec trois contrats : ordre production → chantier → missions → calendrier ; blocage d'un second passage lorsqu'un événement attend une décision ; rollover des douze mois et limite de 50 années.
+- **Commit applicatif/tests :** `360f6485bdd74385ea39dd16d3e65a0572fed70b`.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V385_2026-12-28.md` (commit `eb6d64bfb92b7368eeb460b03113892b3e015ffd`).
+- **Fichier applicatif/test ajouté :** `player_month_cycle_wiring.test.js`. Aucun code moteur ou économie modifié.
+- **Tests :** le push déclenche la suite complète GitHub Actions et les régressions Bloc 1 selon leurs filtres. Statut final à vérifier ; aucun résultat n'est anticipé dans ce rapport.
+- **Prochaine priorité :** tests d'intégration du parcours de première partie avec production, chantier joueur, événement et sauvegarde/reprise.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
