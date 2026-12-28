@@ -30,3 +30,9 @@ Bloc 1 uniquement. Bloc 2 non commencé. Aucune règle économique, donnée de s
 - Run full-suite [#52291244406](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52291244406), SHA exact testé `eddd9eccbe6eb0aa13491f57e6629ed9bd220801` : **SUCCESS — 487/487**, 0 échec, 0 annulation, 0 ignoré. Le journal du job Node.js 22 confirme le résumé TAP.
 - Cette exécution inclut les corrections des trois tests de narration personnage signalés par le run #52291010308 (483/486) : assertion statique du sélecteur alignée sur le helper partagé `stopCharacterVoice()`, et injection explicite du helper dans les deux tests d'intégration de sélection.
 - SHA de tête relevé au moment du compte rendu : `4e4b922e114bcdd0186e481d7e5abd252453d98a`. Le dernier changement postérieur au SHA testé est le présent suivi documentaire ; aucun changement de code applicatif n'a été ajouté après le commit testé.
+
+## Confirmation sur le code et les tests les plus récents
+
+- Après la correction du sélecteur de personnage, un changement additionnel d'une ligne dans `index.html` et quatre lignes de tests dans `welcome_bubble.test.js` a été inclus dans le SHA `4e4b922e114bcdd0186e481d7e5abd252453d98a`.
+- La suite complète #52291378972 sur ce SHA exact est **SUCCESS — 487/487**, 0 échec, 0 annulation, 0 ignoré ; journal TAP vérifié.
+- La tête de branche actuelle est `21714bc040eb25701d72587b5ff73d90c1dd538e`. La comparaison GitHub confirme que les deux commits postérieurs à `4e4b922e114bcdd0186e481d7e5abd252453d98a` ne modifient que le rapport V402 et le suivi horaire ; aucun code ni test n'a changé après le SHA testé.
