@@ -125,7 +125,7 @@ test('comic dialogue controls receive live narration feedback independently of t
   const end = html.indexOf('function stopCharacterVoice()', start + 1);
   assert.ok(start >= 0 && end > start, 'narration function can be isolated');
   const source = html.slice(start, end);
-  assert.match(source, /querySelector\\('.narrator-play, \.comic-voice-button'\\)/);
+  assert.ok(source.includes("document.querySelector('.narrator-play, .comic-voice-button')"), 'narration targets the comic and tutorial playback controls');
   assert.match(source, /setStatus\\('Démarrage de la voix…'\\)/);
   assert.match(source, /utterance\\.onstart=\\(\\)=>setStatus\\('Lecture en cours…'\\)/);
   assert.match(source, /utterance\\.onend=\\(\\)=>setStatus\\('Lecture terminée\\.'\\)/);
