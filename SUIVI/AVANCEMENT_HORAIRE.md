@@ -1,3 +1,14 @@
+## V406 — sécuriser l'entretien animalier face aux soldes de nourriture invalides · 28 décembre 2026
+
+- **État initial :** dépôt public, branche `develop/bloc1-v136`, continuité et V405 relus. V405 confirmée par le workflow complet #52311458451 : SUCCESS 492/492 sur le SHA exact `827f857018fc6887e1c1a4f2bccacdd76c1e7b70`, journal TAP vérifié.
+- **Défaut ciblé :** `careAnimals()` utilisait directement le solde sauvegardé. Une valeur négative ou non finie pouvait rester dans le registre des ressources pendant le calcul des soins, rendant le bilan incohérent.
+- **Correction moteur :** normalisation du solde à zéro si négatif ou non fini avant tout coût animal ; aucune modification des coûts par espèce ni des pénalités de manque.
+- **Tests ajoutés :** `animal_care_invalid_food_balance.test.js` vérifie les cas négatif, NaN, +Infinity et le maintien d'un coût fractionnaire valide (hibou : 0,5).
+- **Commits :** moteur `32ec9db68edcfe8a136f668e78ee86b55400b08d` ; test `f5dc325ca40359a38e6f8bb0bd809a9cd676593a` ; rapport V406 créé.
+- **Validation V406 :** workflow complet sur le commit final et journal TAP à relever ; aucun résultat n'est anticipé.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles/coûts validés et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Suite :** vérifier la CI finale V406 puis poursuivre l'audit du cycle économique mensuel animaux/bâtiments.
+
 ## V404 — sécuriser les transitions d'écran et de narration · 28 décembre 2026
 
 - **Code :** `showWelcome()`, `tutorialOnce()` et `showGuide()` arrêtent la narration précédente via `stopCharacterVoice()` avant de remplacer l'écran et d'installer un nouveau contexte vocal.
