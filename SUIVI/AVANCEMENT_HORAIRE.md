@@ -1,3 +1,12 @@
+## V400 — correction de syntaxe du harnais et nouvelle CI · 28 décembre 2026
+
+- Run #52286211333 sur SHA `d14b10962f8938610f79d209923cbf425e15f016` : FAILURE, 475/476. Le journal a isolé un `SyntaxError: Invalid or unexpected token` dans `contextual_tutorials.test.js`, causé par un saut de ligne littéral à l'intérieur d'une chaîne transmise à `new Function`.
+- Correction effectuée : chaîne de préambule et de suffixe générée avec `String.raw` pour transmettre les séquences `\n` attendues à l'évaluateur. Commit `114773628f2708291ccc8677a980786e2d080cc6`.
+- Nouvelle CI full suite #52286330864 déclenchée sur le SHA exact `114773628f2708291ccc8677a980786e2d080cc6`, statut QUEUED au dernier contrôle ; résultat final non disponible.
+- Rapport V400 mis à jour avec les trois tentatives échouées et leurs causes observées : `SUIVI/LIVRAISON_BLOC1_V400_2026-12-28.md).
+- Périmètre inchangé : Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni changement de facturation.
+- Prochaine action : relever la CI #52286330864 et son journal, corriger tout échec éventuel, relancer la suite complète.
+
 ## V400 — suite corrective après échecs du harnais, validation finale en cours · 28 décembre 2026
 
 - **CI initiale #52286058048 : FAILURE** sur le SHA exact `e7e2460256b80d648af3ab4531d12ea637415143`. Journal : 484/486 réussis, deux échecs de portée/injection de dépendances de test : `pendingTutorialAction is not defined` dans le nouveau test et `stopCharacterVoice is not defined` dans le test existant `contextual_tutorials.test.js`.
