@@ -3712,3 +3712,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers modifiés :** `player_month_cycle_wiring.test.js`, `welcome_bubble.test.js`, présent rapport, suivi horaire.
 - **Prochaine priorité :** vérifier les journaux et le résultat terminal de #52216771372, puis intégrer le parcours de première partie (affectation, production, chantier, événement, sauvegarde/reprise).
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques inchangées ; pourcentage officiel inchangé ; aucune dépense ni modification de facturation.
+
+
+## V388 — couverture des prérequis de construction joueur · 28 décembre 2026
+
+- **État initial :** branche `develop/bloc1-v136`, tête initiale `91efa6d28e8e4535a8747c3ac1383baa9282393d`. Continuité V385–V387 relue.
+- **CI précédente vérifiée :** run #52216771372, SHA `2869ec91d794ff30472e490492a62e0e7c6678e3`, statut `completed/success`. Journaux : 467 tests réussis, 0 échec, 0 ignoré.
+- **Travail :** ajout de `player_construction_requirements.test.js`, trois contrôles ciblés sur (1) délégation du chantier maison et règle des deux bâtisseurs, (2) suspension d'un chantier ordinaire sans bâtisseur, (3) enregistrement du bâtiment puis effacement du chantier à l'achèvement.
+- **Commit test :** `bd620d975ffda681acbfac96778d8c4887d5971e`. Rapport : `SUIVI/LIVRAISON_BLOC1_V388_2026-12-28.md`.
+- **CI après ajout :** déclenchée par le push du fichier de test ; statut final et nombre exact à confirmer sur le SHA courant. Ne pas confondre la réussite précédente (467) avec la validation incluant les trois nouveaux tests.
+- **Fichiers modifiés :** ajout du test et du présent rapport ; suivi horaire complété.
+- **Prochaine priorité :** vérifier la CI post-ajout puis compléter les tests intégrés du parcours affectation → production → chantier → événement → sauvegarde/reprise.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
