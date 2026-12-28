@@ -336,14 +336,17 @@ test('opening the welcome screen stops any narration left by the previous screen
   const source = extractFunction('showWelcome', 'closeWelcome');
   const events = [];
   const modal = { innerHTML: '' };
-  const fakeWindow = { currentNarrator: { speaker:'Saule', message:'Ancienne réplique.' }, addEventListener() {} };
-  const show = new Function('window','document','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
+  const fakeWindow = {
+    currentNarrator: { speaker:'Saule', message:'Ancienne réplique.' },
+    addEventListener() {},
+    speechSynthesis: { cancel() { events.push('stop'); } }
+  };
+  const show = new Function('window','document','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc',
     source + '; return showWelcome;')(
       fakeWindow,
       { querySelector: () => null },
       { faction:'blue', pendingEvent:null, eventQueue:[], unreadNews:[] },
-      false, false, () => {}, () => modal, String,
-      () => { events.push('stop'); fakeWindow.currentNarrator = null; }
+      false, false, () => {}, () => modal, String
     );
   show();
   assert.deepEqual(events, ['stop']);
