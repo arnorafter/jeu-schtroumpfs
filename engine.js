@@ -1334,8 +1334,11 @@
       // breaks either reservation, cancel safely instead of returning with a partial
       // or nonexistent team and granting resources to the settlement.
       const expectedTeamIndexes=Array.isArray(m.team)?[...new Set(m.team)]:[];
-      const hasInvalidTeamIndex=!Array.isArray(m.team)||m.team.some(index=>!Number.isInteger(index)||index<0||index>=actor.people.length);
-      if(!expectedTeamIndexes.length||hasInvalidTeamIndex||teamIndexes.length!==expectedTeamIndexes.length){
+      const hasMalformedTeam=m.team!=null&&!Array.isArray(m.team);
+      const hasInvalidTeamIndex=Array.isArray(m.team)&&m.team.some(index=>!Number.isInteger(index)||index<0||index>=actor.people.length);
+      // Older saves can contain team-less expeditions; keep those migratable.
+      // A non-empty team, however, must retain every unique resident reservation.
+      if(hasMalformedTeam||(Array.isArray(m.team)&&m.team.length>0&&(hasInvalidTeamIndex||teamIndexes.length!==expectedTeamIndexes.length))){
         teamIndexes.forEach(i=>{const person=actor.people?.[i];if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
         if(m.animalId!=null)releaseAnimalFromMission(actor,m.animalId,m.id);
         actor.missions=actor.missions.filter(x=>x!==m);
