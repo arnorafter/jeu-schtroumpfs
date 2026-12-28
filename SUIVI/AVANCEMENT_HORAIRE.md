@@ -4083,3 +4083,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation :** les workflows GitHub Actions déclenchés sur le SHA exact `dd49bd595397d1a7ec3921ea73c6b5efc98f0fa4` comprennent la suite complète #52337432182 et les trois suites ciblées #52337432143, #52337432132, #52337432359. Ils étaient encore en attente au moment de cette entrée ; aucun résultat de test n'est revendiqué ici.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense, facturation ou paramètre de paiement modifié.
 - **Prochaine action :** relever les résultats et journaux des workflows du SHA exact ; corriger toute régression éventuelle. Ensuite ajouter un test de non-régression explicite couvrant la création des trois factions.
+
+
+## V409 — test de non-régression du roster joueur des trois factions · 28 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, tête V408 `80f34e517de611b9977fc85c145491b9a374a84e`. La suite complète V408 #52337432182 est confirmée SUCCESS sur le SHA code `dd49bd595397d1a7ec3921ea73c6b5efc98f0fa4` : journal TAP consulté, **496/496**, 0 échec. Les trois workflows ciblés V408 sont également SUCCESS sur ce SHA.
+- **Travail concret :** ajout de `player_faction_startup_roster.test.js`. Le test exécute la vraie fonction `fresh(f)` extraite de `index.html`, avec uniquement les services moteur externes remplacés par des stubs déterministes. Il vérifie les 15 habitants du joueur, les identifiants, les identités attendues et les profils de faction bleue/noire/Amazones, ainsi que la présence exacte des deux autres peuples en IA et leurs identifiants distincts.
+- **Historique des essais :** première suite #52344039796 sur `67ad65b8d33dfbaad51d22e4d92020cc30d6942a` : échec du nouveau test uniquement (496 tests préexistants non signalés en échec ; l'erreur était une séquence d'échappement dans le harnais VM, avant exécution des assertions métier). Correction du harnais et du motif de contrôle des identifiants noirs, commit final du test `869ce14d27ad42aa07855588e581ae7d0ebf2188`.
+- **Validation en cours :** suite complète #52344130927 déclenchée sur le SHA exact `869ce14d27ad42aa07855588e581ae7d0ebf2188`. Au moment de cet addendum, le workflow est `in_progress`; aucun résultat final n'est revendiqué.
+- **Fichier modifié :** nouveau `player_faction_startup_roster.test.js`. Aucun changement du moteur, des règles de jeu, des coefficients économiques ou des pourcentages.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochaine action :** consulter le statut final et le journal du workflow #52344130927 sur ce SHA exact ; corriger toute assertion révélée puis relancer la suite complète.
