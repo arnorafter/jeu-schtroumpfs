@@ -185,7 +185,7 @@ test('character narration starts on tap and reports start, completion and playba
   };
   class Utterance { constructor(message){this.message=message;} }
   const fakeWindow = {currentNarrator:{speaker:'Schtroumpfette',message:'Bienvenue au village !'},speechSynthesis:synth};
-  const document = {querySelector(selector){return selector==='#narration-status'?status:button;}};
+  const document = {querySelector(selector){return selector==='.comic-voice-status, #narration-status'?status:button;}};
   const popupMessages=[];
   const speak = new Function('window','SpeechSynthesisUtterance','document','popup',source+';return speakCurrentNarrator;')(fakeWindow,Utterance,document,(...args)=>popupMessages.push(args));
   speak();
