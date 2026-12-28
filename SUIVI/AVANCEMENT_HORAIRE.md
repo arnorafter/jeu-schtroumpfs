@@ -1,3 +1,15 @@
+## V403 — réinitialiser les contrôles vocaux lors d'un changement de personnage · 28 décembre 2026
+
+- **Code :** `index.html` mémorise les contrôles actifs de narration. Au démarrage d'une nouvelle réplique, l'ancien statut est effacé et le libellé de l'ancien bouton restauré. `stopCharacterVoice()` annule la lecture, réinitialise ces contrôles et efface le narrateur courant.
+- **Protection contre les événements tardifs :** les callbacks d'une ancienne utterance ne peuvent plus modifier le panneau précédent ; un `onerror` tardif après annulation ne déclenche plus de popup erronée.
+- **Changement de personnage :** `selectCharacterNarrator()` passe désormais par la routine commune d'arrêt avant d'installer le nouveau dialogue.
+- **Tests :** `welcome_bubble.test.js` vérifie le retour à l'état initial du bouton/statut, l'ignorance des callbacks tardifs et l'absence de fausse alerte ; les tests de sélection et d'arrêt couvrent également la routine commune.
+- **Échec intermédiaire explicite :** run #52291077623 sur SHA `b3dd61ffa44bf5839acbfa956f1a951cee1e60c8` : 486/487, seul échec dû à une assertion de test qui attendait encore l'ancienne implémentation de `selectCharacterNarrator()`. Assertion mise à jour pour vérifier l'appel à la routine partagée.
+- **Validation finale :** [workflow complet #52291378972](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52291378972), SHA exact `4e4b922e114bcdd0186e481d7e5abd252453d98a` (checkout confirmé dans le log) : **SUCCESS — 487/487**, 0 échec, 0 annulation, 0 ignoré.
+- **État au début de la livraison :** tête `8237fa4c157cc2411efd9d81d4ac9625207ee3a2` ; branche de travail publiée `develop/bloc1-v136`.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Suite :** poursuivre la vérification des interactions de tutoriel et de narration dans les transitions réelles entre les écrans, puis reprendre les scénarios fonctionnels des personnages et de l'économie.
+
 ## V402 — suite complète finale réussie · 28 décembre 2026
 
 - **Échec corrigé :** run #52291010308 sur SHA `6fc3c572913ab8fc7292b260ea66948389a11224` : 483/486. Trois tests de narration ne reflétaient plus le helper commun `stopCharacterVoice()`.
