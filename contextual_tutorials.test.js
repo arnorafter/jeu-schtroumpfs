@@ -15,8 +15,8 @@ test('first-time tutorial pauses the action, remembers it, then runs it exactly 
   let actions = 0;
   const api = new Function(
     'state', '$', 'stopCharacterVoice',
-    String.raw`let pendingTutorialAction = null;\n` + source +
-      String.raw`\n; return { tutorialOnce, continueTutorial };`
+    'let pendingTutorialAction = null;\\n' + source +
+      '\\n; return { tutorialOnce, continueTutorial };'
   )(state, () => modal, () => {});
   api.tutorialOnce('build_workshop', 'Schtroumpf bricoleur', '🛠️',
     'Ouvrir un atelier', 'Les artisans y fabriquent des outils.', () => actions++);
@@ -217,10 +217,6 @@ test('new-game welcome is a four-case comic with the three named guides and a cl
     'the introduction contains exactly four illustrated cases');
   assert.ok(html.includes('.welcome-comic{display:grid'), 'comic panels have a responsive layout');
 });
-, 'stopCharacterVoice',
-    'let pendingTutorialAction = null; ' + source +
-    '; return { tutorialOnce, continueTutorial };'
-  )(state, () => modal, () => {});
 
   api.tutorialOnce('build_workshop', 'Schtroumpf bricoleur', '🛠️',
     'Ouvrir un atelier', 'Les artisans y fabriquent des outils.', () => actions++);
