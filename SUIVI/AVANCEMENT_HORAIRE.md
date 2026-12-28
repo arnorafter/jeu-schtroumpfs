@@ -1,3 +1,14 @@
+## V401 — réparer le harnais de tests des tutoriels contextuels · 28 décembre 2026
+
+- **État initial :** branche `develop/bloc1-v136`, tête vérifiée `52e0a5764edeb05ddb13eecd0e10d9855401fe1e`. README, suivi, rapport V400, code et tests de narration/tutoriels relus.
+- **Échec CI précédent :** run #52286330864 sur SHA `114773628f2708291ccc8677a980786e2d080cc6`, FAILURE, 475/476. Le journal confirme `SyntaxError: Unexpected token ','` dans `contextual_tutorials.test.js`, causé par un fragment de harnais orphelin.
+- **Correction réelle :** suppression du fragment orphelin et correction des chaînes qui assemblent le programme transmis à `new Function`, avec des échappements `\n` valides.
+- **Commits :** harnais `f7132f69a1c41a539754c78a6a7fa941fd921ec2`, échappements finaux `4226a642c0a8507ee769c8d99181fbe084ca10cb`, rapport `d9d177ef47c6123e9e27bda57f7fceb58e81caa2`.
+- **CI :** run #52290108553 a été déclenché sur le commit intermédiaire `f7132f69a1c41a539754c78a6a7fa941fd921ec2`; il ne valide pas le commit final `4226a642c0a8507ee769c8d99181fbe084ca10cb`. Aucun run n'était associé au SHA final au dernier contrôle. Résultat de la suite complète sur le SHA final : non encore établi.
+- **Fichiers modifiés :** `contextual_tutorials.test.js), rapport V401 et présent suivi.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** valider la suite complète sur le commit final (ou sur le commit documentaire qui l'inclut), inspecter le journal TAP, corriger toute régression éventuelle avant de reprendre l'intégration du parcours joueur.
+
 ## V400 — correction de syntaxe du harnais et nouvelle CI · 28 décembre 2026
 
 - Run #52286211333 sur SHA `d14b10962f8938610f79d209923cbf425e15f016` : FAILURE, 475/476. Le journal a isolé un `SyntaxError: Invalid or unexpected token` dans `contextual_tutorials.test.js`, causé par un saut de ligne littéral à l'intérieur d'une chaîne transmise à `new Function`.
