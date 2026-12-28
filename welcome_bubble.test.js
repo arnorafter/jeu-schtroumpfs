@@ -224,3 +224,41 @@ test('stopping character voice cancels speech and clears the narrator context', 
   assert.equal(cancelled, 1, 'browser speech is cancelled');
   assert.equal(window.currentNarrator, null, 'the previous dialogue cannot be replayed accidentally');
 });
+
+
+test('choosing another comic character cancels the previous voice before speaking the new dialogue', () => {
+  const start = html.indexOf('function selectCharacterNarrator(');
+  const end = html.indexOf('function speakCurrentNarrator(', start + 1);
+  assert.ok(start >= 0 && end > start, 'character narrator selector can be isolated');
+  const source = html.slice(start, end);
+  const events = [];
+  const window = {
+    currentNarrator: { speaker: 'Grand Schtroumpf', message: 'Ancien dialogue.' },
+    speechSynthesis: { cancel() { events.push('cancel'); } }
+  };
+  let spokenWith = null;
+  const select = new Function('window', 'speakCurrentNarrator', source + '; return selectCharacterNarrator;')(
+    window,
+    trigger => { events.push('speak'); spokenWith = { narrator: window.currentNarrator, trigger }; }
+  );
+  const button = { id: 'saule-button' };
+  select('Saule', 'La forêt nous protège.', button);
+  assert.deepEqual(events, ['cancel', 'speak'], 'old synthesis is cancelled before the new line starts');
+  assert.deepEqual(window.currentNarrator, { speaker: 'Saule', message: 'La forêt nous protège.' });
+  assert.equal(spokenWith.trigger, button, 'the newly selected character keeps its own control');
+  assert.equal(spokenWith.narrator.speaker, 'Saule');
+});
+
+test('character selection remains safe when browser speech synthesis is unavailable', () => {
+  const start = html.indexOf('function selectCharacterNarrator(');
+  const end = html.indexOf('function speakCurrentNarrator(', start + 1);
+  const source = html.slice(start, end);
+  const window = { currentNarrator: null };
+  let called = 0;
+  const select = new Function('window', 'speakCurrentNarrator', source + '; return selectCharacterNarrator;')(
+    window, () => { called++; }
+  );
+  select('Chef noir', 'Bienvenue.', null);
+  assert.equal(called, 1);
+  assert.deepEqual(window.currentNarrator, { speaker: 'Chef noir', message: 'Bienvenue.' });
+});
