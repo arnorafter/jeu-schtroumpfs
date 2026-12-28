@@ -3746,3 +3746,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers :** ajout du test runtime et du présent rapport V390.
 - **Prochaine priorité :** lire le résultat et les journaux du workflow #52238814269 ; poursuivre ensuite les tests runtime de production mensuelle joueur et de sauvegarde/reprise.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+
+
+## V391 — normaliser le mois de production aux frontières de l'année · 28 décembre 2026
+
+- **État réel :** dépôt public et branche `develop/bloc1-v136` vérifiés. Tête documentaire au début : `04cae71ad5c97c7dac47a56292ff516e81eb1f2e`. README, V389/V390, moteur, contrats économiques et workflow complet relus.
+- **CI V390 vérifiée :** #52238814269 SUCCESS sur SHA `6927be3ee421eb74eb643bcbdc1d879070bbd5fc` : **473/473**, 0 échec, 0 ignoré.
+- **Défaut corrigé :** le calcul de saison dans `monthly()` ne ramenait pas l'index du mois dans la plage 0–11. Un mois 12 ou -1 produisait une saison invalide et pouvait corrompre le rendement de production cultivée.
+- **Code :** `engine.js` normalise maintenant le mois entier de manière cyclique avant de sélectionner la saison. Les rendements et les spécialités de faction restent inchangés.
+- **Tests :** trois tests runtime ajoutés dans `monthly_building_economy_contract.test.js` : mois 12 → printemps, mois -1 → hiver, maintien des spécialités Amazones et peuple noir.
+- **Commits :** moteur `37d7c04162ae8138423737b584bcede66a7df88b` ; tests finaux `758f334a2f774881d59104b36d53705f37203e01`.
+- **CI du SHA final :** suite complète #52243184334 et régressions affectations/repos #52243184572 déclenchées automatiquement, toutes deux `in_progress` lors de la rédaction. Résultats finaux à confirmer ; aucun succès anticipé.
+- **Tests locaux :** Node.js 22.16.0 disponible, mais checkout du dépôt absent de l'environnement local ; les tests du fichier n'ont pas été lancés localement.
+- **Prochaine priorité :** tests runtime d'une boucle joueur réelle affectation → production → chantier → sauvegarde/reprise.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques validées et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
