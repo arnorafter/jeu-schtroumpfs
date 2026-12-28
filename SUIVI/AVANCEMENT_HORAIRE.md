@@ -1,3 +1,15 @@
+## V396 — sécuriser le ciblage vocal hors panneau · 28 décembre 2026
+
+- **État réel :** dépôt public, branche `develop/bloc1-v136`. README et continuité V395 relus ; suite V395 #52262059861 confirmée SUCCESS sur le commit `01d0c4a9754214a1fa23a79572fc1274a3144265`.
+- **Défaut corrigé :** `trigger.closest(...)` pouvait renvoyer `null` pour un déclencheur sans panneau correspondant ; la lecture échouait ensuite sur `scope.querySelector`.
+- **Code :** `index.html` utilise désormais `document` comme repli lorsque le panneau n'est pas trouvé.
+- **Test ajouté :** `narration_scope_fallback.test.js` couvre le retour null, l'absence de méthode `closest`, et les états de lecture/fin.
+- **Commits :** correctif `0acf5aae849a1cce6630449a85cf68ceaff29b6b` ; test `e7ac245f2b3e09b9f5e6b873a9044925c53e8584` ; rapport `ccbf8f4d1237da3f6316d1bb425e3fe2eca2d18b`.
+- **Tests :** pas d'exécution locale. CI GitHub déclenchée par les pushes ; résultat terminal sur le SHA final à confirmer, aucun succès anticipé.
+- **Fichiers modifiés :** `index.html`, `narration_scope_fallback.test.js`, `SUIVI/LIVRAISON_BLOC1_V396_2026-12-28.md`, présent suivi.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** vérifier la CI complète sur le SHA final, puis compléter les tests de narration des trois cases BD.
+
 ## V385 — retour vocal sur le bouton BD réellement activé · 28 décembre 2026
 
 - **État vérifié :** dépôt public, branche `develop/bloc1-v136`. Le suivi V384 et ses fichiers de code/test ont été relus avant intervention.
