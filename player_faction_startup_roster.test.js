@@ -23,7 +23,7 @@ function loadFreshFactory() {
       }
     }
   };
-  return vm.runInNewContext(html.slice(start, end) + '\\nfresh', context);
+  return vm.runInNewContext(html.slice(start, end) + '\nfresh', context);
 }
 
 test('une nouvelle partie donne au joueur les 15 habitants de la faction choisie', () => {
@@ -52,7 +52,7 @@ test('une nouvelle partie donne au joueur les 15 habitants de la faction choisie
 
   const black = fresh('black');
   assert.ok(black.people.every(person => person.origin === 'adaptation_univers_jeu'));
-  assert.ok(black.people.every(person => /^Schtroumpf noir \\d{2}$/.test(person.name)));
+  assert.ok(black.people.every(person => /^Schtroumpf noir \d{2}$/.test(person.name)));
   assert.ok(black.people.every(person => person.emoji === '🌑'));
 
   const girls = fresh('girls');
