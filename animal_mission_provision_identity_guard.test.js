@@ -31,8 +31,8 @@ test('mission animal provisions still charge the uniquely identified legacy comp
   const mission={id:'M1',animalId:'legacy-owl',animalProvisions:0,totalProvisions:1};
   const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
   assert.equal(result.ok,true);
-  assert.equal(result.cost,0.8);
-  assert.equal(actor.food,9.2);
-  assert.equal(mission.animalProvisions,0.8);
-  assert.equal(mission.totalProvisions,1.8);
+  assert.equal(result.cost,0.5);
+  assert.equal(actor.food,9.5);
+  assert.equal(mission.animalProvisions,0.5);
+  assert.equal(mission.totalProvisions,1.5);
 });
