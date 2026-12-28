@@ -46,7 +46,9 @@ test('AI expedition with a missing team member is cancelled and releases only it
   const actor = actorWithBrokenExpedition([0, 1], [
     { id: 'p1', job: 'rest', missionId: 'AI0-1', fatigue: 10 }
   ]);
-  E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
+  const result = E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
+  assert.equal(result.completed[0].cancelled, true);
+  assert.equal(result.completed[0].reason, 'invalid_mission_team');
   assert.equal(actor.wood, 3);
   assert.equal(actor.localNodes.deep.stock, 5);
   assert.equal(actor.expeditionsReturned, 0);
