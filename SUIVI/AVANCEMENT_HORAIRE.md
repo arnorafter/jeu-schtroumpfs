@@ -4094,3 +4094,6 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichier modifié :** nouveau `player_faction_startup_roster.test.js`. Aucun changement du moteur, des règles de jeu, des coefficients économiques ou des pourcentages.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune dépense, facturation ou modification des paramètres de paiement.
 - **Prochaine action :** consulter le statut final et le journal du workflow #52344130927 sur ce SHA exact ; corriger toute assertion révélée puis relancer la suite complète.
+
+- **Validation finale :** workflow complet #52344130927 SUCCESS sur le SHA exact `869ce14d27ad42aa07855588e581ae7d0ebf2188`. Journal du job consulté : 124 fichiers de tests découverts, **497/497 réussis**, 0 échec, 0 annulation, 0 test ignoré. Checkout du commit exact, Node.js 22, exécution et conservation du journal réussis.
+- **Conclusion V409 :** le test de démarrage des trois factions est intégré et validé. Le pourcentage officiel reste inchangé : l'ajout d'un test de non-régression ne clôt pas à lui seul un bloc fonctionnel complet.
