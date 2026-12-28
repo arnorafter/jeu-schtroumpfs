@@ -24,7 +24,9 @@ La fonction `continueTutorial()` fermait la fenêtre de tutoriel puis lançait l
 
 ## CI
 - Full suite déclenchée sur le commit exact `e7e2460256b80d648af3ab4531d12ea637415143).
-- Run #52286058048 : **in_progress** au dernier contrôle de cette exécution ; résultat final et journaux non encore disponibles. Aucun succès anticipé.
+- Run #52286058048 : **FAILURE**, SHA exact `e7e2460256b80d648af3ab4531d12ea637415143`, 484/486 réussis. Le journal a révélé deux dépendances de test non injectées : `pendingTutorialAction` dans le nouveau test et `stopCharacterVoice` dans le test existant du tutoriel.
+- Le harnais du nouveau test a été corrigé dans `2c4a322f10c86763c409dcf3716c57a43f261ef2`, puis le test existant `contextual_tutorials.test.js` a été adapté pour injecter `stopCharacterVoice` dans le commit `d14b10962f8938610f79d209923cbf425e15f016`.
+- Nouvelle suite complète #52286211333 sur ce SHA exact : **in_progress** au dernier contrôle. Aucun succès anticipé.
 - Les workflows déclenchés par le commit de code `c0aa023a...` sont également en cours.
 - Tests locaux non lancés ; le workflow GitHub existant est utilisé.
 
