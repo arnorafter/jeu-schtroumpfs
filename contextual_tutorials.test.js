@@ -159,8 +159,8 @@ test('welcome dialog tracks the actual iOS Safari visual viewport and keeps its 
   assert.ok(html.includes('.welcome-content{flex:1 1 auto;min-height:0;overflow-y:auto'), 'only the introduction area scrolls');
   assert.ok(html.includes('.welcome-actions{flex:0 0 auto;display:grid;grid-template-columns:1fr;gap:8px'), 'action footer does not scroll away');
   assert.ok(html.includes('.welcome-actions button{width:100%;min-height:44px'), 'mobile actions have a usable touch target');
-  const start = html.indexOf("$('#modalroot').innerHTML='<div class=\"modalback welcome-backdrop\"><div class=\"modal welcome-bubble\">");
-  const end = html.indexOf("function speakCurrentNarrator(trigger){", start);
+  const start = html.indexOf('<div class="modalback welcome-backdrop">');
+  const end = html.indexOf('function selectCharacterNarrator(', start);
   assert.ok(start >= 0 && end > start, 'welcome modal markup is present');
   const modal = html.slice(start, end);
   assert.ok(modal.indexOf('<div class="welcome-content">') < modal.indexOf('<div class="welcome-actions">'), 'the pinned action area follows the independently scrollable content');
@@ -170,7 +170,7 @@ test('welcome dialog tracks the actual iOS Safari visual viewport and keeps its 
 
 
 test('character narration starts on tap and reports start, completion and playback errors', () => {
-  const start = html.indexOf('function speakCurrentNarrator(trigger){{');
+  const start = html.indexOf('function speakCurrentNarrator(trigger){');
   const end = html.indexOf('function stopCharacterVoice()', start);
   assert.ok(start >= 0 && end > start, 'narration function can be isolated');
   const source = html.slice(start, end);
