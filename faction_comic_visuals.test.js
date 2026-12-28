@@ -32,6 +32,6 @@ test('selected faction portrait is used for residents and the village sidebar', 
   assert.match(html, /f==='black'\?'\.\/assets\/avatar-noir\.svg'/);
   assert.match(html, /class="smurf-avatar" src="'\+avatarUrl\+'/);
   assert.match(html, /class="avatar"><img src="\$\{factionAvatarUrl\(\)\}"/);
-  assert.match(html, /Case 2 · Le clan noir/);
-  assert.match(html, /Case 3 · Les Amazones/);
+  assert.match(html, /Schtroumpfs noirs/);
+  assert.match(html, /Schtroumpfs Amazones/);
 });
