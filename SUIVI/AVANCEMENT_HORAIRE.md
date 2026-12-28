@@ -3994,3 +3994,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Commits de correction :** interface et statut local `d98322f861330f71c949a5839e362da4c358aaa8` ; tests contextualisés `e3c4ee8aaefce1c72c6486336a843b88104fd4eb`, `4f302386238e6799fd81437ec4dbce12a5a3a71c`, `b1e7612af281e16cc7df49bd7101a845ad08fbf1`, `b3add7007bcf73148618f41068dc15058fc6f3ad`, `01d0c4a9754214a1fa23a79572fc1274a3144265` ; style `bab154056062cf552202725c75b53d64c94038ed`.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
 - **Prochaine priorité :** étendre le test d'interaction vocale aux trois déclencheurs réels et vérifier la fermeture de l'introduction pendant une lecture en cours, sans interrompre les tutoriels ni laisser une voix orpheline.
+
+
+## V404 — sécuriser les transitions de narration et fermer proprement l'accueil · 28 décembre 2026
+
+- **État réel :** branche `develop/bloc1-v136` vérifiée. Le jalon précédent V403 et son périmètre ont été relus. Tête applicative testée : `f1355fe668e760f1a27448c320860f2a9197ff7e`.
+- **Code :** le changement d'écran vers l'accueil et l'ouverture d'un tutoriel interrompent la narration précédente, afin qu'une voix ne continue pas derrière un nouvel écran.
+- **Test d'intégration ajouté :** les trois boutons réels de la planche d'accueil sont exercés séparément. Le test vérifie le bon dialogue, le statut vocal local, puis la fermeture pendant la lecture : annulation navigateur, effacement du narrateur et des contrôles, restauration du bouton et neutralisation d'un callback tardif.
+- **Corrections de harnais :** les runs intermédiaires ont révélé des dépendances DOM manquantes et une assertion de transition tutoriel obsolète après l'ajout de l'arrêt préventif. Les tests ont été corrigés à partir des journaux ; aucune règle économique ni donnée de sauvegarde n'a été modifiée.
+- **Validation finale :** workflow complet [#52293412808](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52293412808), SUCCESS sur le SHA exact `f1355fe668e760f1a27448c320860f2a9197ff7e` : **489/489**, 120 fichiers, 0 échec, 0 annulation, 0 test ignoré.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V404_2026-12-28.md`, commit documentaire `66cb9f12003e28f717183e2a6f4ea248fd152bed`.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** reprendre le parcours fonctionnel joueur du Bloc 1 — affectations, production mensuelle, constructions, sauvegarde/reprise — et éviter de multiplier les retouches de narration déjà couvertes.
