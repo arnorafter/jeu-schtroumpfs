@@ -13,17 +13,19 @@ test('first-time tutorial pauses the action, remembers it, then runs it exactly 
   const modal = { innerHTML: '' };
   const state = { tutorialsSeen: {} };
   let actions = 0;
+  let voiceStops = 0;
   const api = new Function(
     'state', '$', 'stopCharacterVoice',
     'let pendingTutorialAction = null; ' + source +
       '; return { tutorialOnce, continueTutorial };'
-  )(state, () => modal, () => {});
+  )(state, () => modal, () => { voiceStops++; });
   api.tutorialOnce('build_workshop', 'Schtroumpf bricoleur', '🛠️',
     'Ouvrir un atelier', 'Les artisans y fabriquent des outils.', () => actions++);
   assert.equal(actions, 0, 'the action waits until the explanation is acknowledged');
   assert.equal(state.tutorialsSeen.build_workshop, true);
   assert.match(modal.innerHTML, /Ouvrir un atelier/);
   api.continueTutorial();
+  assert.equal(voiceStops, 1, 'continuing the tutorial stops its active narration exactly once');
   assert.equal(actions, 1);
   assert.equal(modal.innerHTML, '');
 
