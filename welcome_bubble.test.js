@@ -338,10 +338,18 @@ test('opening the welcome screen stops any narration left by the previous screen
   const modal = { innerHTML: '' };
   const fakeWindow = {
     currentNarrator: { speaker:'Saule', message:'Ancienne réplique.' },
-    addEventListener() {},
-    speechSynthesis: { cancel() { events.push('stop'); } }
+    addEventListener() {}
   };
-  const show = new Function('window','document','state','loadedFromSave','welcomeAfterEvents','setTimeout','
+  const show = new Function(
+    'window','document','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
+    source + '; return showWelcome;'
+  )(
+    fakeWindow,
+    { querySelector: () => null },
+    { faction:'blue', pendingEvent:null, eventQueue:[], unreadNews:[] },
+    false, false, () => {}, () => modal, String,
+    () => { events.push('stop'); fakeWindow.currentNarrator = null; }
+  );
   show();
   assert.deepEqual(events, ['stop']);
   assert.equal(fakeWindow.currentNarrator.speaker, 'Schtroumpfette');
@@ -388,92 +396,7 @@ test('the three real comic controls speak independently and closing the introduc
     };
     const modal = { innerHTML: 'welcome' };
     const state = { unreadNews: [], year: 1, month: 0 };
-    const program = [selectSource, speakSource, stopSource, closeSource].join('\\n');
-    const api = new Function(
-      'window','SpeechSynthesisUtterance','document','$','state',
-      'loadedFromSave','welcomeAfterEvents','popup',
-      program + '; return {selectCharacterNarrator,closeWelcome};'
-    )(
-      fakeWindow, Utterance, { querySelector: () => null }, () => modal,
-      state, false, false, () => {}
-    );
-
-    api.selectCharacterNarrator(speaker, 'Dialogue de ' + speaker + '.', button);
-    assert.equal(spoken.length, 1, speaker + ' starts exactly one utterance');
-    assert.equal(spoken[0].message, 'Dialogue de ' + speaker + '.');
-    assert.equal(status.textContent, 'Démarrage de la voix…');
-    spoken[0].onstart();
-    assert.equal(status.textContent, 'Lecture en cours…');
-    assert.equal(button.textContent, '🔊 Lecture en cours…');
-
-    api.closeWelcome();
-    assert.equal(cancelled, 3, 'selection, queue reset and closing screen cancel browser speech');
-    assert.equal(fakeWindow.currentNarrator, null, 'closing clears the active character');
-    assert.equal(fakeWindow.__activeNarrationControls, null, 'closing releases the active UI controls');
-    assert.equal(status.textContent, '', 'closing clears the panel live region');
-    assert.equal(button.textContent, label, 'closing restores the exact character button label');
-    assert.equal(modal.innerHTML, '', 'the introduction is removed');
-    assert.deepEqual(state.unreadNews, []);
-    spoken[0].onend();
-    assert.equal(status.textContent, '', 'late browser completion cannot update a closed panel');
-    assert.equal(button.textContent, label, 'late completion cannot resurrect a closed control');
-  }
-});
-,'esc','stopCharacterVoice',
-    source + '; return showWelcome;')(
-      fakeWindow,
-      { querySelector: () => null },
-      { faction:'blue', pendingEvent:null, eventQueue:[], unreadNews:[] },
-      false, false, () => {}, () => modal, String,
-      () => { events.push('stop'); fakeWindow.currentNarrator = null; }
-    );
-  show();
-  assert.deepEqual(events, ['stop']);
-  assert.equal(fakeWindow.currentNarrator.speaker, 'Schtroumpfette');
-  assert.match(modal.innerHTML, /Bienvenue au village/);
-});
-
-
-test('the three real comic controls speak independently and closing the introduction cancels playback', () => {
-  const welcome = extractFunction('showWelcome', 'closeWelcome');
-  const selectSource = extractFunction('selectCharacterNarrator', 'speakCurrentNarrator');
-  const speakSource = extractFunction('speakCurrentNarrator', 'stopCharacterVoice');
-  const stopSource = extractFunction('stopCharacterVoice', 'tutorialOnce');
-  const closeSource = extractFunction('closeWelcome', 'popup');
-  assert.equal((welcome.match(/onclick="selectCharacterNarrator\\(/g) || []).length, 3,
-    'each comic panel exposes its own real audio control');
-  assert.equal((welcome.match(/class="comic-voice-status"/g) || []).length, 3,
-    'each audio control has its own live status region');
-
-  for (const [speaker, label] of [
-    ['Grand Schtroumpf', '🔊 Écouter Grand Schtroumpf'],
-    ['Schtroumpfette', '🔊 Écouter la Schtroumpfette'],
-    ['Schtroumpf à lunettes', '🔊 Écouter le Schtroumpf à lunettes']
-  ]) {
-    assert.ok(welcome.includes('selectCharacterNarrator(&quot;' + speaker + '&quot;'),
-      'the rendered comic wires the ' + speaker + ' button to its own dialogue');
-    const spoken = [];
-    let cancelled = 0;
-    const synthesis = {
-      getVoices: () => [{lang:'fr-FR'}],
-      cancel() { cancelled++; },
-      resume() {},
-      speak(utterance) { spoken.push(utterance); }
-    };
-    class Utterance { constructor(message) { this.message = message; } }
-    const status = { textContent: '' };
-    const panel = { querySelector: () => status };
-    const button = {
-      textContent: label,
-      closest(selector) { assert.match(selector, /welcome-panel-copy/); return panel; }
-    };
-    const fakeWindow = {
-      currentNarrator: {speaker:'Ancien personnage',message:'Ancienne réplique.'},
-      speechSynthesis: synthesis
-    };
-    const modal = { innerHTML: 'welcome' };
-    const state = { unreadNews: [], year: 1, month: 0 };
-    const program = [selectSource, speakSource, stopSource, closeSource].join('\\n');
+    const program = [selectSource, speakSource, stopSource, closeSource].join(String.fromCharCode(10));
     const api = new Function(
       'window','SpeechSynthesisUtterance','document','$','state',
       'loadedFromSave','welcomeAfterEvents','popup',
