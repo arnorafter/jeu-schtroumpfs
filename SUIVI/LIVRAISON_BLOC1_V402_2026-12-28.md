@@ -19,3 +19,8 @@ Les modifications successives du harnais de `contextual_tutorials.test.js` avaie
 
 ## Périmètre
 Bloc 1 uniquement. Bloc 2 non commencé. Aucune règle économique, donnée de sauvegarde ou valeur de progression officielle modifiée. Aucune dépense ni modification de facturation.
+
+## Vérification complémentaire de la suite complète
+
+- Run #52290868029 : **SUCCESS — 486/486** sur le SHA exact `2b5488e988117019a2457415bdce79aa1a200a2a` ; le journal TAP confirme 0 échec, 0 annulation et 0 test ignoré.
+- La branche a ensuite avancé jusqu'au SHA `6fc3c572913ab8fc7292b260ea66948389a11224`, avec des changements additionnels dans `index.html` et `contextual_tutorials.test.js`. Pour ce SHA actuel, les workflows ciblés #52291010361 (provisions animaux) et #52291010440 (recherche active) sont SUCCESS ; la suite complète #52291010308 est encore IN_PROGRESS au dernier contrôle. Ne pas confondre la réussite sur le SHA précédent avec la validation finale de la tête actuelle.
