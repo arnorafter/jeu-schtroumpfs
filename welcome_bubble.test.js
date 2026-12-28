@@ -237,9 +237,10 @@ test('choosing another comic character cancels the previous voice before speakin
     speechSynthesis: { cancel() { events.push('cancel'); } }
   };
   let spokenWith = null;
-  const select = new Function('window', 'speakCurrentNarrator', source + '; return selectCharacterNarrator;')(
+  const select = new Function('window', 'speakCurrentNarrator', 'stopCharacterVoice', source + '; return selectCharacterNarrator;')(
     window,
-    trigger => { events.push('speak'); spokenWith = { narrator: window.currentNarrator, trigger }; }
+    trigger => { events.push('speak'); spokenWith = { narrator: window.currentNarrator, trigger }; },
+    () => { events.push('cancel'); window.currentNarrator = null; }
   );
   const button = { id: 'saule-button' };
   select('Saule', 'La forêt nous protège.', button);
@@ -255,8 +256,8 @@ test('character selection remains safe when browser speech synthesis is unavaila
   const source = html.slice(start, end);
   const window = { currentNarrator: null };
   let called = 0;
-  const select = new Function('window', 'speakCurrentNarrator', source + '; return selectCharacterNarrator;')(
-    window, () => { called++; }
+  const select = new Function('window', 'speakCurrentNarrator', 'stopCharacterVoice', source + '; return selectCharacterNarrator;')(
+    window, () => { called++; }, () => { window.currentNarrator = null; }
   );
   select('Chef noir', 'Bienvenue.', null);
   assert.equal(called, 1);
@@ -281,3 +282,36 @@ test('continuing a contextual tutorial stops its voice before closing and runnin
   assert.equal(modal.innerHTML, '');
 });
 
+
+
+test('switching narrator resets the previous panel and ignores its late completion', () => {
+  const start = html.indexOf('function speakCurrentNarrator(trigger){');
+  const end = html.indexOf('function stopCharacterVoice()', start);
+  const source = html.slice(start, end);
+  const spoken = [];
+  const synth = {
+    getVoices: () => [{lang:'fr-FR'}],
+    cancel(){}, resume(){}, speak(utterance){spoken.push(utterance);}
+  };
+  class Utterance { constructor(message){this.message=message;} }
+  const window = { currentNarrator:{speaker:'Saule',message:'Ancienne réplique.'}, speechSynthesis:synth };
+  const makePanel = status => ({ querySelector: () => status });
+  const oldStatus = { textContent:'' }, newStatus = { textContent:'' };
+  const oldButton = { textContent:'Écouter Saule', closest:() => makePanel(oldStatus) };
+  const newButton = { textContent:'Écouter Tempête', closest:() => makePanel(newStatus) };
+  const speak = new Function('window','SpeechSynthesisUtterance','document','popup',source+'; return speakCurrentNarrator;')(
+    window, Utterance, {}, () => {}
+  );
+  speak(oldButton);
+  spoken[0].onstart();
+  assert.equal(oldButton.textContent,'🔊 Lecture en cours…');
+  window.currentNarrator={speaker:'Tempête',message:'Nouvelle réplique.'};
+  speak(newButton);
+  assert.equal(oldStatus.textContent,'', 'the previous panel status is cleared');
+  assert.equal(oldButton.textContent,'Écouter Saule', 'the previous button label is restored');
+  spoken[0].onend();
+  assert.equal(oldStatus.textContent,'', 'late completion from the old voice is ignored');
+  assert.equal(newStatus.textContent,'Démarrage de la voix…');
+  spoken[1].onstart();
+  assert.equal(newButton.textContent,'🔊 Lecture en cours…');
+});
