@@ -4016,3 +4016,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Rapport :** `SUIVI/LIVRAISON_BLOC1_V404_2026-12-28.md`, commit documentaire `66cb9f12003e28f717183e2a6f4ea248fd152bed`.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
 - **Prochaine priorité :** reprendre le parcours fonctionnel joueur du Bloc 1 — affectations, production mensuelle, constructions, sauvegarde/reprise — et éviter de multiplier les retouches de narration déjà couvertes.
+
+
+## V405 — sécuriser l'imputation des provisions d'un animal en expédition · 28 décembre 2026, 15h05
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, tête initiale `96123d630930ccc56b4f55328961a58a28e04a22`. Dépôt public, droits push disponibles. README, présent suivi, rapport V404 et référentiel de périmètre Bloc 1 relus. La suite V404 #52293412808 est SUCCESS sur le SHA exact `f1355fe668e760f1a27448c320860f2a9197ff7e` (489/489).
+- **Défaut ciblé :** `chargeExpeditionAnimalExtension()` utilisait `find()` sur les identifiants canoniques et historiques ; une collision entre alias pouvait sélectionner arbitrairement un animal et lui facturer les provisions.
+- **Correction moteur :** recherche exhaustive des correspondances d'identité ; rejet `duplicate_identity` si plusieurs animaux correspondent ou si le seul animal est déjà en conflit ; absence de prélèvement avant validation de l'identité. Identifiant historique unique conservé.
+- **Tests ajoutés :** `animal_mission_provision_identity_guard.test.js` couvre collision canonique/historique sans mutation, identité déjà mise en quarantaine sans mutation et charge normale de l'animal historique unique.
+- **Commits :** moteur `29f13b664bc654233bf173219c2920f41ea48352` ; test initial `3cc16f9b27ad9e10e83d81eb9d8e68f598a39199` ; correction de l'attente de test (le coût réel du hibou est 0,5 et non 0,8) `827f857018fc6887e1c1a4f2bccacdd76c1e7b70`.
+- **CI intermédiaire :** full-suite #52311334400 sur SHA `3cc16f9b27ad9e10e83d81eb9d8e68f598a39199` : FAILURE 491/492. Le journal a isolé une seule attente incorrecte du nouveau test (coût du hibou attendu 0,8 au lieu du coefficient existant 0,5) ; les 491 autres tests ont réussi. Aucun défaut moteur supplémentaire observé dans ce run.
+- **Relance :** full-suite #52311458451 sur SHA exact `827f857018fc6887e1c1a4f2bccacdd76c1e7b70` ; checkout et Node.js 22 réussis, étape d'exécution en cours au moment de cette entrée. Résultat final non revendiqué.
+- **CI ciblées sur le SHA moteur `29f13b664bc654233bf173219c2920f41ea48352` :** full-suite #52311313626 SUCCESS ; affectations/repos #52311313437 SUCCESS ; identité animale #52311313436 SUCCESS ; recherche active #52311313397 SUCCESS ; provisions expédition #52311313714 SUCCESS ; identité mensuelle #52311313388 SUCCESS.
+- **Fichiers modifiés :** `engine.js`, nouveau `animal_mission_provision_identity_guard.test.js`, présent suivi et rapport V405.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles/coûts validés inchangés ; aucun pourcentage officiel modifié ; aucune dépense ni modification de facturation.
+- **Suite :** relever la fin de #52311458451 et son journal sur le SHA exact ; corriger toute régression éventuelle puis relancer la suite complète avant clôture V405.
