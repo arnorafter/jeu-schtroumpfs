@@ -13,8 +13,11 @@ test('first-time tutorial pauses the action, remembers it, then runs it exactly 
   const modal = { innerHTML: '' };
   const state = { tutorialsSeen: {} };
   let actions = 0;
-  const api = new Function('state', '
-
+  const api = new Function(
+    'state', '$', 'stopCharacterVoice',
+    String.raw`let pendingTutorialAction = null;\n` + source +
+      String.raw`\n; return { tutorialOnce, continueTutorial };`
+  )(state, () => modal, () => {});
   api.tutorialOnce('build_workshop', 'Schtroumpf bricoleur', '🛠️',
     'Ouvrir un atelier', 'Les artisans y fabriquent des outils.', () => actions++);
   assert.equal(actions, 0, 'the action waits until the explanation is acknowledged');
@@ -28,7 +31,6 @@ test('first-time tutorial pauses the action, remembers it, then runs it exactly 
     'Ouvrir un atelier', 'Les artisans y fabriquent des outils.', () => actions++);
   assert.equal(actions, 2, 'a known mechanic does not show the tutorial again');
 });
-
 test('first-time explanations cover navigation and core actions', () => {
   for (const token of [
     "tutorialOnce('tab_'+t",
