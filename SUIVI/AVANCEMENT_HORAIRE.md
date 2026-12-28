@@ -3781,3 +3781,11 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation finale :** suite complète #52244108419 SUCCESS sur le SHA corrigé `f1bd155b92118a3a20df17ae11deb13d68d65ca4` : 118 fichiers exécutés, **477/477**, 0 échec, 0 annulé, 0 ignoré.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
 - **Prochaine action :** ajouter le scénario complémentaire de sauvegarde/reprise pendant un chantier encore en cours, sans perdre les affectations ni la progression restante.
+
+## V394 — vérifier la reprise d'un chantier après sauvegarde intermédiaire · 28 décembre 2026
+
+- **État initial :** V393 confirmé vert : workflow complet #52244108419 sur SHA `f1bd155b92118a3a20df17ae11deb13d68d65ca4`, **477/477**, 0 échec, 0 annulé, 0 ignoré.
+- **Travail concret :** extension du test intégré `player_economy_construction_save_integration.test.js`. Après le premier mois de chantier, le village est sauvegardé puis relu ; le test vérifie que le chantier conserve son mois restant et que les affectations des deux bâtisseurs sont intactes. Le deuxième mois est ensuite joué depuis l'état rechargé et doit achever la maison une seule fois.
+- **Commit :** `4db9ee52e3d701cfcae6e101f9fe11f1b015ee36`.
+- **CI :** suite complète #52244285015 déclenchée sur ce SHA, statut `in_progress` au moment de l'inscription. Résultat terminal à confirmer.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
