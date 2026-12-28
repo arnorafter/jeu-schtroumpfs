@@ -550,9 +550,12 @@
     let id=base, suffix=2;
     const ids=new Set(actor.people.map(p=>p.id??p.personId).filter(id=>id!=null&&id!=='').map(String));
     while(ids.has(id))id=`${base}-${suffix++}`;
+    const faction=actor.faction||'blue';
+    const factionEmoji={blue:'🧢',black:'🌑',girls:'🌸'}[faction]||'🧢';
     const person={
       id,name:resident.name||`Nouvel habitant ${actor.people.length+1}`,
-      role:resident.role||'newcomer',job:'rest',emoji:resident.emoji||'🧢',
+      role:resident.role||'newcomer',job:'rest',emoji:resident.emoji||factionEmoji,
+      origin:resident.origin||'adaptation_univers_jeu',
       skill:Math.max(1,Math.min(5,Number(resident.skill)||1)),fatigue:0,
       health:100,healthStatus:'stable',traits:[],skills:{},
       arrivalMonth:Number(actor.monthIndex)||0
