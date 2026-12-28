@@ -5,7 +5,17 @@
 - **Correction moteur :** normalisation du solde à zéro si négatif ou non fini avant tout coût animal ; aucune modification des coûts par espèce ni des pénalités de manque.
 - **Tests ajoutés :** `animal_care_invalid_food_balance.test.js` vérifie les cas négatif, NaN, +Infinity et le maintien d'un coût fractionnaire valide (hibou : 0,5).
 - **Commits :** moteur `32ec9db68edcfe8a136f668e78ee86b55400b08d` ; test `f5dc325ca40359a38e6f8bb0bd809a9cd676593a` ; rapport V406 créé.
-- **Validation V406 :** workflow complet sur le commit final et journal TAP à relever ; aucun résultat n'est anticipé.
+- **Validation V406 :** workflow complet #52315374599 sur le SHA exact `f5dc325ca40359a38e6f8bb0bd809a9cd676593a` : SUCCESS, 494/494, 0 échec/annulation/ignoré ; checkout, Node.js 22 et résumé TAP vérifiés. La suite ciblée identité animale #52315357731 sur `32ec9db68edcfe8a136f668e78ee86b55400b08d` : SUCCESS, 18/18.
+
+## V407 — réparer les statistiques animales invalides en sauvegarde · 28 décembre 2026
+
+- **État initial vérifié :** tête avant intervention `afdb0ed00fd7433bf4037510af352d011964d9da`, branche publiée `develop/bloc1-v136`. V406 confirmé comme ci-dessus ; aucun travail Bloc 2.
+- **Défaut ciblé :** `careAnimals()` appliquait `clamp()` directement à santé, confiance et fatigue. `NaN` ou une valeur infinie peut rester `NaN` et rendre l'animal durablement indisponible après chargement d'une sauvegarde corrompue.
+- **Correction moteur :** les valeurs non finies sont remplacées par les valeurs par défaut déjà utilisées par le modèle (santé 100, confiance 50, fatigue 0), puis bornées à 0–100 avant les soins. Les coûts alimentaires, pénalités et coefficients d'espèce restent inchangés.
+- **Tests ajoutés :** `animal_care_invalid_condition_values.test.js` couvre les valeurs non finies et les valeurs finies hors plage.
+- **Commits :** moteur `8d05f563d13a0d73ab09d418566102a7d2817115` ; test `b133d288364f8dc7b0d16c1ccd11b40cda8f8c9d`.
+- **CI V407 :** suite complète #52326220886 sur SHA exact `b133d288364f8dc7b0d16c1ccd11b40cda8f8c9d` en cours au moment de cette mise à jour ; aucune réussite anticipée. Sur le SHA moteur précédent `8d05f563d13a0d73ab09d418566102a7d2817115`, suite complète #52326200815 SUCCESS ; régressions affectations/repos #52326200797 SUCCESS ; identité animale #52326200962 SUCCESS ; recherche active #52326200839 SUCCESS ; réservations/provisions #52326200849 SUCCESS ; identité mensuelle #52326200804 SUCCESS.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles/coûts validés et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
 - **Suite :** vérifier la CI finale V406 puis poursuivre l'audit du cycle économique mensuel animaux/bâtiments.
 
