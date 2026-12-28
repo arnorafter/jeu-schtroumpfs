@@ -1,3 +1,13 @@
+## V384 — retour d'état vocal sur les cases BD · 28 décembre 2026
+
+- **État réel au démarrage :** branche `develop/bloc1-v136`, tête `f87d812e94ddab0f0a7a6a2e5dd82a4f35455618`. README, V383, interface, test de narration et workflows relus.
+- **Correction :** le lecteur vocal ne sélectionnait que `.narrator-play`, absent des boutons `.comic-voice-button` des cases BD. Les états démarrage/lecture/fin/erreur n'étaient donc pas reflétés sur le bouton de personnage. Le sélecteur inclut désormais les deux classes.
+- **Test ajouté :** contrat de branchement et de retour d'état dans `welcome_bubble.test.js`.
+- **Tests :** non exécutés localement. Les workflows `full-suite.yml` et `bloc1-regressions.yml` se déclenchent au push des fichiers concernés ; résultats à vérifier après publication. Aucun succès revendiqué avant leur fin.
+- **Fichiers modifiés :** `index.html`, `welcome_bubble.test.js`, ce suivi et le rapport V384.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** valider de bout en bout faction → affectation → production → chantier → mois → événement → sauvegarde/reprise, puis essai mobile réel.
+
 ## V374 — introduction de première partie en quatre cases · 27 décembre 2026
 
 - **État réel au démarrage :** dépôt public, branche `develop/bloc1-v136`, tête initiale `97a262d3e94cb6786040bada0a38169ab27aa684`. README, suivi horaire, rapport V373, interface, moteur, tests d'onboarding et workflows existants relus.
