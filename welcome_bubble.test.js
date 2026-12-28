@@ -333,7 +333,10 @@ test('switching narrator resets the previous panel and ignores its late completi
 
 
 test('opening the welcome screen stops any narration left by the previous screen', () => {
-  const source = extractFunction('showWelcome', 'closeWelcome');
+  const start = html.indexOf('function showWelcome(){');
+  const end = html.indexOf('function selectCharacterNarrator(', start + 1);
+  assert.ok(start >= 0 && end > start);
+  const source = html.slice(start, end).trim();
   const events = [];
   const modal = { innerHTML: '' };
   const fakeWindow = {
