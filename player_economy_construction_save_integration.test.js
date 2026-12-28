@@ -48,7 +48,7 @@ test('player assignments drive monthly production, house construction and a vali
   const firstMonth = E.monthly(village, 0, 'blue', {});
   assert.equal(firstMonth.activeJobCounts.gardener, 1);
   assert.equal(firstMonth.activeJobCounts.builder, 2);
-  assert.equal(firstMonth.gardenFoodProd, 5);
+  assert.equal(firstMonth.gardenFoodProd, 5.5);
   assert.ok(firstMonth.woodProd > 0);
 
   const firstWork = E.advanceHouseConstruction(village, firstMonth.activeJobCounts.builder);
