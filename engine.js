@@ -975,6 +975,12 @@
       if(keys.some(id=>identityCounts.get(id)>1)){a.identityConflict=true;a.available=false;return;}
       if(a.identityConflict===true)a.identityConflict=false;
       if(a.missionId)return;
+      // Repair invalid persisted animal condition values before care arithmetic.
+      // NaN/Infinity otherwise survive clamp() and can permanently poison availability.
+      const finiteStat=(value,fallback)=>{const n=Number(value);return Number.isFinite(n)?n:fallback;};
+      a.health=clamp(finiteStat(a.health,100),0,100);
+      a.trust=clamp(finiteStat(a.trust,50),0,100);
+      a.fatigue=clamp(finiteStat(a.fatigue,0),0,100);
       const need=ANIMAL_SPECIES[a.species||a.type]?.food??.5;
       if((actor.food||0)>=need){actor.food-=need;cost+=need;fed++;a.trust=clamp((a.trust??50)+2,0,100);a.health=clamp((a.health??100)+1,0,100);a.fatigue=clamp((a.fatigue||0)-10,0,100);}
       else {shortage++;a.trust=clamp((a.trust??50)-6,0,100);a.health=clamp((a.health??100)-3,0,100);a.fatigue=clamp((a.fatigue||0)+5,0,100);}
