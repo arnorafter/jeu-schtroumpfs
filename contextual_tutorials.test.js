@@ -14,11 +14,11 @@ test('first-time tutorial pauses the action, remembers it, then runs it exactly 
   const state = { tutorialsSeen: {} };
   let actions = 0;
   let voiceStops = 0;
-  const api = new Function('state', '$', 'stopCharacterVoice',
+  const api = new Function(
+    'state', '$', 'stopCharacterVoice',
     'let pendingTutorialAction = null; ' + source +
-    '; return { tutorialOnce, continueTutorial };'
+      '; return { tutorialOnce, continueTutorial };'
   )(state, () => modal, () => { voiceStops++; });
-
   api.tutorialOnce('build_workshop', 'Schtroumpf bricoleur', '🛠️',
     'Ouvrir un atelier', 'Les artisans y fabriquent des outils.', () => actions++);
   assert.equal(actions, 0, 'the action waits until the explanation is acknowledged');
@@ -43,8 +43,8 @@ test('first-time explanations cover navigation and core actions', () => {
     "tutorialOnce('research'",
     "tutorialOnce('month_advance'"
   ]) assert.ok(html.includes(token), 'missing first-time tutorial hook: ' + token);
-  assert.match(html, /state\.tutorialsSeen=state\.tutorialsSeen&&typeof state\.tutorialsSeen==='object'\?state\.tutorialsSeen:\{\}/);
-  assert.match(html, /tutorialsSeen:\{\}/);
+  assert.ok(html.includes("state.tutorialsSeen=state.tutorialsSeen&&typeof state.tutorialsSeen==='object'?state.tutorialsSeen:{}"));
+  assert.ok(html.includes('tutorialsSeen:{}'));
 });
 
 test('new-game introduction explains the three peoples, threats and objective', () => {
