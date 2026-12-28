@@ -79,7 +79,8 @@
     });
   }
   function monthly(actor, month, faction, jobs, isAI=false){
-    const season=Math.floor(month/3), foodYield=[5,6,3,1][season];
+    const normalizedMonth=((Math.floor(Number(month)||0)%12)+12)%12;
+    const season=Math.floor(normalizedMonth/3), foodYield=[5,6,3,1][season];
     const keys=['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'];
     let eff=Object.fromEntries(keys.map(k=>[k,0]));
     let activePeople=new Set();
