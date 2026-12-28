@@ -887,8 +887,10 @@
 
   function resolveExpeditionReturn(mission,node){
     if(!node||mission.retreating)return {gain:0,resource:mission.resource||null,discovered:!!node?.discovered};
-    const gain=Math.max(0,Math.min(5,Number(node.stock)||0));
-    node.stock=Math.max(0,(Number(node.stock)||0)-gain);
+    const savedStock=Number(node.stock);
+    const availableStock=Number.isFinite(savedStock)?Math.max(0,savedStock):0;
+    const gain=Math.min(5,availableStock);
+    node.stock=Number((availableStock-gain).toFixed(2));
     node.discovered=true;
     return {gain,resource:mission.resource||node.res||null,discovered:true};
   }
