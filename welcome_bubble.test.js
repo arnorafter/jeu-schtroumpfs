@@ -203,10 +203,24 @@ test('closing the welcome comic stops any active character narration', () => {
     'state', 'loadedFromSave', 'welcomeAfterEvents', '$', 'window', 'popup',
     'stopCharacterVoice', source + '; return closeWelcome;'
   )(
-    state, false, false, () => modal, fakeWindow, () => {}, () => { stopped++; }
+    state, false, false, () => modal, fakeWindow, () => {}, () => { stopped++; fakeWindow.currentNarrator = null; }
   );
   close();
   assert.equal(stopped, 1, 'closing the introduction cancels browser speech');
   assert.equal(fakeWindow.currentNarrator, null, 'the closed comic does not leave a stale narrator');
   assert.equal(modal.innerHTML, '');
+});
+
+
+test('stopping character voice cancels speech and clears the narrator context', () => {
+  const source = extractFunction('stopCharacterVoice', 'tutorialOnce');
+  let cancelled = 0;
+  const window = {
+    currentNarrator: { speaker: 'Grand Schtroumpf', message: 'Bienvenue.' },
+    speechSynthesis: { cancel() { cancelled++; } }
+  };
+  const stop = new Function('window', source + '; return stopCharacterVoice;')(window);
+  stop();
+  assert.equal(cancelled, 1, 'browser speech is cancelled');
+  assert.equal(window.currentNarrator, null, 'the previous dialogue cannot be replayed accidentally');
 });
