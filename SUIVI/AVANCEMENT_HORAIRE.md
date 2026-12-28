@@ -1,3 +1,16 @@
+## V400 — arrêter la narration au passage d'un tutoriel contextuel · 28 décembre 2026
+
+- **État initial :** branche `develop/bloc1-v136`, tête vérifiée `3ea80590999acd66353bc532f80a0eb97ac43227`. README et suivi horaire relus. La CI V399 #52276460387 est confirmée SUCCESS sur le SHA exact `6cf0543d0c3963063b5f510daaac1071e87f9803`.
+- **Défaut ciblé :** `continueTutorial()` fermait le panneau et lançait l'action différée sans arrêter la voix en cours.
+- **Correction code :** `index.html), ajout de `stopCharacterVoice()` avant fermeture du panneau et exécution de l'action différée.
+- **Test :** `welcome_bubble.test.js), test runtime qui isole la vraie fonction et vérifie l'ordre arrêt vocal → action suivante, ainsi que la fermeture du panneau. Le harnais a été relu/corrigé pour injecter explicitement l'action différée.
+- **Commits :** code `c0aa023aee66ecb1586e029b7ab40f06e9b16579`, test `e7e2460256b80d648af3ab4531d12ea637415143), correction harnais `2c4a322f10c86763c409dcf3716c57a43f261ef2).
+- **CI :** run full suite #52286058048 sur SHA exact `e7e2460256b80d648af3ab4531d12ea637415143), encore IN_PROGRESS au dernier contrôle ; aucune réussite annoncée. Les runs déclenchés par le commit de code sont aussi en cours. Tests locaux non lancés.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V400_2026-12-28.md), créé puis relu/corrigé.
+- **Fichiers modifiés :** `index.html), `welcome_bubble.test.js), rapport V400 et présent suivi.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** relever le résultat final du run #52286058048 et son journal ; si succès, tester le cycle ouverture → écoute → continuation/fermeture du tutoriel, puis reprendre l'intégration du parcours joueur et des trois factions.
+
 ## V399 — correction de la narration lors d'un changement de personnage · suite CI en cours · 28 décembre 2026
 
 - **Code :** `index.html`, commit `04f7987f58e68532041c2d49f684cf64ea816167`. La sélection d'un autre personnage annule maintenant la synthèse vocale précédente avant de définir le nouveau narrateur et de démarrer la nouvelle réplique.
