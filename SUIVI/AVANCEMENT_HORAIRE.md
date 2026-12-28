@@ -3801,3 +3801,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Commit :** `4db9ee52e3d701cfcae6e101f9fe11f1b015ee36`.
 - **CI :** suite complète #52244285015 déclenchée sur ce SHA, statut `in_progress` au moment de l'inscription. Résultat terminal à confirmer.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+
+## V395 — retour vocal indépendant pour chaque case de la BD d'accueil · 28 décembre 2026
+
+- **État réel vérifié :** branche `develop/bloc1-v136`. V394 relu et CI confirmée : workflow complet #52244285015 SUCCESS sur `4db9ee52e3d701cfcae6e101f9fe11f1b015ee36`, **477/477**, 0 échec, 0 annulé, 0 ignoré.
+- **Défaut reproduit dans la narration :** le statut vocal des trois personnages était recherché dans la case locale, alors que le seul élément `aria-live` était dans le pied de fenêtre. La case activée ne recevait donc pas son propre retour de démarrage/lecture/fin. Le libellé du bouton était aussi remplacé par un texte générique.
+- **Correction interface :** chaque case Grand Schtroumpf, Schtroumpfette et Schtroumpf à lunettes dispose maintenant de sa propre zone `role=status` / `aria-live=polite`. La fonction de narration résout cette zone dans le panneau du bouton activé et restaure le libellé initial du personnage à la fin ; le bouton conserve un état distinct pendant la lecture. Le statut est visuellement lisible sous chaque bouton.
+- **Tests corrigés et renforcés :** les contrats de narration et d'introduction ont été alignés sur la signature réelle avec déclencheur ; les sélecteurs de la fenêtre d'accueil ne dépendent plus d'une chaîne HTML sur-échappée ; un test runtime vérifie que le retour reste attaché au bouton Schtroumpfette sélectionné pendant démarrage, lecture et fin.
+- **Fichiers modifiés :** `index.html`, `contextual_tutorials.test.js`, `welcome_bubble.test.js`.
+- **Historique des échecs intermédiaires :** premier workflow de narration #52248049979 : 472 réussis / 5 échecs ; deuxième #52261861621 : 477 réussis / 1 échec. Les journaux ont permis de corriger les sélecteurs obsolètes et une assertion qui cherchait le bouton BD dans le seul extrait de la fonction de lecture.
+- **Validation finale :** suite complète #52262059861 SUCCESS sur le SHA exact `01d0c4a9754214a1fa23a79572fc1274a3144265` : **478/478**, 0 échec, 0 annulé, 0 ignoré. Checkout du commit exact, Node.js 22, étape de test et conservation du journal terminés avec succès.
+- **Commits de correction :** interface et statut local `d98322f861330f71c949a5839e362da4c358aaa8` ; tests contextualisés `e3c4ee8aaefce1c72c6486336a843b88104fd4eb`, `4f302386238e6799fd81437ec4dbce12a5a3a71c`, `b1e7612af281e16cc7df49bd7101a845ad08fbf1`, `b3add7007bcf73148618f41068dc15058fc6f3ad`, `01d0c4a9754214a1fa23a79572fc1274a3144265` ; style `bab154056062cf552202725c75b53d64c94038ed`.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** étendre le test d'interaction vocale aux trois déclencheurs réels et vérifier la fermeture de l'introduction pendant une lecture en cours, sans interrompre les tutoriels ni laisser une voix orpheline.
