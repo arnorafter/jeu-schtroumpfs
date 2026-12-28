@@ -10,7 +10,7 @@
 - Commit : `4db9ee52e3d701cfcae6e101f9fe11f1b015ee36`.
 
 ## Validation
-- Suite complète #52244285015 sur le SHA exact : `in_progress` au moment du rapport. Résultat terminal à relever ; aucun succès anticipé.
+- Suite complète #52244285015 SUCCESS sur le SHA exact `4db9ee52e3d701cfcae6e101f9fe11f1b015ee36` : **477/477**, 0 échec, 0 annulé, 0 ignoré. Le journal de l'étape de test confirme le décompte.
 
 ## Périmètre
 Bloc 1 uniquement. Bloc 2 non commencé. Règles économiques et pourcentage officiel inchangés. Aucune dépense ni modification de facturation.
