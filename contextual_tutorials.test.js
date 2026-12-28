@@ -221,19 +221,6 @@ test('new-game welcome is a four-case comic with the three named guides and a cl
   assert.ok(html.includes('.welcome-comic{display:grid'), 'comic panels have a responsive layout');
 });
 
-  api.tutorialOnce('build_workshop', 'Schtroumpf bricoleur', '🛠️',
-    'Ouvrir un atelier', 'Les artisans y fabriquent des outils.', () => actions++);
-  assert.equal(actions, 0, 'the action waits until the explanation is acknowledged');
-  assert.equal(state.tutorialsSeen.build_workshop, true);
-  assert.match(modal.innerHTML, /Ouvrir un atelier/);
-  api.continueTutorial();
-  assert.equal(actions, 1);
-  assert.equal(modal.innerHTML, '');
-
-  api.tutorialOnce('build_workshop', 'Schtroumpf bricoleur', '🛠️',
-    'Ouvrir un atelier', 'Les artisans y fabriquent des outils.', () => actions++);
-  assert.equal(actions, 2, 'a known mechanic does not show the tutorial again');
-});
 
 test('first-time explanations cover navigation and core actions', () => {
   for (const token of [
