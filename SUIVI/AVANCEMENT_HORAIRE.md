@@ -1,3 +1,12 @@
+## V401 — état de validation après correction du harnais · 28 décembre 2026
+
+- Test renforcé dans `contextual_tutorials.test.js` : le test d'intégration injecte un compteur d'arrêts vocaux et vérifie que `continueTutorial()` arrête la narration exactement une fois avant de laisser le flux se poursuivre. Commit `1295e10444d961afdc03369d0761e61a41dc4b5b`.
+- CI full suite #52290318850 : SHA exact `1295e10444d961afdc03369d0761e61a41dc4b5b`, checkout et setup Node.js 22 réussis ; étape d'exécution de tous les tests encore `in_progress` au dernier contrôle. Aucun résultat de tests ni succès final revendiqué à ce stade.
+- Le run #52290108553 sur SHA intermédiaire `f7132f69a1c41a539754c78a6a7fa941fd921ec2` a échoué avec `SyntaxError: Unexpected token '}'`. Le run #52290168008 sur SHA intermédiaire `d9a9fbd804e4802e8b10e6c29370e699899e4609` a échoué avec `SyntaxError: Invalid or unexpected token`. Ces deux essais ne sont pas la validation du SHA final.
+- Rapport V401 actualisé pour documenter le run exact et son statut non définitif.
+- Périmètre : Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- Prochaine action : relever la fin de #52290318850, inspecter le journal TAP et corriger/retester tout échec éventuel avant de poursuivre les scénarios d'intégration du parcours joueur.
+
 ## V401 — réparer le harnais de tests des tutoriels contextuels · 28 décembre 2026
 
 - **État initial :** branche `develop/bloc1-v136`, tête vérifiée `52e0a5764edeb05ddb13eecd0e10d9855401fe1e`. README, suivi, rapport V400, code et tests de narration/tutoriels relus.
