@@ -13,8 +13,8 @@ class FakeUtterance {
   constructor(message) { this.text = message; }
 }
 
-function runNarration(trigger) {
-  const status = { textContent: '' };
+function runNarration(trigger, withStatus = true) {
+  const status = withStatus ? { textContent: '' } : null;
   let spoken = null;
   let documentQueries = 0;
   const document = {
@@ -64,5 +64,17 @@ test('narration falls back to document when trigger has no closest method', () =
   assert.equal(result.documentQueries, 1);
   assert.equal(result.spoken.text, 'Bienvenue dans la forêt.');
   assert.equal(result.status.textContent, 'Démarrage de la voix…');
+  assert.equal(button.textContent, 'Lire le dialogue');
+});
+
+test('narration remains playable when the document has no live status region', () => {
+  const button = { textContent: 'Lire le dialogue' };
+  const result = runNarration(button, false);
+  assert.equal(result.spoken.text, 'Bienvenue dans la forêt.');
+  assert.equal(result.documentQueries, 1);
+  assert.equal(button.textContent, 'Lire le dialogue');
+  result.spoken.onstart();
+  assert.equal(button.textContent, '🔊 Lecture en cours…');
+  result.spoken.onend();
   assert.equal(button.textContent, 'Lire le dialogue');
 });
