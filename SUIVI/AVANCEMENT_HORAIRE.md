@@ -1,3 +1,17 @@
+## V417 — annuler proprement les expéditions IA dont l'équipe est désynchronisée · 28 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` présente ; README et continuité V416 relus. La tête V416 documentait 521/521 sur le SHA testé `1d622a10f63d465d953406768e5807e30c8ac91d`.
+- **Défaut fonctionnel :** dans `advanceAIMissions()`, une expédition IA pouvait arriver à son retour alors qu'un membre de son équipe avait perdu sa réservation ou était désormais réservé par une autre mission. Le moteur pouvait alors accorder la récolte à un retour avec équipe partielle, ou ne pas préserver correctement les membres légitimes.
+- **Correction moteur :** une mission avec équipe explicitement renseignée et non vide est annulée sans récompense si un index est invalide ou si un membre n'est plus réservé par cette mission. Les réservations encore légitimes sont libérées sans toucher aux réservations d'une autre mission ; le compagnon est libéré uniquement si la mission le possède encore ; le stock local n'est pas récolté ; un délai de récupération est appliqué. Les anciennes sauvegardes avec équipe absente/vide restent compatibles. Les index dupliqués restent dédupliqués et ne produisent qu'un seul effet.
+- **Tests ajoutés :** `ai_expedition_team_integrity.test.js`, 3 scénarios : réservation prise par une autre mission, membre manquant, index dupliqué valide avec un seul effet au retour.
+- **Fichiers modifiés :** `engine.js` ; ajout de `ai_expedition_team_integrity.test.js` ; présent suivi.
+- **Commits moteur :** `39cce9381becadbdd2f2c205bea225f6b6caed19`, `c5c3b1147147b564388f4e62956dd6d7273264cf`, `59c26090be29a824c1d7d113474c7fb955a1f154`.
+- **Commits tests :** `0e2f9e3757907afade8996f63ed160cd4296158e`, `5a1b4044e06b0298996fb4bf94a787b3094e51ba`, `076f7030103bbca3b4b5f44e3733ebde26d12254`.
+- **Échecs intermédiaires documentés et corrigés :** workflow #52390859535 : 517/524 (7 échecs, compatibilité de scénarios de cycle de vie plus anciens) ; workflow #52391006262 : 520/524 (4 échecs restants, missions de sauvegarde sans équipe explicite). Les journaux ont été récupérés ; la règle a été affinée pour conserver les missions historiques sans équipe et la déduplication attendue.
+- **Validation finale :** GitHub Actions workflow #52391165887 : **SUCCESS — 524/524**, 0 échec, 0 annulation, 0 ignoré ; 131 fichiers de tests découverts. Les logs confirment checkout du SHA exact `076f7030103bbca3b4b5f44e3733ebde26d12254`, Node.js 22, réussite du test complet et archivage des logs. Statut final du workflow : completed/success.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles de production, provisions, coefficients, stock et récompenses inchangés ; pourcentage officiel inchangé. Aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochain travail :** poursuivre le cycle joueur/IA départ-retour et vérifier que les équipes, compagnons, provisions et disponibilités de main-d'œuvre restent cohérents après plusieurs mois et sauvegardes intermédiaires.
+
 ## V416 — fiabiliser le stock des ressources au retour d'expédition · 28 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136` présente ; continuité V415 relue. La correction V415 sur la propriété des réservations est conservée. Le moteur de retour d'expédition plafonnait bien la récolte à 5, mais une valeur sauvegardée `Infinity` produisait encore un gain de 5 et laissait le stock à `Infinity`, permettant de recréer des ressources à chaque retour.
