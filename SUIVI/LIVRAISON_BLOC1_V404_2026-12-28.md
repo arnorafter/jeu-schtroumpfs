@@ -6,6 +6,7 @@ Branche : `develop/bloc1-v136`
 
 - Le changement d'écran vers l'accueil interrompt une narration laissée par l'écran précédent.
 - L'ouverture d'un tutoriel contextuel interrompt également une voix précédente avant d'afficher son explication.
+- L'ouverture du guide général passe elle aussi par le nettoyage vocal partagé, afin qu'aucune narration ne continue derrière un nouvel écran.
 - Le test d'intégration de la planche d'accueil couvre les trois boutons réels : Grand Schtroumpf, Schtroumpfette et Schtroumpf à lunettes.
 - Pour chaque bouton, le test vérifie le dialogue sélectionné, le statut local de démarrage et de lecture, puis la fermeture de l'introduction pendant la lecture.
 - Après fermeture, la synthèse vocale est annulée, le narrateur et les références de contrôle sont effacés, le statut est vidé, le libellé exact du bouton est restauré et un callback tardif ne peut pas réactiver le panneau.
