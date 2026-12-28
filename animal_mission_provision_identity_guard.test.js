@@ -1,0 +1,38 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const E=require('./engine.js');
+
+test('mission animal provisions reject ambiguous canonical and legacy identities without charging either animal',()=>{
+  const actor={
+    food:10,
+    animals:[
+      {id:'animal-a',animalId:'legacy-shared',species:'squirrel',missionId:'M1'},
+      {id:'legacy-shared',species:'owl',missionId:'M2'}
+    ]
+  };
+  const mission={id:'M1',animalId:'legacy-shared',animalProvisions:1,totalProvisions:2};
+  const before=JSON.stringify({food:actor.food,animals:actor.animals,mission});
+  const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
+  assert.deepEqual(result,{ok:false,reason:'duplicate_identity'});
+  assert.equal(JSON.stringify({food:actor.food,animals:actor.animals,mission}),before);
+});
+
+test('mission animal provisions reject a quarantined companion identity',()=>{
+  const actor={food:10,animals:[{id:'A1',species:'squirrel',identityConflict:true,missionId:'M1'}]};
+  const mission={id:'M1',animalId:'A1',animalProvisions:0,totalProvisions:1};
+  const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
+  assert.deepEqual(result,{ok:false,reason:'duplicate_identity'});
+  assert.equal(actor.food,10);
+  assert.equal(mission.animalProvisions,0);
+});
+
+test('mission animal provisions still charge the uniquely identified legacy companion',()=>{
+  const actor={food:10,animals:[{animalId:'legacy-owl',type:'owl',missionId:'M1'}]};
+  const mission={id:'M1',animalId:'legacy-owl',animalProvisions:0,totalProvisions:1};
+  const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
+  assert.equal(result.ok,true);
+  assert.equal(result.cost,0.8);
+  assert.equal(actor.food,9.2);
+  assert.equal(mission.animalProvisions,0.8);
+  assert.equal(mission.totalProvisions,1.8);
+});
