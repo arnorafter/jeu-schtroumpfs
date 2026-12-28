@@ -3700,3 +3700,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Tests :** le run antérieur #52201710711 est formellement en échec : 463/467 réussis, 4 échecs. Les deux fichiers corrigés sont poussés via l'API Contents. Aucun run de validation post-correction n'est encore remonté par l'API des runs pour le SHA de correction ; aucun succès n'est revendiqué. Node local non disponible dans cette exécution.
 - **Prochaine action :** relancer la suite complète sur le SHA final corrigé et vérifier le statut terminal et les journaux. Si le push API Contents ne déclenche pas les workflows (événement Actions non créé), il faudra déclencher le workflow existant avec une autorisation Actions write.
 - **Périmètre :** Bloc 1 uniquement ; aucun changement moteur, règles, économie ou sauvegardes ; Bloc 2 non commencé ; pourcentage officiel inchangé ; aucune dépense ni modification de facturation.
+
+
+## V387 — réparation des contrats CI mensuels et narration · 28 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, tête `c3718fd6fae600715512501ee6ddafa335c6f21e`. Continuité V385/V386 et rapport V386 relus.
+- **Diagnostic confirmé dans les journaux du workflow #52209633131 :** 464/467 réussis, 3 échecs. Deux contrats mensuels avaient une borne de fonction incorrecte (`render` au lieu de `showEvent`) ; trois assertions vocales regex étaient sur-échappées.
+- **Corrections :** `player_month_cycle_wiring.test.js` utilise `showEvent` pour isoler les trois contrats de `nextMonth`. `welcome_bubble.test.js` vérifie les trois retours vocaux avec `String.includes` exact.
+- **Commits :** `d65236b45aa3d9ceb2005c31ac95f1ead18fcd58`, puis `2869ec91d794ff30472e490492a62e0e7c6678e3`. Tête de branche confirmée sur le second.
+- **CI post-correction :** workflow complet #52216771372 déclenché sur SHA exact `2869ec91d794ff30472e490492a62e0e7c6678e3`; encore `queued` lors du rapport. Résultat final non disponible, aucun succès anticipé.
+- **Fichiers modifiés :** `player_month_cycle_wiring.test.js`, `welcome_bubble.test.js`, présent rapport, suivi horaire.
+- **Prochaine priorité :** vérifier les journaux et le résultat terminal de #52216771372, puis intégrer le parcours de première partie (affectation, production, chantier, événement, sauvegarde/reprise).
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques inchangées ; pourcentage officiel inchangé ; aucune dépense ni modification de facturation.
