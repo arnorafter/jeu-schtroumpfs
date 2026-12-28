@@ -215,14 +215,20 @@ test('closing the welcome comic stops any active character narration', () => {
 test('stopping character voice cancels speech and clears the narrator context', () => {
   const source = extractFunction('stopCharacterVoice', 'tutorialOnce');
   let cancelled = 0;
+  const status = { textContent:'Lecture en cours…' };
+  const button = { textContent:'🔊 Lecture en cours…' };
   const window = {
     currentNarrator: { speaker: 'Grand Schtroumpf', message: 'Bienvenue.' },
+    __activeNarrationControls: { status, button, defaultButtonLabel:'🔊 Écouter' },
     speechSynthesis: { cancel() { cancelled++; } }
   };
   const stop = new Function('window', source + '; return stopCharacterVoice;')(window);
   stop();
   assert.equal(cancelled, 1, 'browser speech is cancelled');
   assert.equal(window.currentNarrator, null, 'the previous dialogue cannot be replayed accidentally');
+  assert.equal(window.__activeNarrationControls, null, 'active control references are cleared');
+  assert.equal(status.textContent, '', 'the old live status is cleared');
+  assert.equal(button.textContent, '🔊 Écouter', 'the original button label is restored');
 });
 
 
