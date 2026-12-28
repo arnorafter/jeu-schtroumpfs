@@ -21,11 +21,12 @@ test('first-time tutorial pauses the action, remembers it, then runs it exactly 
   )(state, () => modal, () => { voiceStops++; });
   api.tutorialOnce('build_workshop', 'Schtroumpf bricoleur', '🛠️',
     'Ouvrir un atelier', 'Les artisans y fabriquent des outils.', () => actions++);
+  assert.equal(voiceStops, 1, 'opening a new tutorial stops narration from the previous screen');
   assert.equal(actions, 0, 'the action waits until the explanation is acknowledged');
   assert.equal(state.tutorialsSeen.build_workshop, true);
   assert.match(modal.innerHTML, /Ouvrir un atelier/);
   api.continueTutorial();
-  assert.equal(voiceStops, 1, 'continuing the tutorial stops its active narration exactly once');
+  assert.equal(voiceStops, 2, 'continuing the tutorial stops its own narration exactly once');
   assert.equal(actions, 1);
   assert.equal(modal.innerHTML, '');
 
