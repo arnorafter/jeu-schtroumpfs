@@ -1,3 +1,15 @@
+## V399 — éviter la superposition des voix des personnages · 28 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, tête `fc0ea9a435b9173a10427d444f636c27adca62c9`. README et continuité V398 relus. La suite V398 sur `232c3fd3fbc3db587d976201cd68ac939eaaae04` est documentée SUCCESS 483/483.
+- **Défaut ciblé :** choisir un second personnage pendant la lecture pouvait laisser l'ancienne synthèse vocale en cours/en file ; le sélecteur remplaçait le contexte narrateur sans annuler explicitement la voix précédente.
+- **Correction :** `index.html`, `selectCharacterNarrator` appelle désormais `speechSynthesis.cancel()` si disponible, avant de définir le nouveau narrateur et d'appeler `speakCurrentNarrator(trigger)`.
+- **Tests ajoutés :** `welcome_bubble.test.js` couvre l'ordre cancel → speak, le nouveau locuteur/réplique, la conservation du bouton activé et l'absence d'API de synthèse.
+- **Commits :** code `04f7987f58e68532041c2d49f684cf64ea816167` ; tests `97a5d9f0842787c30a43f9e5ffdf44df791be110`.
+- **CI :** full suite #52276359466 sur le SHA exact `97a5d9f0842787c30a43f9e5ffdf44df791be110`, état observé `queued`. Résultat final et journaux à relever ; aucun succès annoncé à ce stade.
+- **Fichiers modifiés :** `index.html`, `welcome_bubble.test.js`, rapport `SUIVI/LIVRAISON_BLOC1_V399_2026-12-28.md`, présent suivi.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** vérifier la CI complète, puis tester les transitions de narration entre panneaux et la fermeture du tutoriel ; reprendre ensuite le parcours faction → affectation → production → construction → mois/événement → sauvegarde/reprise.
+
 ## V398 — arrêter proprement la narration à la fermeture de l’introduction · 28 décembre 2026
 
 - **Code :** `index.html` : `closeWelcome()` appelle désormais la routine commune d’arrêt vocal avant de retirer la planche. `stopCharacterVoice()` annule la synthèse si `speechSynthesis.cancel` est disponible, efface `window.currentNarrator` et tolère les contextes sans `window`.
