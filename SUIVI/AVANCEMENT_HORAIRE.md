@@ -1,3 +1,15 @@
+## V385 — retour vocal sur le bouton BD réellement activé · 28 décembre 2026
+
+- **État vérifié :** dépôt public, branche `develop/bloc1-v136`. Le suivi V384 et ses fichiers de code/test ont été relus avant intervention.
+- **Défaut précis :** le sélecteur global `.narrator-play, .comic-voice-button` pouvait toujours choisir le premier bouton de la page, même si le joueur activait une autre case BD. Le retour visuel pouvait donc apparaître sur le mauvais personnage.
+- **Correction :** `selectCharacterNarrator` transmet maintenant le bouton déclencheur à `speakCurrentNarrator`. Le statut et le libellé de lecture sont mis à jour sur ce bouton précis ; les tutoriels continuent d'utiliser leur bouton local par défaut.
+- **Test ajouté :** le contrat de narration vérifie la transmission de `this` par la case Grand Schtroumpf et l'utilisation du contrôle déclencheur.
+- **Commits publiés :** interface `ba0bc5641007c97e9390e3dbb0076b83ecba7617` ; test `836c436e81e4fdd0b6d58539ffe2c1a791a0aff0`.
+- **Tests :** aucune exécution locale réalisée. La consultation GitHub Actions pour le SHA final n'a retourné aucun workflow ; l'interface d'action disponible ne fournit pas de commande de déclenchement manuel. Résultat automatisé **non vérifié**, aucun succès revendiqué.
+- **Fichiers modifiés :** `index.html`, `welcome_bubble.test.js`, ce suivi.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentages inchangés ; aucune dépense ni action de facturation.
+- **Prochaine étape :** obtenir une exécution CI sur le SHA final et contrôler les journaux ; compléter ensuite le test de retour vocal des deux autres boutons BD et du parcours mobile réel.
+
 ## V384 — retour d'état vocal sur les cases BD · 28 décembre 2026
 
 - **État réel au démarrage :** branche `develop/bloc1-v136`, tête `f87d812e94ddab0f0a7a6a2e5dd82a4f35455618`. README, V383, interface, test de narration et workflows relus.
