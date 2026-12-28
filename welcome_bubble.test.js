@@ -295,6 +295,7 @@ test('switching narrator resets the previous panel and ignores its late completi
   const end = html.indexOf('function stopCharacterVoice()', start);
   const source = html.slice(start, end);
   const spoken = [];
+  let popupCount = 0;
   const synth = {
     getVoices: () => [{lang:'fr-FR'}],
     cancel(){}, resume(){}, speak(utterance){spoken.push(utterance);}
@@ -306,7 +307,7 @@ test('switching narrator resets the previous panel and ignores its late completi
   const oldButton = { textContent:'Écouter Saule', closest:() => makePanel(oldStatus) };
   const newButton = { textContent:'Écouter Tempête', closest:() => makePanel(newStatus) };
   const speak = new Function('window','SpeechSynthesisUtterance','document','popup',source+'; return speakCurrentNarrator;')(
-    window, Utterance, {}, () => {}
+    window, Utterance, {}, () => { popupCount++; }
   );
   speak(oldButton);
   spoken[0].onstart();
@@ -316,7 +317,9 @@ test('switching narrator resets the previous panel and ignores its late completi
   assert.equal(oldStatus.textContent,'', 'the previous panel status is cleared');
   assert.equal(oldButton.textContent,'Écouter Saule', 'the previous button label is restored');
   spoken[0].onend();
+  spoken[0].onerror({error:'canceled'});
   assert.equal(oldStatus.textContent,'', 'late completion from the old voice is ignored');
+  assert.equal(popupCount,0, 'cancellation of the previous voice does not show a stale error popup');
   assert.equal(newStatus.textContent,'Démarrage de la voix…');
   spoken[1].onstart();
   assert.equal(newButton.textContent,'🔊 Lecture en cours…');
