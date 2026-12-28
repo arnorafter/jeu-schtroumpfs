@@ -26,6 +26,7 @@ test('welcome bubble uses the right character and voice for all three civilizati
     const modal = { innerHTML: '' };
     const show = new Function('window','state','loadedFromSave','welcomeAfterEvents','setTimeout','
       source + '; return showWelcome;')(
+      {},
       { faction, pendingEvent: null, eventQueue: [], unreadNews: [] },
       false, false, () => {}, selector => modal, value => String(value), () => {}
     );
@@ -36,6 +37,7 @@ test('welcome bubble uses the right character and voice for all three civilizati
   const resumed = { innerHTML: '' };
   const showResume = new Function('state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc',
     source + '; return showWelcome;')(
+    {},
     { faction:'blue', pendingEvent:null, eventQueue:[], unreadNews:[] },
     true, false, () => {}, () => resumed, value => String(value), () => {}
   );
@@ -50,6 +52,7 @@ test('welcome bubble displays no more than four actually recorded unread news', 
   const unreadNews = Array.from({length:7},(_,i)=>({id:'n'+i,text:'Événement réel '+i}));
   const show = new Function('state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc',
     source + '; return showWelcome;')(
+    {},
     { faction:'girls', pendingEvent:null, eventQueue:[], unreadNews },
     true, false, () => {}, () => modal, value => String(value), () => {}
   );
