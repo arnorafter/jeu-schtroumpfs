@@ -13,7 +13,7 @@
 ## Historique de validation
 - Run #52244029788 sur le premier commit du test : 476 réussis / 1 échec. Le journal identifiait une assertion de rendement trop stricte, qui omettait les coefficients de compétence et de jardin.
 - Le test a été corrigé pour représenter le niveau de compétence et le bonus de jardin existant.
-- Run #52244108419 sur le commit corrigé : encore en cours à la rédaction. Résultat terminal à confirmer ; aucun succès anticipé.
+- Run #52244108419 sur le SHA exact `f1bd155b92118a3a20df17ae11deb13d68d65ca4` : SUCCESS. La suite complète a exécuté 118 fichiers de test et validé **477/477**, 0 échec, 0 annulé, 0 ignoré.
 
 ## Périmètre
 Bloc 1 uniquement. Bloc 2 non commencé. Aucune règle économique validée ni aucun pourcentage officiel modifié. Aucune dépense ni modification de facturation.
