@@ -29,7 +29,7 @@ test('la promenade du village et la liste de gestion utilisent le même libellé
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = html.slice(rendererStart, rendererEnd);
   assert.match(renderer, /residentOriginLabel\(p\.origin\)/);
-  assert.match(renderer, /aria-label=.*residentOriginLabel|const origin=residentOriginLabel/);
+  assert.match(renderer, /aria-label=.*esc\\(origin\\)/);
   const peopleStart = html.indexOf("if(tab==='people'){");
   const peopleEnd = html.indexOf("if(tab==='relations'){", peopleStart);
   assert.ok(peopleStart >= 0 && peopleEnd > peopleStart);
