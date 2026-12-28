@@ -12,7 +12,7 @@ La fonction `continueTutorial()` fermait la fenêtre de tutoriel puis lançait l
 `index.html` : appel de `stopCharacterVoice()` inséré après la récupération/vidange de l'action en attente et avant la fermeture du panneau et l'exécution de l'action suivante. L'action différée conserve son ordre et son comportement.
 
 ## Test ajouté
-`welcome_bubble.test.js) vérifie que :
+`welcome_bubble.test.js` vérifie que :
 1. le test isole la fonction réelle `continueTutorial` ;
 2. l'arrêt vocal est appelé avant l'action différée ;
 3. le panneau du tutoriel est vidé.
