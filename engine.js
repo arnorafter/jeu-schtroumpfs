@@ -963,6 +963,9 @@
     return {ok:true,cost,foodRemaining:actor.food};
   }
   function careAnimals(actor){
+    // Corrupt saved food values must not create free animal care or poison the resource ledger.
+    const savedFood=Number(actor.food);
+    actor.food=Number.isFinite(savedFood)?Math.max(0,savedFood):0;
     const animals=actor.animals||[]; let fed=0,shortage=0,cost=0;
     const identityCounts=new Map();
     const identityKeys=animal=>[...new Set([animal?.id,animal?.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String))];
