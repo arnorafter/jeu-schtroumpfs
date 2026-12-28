@@ -126,9 +126,9 @@ test('comic dialogue controls receive live narration feedback independently of t
   assert.ok(start >= 0 && end > start, 'narration function can be isolated');
   const source = html.slice(start, end);
   assert.ok(source.includes("document.querySelector('.narrator-play, .comic-voice-button')"), 'narration targets the comic and tutorial playback controls');
-  assert.match(source, /setStatus\\('Démarrage de la voix…'\\)/);
-  assert.match(source, /utterance\\.onstart=\\(\\)=>setStatus\\('Lecture en cours…'\\)/);
-  assert.match(source, /utterance\\.onend=\\(\\)=>setStatus\\('Lecture terminée\\.'\\)/);
+  assert.ok(source.includes("setStatus('Démarrage de la voix…')"), 'narration announces startup');
+  assert.ok(source.includes("utterance.onstart=()=>setStatus('Lecture en cours…')"), 'narration reports playback start');
+  assert.ok(source.includes("utterance.onend=()=>setStatus('Lecture terminée.')"), 'narration reports playback completion');
 });
 
 test('each of the three comic characters has an independent playable dialogue', () => {
