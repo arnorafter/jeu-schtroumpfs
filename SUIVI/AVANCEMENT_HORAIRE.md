@@ -1,3 +1,10 @@
+## V402 — validation complémentaire et état exact de la tête de branche · 28 décembre 2026
+
+- Run full-suite #52290868029 : **SUCCESS 486/486** sur le SHA exact `2b5488e988117019a2457415bdce79aa1a200a2a` ; journal TAP : 486 tests, 486 réussis, 0 échec, 0 annulation, 0 ignoré.
+- Depuis ce run, la branche a avancé jusqu'au SHA `6fc3c572913ab8fc7292b260ea66948389a11224`, avec des changements additionnels dans `index.html` et `contextual_tutorials.test.js`. Pour ce SHA actuel, les workflows ciblés #52291010361 (provisions animaux) et #52291010440 (recherche active) sont SUCCESS ; le workflow full-suite #52291010308 est encore IN_PROGRESS au dernier contrôle. Le résultat 486/486 précédent ne valide donc pas à lui seul la tête actuelle.
+- Rapport V402 complété avec ces deux niveaux de validation.
+- Prochaine action : relever la fin de la suite complète #52291010308 sur SHA `6fc3c572913ab8fc7292b260ea66948389a11224` et consulter son journal TAP avant toute déclaration de validation complète.
+
 ## V402 — restaurer le fichier de tests des tutoriels et valider la narration · 28 décembre 2026
 
 - **État réel :** branche `develop/bloc1-v136`. Le fichier `contextual_tutorials.test.js` avait été dupliqué en plusieurs blocs orphelins lors des tentatives de correction successives. Les CI intermédiaires ont révélé successivement `Unexpected token ','`, `Unexpected token '}'` et une chaîne mal échappée ; aucun de ces runs n'a été compté comme réussite.
