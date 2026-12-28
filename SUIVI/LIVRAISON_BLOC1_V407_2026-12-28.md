@@ -30,3 +30,11 @@ Bloc 1 — Personnages et économie exclusivement. Bloc 2 non commencé. Pourcen
 
 ## Suite
 Relever le résultat et le journal TAP du workflow complet V407 ; corriger toute régression éventuelle puis reprendre le cycle économique mensuel des animaux et bâtiments.
+
+
+## Addendum de validation — 28 décembre 2026
+
+- Première suite complète #52326220886 sur SHA `b133d288364f8dc7b0d16c1ccd11b40cda8f8c9d` : FAILURE 495/496. Le journal montre une seule attente de test erronée (santé restaurée à 100, puis soin plafonné à 100 ; test attendait 81). Le moteur n'a pas été changé après cet échec.
+- Assertion corrigée dans `animal_care_invalid_condition_values.test.js`, commit `209793153757b5fd273a76d071f2b75398688f4d`.
+- Nouvelle suite complète #52326408500 sur le SHA corrigé `209793153757b5fd273a76d071f2b75398688f4d` : queued au dernier relevé. La livraison reste en attente de cette validation finale.
+- Avant l'ajout du nouveau test, la suite complète sur le commit moteur `8d05f563d13a0d73ab09d418566102a7d2817115` a réussi (494/494). Les workflows ciblés associés sont également en succès.
