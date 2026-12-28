@@ -8,7 +8,7 @@ const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 
 function loadOriginLabel() {
   const start = html.indexOf('function residentOriginLabel(origin){');
-  const end = html.indexOf('\\nfunction renderVillageResidents()', start);
+  const end = html.indexOf('\nfunction renderVillageResidents()', start);
   assert.ok(start >= 0 && end > start, 'libellé d’origine des habitants introuvable');
   return vm.runInNewContext('(' + html.slice(start, end).trim() + ')');
 }
@@ -28,10 +28,10 @@ test('la promenade du village et la liste de gestion utilisent le même libellé
   const rendererEnd = html.indexOf('function renderVillageScene(){', rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = html.slice(rendererStart, rendererEnd);
-  assert.match(renderer, /residentOriginLabel\\(p\\.origin\\)/);
+  assert.match(renderer, /residentOriginLabel\(p\.origin\)/);
   assert.match(renderer, /aria-label=.*residentOriginLabel|const origin=residentOriginLabel/);
   const peopleStart = html.indexOf("if(tab==='people'){");
   const peopleEnd = html.indexOf("if(tab==='relations'){", peopleStart);
   assert.ok(peopleStart >= 0 && peopleEnd > peopleStart);
-  assert.match(html.slice(peopleStart, peopleEnd), /residentOriginLabel\\(x\\.origin\\)/);
+  assert.match(html.slice(peopleStart, peopleEnd), /residentOriginLabel\(x\.origin\)/);
 });
