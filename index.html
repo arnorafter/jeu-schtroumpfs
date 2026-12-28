@@ -467,7 +467,7 @@ function showWelcome(){
   window.addEventListener('resize',sync);
  }
 }
-function selectCharacterNarrator(speaker,message,trigger){window.currentNarrator={speaker:String(speaker),message:String(message)};speakCurrentNarrator(trigger);}
+function selectCharacterNarrator(speaker,message,trigger){if(typeof window!=='undefined'&&window.speechSynthesis&&typeof window.speechSynthesis.cancel==='function')window.speechSynthesis.cancel();window.currentNarrator={speaker:String(speaker),message:String(message)};speakCurrentNarrator(trigger);}
 function speakCurrentNarrator(trigger){
  const narrator=window.currentNarrator;
  if(!narrator||!narrator.message){popup('Dialogue indisponible','Aucun personnage n’a de réplique à lire pour le moment.');return;}
