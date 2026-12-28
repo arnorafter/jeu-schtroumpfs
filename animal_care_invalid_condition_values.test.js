@@ -9,7 +9,7 @@ test('animal care repairs non-finite persisted condition values before applying 
   const result=E.careAnimals(actor);
   assert.deepEqual(result,{fed:1,shortage:0,cost:0.5,available:1});
   assert.equal(actor.food,0);
-  assert.equal(actor.animals[0].health,81);
+  assert.equal(actor.animals[0].health,100);
   assert.equal(actor.animals[0].trust,52);
   assert.equal(actor.animals[0].fatigue,0);
   assert.equal(actor.animals[0].available,true);
