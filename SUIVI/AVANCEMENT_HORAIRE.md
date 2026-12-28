@@ -4129,3 +4129,7 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **CI complète avec le nouveau test :** workflow #52349115587 déclenché sur le SHA exact `e7afd6b95b853cea16ef7d4deee3a8acb71010c0`; état `in_progress` au moment de cette entrée. Résultat final non revendiqué ; journaux à relever avant clôture.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune règle économique ni aucun coefficient modifié ; pourcentage officiel inchangé ; aucune dépense, facturation ou modification de paiement.
 - **Prochaine action :** consulter les statuts finaux et journaux des workflows sur les SHAs exacts, corriger toute régression révélée et relancer la suite complète si nécessaire.
+
+- **Correction du test après CI :** le premier run complet #52349115587 sur `e7afd6b95b853cea16ef7d4deee3a8acb71010c0` a terminé FAILURE à 501/502. Le journal a isolé une seule erreur d'attente dans le test ajouté : le calcul de capacité utilise `max(pop, people.length)`, donc le logement de deux maisons autorisait encore une troisième arrivée. Le moteur n'était pas en échec ; les deux tests d'identité précédents et les 501 autres tests ont réussi. L'assertion a été corrigée pour vérifier la troisième arrivée autorisée puis la quatrième refusée.
+- **Commit de correction test :** `c3e643769d738a1ffc38e26105adb06938d2d683`.
+- **Relance complète :** workflow #52349253917 déclenché sur ce SHA exact ; état `in_progress` au contrôle suivant. Aucun succès final n'est revendiqué tant que le journal n'a pas été consulté.
