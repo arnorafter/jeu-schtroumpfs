@@ -198,13 +198,15 @@ test('closing the welcome comic stops any active character narration', () => {
   let stopped = 0;
   const state = { unreadNews: [], year: 1, month: 0 };
   const modal = { innerHTML: 'welcome' };
+  const fakeWindow = { currentNarrator: { speaker: 'Schtroumpfette', message: 'Bonjour.' } };
   const close = new Function(
     'state', 'loadedFromSave', 'welcomeAfterEvents', '$', 'window', 'popup',
     'stopCharacterVoice', source + '; return closeWelcome;'
   )(
-    state, false, false, () => modal, {}, () => {}, () => { stopped++; }
+    state, false, false, () => modal, fakeWindow, () => {}, () => { stopped++; }
   );
   close();
   assert.equal(stopped, 1, 'closing the introduction cancels browser speech');
+  assert.equal(fakeWindow.currentNarrator, null, 'the closed comic does not leave a stale narrator');
   assert.equal(modal.innerHTML, '');
 });
