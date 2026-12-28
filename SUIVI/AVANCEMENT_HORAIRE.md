@@ -3771,3 +3771,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **CI relancée sur le SHA exact :** suite complète #52243280894 et régressions affectations/repos #52243280881, toutes deux `queued` lors de la rédaction. Résultats finaux à confirmer.
 - **Prochaine priorité :** une fois les workflows verts, compléter le parcours joueur réel affectation → production → chantier → sauvegarde/reprise.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+
+## V393 — test intégré du parcours joueur affectation → production → maison → sauvegarde · 28 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, tête `7dd74b67e5cb2dac1ff89a4eac00787b9d61dd32`. V391/V392 et leurs rapports relus ; V392 CI confirmée verte sur `ac75bb067af923dbeb1acee6c09bacc9db073205` : suite complète #52243280894, 476/476 réussis ; régressions #52243280881, 270/270 réussis.
+- **Travail concret :** ajout de `player_economy_construction_save_integration.test.js`. Le test utilise l'API réelle `assignPerson` pour affecter une jardinière et deux bâtisseurs, vérifie le plafond de 60 % de main-d'œuvre, exécute deux productions mensuelles, vérifie les deux étapes de construction de maison, puis sauvegarde et recharge via `writeSaveToStorage` / `readSaveFromStorage`.
+- **Ajustements du test :** première exécution #52244029788 : 476 réussis / 1 échec. Le journal a montré que l'assertion de rendement ne tenait pas compte du coefficient du jardin et de la compétence du personnage. Les données de test et l'attendu ont été corrigés sans toucher au moteur ni aux règles.
+- **Commit du test intégré corrigé :** `f1bd155b92118a3a20df17ae11deb13d68d65ca4`.
+- **Validation :** suite complète #52244108419 sur le SHA corrigé, encore `in_progress` au moment de ce rapport. Aucun succès final n'est revendiqué ; le résultat doit être relevé avant de considérer ce parcours validé.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine action :** relever le résultat terminal de #52244108419 ; corriger toute régression éventuelle puis ajouter la continuité de sauvegarde avec chantier encore en cours, si le contrat actuel le permet.
