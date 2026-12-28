@@ -499,6 +499,7 @@ function speakCurrentNarrator(trigger){
  utterance.onstart=()=>setStatus('Lecture en cours…');
  utterance.onend=()=>setStatus('Lecture terminée.');
  utterance.onerror=(event)=>{
+  if(window.__activeNarrationControls!==controls)return;
   const reason=event&&event.error?String(event.error):'erreur inconnue';
   setStatus('La lecture a échoué — touche pour réessayer.');
   popup('La voix ne démarre pas','Safari a refusé la lecture vocale ('+reason+'). Vérifie le volume et le mode silencieux, puis réessaie.');
