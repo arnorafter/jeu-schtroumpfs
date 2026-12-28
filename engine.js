@@ -1330,6 +1330,18 @@
         return;
       }
       const teamIndexes=missionTeamIndexes(m,actor);
+      // AI expeditions always launch with two residents. If a save/runtime mutation
+      // breaks either reservation, cancel safely instead of returning with a partial
+      // or nonexistent team and granting resources to the settlement.
+      if(!Array.isArray(m.team)||m.team.length!==2||teamIndexes.length!==2){
+        teamIndexes.forEach(i=>{const person=actor.people?.[i];if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
+        if(m.animalId!=null)releaseAnimalFromMission(actor,m.animalId,m.id);
+        actor.missions=actor.missions.filter(x=>x!==m);
+        actor.missionCooldown=1;
+        actor.lastAIAction='Expédition annulée : équipe incomplète ou réservation incohérente. Aucune ressource rapportée.';
+        completed.push({mission:m,cancelled:true,reason:'invalid_mission_team'});
+        return;
+      }
       if(m.pendingDecision){
         const choice=chooseAIExpeditionDecision(m,actor);
         if(choice){
