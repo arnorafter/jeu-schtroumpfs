@@ -420,6 +420,9 @@
       if(!snapshot||typeof snapshot!=='object'||Array.isArray(snapshot))return {ok:false,reason:'invalid_snapshot'};
       if(snapshot.people!==undefined&&!Array.isArray(snapshot.people))return {ok:false,reason:'invalid_people'};
       if(snapshot.missions!==undefined&&!Array.isArray(snapshot.missions))return {ok:false,reason:'invalid_missions'};
+      const hasInvalidMissionTeam=container=>Array.isArray(container?.missions)&&container.missions.some(mission=>mission&&mission.team!==undefined&&!Array.isArray(mission.team));
+      if(hasInvalidMissionTeam(snapshot))return {ok:false,reason:'invalid_mission_team'};
+      if((snapshot.ai||[]).some(hasInvalidMissionTeam))return {ok:false,reason:'invalid_ai_mission_team'};
       if(snapshot.ai!==undefined&&!Array.isArray(snapshot.ai))return {ok:false,reason:'invalid_ai'};
       const invalidSavedResearch=ledger=>{if(ledger===undefined)return false;if(!ledger||typeof ledger!=='object'||Array.isArray(ledger)||!Array.isArray(ledger.projects)||(ledger.unlocks!==undefined&&!Array.isArray(ledger.unlocks))||(ledger.activeProjectId!==undefined&&ledger.activeProjectId!==null&&typeof ledger.activeProjectId!=='string'))return true;const ids=new Set();const invalidEntry=ledger.projects.some(project=>{if(!project||typeof project!=='object'||Array.isArray(project)||typeof project.id!=='string'||!project.id.trim()||ids.has(project.id)||(project.progress!==undefined&&(typeof project.progress!=='number'||!Number.isFinite(project.progress)||project.progress<0)))return true;ids.add(project.id);return false;});return invalidEntry||(ledger.activeProjectId!=null&&!ids.has(ledger.activeProjectId));};
       if(invalidSavedResearch(snapshot.research))return {ok:false,reason:'invalid_research'};
