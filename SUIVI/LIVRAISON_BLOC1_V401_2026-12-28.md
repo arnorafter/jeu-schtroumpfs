@@ -30,3 +30,12 @@ Bloc 1 uniquement. Bloc 2 non commencé. Aucune modification des règles économ
 
 ## Prochaine action
 Obtenir une exécution full-suite sur le commit final contenant le harnais corrigé et le présent suivi ; vérifier SHA, statut final et résumé TAP. Corriger toute nouvelle erreur avant de poursuivre les scénarios du parcours de première partie.
+
+ 
+## Addendum V402 — validation finale après restauration du harnais
+
+- Les tentatives précédentes ont mis en évidence plusieurs fragments de test dupliqués/orphelins dans `contextual_tutorials.test.js`. Elles ont été conservées dans l'historique de suivi, mais ne constituent pas une validation.
+- Le fichier a été restauré depuis la version propre du jalon V399 (`6cf0543d0c3963063b5f510daaac1071e87f9803`), puis adapté au code actuel avec injection de `stopCharacterVoice` et assertion que `continueTutorial()` appelle l'arrêt vocal exactement une fois.
+- La version finale contient 11 tests uniques. CI complète [#52290709438](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52290709438) : SUCCESS, **486/486**, 0 échec, 0 annulation, 0 ignoré.
+- SHA applicatif exact testé : `b2fb240b2e31516e4cf73ad8dae7f292119840aa` (SHA checkout confirmé dans le journal).
+- Le résultat final ci-dessus remplace les statuts « en attente/non établi » mentionnés plus haut dans ce rapport. Les essais intermédiaires échoués restent explicitement historiques.
