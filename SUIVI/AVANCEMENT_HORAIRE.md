@@ -4063,3 +4063,11 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Tête de branche après les mises à jour documentaires : commit du rapport V405 (aucun code ni test modifié après le SHA testé).
 - Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé ; aucune dépense ni modification de facturation.
 - Prochaine priorité : poursuivre l'audit fonctionnel des coûts mensuels des animaux et de l'entretien des bâtiments, sans modifier les coefficients gelés.
+
+
+### V407 — addendum de correction du test et état CI au 28 décembre 2026
+
+- La première suite complète #52326220886 sur SHA `b133d288364f8dc7b0d16c1ccd11b40cda8f8c9d` a échoué à 495/496. Le journal a isolé une attente de test incorrecte : la santé de départ restaurée à 100 reste plafonnée à 100 après le soin (+1), et non 81. Le moteur n'a pas été modifié après cet échec ; seule l'assertion du test a été corrigée.
+- Correction du test : commit `209793153757b5fd273a76d071f2b75398688f4d`. La suite complète #52326408500 sur ce SHA exact était encore en attente (queued) au dernier contrôle ; résultat non revendiqué.
+- Le run complet #52326200815 sur le SHA moteur `8d05f563d13a0d73ab09d418566102a7d2817115` a réussi (494 tests ; journal consulté). Les workflows ciblés sur ce même SHA ont également terminé en succès.
+- Pourcentage officiel inchangé jusqu'à validation complète de la livraison V407.
