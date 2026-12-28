@@ -68,7 +68,8 @@ test('closing a resumed welcome marks news read and updates the existing save', 
     saved = snapshot;
     return {ok:true};
   }}};
-  const close = new Function('state','loadedFromSave','welcomeAfterEvents','
+  const close = new Function('state','loadedFromSave','welcomeAfterEvents','$','window','popup','stopCharacterVoice',
+    source + '; return closeWelcome;')(state,true,false,()=>modal,window,()=>{},()=>{});
   close();
   assert.deepEqual(state.unreadNews,[]);
   assert.deepEqual(state.lastWelcomeRead,{year:3,month:5});
@@ -78,7 +79,8 @@ test('closing a resumed welcome marks news read and updates the existing save', 
   let writes = 0;
   const newGame = { unreadNews:[{id:'n2',text:'Nouvelle partie'}], year:1, month:0 };
   const noAutoSave = { SmurfEngine:{writeSaveToStorage:()=>{writes++;return {ok:true};}}};
-  const closeNew = new Function('state','loadedFromSave','welcomeAfterEvents','
+  const closeNew = new Function('state','loadedFromSave','welcomeAfterEvents','$','window','popup','stopCharacterVoice',
+    source + '; return closeWelcome;')(newGame,false,false,()=>({innerHTML:'welcome'}),noAutoSave,()=>{},()=>{});
   closeNew();
   assert.equal(writes,0);
   assert.deepEqual(newGame.unreadNews,[]);
