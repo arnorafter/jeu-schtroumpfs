@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Planche de bande dessinée des trois peuples de la forêt</title>
+<desc id="desc">Trois grandes cases illustrées : le village bleu, le clan noir à la peau anthracite, et les Amazones bleues aux cheveux cuivrés dans la forêt.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9e8ff"/><stop offset="1" stop-color="#e9f5c8"/></linearGradient>
+ <linearGradient id="night" x2="0" y2="1"><stop stop-color="#233b36"/><stop offset="1" stop-color="#101e20"/></linearGradient>
+ <linearGradient id="forest" x2="0" y2="1"><stop stop-color="#c5e8bc"/><stop offset="1" stop-color="#5d9c67"/></linearGradient>
+ <linearGradient id="skinBlue" x2="0" y2="1"><stop stop-color="#8ce1ff"/><stop offset="1" stop-color="#168bd0"/></linearGradient>
+ <linearGradient id="skinBlack" x2="0" y2="1"><stop stop-color="#4a4b50"/><stop offset="1" stop-color="#15171c"/></linearGradient>
+ <linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#9bd46b"/><stop offset="1" stop-color="#397a43"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+ <g id="hat"><path d="M-36 4 Q-25-40 0-48 Q24-43 37 4 Q14 14-36 4Z" fill="#fff" stroke="#29343a" stroke-width="4"/><path d="M-39 4 Q0-8 40 4 Q31 17 0 16 Q-30 15-39 4Z" fill="#f3f5ef" stroke="#29343a" stroke-width="4"/></g>
+ <g id="blueGuy" stroke="#24333a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="0" cy="69" rx="35" ry="42" fill="url(#skinBlue)"/>
+  <path d="M-29 91 Q0 104 29 91 L25 145 L-24 145Z" fill="#fff"/>
+  <path d="M-22 143 L-30 174 Q-15 183-3 171 L0 145 M8 145 L15 174 Q31 182 38 169 L24 143" fill="url(#skinBlue)"/>
+  <path d="M-29 60 Q-60 76-61 106 Q-54 119-44 105 L-20 84 M28 60 Q55 70 61 96 Q58 110 46 100 L20 82" fill="url(#skinBlue)"/>
+  <ellipse cx="-12" cy="55" rx="8" ry="12" fill="#fff"/><ellipse cx="12" cy="55" rx="8" ry="12" fill="#fff"/>
+  <circle cx="-10" cy="57" r="4" fill="#17232b" stroke="none"/><circle cx="14" cy="57" r="4" fill="#17232b" stroke="none"/>
+  <path d="M-2 69 Q10 62 20 70 Q13 83-1 80 Q-9 77-2 69Z" fill="#167bc1"/>
+  <path d="M-7 93 Q0 99 9 92" fill="none" stroke="#6b3440" stroke-width="3"/>
+  <use href="#hat" transform="translate(0 22)"/>
+ </g>
+ <g id="blackGuy" stroke="#080f13" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="0" cy="69" rx="35" ry="42" fill="url(#skinBlack)"/>
+  <path d="M-29 91 Q0 104 29 91 L25 145 L-24 145Z" fill="#f3f0e5"/>
+  <path d="M-22 143 L-30 174 Q-15 183-3 171 L0 145 M8 145 L15 174 Q31 182 38 169 L24 143" fill="url(#skinBlack)"/>
+  <path d="M-29 60 Q-60 76-61 106 Q-54 119-44 105 L-20 84 M28 60 Q55 70 61 96 Q58 110 46 100 L20 82" fill="url(#skinBlack)"/>
+  <ellipse cx="-12" cy="55" rx="8" ry="12" fill="#fff"/><ellipse cx="12" cy="55" rx="8" ry="12" fill="#fff"/>
+  <circle cx="-10" cy="57" r="4" fill="#10171b" stroke="none"/><circle cx="14" cy="57" r="4" fill="#10171b" stroke="none"/>
+  <path d="M-2 69 Q10 62 20 70 Q13 83-1 80 Q-9 77-2 69Z" fill="#25292d"/>
+  <path d="M-7 94 Q0 89 9 94" fill="none" stroke="#efb2a1" stroke-width="3"/>
+  <path d="M-39 104 Q0 119 39 104 L33 128 Q0 145-33 128Z" fill="#8b5a35"/>
+  <use href="#hat" transform="translate(0 22)"/>
+ </g>
+ <g id="amazon" stroke="#263b32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="0" cy="67" rx="34" ry="40" fill="url(#skinBlue)"/>
+  <path d="M-28 91 Q0 103 28 91 L22 143 L-22 143Z" fill="url(#leaf)"/>
+  <path d="M-22 142 L-29 173 Q-14 182-2 170 L0 144 M8 144 L15 173 Q30 181 37 168 L22 143" fill="url(#skinBlue)"/>
+  <path d="M-29 61 Q-57 73-60 101 Q-53 116-42 102 L-18 83 M27 60 Q54 70 60 95 Q57 109 45 99 L19 82" fill="url(#skinBlue)"/>
+  <path d="M-38 30 Q-53-5-25-20 Q-10-37 12-24 Q42-22 40 17 Q31 2 17 1 Q-4 18-38 30Z" fill="#c75c2f"/>
+  <path d="M-37 26 Q-54 48-38 80 M35 20 Q55 43 39 83" fill="none" stroke="#a9472a" stroke-width="12"/>
+  <ellipse cx="-11" cy="57" rx="8" ry="12" fill="#fff"/><ellipse cx="12" cy="57" rx="8" ry="12" fill="#fff"/>
+  <circle cx="-9" cy="59" r="4" fill="#17232b" stroke="none"/><circle cx="14" cy="59" r="4" fill="#17232b" stroke="none"/>
+  <path d="M-2 69 Q10 62 20 70 Q13 82-1 80 Q-9 77-2 69Z" fill="#167bc1"/>
+  <path d="M-8 93 Q0 101 10 92" fill="none" stroke="#743a40" stroke-width="3"/>
+  <path d="M-35 22 Q-25-37 0-44 Q27-39 37 20 Q8 28-35 22Z" fill="#fff" stroke="#263b32" stroke-width="4"/>
+  <path d="M-40 20 Q0 8 41 20 Q31 34 0 32 Q-31 31-40 20Z" fill="#f3f5ef"/>
+  <path d="M-28 115 Q0 129 28 115" fill="none" stroke="#e9d8a1" stroke-width="6"/>
+ </g>
+</defs>
+<!-- CASE 1 : village bleu -->
+<g>
+ <rect x="7" y="7" width="1186" height="282" rx="22" fill="url(#sky)" stroke="#172a27" stroke-width="12"/>
+ <circle cx="1040" cy="64" r="35" fill="#fff4a8"/>
+ <path d="M8 218 Q130 165 260 219 T520 215 T780 211 T1190 209 V286 H8Z" fill="#82bd69"/>
+ <path d="M8 246 Q200 210 390 251 T780 247 T1190 238 V286 H8Z" fill="#4d9855"/>
+ <g stroke="#385a3b" stroke-width="5"><path d="M70 213V97 M70 131 Q18 114 28 79 Q76 77 70 131 M70 151 Q120 108 139 142 Q119 183 70 151"/><path d="M1120 218V82 M1120 122 Q1070 91 1082 60 Q1126 67 1120 122 M1120 151 Q1163 112 1180 145 Q1162 183 1120 151"/></g>
+ <g><path d="M780 208V122 L840 72 L902 122 V208Z" fill="#f2d9a1" stroke="#573d32" stroke-width="7"/><path d="M758 126 Q840 32 923 126Z" fill="#d95f46" stroke="#573d32" stroke-width="7"/><circle cx="840" cy="152" r="23" fill="#9bd4ef" stroke="#573d32" stroke-width="5"/><rect x="817" y="178" width="46" height="30" fill="#8a593d"/></g>
+ <g><path d="M930 215V145 L979 105 L1027 145 V215Z" fill="#fff0bd" stroke="#573d32" stroke-width="6"/><path d="M911 149 Q979 70 1047 149Z" fill="#df7554" stroke="#573d32" stroke-width="6"/></g>
+ <ellipse cx="356" cy="252" rx="220" ry="17" fill="#1e4732" opacity=".22" filter="url(#shadow)"/>
+ <g transform="translate(280 72) scale(1.02)"><use href="#blueGuy"/><path d="M-32 89 Q0 118 32 89 L35 127 Q0 154-35 127Z" fill="#d94435" stroke="#5d2622" stroke-width="4"/><path d="M-32 68 Q-18 42 0 51 Q21 40 35 65 Q22 94 0 96 Q-22 92-32 68Z" fill="#fff" stroke="#3b4242" stroke-width="3"/></g>
+ <g transform="translate(485 133) scale(.77)"><use href="#blueGuy"/></g>
+ <g transform="translate(620 158) scale(.65)"><use href="#blueGuy"/></g>
+ <g fill="#fffdf2" stroke="#26352f" stroke-width="5"><path d="M102 24 Q160 0 229 22 Q253 57 222 80 Q175 99 121 77 L94 96 L102 66 Q79 48 102 24Z"/></g>
+ <path d="M115 50 Q162 34 211 50" fill="none" stroke="#d7d1bf" stroke-width="3"/>
+</g>
+<!-- CASE 2 : clan noir, peau anthracite et tenues brunes -->
+<g transform="translate(0 300)">
+ <rect x="7" y="7" width="1186" height="282" rx="22" fill="url(#night)" stroke="#172a27" stroke-width="12"/>
+ <path d="M10 230 Q160 175 320 226 T640 220 T960 220 T1190 216 V286 H10Z" fill="#263e35"/>
+ <path d="M10 255 Q180 217 350 257 T720 249 T1190 245 V286 H10Z" fill="#182c27"/>
+ <g fill="#355b3d" stroke="#111c1b" stroke-width="6"><path d="M70 242V35 Q150 50 180 128 Q117 114 70 242Z"/><path d="M1120 243V26 Q1037 52 1004 130 Q1075 112 1120 243Z"/><path d="M930 239V54 Q990 71 1010 140 Q965 127 930 239Z"/></g>
+ <path d="M760 233 L792 143 L820 233Z" fill="#4c4a3f"/><path d="M782 157 Q820 105 861 157 L851 236 H790Z" fill="#303a35" stroke="#8a7959" stroke-width="5"/>
+ <path d="M805 179 Q820 158 836 179 V232 H805Z" fill="#f7a94b"/>
+ <g transform="translate(265 90) scale(1.02)"><use href="#blackGuy"/><path d="M-35 96 Q0 122 35 96 L32 139 Q0 157-34 139Z" fill="#87542f" stroke="#151b1b" stroke-width="5"/><path d="M-58 112 Q-30 90-14 107 L-36 162 Q-60 154-58 112Z" fill="#75482f" stroke="#151b1b" stroke-width="4"/><path d="M-30 45 L-15 37 M8 37 L25 45" stroke="#111" stroke-width="6"/></g>
+ <g transform="translate(475 142) scale(.72)"><use href="#blackGuy"/><path d="M-34 97 Q0 119 34 97 L28 141 Q0 154-28 141Z" fill="#98623c" stroke="#151b1b" stroke-width="4"/></g>
+ <g transform="translate(620 154) scale(.66)"><use href="#blackGuy"/></g>
+ <g transform="translate(860 149) scale(.7)"><use href="#blackGuy"/><path d="M-5 80 L60 28" stroke="#9c7b50" stroke-width="8"/><path d="M48 22 L75 9" stroke="#ded5bd" stroke-width="7"/></g>
+ <g fill="#fffdf2" stroke="#d6e0d2" stroke-width="5"><path d="M78 26 Q145 0 211 24 Q244 55 215 82 Q160 97 113 75 L86 96 L92 64 Q63 48 78 26Z"/></g>
+ <circle cx="145" cy="49" r="5" fill="#1a2522"/><circle cx="166" cy="49" r="5" fill="#1a2522"/>
+</g>
+<!-- CASE 3 : Amazones bleues, chevelures cuivrées et tenues végétales -->
+<g transform="translate(0 600)">
+ <rect x="7" y="7" width="1186" height="282" rx="22" fill="url(#forest)" stroke="#172a27" stroke-width="12"/>
+ <path d="M8 213 Q160 177 325 219 T660 214 T1000 209 T1190 207 V286 H8Z" fill="#70ae61"/>
+ <path d="M8 254 Q180 220 370 258 T770 252 T1190 241 V286 H8Z" fill="#3c804d"/>
+ <path d="M900 214 Q970 160 1020 214 Q1064 171 1114 218" fill="none" stroke="#d6f5ff" stroke-width="15" opacity=".9"/>
+ <path d="M930 215 Q980 190 1030 218 Q1070 188 1120 219" fill="none" stroke="#fff" stroke-width="6"/>
+ <g fill="#386e42" stroke="#285b39" stroke-width="5"><path d="M85 220V40 Q20 58 26 119 Q69 101 85 220Z"/><path d="M112 218V30 Q180 57 171 119 Q131 99 112 218Z"/><path d="M1080 219V35 Q1017 56 1023 121 Q1064 104 1080 219Z"/></g>
+ <g transform="translate(280 87) scale(1.02)"><use href="#amazon"/><path d="M-38 101 Q0 123 38 101 L28 147 L-27 147Z" fill="url(#leaf)" stroke="#294c35" stroke-width="4"/><path d="M-44 115 L-72 158" stroke="#8c5a35" stroke-width="9"/><path d="M-78 158 L-66 132 L-54 158Z" fill="#b9d8b2" stroke="#344c35" stroke-width="4"/></g>
+ <g transform="translate(500 145) scale(.73)"><use href="#amazon"/></g>
+ <g transform="translate(665 142) scale(.76)"><use href="#amazon"/><path d="M40 95 L80 35" stroke="#8a5a32" stroke-width="7"/><path d="M80 35 L95 22 M80 35 L63 23" stroke="#8a5a32" stroke-width="5"/></g>
+ <g transform="translate(865 147) scale(.69)"><use href="#amazon"/></g>
+ <g fill="#fffdf2" stroke="#263d32" stroke-width="5"><path d="M78 25 Q144 0 213 24 Q243 56 215 82 Q165 97 112 75 L86 96 L93 64 Q64 48 78 25Z"/></g>
+ <path d="M110 52 Q150 38 196 51" fill="none" stroke="#d7d1bf" stroke-width="3"/>
+</g>
+</svg>
