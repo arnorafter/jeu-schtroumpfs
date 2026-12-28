@@ -448,6 +448,8 @@ function resolveEvent(choice){let e=state.pendingEvent;if(!e)return;
 
 function showWelcome(){
  if(!state)return;
+ // A new welcome screen replaces any previous character dialogue.
+ stopCharacterVoice();
  if(state.pendingEvent||(state.eventQueue||[]).length){welcomeAfterEvents=true;return;}
  const voices={
   blue:{new:{speaker:'Schtroumpfette',emoji:'🌼',tone:'chaleureuse',message:'Bienvenue au village ! Ensemble, faisons grandir la clairière et veillons sur chacun.'},resume:{speaker:'Grand Schtroumpf',emoji:'🧙',tone:'sage',message:'Te revoilà ! Faisons le point sur ce qui s’est passé pendant ton absence.'}},
@@ -514,6 +516,8 @@ function tutorialOnce(key,speaker,emoji,title,message,action){
  state.tutorialsSeen=state.tutorialsSeen||{};
  if(state.tutorialsSeen[key]){if(action)action();return;}
  state.tutorialsSeen[key]=true;
+ // Do not let a dialogue from the previous screen continue behind this tutorial.
+ stopCharacterVoice();
  if(typeof window!=='undefined')window.currentNarrator={speaker,message};
  pendingTutorialAction=action||null;
  $('#modalroot').innerHTML='<div class="modalback tutorial-backdrop"><div class="modal tutorial-modal"><div class="season">'+emoji+' '+speaker+' · petit conseil</div><h2>'+title+'</h2><p>'+message+'</p><div class="modal-actions"><button class="secondary narrator-play" onclick="speakCurrentNarrator()">🔊 Écouter</button><span id="narration-status" role="status" aria-live="polite"></span><button onclick="continueTutorial()">Compris, je continue →</button></div></div></div>';
@@ -521,6 +525,8 @@ function tutorialOnce(key,speaker,emoji,title,message,action){
 function continueTutorial(){const action=pendingTutorialAction;pendingTutorialAction=null;stopCharacterVoice();$('#modalroot').innerHTML='';if(action)action();}
 function showGuide(firstStart=false){
  if(!state)return;
+ // Opening the guide replaces the current screen and its narration.
+ stopCharacterVoice();
  const steps=[
   ['1','👀','Lis ton village','En haut, tu vois la saison et le mois. Les compteurs montrent tes habitants, tes logements, leur santé, leur moral et leur fatigue. À droite, les réserves indiquent ce que tu peux dépenser.','village','Voir le village'],
   ['2','👥','Organise tes habitants','Ouvre « Habitants ». Chaque Schtroumpf a un métier : jardin, cueillette, construction, soins… Choisis un poste dans la liste à droite de son nom. Une affectation prend effet au prochain mois.','people','Organiser les habitants'],
