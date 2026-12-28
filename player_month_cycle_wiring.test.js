@@ -11,7 +11,7 @@ function sourceOf(name, nextName) {
 }
 
 test('player month cycle resolves production before construction and advances only after village work', () => {
-  const source = sourceOf('nextMonth', 'render');
+  const source = sourceOf('nextMonth', 'showEvent');
   const production = source.indexOf('monthlyEconomy(state,state.faction,currentMonth,false)');
   const construction = source.indexOf('advanceConstruction(result)');
   const missions = source.indexOf('advanceMissions()');
