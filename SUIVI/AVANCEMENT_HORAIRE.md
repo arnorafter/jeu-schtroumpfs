@@ -3736,3 +3736,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers modifiés :** `player_construction_requirements.test.js`, présent rapport V389 et historique horaire.
 - **Prochaine priorité :** une fois CI verte, compléter le parcours d'intégration joueur affectation → production → chantier → événement → sauvegarde/reprise, en commençant par un test de production mensuelle liée aux affectations réelles.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+
+## V390 — tests d'exécution du cycle de construction des maisons joueur · 28 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, tête `188c7a0abbebe157149e85562b5fdee02a1e4676`. Continuité V384–V389 et rapports V388/V389 relus.
+- **CI V389 vérifiée :** workflow #52231071160 terminé avec succès sur SHA `f6a834803131805e56280633f7fd9f0be5b36dac`. Journaux : 470 réussis, 0 échec, 0 ignoré.
+- **Travail :** ajout de `player_house_construction_runtime.test.js`, trois tests qui exécutent réellement `SmurfEngine.advanceHouseConstruction` : absence de mutation avec 0/1 bâtisseur, progression d'un mois avec 2 bâtisseurs, achèvement attribuant exactement une maison et empêchant une double attribution.
+- **Commit test :** `6927be3ee421eb74eb643bcbdc1d879070bbd5fc`. Workflow complet #52238814269 déclenché sur ce SHA exact ; statut `queued` lors du rapport, résultat terminal à confirmer.
+- **Fichiers :** ajout du test runtime et du présent rapport V390.
+- **Prochaine priorité :** lire le résultat et les journaux du workflow #52238814269 ; poursuivre ensuite les tests runtime de production mensuelle joueur et de sauvegarde/reprise.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
