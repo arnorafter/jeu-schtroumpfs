@@ -4071,3 +4071,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Correction du test : commit `209793153757b5fd273a76d071f2b75398688f4d`. La suite complète #52326408500 sur ce SHA exact était encore en attente (queued) au dernier contrôle ; résultat non revendiqué.
 - Le run complet #52326200815 sur le SHA moteur `8d05f563d13a0d73ab09d418566102a7d2817115` a réussi (494 tests ; journal consulté). Les workflows ciblés sur ce même SHA ont également terminé en succès.
 - Pourcentage officiel inchangé jusqu'à validation complète de la livraison V407.
+
+
+## V408 — roster joueur conforme à la faction choisie · 28 décembre 2026, 17h31
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, tête initiale `184bd55980696e3fdf9c0b5b40340faf1c663a58`. README et suivi relus. La suite V407 #52326408500 est désormais SUCCESS sur le SHA exact `209793153757b5fd273a76d071f2b75398688f4d` (workflow complet).
+- **Défaut constaté :** la fonction de création d'une nouvelle partie utilisait systématiquement le roster bleu pour le village joueur, même lorsque la faction choisie était noire ou Amazones. Les rosters noirs/Amazones n'étaient utilisés que pour les factions IA. Le choix de faction n'était donc pas respecté pour les habitants initiaux du joueur.
+- **Correction code :** le roster bleu canonique reste inchangé pour `blue`; les nouvelles parties `black` et `girls` initialisent désormais leurs habitants depuis leurs rosters dédiés `makeAIResidents(f)`. Identifiants, état de santé et structure des habitants restent initialisés comme avant.
+- **Fichier modifié :** `index.html`.
+- **Commit code :** `dd49bd595397d1a7ec3921ea73c6b5efc98f0fa4`.
+- **Validation :** les workflows GitHub Actions déclenchés sur le SHA exact `dd49bd595397d1a7ec3921ea73c6b5efc98f0fa4` comprennent la suite complète #52337432182 et les trois suites ciblées #52337432143, #52337432132, #52337432359. Ils étaient encore en attente au moment de cette entrée ; aucun résultat de test n'est revendiqué ici.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense, facturation ou paramètre de paiement modifié.
+- **Prochaine action :** relever les résultats et journaux des workflows du SHA exact ; corriger toute régression éventuelle. Ensuite ajouter un test de non-régression explicite couvrant la création des trois factions.
