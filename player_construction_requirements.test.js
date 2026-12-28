@@ -20,7 +20,7 @@ test('player house construction delegates its two-builder rule to the engine', (
 });
 
 test('ordinary player construction pauses without an active builder', () => {
-  const guard = source.indexOf('if(builders<1)return');
+  const guard = source.indexOf('if(builders<1){');
   const progress = source.indexOf('c.remaining=Math.max(0,c.remaining-1)');
   assert.ok(guard >= 0 && progress > guard,
     'construction progress cannot decrement before the builder requirement is met');
