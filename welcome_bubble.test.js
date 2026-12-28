@@ -120,6 +120,17 @@ test('unread welcome news survive the game save and reload cycle', () => {
   assert.equal(loaded.state.newsSequence,4);
 });
 
+test('comic dialogue controls receive live narration feedback independently of tutorial controls', () => {
+  const start = html.indexOf('function speakCurrentNarrator()');
+  const end = html.indexOf('function stopCharacterVoice()', start + 1);
+  assert.ok(start >= 0 && end > start, 'narration function can be isolated');
+  const source = html.slice(start, end);
+  assert.match(source, /querySelector\\('.narrator-play, \.comic-voice-button'\\)/);
+  assert.match(source, /setStatus\\('Démarrage de la voix…'\\)/);
+  assert.match(source, /utterance\\.onstart=\\(\\)=>setStatus\\('Lecture en cours…'\\)/);
+  assert.match(source, /utterance\\.onend=\\(\\)=>setStatus\\('Lecture terminée\\.'\\)/);
+});
+
 test('each of the three comic characters has an independent playable dialogue', () => {
   const start = html.indexOf('function showWelcome(');
   const end = html.indexOf('function closeWelcome(', start + 1);
