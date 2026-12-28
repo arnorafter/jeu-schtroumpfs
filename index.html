@@ -471,7 +471,7 @@ function selectCharacterNarrator(speaker,message,trigger){window.currentNarrator
 function speakCurrentNarrator(trigger){
  const narrator=window.currentNarrator;
  if(!narrator||!narrator.message){popup('Dialogue indisponible','Aucun personnage n’a de réplique à lire pour le moment.');return;}
- const scope=trigger&&trigger.closest?trigger.closest('.welcome-panel-copy, .tutorial-modal, .welcome-actions'):document;
+ const scope=(trigger&&typeof trigger.closest==='function'&&trigger.closest('.welcome-panel-copy, .tutorial-modal, .welcome-actions'))||document;
  const status=scope.querySelector('.comic-voice-status, #narration-status');
  const button=trigger||scope.querySelector('.narrator-play');
  const defaultButtonLabel=button?button.textContent:'🔊 Écouter le personnage';
