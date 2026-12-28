@@ -54,14 +54,16 @@ test('AI expedition with a missing team member is cancelled and releases only it
   assert.deepEqual(actor.missions, []);
 });
 
-test('AI expedition with duplicate resident indexes is cancelled without double effects', () => {
+test('AI expedition with duplicate indexes keeps one valid resident and applies return effects once', () => {
   const actor = actorWithBrokenExpedition([0, 0], [
     { id: 'p1', job: 'rest', missionId: 'AI0-1', fatigue: 10 }
   ]);
-  E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
-  assert.equal(actor.wood, 3);
-  assert.equal(actor.localNodes.deep.stock, 5);
-  assert.equal(actor.expeditionsReturned, 0);
+  const result = E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
+  assert.equal(result.completed[0].cancelled, undefined);
+  assert.equal(actor.wood, 8);
+  assert.equal(actor.localNodes.deep.stock, 0);
+  assert.equal(actor.expeditionsReturned, 1);
   assert.equal(actor.people[0].missionId, undefined);
+  assert.equal(actor.people[0].fatigue, 7);
   assert.deepEqual(actor.missions, []);
 });
