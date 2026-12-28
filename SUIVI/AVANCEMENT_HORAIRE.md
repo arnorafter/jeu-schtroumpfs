@@ -1,3 +1,10 @@
+## V397 — rectifier le contrôle de présence des artefacts V396 · 28 décembre 2026
+
+- **Rectification de l'entrée V397 précédente :** une seconde lecture de la branche confirme que `narration_scope_fallback.test.js` est bien présent (blob `f2dac6d996ffacc905907b74cee0cfe91b893979`). Le premier résultat 404 était incohérent et ne doit pas être retenu comme preuve d'absence.
+- **Rapport rétabli :** `SUIVI/LIVRAISON_BLOC1_V396_2026-12-28.md` a été ajouté sur la branche, commit `6497bb9f7d917bc5e04dc231f38226fbe6d286d1`.
+- **État restant :** le code de repli est présent dans `index.html`, le test et le rapport sont désormais visibles sur la branche. Aucun workflow push n'est associé au commit documentaire contrôlé ; la validation CI du SHA contenant code + test reste à établir. Ne pas annoncer V396 comme testée tant que les journaux ne confirment pas le SHA exact.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni changement de facturation.
+
 ## V397 — réconcilier la traçabilité V396 avec la branche publiée · 28 décembre 2026
 
 - **État réel vérifié :** tête de branche au début du contrôle : `0310d5480afece33e03064a2be7d51dfad8f8c6a`. Le code de repli vocal est bien présent dans `index.html` (blob `a3ecc742b31e680aa1af6d996d154e02e4c50470`) : le résultat nul de `closest()` retombe sur `document`.
