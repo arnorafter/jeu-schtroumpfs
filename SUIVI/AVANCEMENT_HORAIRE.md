@@ -1,3 +1,13 @@
+## V402 — suite complète finale réussie · 28 décembre 2026
+
+- **Échec corrigé :** run #52291010308 sur SHA `6fc3c572913ab8fc7292b260ea66948389a11224` : 483/486. Trois tests de narration ne reflétaient plus le helper commun `stopCharacterVoice()`.
+- **Correction des tests :** assertion statique alignée sur le sélecteur actuel ; injection de `stopCharacterVoice` dans les deux harnais de sélection personnage. Les tests vérifient l'arrêt de l'ancienne voix avant la nouvelle réplique et la sûreté sans API vocale.
+- **Validation finale :** run full-suite #52291244406, SHA exact `eddd9eccbe6eb0aa13491f57e6629ed9bd220801`, **SUCCESS — 487/487**, 0 échec, 0 annulation, 0 ignoré. Journal TAP récupéré et vérifié ; setup Node.js 22 et étape de tests terminés avec succès.
+- **Rapport V402** actualisé avec le résultat final.
+- **Tête de branche relevée au moment de la mise à jour :** `4e4b922e114bcdd0186e481d7e5abd252453d98a`. Le commit testé inclut les modifications de code et tests ; les changements postérieurs documentent uniquement le suivi.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** poursuivre l'intégration fonctionnelle des trois factions, des affectations, de la production mensuelle et du cycle construction/sauvegarde, sans toucher au Bloc 2.
+
 ## V402 — dernière validation sur la tête courante · 28 décembre 2026
 
 - Le workflow full-suite #52291010308 sur SHA `6fc3c572913ab8fc7292b260ea66948389a11224` a terminé en **FAILURE 483/486**. Le journal identifie trois régressions dans les tests de narration personnage : une assertion statique attendait l'ancien corps de `selectCharacterNarrator`, et deux harnais n'injectaient pas `stopCharacterVoice` après son passage au helper partagé. Le code de jeu utilise maintenant le helper commun.
