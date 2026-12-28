@@ -65,8 +65,12 @@ test('new arrival identity keeps collision-safe ids and respects housing capacit
   assert.equal(result.person.id, 'girls-arrival-2');
   assert.equal(actor.people.length, 2);
 
-  const full = E.addResident(actor, { name: 'Troisième' });
+  const third = E.addResident(actor, { id: 'girls-third', name: 'Troisième' });
+  assert.equal(third.ok, true);
+  assert.equal(actor.people.length, 3);
+
+  const full = E.addResident(actor, { id: 'girls-fourth', name: 'Quatrième' });
   assert.equal(full.ok, false);
   assert.equal(full.reason, 'housing_full');
-  assert.equal(actor.people.length, 2);
+  assert.equal(actor.people.length, 3);
 });
