@@ -69,7 +69,7 @@ function renderVillageResidents(){
  const visiblePeople=people.slice(0,12);
  const visible=visiblePeople.map(p=>{
   const job=p.missionId?'En expédition':jobName(effectiveJob(p));
-  const origin=residentOriginLabel(p.origin);
+  const origin=({canonique_officiel:'Personnage officiel',creation_prototype:'Création du prototype',a_verifier_adaptation:'Adaptation à confirmer',adaptation_univers_jeu:'Personnage propre au jeu',npc_prototype:'Personnage du prototype IA'})[p.origin]||'Origine à documenter';
   return '<span class="smurf-person" title="'+esc(p.name)+' · '+esc(job)+' · '+esc(origin)+'" aria-label="'+esc(p.name)+' : '+esc(job)+' · '+esc(origin)+'"><span class="smurf" aria-hidden="true">'+esc(p.emoji||'🧑🏻‍🌾')+'</span><span class="resident-meta"><b>'+esc(p.name||'Schtroumpf')+'</b><small>'+esc(job)+'</small><small>'+esc(origin)+'</small></span></span>';
  }).join('');
  const remaining=people.length-visiblePeople.length;
