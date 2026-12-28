@@ -4155,3 +4155,8 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Suite complète :** #52365600738 déclenchée sur le SHA exact du test `fdc47771322e0053e06c47f483065bfe9c57defb`. Checkout et Node.js 22 réussis ; étape « Run every repository test file » encore IN_PROGRESS lors de cette entrée. Aucun résultat final ni nombre de tests n'est revendiqué.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, coefficients et pourcentage officiel inchangés ; aucune dépense, facturation ou modification des paramètres de paiement.
 - **Prochaine action :** relever le résultat final et le journal TAP de #52365600738 sur le SHA exact ; corriger toute régression éventuelle, puis relancer la suite complète avant de clore V412.
+
+
+- **Validation finale V412 :** workflow complet #52365600738 SUCCESS sur le SHA exact `fdc47771322e0053e06c47f483065bfe9c57defb`. Journal du job `full-node-test-suite` consulté : checkout explicite du SHA, Node.js 22, étape complète terminée ; TAP **505/505 réussis**, 0 échec, 0 annulation, 0 ignoré. Le commit documentaire qui complète cette entrée ne modifie ni code ni tests.
+- **Conclusion V412 :** normalisation faction-aware et préservation des champs d'identité validées par la suite complète. Aucun changement de règle de jeu, d'économie ou de coefficient. Pourcentage officiel du Bloc 1 inchangé : cette correction de compatibilité des sauvegardes ne clôt pas le bloc fonctionnel complet.
+- **Prochaine priorité :** poursuivre le parcours de sauvegarde/reprise en contrôlant les champs d'identité et les réservations mission des habitants au rechargement, puis reprendre les scénarios fonctionnels de gestion des personnages et de l'économie.
