@@ -25,7 +25,7 @@ test('player month cycle resolves production before construction and advances on
 });
 
 test('player month cycle blocks duplicate resolution while an event decision is pending', () => {
-  const source = sourceOf('nextMonth', 'render');
+  const source = sourceOf('nextMonth', 'showEvent');
   const pendingGuard = source.indexOf("if(state.pendingEvent||(state.eventQueue||[]).length)");
   const production = source.indexOf('monthlyEconomy(state,state.faction,currentMonth,false)');
   assert.ok(pendingGuard >= 0 && pendingGuard < production,
@@ -35,7 +35,7 @@ test('player month cycle blocks duplicate resolution while an event decision is 
 });
 
 test('player month cycle rolls over all twelve months and stops at the 50-year limit', () => {
-  const source = sourceOf('nextMonth', 'render');
+  const source = sourceOf('nextMonth', 'showEvent');
   const rollover = source.indexOf('if(state.month>=12)');
   const yearIncrement = source.indexOf('state.year++', rollover);
   const gameOver = source.indexOf('if(state.year>50)');
