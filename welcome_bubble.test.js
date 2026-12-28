@@ -262,3 +262,30 @@ test('character selection remains safe when browser speech synthesis is unavaila
   assert.equal(called, 1);
   assert.deepEqual(window.currentNarrator, { speaker: 'Chef noir', message: 'Bienvenue.' });
 });
+
+
+test('continuing a contextual tutorial stops its voice before closing and running the next action', () => {
+  const start = html.indexOf('function continueTutorial(){');
+  const end = html.indexOf('function showGuide(', start + 1);
+  assert.ok(start >= 0 && end > start, 'continueTutorial can be isolated');
+  const source = html.slice(start, end);
+  const events = [];
+  const modal = { innerHTML: 'tutorial' };
+  const action = () => events.push('next-action');
+  const window = { currentNarrator: { speaker: 'Grand Schtroumpf', message: 'Conseil.' } };
+  const continueTutorial = new Function(
+    'pendingTutorialAction', '$', 'stopCharacterVoice', 'source',
+    'return function(){' + source + ';};'
+  );
+  let pendingTutorialAction = action;
+  const run = new Function(
+    'getAction', '$', 'stopCharacterVoice', source + '; return continueTutorial;'
+  )(
+    () => pendingTutorialAction,
+    () => modal,
+    () => events.push('stop-voice')
+  );
+  run();
+  assert.deepEqual(events, ['stop-voice', 'next-action']);
+  assert.equal(modal.innerHTML, '');
+});
