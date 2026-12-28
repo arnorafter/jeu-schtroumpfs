@@ -28,8 +28,8 @@ test('la promenade du village et la liste de gestion utilisent le même libellé
   const rendererEnd = html.indexOf('function renderVillageScene(){', rendererStart);
   assert.ok(rendererStart >= 0 && rendererEnd > rendererStart);
   const renderer = html.slice(rendererStart, rendererEnd);
-  assert.match(renderer, /residentOriginLabel\(p\.origin\)/);
-  assert.match(renderer, /aria-label=.*esc\\(origin\\)/);
+  assert.match(renderer, /canonique_officiel:'Personnage officiel'/);
+  assert.match(renderer, /aria-label=.*esc\(origin\)/);
   const peopleStart = html.indexOf("if(tab==='people'){");
   const peopleEnd = html.indexOf("if(tab==='relations'){", peopleStart);
   assert.ok(peopleStart >= 0 && peopleEnd > peopleStart);
