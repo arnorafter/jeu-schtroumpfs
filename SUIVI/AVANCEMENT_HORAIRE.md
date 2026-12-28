@@ -3799,7 +3799,7 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **État initial :** V393 confirmé vert : workflow complet #52244108419 sur SHA `f1bd155b92118a3a20df17ae11deb13d68d65ca4`, **477/477**, 0 échec, 0 annulé, 0 ignoré.
 - **Travail concret :** extension du test intégré `player_economy_construction_save_integration.test.js`. Après le premier mois de chantier, le village est sauvegardé puis relu ; le test vérifie que le chantier conserve son mois restant et que les affectations des deux bâtisseurs sont intactes. Le deuxième mois est ensuite joué depuis l'état rechargé et doit achever la maison une seule fois.
 - **Commit :** `4db9ee52e3d701cfcae6e101f9fe11f1b015ee36`.
-- **CI :** suite complète #52244285015 déclenchée sur ce SHA, statut `in_progress` au moment de l'inscription. Résultat terminal à confirmer.
+- **CI finale :** suite complète #52244285015 SUCCESS sur le SHA exact `4db9ee52e3d701cfcae6e101f9fe11f1b015ee36` : **477/477**, 0 échec, 0 annulé, 0 ignoré.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
 
 ## V395 — retour vocal indépendant pour chaque case de la BD d'accueil · 28 décembre 2026
