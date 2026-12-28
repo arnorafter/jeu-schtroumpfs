@@ -1,3 +1,12 @@
+## V397 — réconcilier la traçabilité V396 avec la branche publiée · 28 décembre 2026
+
+- **État réel vérifié :** tête de branche au début du contrôle : `0310d5480afece33e03064a2be7d51dfad8f8c6a`. Le code de repli vocal est bien présent dans `index.html` (blob `a3ecc742b31e680aa1af6d996d154e02e4c50470`) : le résultat nul de `closest()` retombe sur `document`.
+- **Écart de traçabilité constaté :** le commit de suivi V396 annonce le test `narration_scope_fallback.test.js` et le rapport `SUIVI/LIVRAISON_BLOC1_V396_2026-12-28.md`, mais ces deux chemins sont absents de la branche publiée au contrôle. Les commits historiques portant ces fichiers sont consultables par SHA, mais leur présence dans le dépôt ne prouve pas leur intégration dans cette branche.
+- **Validation :** aucun workflow push n'est associé à la tête `0310d5480afece33e03064a2be7d51dfad8f8c6a`. Le test V396 n'est donc pas considéré comme exécuté sur la branche publiée. La réussite V395 (478/478) reste la dernière suite complète confirmée et ne valide pas V396.
+- **Action de cette exécution :** audit croisé des fichiers, blobs, commits et exécutions Actions ; correction du présent suivi pour ne pas présenter le test ou le rapport V396 comme livrés/validés sur la branche.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine action technique :** réintégrer le test de repli vocal et son rapport sur cette branche, puis obtenir une suite CI complète sur le SHA résultant avant de déclarer V396 validée.
+
 ## V396 — sécuriser le ciblage vocal hors panneau · 28 décembre 2026
 
 - **État réel :** dépôt public, branche `develop/bloc1-v136`. README et continuité V395 relus ; suite V395 #52262059861 confirmée SUCCESS sur le commit `01d0c4a9754214a1fa23a79572fc1274a3144265`.
