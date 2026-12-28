@@ -55,26 +55,39 @@ test('player assignments drive monthly production, house construction and a vali
   assert.deepEqual(firstWork, { advanced: true, completed: false, remaining: 1 });
   assert.equal(village.houses, 3);
 
-  village.monthIndex = 1;
-  const secondMonth = E.monthly(village, 1, 'blue', {});
-  assert.equal(secondMonth.activeJobCounts.builder, 2);
-  const completed = E.advanceHouseConstruction(village, secondMonth.activeJobCounts.builder);
-  assert.deepEqual(completed, { advanced: true, completed: true, houses: 4, capacity: 8 });
-  assert.equal(village.construction, null);
-
-  const storage = {
+  const checkpointStorage = {
     value: null,
     getItem(key) { return key === 'smurfPrototypeSave' ? this.value : null; },
     setItem(key, value) { if (key === 'smurfPrototypeSave') this.value = value; }
   };
-  const saved = E.writeSaveToStorage(storage, village);
+  assert.equal(E.writeSaveToStorage(checkpointStorage, village).ok, true);
+  const checkpoint = E.readSaveFromStorage(checkpointStorage);
+  assert.equal(checkpoint.ok, true);
+  assert.equal(checkpoint.state.construction.remaining, 1);
+  assert.equal(checkpoint.state.people.find(person => person.id === 'blue-2').job, 'builder');
+  assert.equal(checkpoint.state.people.find(person => person.id === 'blue-3').job, 'builder');
+
+  const resumedVillage = checkpoint.state;
+  resumedVillage.monthIndex = 1;
+  const secondMonth = E.monthly(resumedVillage, 1, 'blue', {});
+  assert.equal(secondMonth.activeJobCounts.builder, 2);
+  const completed = E.advanceHouseConstruction(resumedVillage, secondMonth.activeJobCounts.builder);
+  assert.deepEqual(completed, { advanced: true, completed: true, houses: 4, capacity: 8 });
+  assert.equal(resumedVillage.construction, null);
+
+  const finalStorage = {
+    value: null,
+    getItem(key) { return key === 'smurfPrototypeSave' ? this.value : null; },
+    setItem(key, value) { if (key === 'smurfPrototypeSave') this.value = value; }
+  };
+  const saved = E.writeSaveToStorage(finalStorage, resumedVillage);
   assert.equal(saved.ok, true);
-  const loaded = E.readSaveFromStorage(storage);
+  const loaded = E.readSaveFromStorage(finalStorage);
   assert.equal(loaded.ok, true);
   assert.equal(loaded.state.houses, 4);
   assert.equal(loaded.state.people.find(person => person.id === 'blue-1').job, 'gardener');
   assert.equal(loaded.state.people.find(person => person.id === 'blue-2').job, 'builder');
   assert.equal(loaded.state.construction, null);
-  assert.equal(loaded.state.food, village.food);
-  assert.equal(loaded.state.wood, village.wood);
+  assert.equal(loaded.state.food, resumedVillage.food);
+  assert.equal(loaded.state.wood, resumedVillage.wood);
 });
