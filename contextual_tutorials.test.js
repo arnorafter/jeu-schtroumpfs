@@ -43,8 +43,8 @@ test('first-time explanations cover navigation and core actions', () => {
     "tutorialOnce('research'",
     "tutorialOnce('month_advance'"
   ]) assert.ok(html.includes(token), 'missing first-time tutorial hook: ' + token);
-  assert.match(html, /state\.tutorialsSeen=state\.tutorialsSeen&&typeof state\.tutorialsSeen==='object'\?state\.tutorialsSeen:\{\}/);
-  assert.match(html, /tutorialsSeen:\{\}/);
+  assert.ok(html.includes("state.tutorialsSeen=state.tutorialsSeen&&typeof state.tutorialsSeen==='object'?state.tutorialsSeen:{}"));
+  assert.ok(html.includes('tutorialsSeen:{}'));
 });
 
 test('new-game introduction explains the three peoples, threats and objective', () => {
