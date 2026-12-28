@@ -503,7 +503,7 @@ function speakCurrentNarrator(trigger){
  try{synthesis.cancel();synthesis.resume();synthesis.speak(utterance);}
  catch(error){setStatus('La lecture a échoué — touche pour réessayer.');popup('La voix ne démarre pas','Le navigateur a bloqué la lecture vocale. Réessaie après avoir touché le bouton.');}
 }
-function stopCharacterVoice(){if('speechSynthesis' in window)window.speechSynthesis.cancel();}
+function stopCharacterVoice(){if('speechSynthesis' in window)window.speechSynthesis.cancel();window.currentNarrator=null;}
 function tutorialOnce(key,speaker,emoji,title,message,action){
  if(!state)return;
  state.tutorialsSeen=state.tutorialsSeen||{};
@@ -530,7 +530,6 @@ function guideNavigate(destination){tab=destination;render();$('#modalroot').inn
 function closeGuide(){$('#modalroot').innerHTML='';}
 function closeWelcome(){
  if(typeof stopCharacterVoice==='function')stopCharacterVoice();
- if(typeof window!=='undefined')window.currentNarrator=null;
  if(typeof window!=='undefined'&&window.__welcomeViewportSync){const sync=window.__welcomeViewportSync;if(window.visualViewport){window.visualViewport.removeEventListener('resize',sync);window.visualViewport.removeEventListener('scroll',sync);}window.removeEventListener('resize',sync);delete window.__welcomeViewportSync;}
  if(!state)return;
  state.unreadNews=[];
