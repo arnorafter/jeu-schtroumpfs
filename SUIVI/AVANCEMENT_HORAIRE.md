@@ -1,3 +1,13 @@
+## V402 — restaurer le fichier de tests des tutoriels et valider la narration · 28 décembre 2026
+
+- **État réel :** branche `develop/bloc1-v136`. Le fichier `contextual_tutorials.test.js` avait été dupliqué en plusieurs blocs orphelins lors des tentatives de correction successives. Les CI intermédiaires ont révélé successivement `Unexpected token ','`, `Unexpected token '}'` et une chaîne mal échappée ; aucun de ces runs n'a été compté comme réussite.
+- **Restauration :** retour au contenu propre du dernier jalon validé V399 (`6cf0543d0c3963063b5f510daaac1071e87f9803`), puis réapplication ciblée de la seule adaptation nécessaire au code actuel : injection de `stopCharacterVoice` dans le harnais existant et assertion que `continueTutorial()` arrête la voix exactement une fois avant de reprendre l'action.
+- **Fichier final :** `contextual_tutorials.test.js`, 11 tests nommés, aucune copie répétée. Blob `ce1709efed86556d2cad3364d1fc67b45ab34794`.
+- **CI complète validée :** [workflow #52290709438](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52290709438), checkout du SHA exact `b2fb240b2e31516e4cf73ad8dae7f292119840aa`, **SUCCESS — 486/486**, 0 échec, 0 annulation, 0 ignoré. Le journal TAP confirme les cinq valeurs et le SHA checkout.
+- **Rapport :** addendum V402 ajouté au rapport V401 ; rapport de livraison V402 créé.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Suite :** reprendre l'intégration fonctionnelle des interactions de personnages et des tutoriels dans le parcours réel, sans rouvrir les tests de syntaxe désormais assainis.
+
 ## V401 — état de validation après correction du harnais · 28 décembre 2026
 
 - Test renforcé dans `contextual_tutorials.test.js` : le test d'intégration injecte un compteur d'arrêts vocaux et vérifie que `continueTutorial()` arrête la narration exactement une fois avant de laisser le flux se poursuivre. Commit `1295e10444d961afdc03369d0761e61a41dc4b5b`.
