@@ -1,3 +1,11 @@
+## V402 — confirmation sur les derniers changements de code · 28 décembre 2026
+
+- La tête de code la plus récente avant les mises à jour documentaires est le SHA `4e4b922e114bcdd0186e481d7e5abd252453d98a`. La suite complète #52291378972 est **SUCCESS 487/487**, 0 échec, 0 annulation, 0 ignoré ; journal TAP récupéré.
+- Le run #52291244406 avait déjà validé 487/487 sur le SHA précédent `eddd9eccbe6eb0aa13491f57e6629ed9bd220801`. Le nouveau run #52291378972 confirme les changements complémentaires dans `index.html` et `welcome_bubble.test.js`.
+- Tête vérifiée avant cette mise à jour documentaire : `21714bc040eb25701d72587b5ff73d90c1dd538e`. La comparaison avec le SHA testé `4e4b922e114bcdd0186e481d7e5abd252453d98a` ne montre que des modifications des deux fichiers de suivi/rapport ; aucun code ou test n'a changé après le commit testé.
+- Rapport V402 complété avec la validation sur la tête de code la plus récente.
+- Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+
 ## V403 — réinitialiser les contrôles vocaux lors d'un changement de personnage · 28 décembre 2026
 
 - **Code :** `index.html` mémorise les contrôles actifs de narration. Au démarrage d'une nouvelle réplique, l'ancien statut est effacé et le libellé de l'ancien bouton restauré. `stopCharacterVoice()` annule la lecture, réinitialise ces contrôles et efface le narrateur courant.
