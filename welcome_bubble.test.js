@@ -191,3 +191,20 @@ test('comic voice feedback stays with the character button that was tapped', () 
   assert.equal(status.textContent,'Lecture terminée.');
   assert.equal(button.textContent,'🔊 Écouter la Schtroumpfette');
 });
+
+
+test('closing the welcome comic stops any active character narration', () => {
+  const source = extractFunction('closeWelcome', 'popup');
+  let stopped = 0;
+  const state = { unreadNews: [], year: 1, month: 0 };
+  const modal = { innerHTML: 'welcome' };
+  const close = new Function(
+    'state', 'loadedFromSave', 'welcomeAfterEvents', '$', 'window', 'popup',
+    'stopCharacterVoice', source + '; return closeWelcome;'
+  )(
+    state, false, false, () => modal, {}, () => {}, () => { stopped++; }
+  );
+  close();
+  assert.equal(stopped, 1, 'closing the introduction cancels browser speech');
+  assert.equal(modal.innerHTML, '');
+});
