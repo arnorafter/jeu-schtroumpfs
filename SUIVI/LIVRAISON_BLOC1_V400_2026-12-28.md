@@ -22,13 +22,13 @@ La fonction `continueTutorial()` fermait la fenêtre de tutoriel puis lançait l
 - Test : `e7e2460256b80d648af3ab4531d12ea637415143`.
 - Le test a été relu et son harnais corrigé dans le commit `2c4a322f10c86763c409dcf3716c57a43f261ef2) ; la fonction injecte maintenant explicitement l'action en attente.
 
-## CI
-- Full suite déclenchée sur le commit exact `e7e2460256b80d648af3ab4531d12ea637415143).
-- Run #52286058048 : **FAILURE**, SHA exact `e7e2460256b80d648af3ab4531d12ea637415143`, 484/486 réussis. Le journal a révélé deux dépendances de test non injectées : `pendingTutorialAction` dans le nouveau test et `stopCharacterVoice` dans le test existant du tutoriel.
-- Le harnais du nouveau test a été corrigé dans `2c4a322f10c86763c409dcf3716c57a43f261ef2`, puis le test existant `contextual_tutorials.test.js` a été adapté pour injecter `stopCharacterVoice` dans le commit `d14b10962f8938610f79d209923cbf425e15f016`.
-- Nouvelle suite complète #52286211333 sur ce SHA exact : **in_progress** au dernier contrôle. Aucun succès anticipé.
-- Les workflows déclenchés par le commit de code `c0aa023a...` sont également en cours.
-- Tests locaux non lancés ; le workflow GitHub existant est utilisé.
+## CI et corrections du harnais
+
+- Run #52286058048 sur SHA `e7e2460256b80d648af3ab4531d12ea637415143` : **FAILURE**, 484/486. Deux erreurs de portée de variables dans les tests : action différée non injectée et dépendance `stopCharacterVoice` absente.
+- Run #52286074779 sur SHA `2c4a322f10c86763c409dcf3716c57a43f261ef2` : **FAILURE**, le test d'intégration existant ne recevait toujours pas `stopCharacterVoice`.
+- Correction de `contextual_tutorials.test.js` dans le commit `d14b10962f8938610f79d209923cbf425e15f016`. Run #52286211333 : **FAILURE** car la chaîne transmise à `new Function` contenait un saut de ligne littéral dans une chaîne JS ; le journal l'identifie comme `SyntaxError: Invalid or unexpected token` (475/476).
+- Correction de cette syntaxe dans `contextual_tutorials.test.js`, commit `114773628f2708291ccc8677a980786e2d080cc6`.
+- Nouvelle suite complète #52286330864 déclenchée sur le SHA exact `114773628f2708291ccc8677a980786e2d080cc6` ; statut **queued** au dernier contrôle. Le résultat final et les journaux sont encore à vérifier. Aucun succès anticipé.
 
 ## Fichiers modifiés
 - `index.html)
