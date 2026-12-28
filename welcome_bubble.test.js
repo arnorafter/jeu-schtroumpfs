@@ -336,10 +336,10 @@ test('opening the welcome screen stops any narration left by the previous screen
   const source = extractFunction('showWelcome', 'closeWelcome');
   const events = [];
   const modal = { innerHTML: '' };
-  const fakeWindow = { currentNarrator: { speaker:'Saule', message:'Ancienne réplique.' } };
+  const fakeWindow = { currentNarrator: { speaker:'Saule', message:'Ancienne réplique.' }, addEventListener() {} };
   const show = new Function('window','document','state','loadedFromSave','welcomeAfterEvents','setTimeout','$','esc','stopCharacterVoice',
     source + '; return showWelcome;')(
-      { ...fakeWindow, addEventListener() {} },
+      fakeWindow,
       { querySelector: () => null },
       { faction:'blue', pendingEvent:null, eventQueue:[], unreadNews:[] },
       false, false, () => {}, () => modal, String,
