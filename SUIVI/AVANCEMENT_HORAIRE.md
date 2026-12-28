@@ -1,3 +1,14 @@
+## V415 — respecter la propriété des réservations d'équipe en mission · 28 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, continuité V414 relue. V414 est validée par le workflow complet #52378587814 : SUCCESS, checkout du SHA exact `e7dca2d033c8ec2ff5e6ea5e31df43b6ae6bb327`, Node.js 22, TAP 512/512.
+- **Défaut fonctionnel :** le helper runtime `missionTeamIndexes()` vérifiait les indices et les doublons, mais pas que l'habitant référencé était encore réservé par cette mission. Une mission obsolète ou désynchronisée pouvait donc lui appliquer fatigue/effets de décision ou supprimer une réservation appartenant à une autre mission.
+- **Correction moteur :** le helper exige désormais un identifiant de mission exploitable et une correspondance exacte entre `person.missionId` et `mission.id`. Les indices invalides, doublons, habitants absents et réservations appartenant à une autre mission sont ignorés. Les règles de fatigue, les durées, les coûts et les récompenses ne changent pas.
+- **Tests ajoutés :** nouveau fichier `mission_team_runtime_reservation.test.js`, avec 4 scénarios : refus d'effet sur une réservation étrangère, application normale à la bonne équipe, absence de double effet sur un index dupliqué, et refus d'une mission sans identité.
+- **Commits :** moteur `bfb93973d90be35610614487b0067848f11faa8e` ; tests `1d0ad4b8671eb728e0aad5022f135ecb94ac4abe`.
+- **Validation complète :** workflow #52383854528 : **SUCCESS — 516/516**, 0 échec, 0 annulation, 0 ignoré ; 129 fichiers de tests découverts. Les logs confirment le checkout exact du SHA final `1d0ad4b8671eb728e0aad5022f135ecb94ac4abe`, Node.js 22 et la réussite des étapes de test et d'archivage des journaux.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense, facturation ou modification des paramètres de paiement.
+- **Suite :** poursuivre l'intégration fonctionnelle des départs/retours de mission et de leurs conséquences sur les habitants disponibles, la fatigue et les stocks, puis traiter un chantier économie/personnages de bout en bout.
+
 ## V406 — sécuriser l'entretien animalier face aux soldes de nourriture invalides · 28 décembre 2026
 
 - **État initial :** dépôt public, branche `develop/bloc1-v136`, continuité et V405 relus. V405 confirmée par le workflow complet #52311458451 : SUCCESS 492/492 sur le SHA exact `827f857018fc6887e1c1a4f2bccacdd76c1e7b70`, journal TAP vérifié.
