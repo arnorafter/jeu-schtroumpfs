@@ -1,3 +1,14 @@
+## V399 — correction de la narration lors d'un changement de personnage · suite CI en cours · 28 décembre 2026
+
+- **Code :** `index.html`, commit `04f7987f58e68532041c2d49f684cf64ea816167`. La sélection d'un autre personnage annule maintenant la synthèse vocale précédente avant de définir le nouveau narrateur et de démarrer la nouvelle réplique.
+- **Tests :** `welcome_bubble.test.js`, commits `97a5d9f0842787c30a43f9e5ffdf44df791be110` puis `6cf0543d0c3963063b5f510daaac1071e87f9803`. Deux scénarios runtime vérifient l'ordre annulation → nouvelle lecture, le locuteur/réplique/bouton, et la compatibilité sans API vocale.
+- **Régression détectée et corrigée :** la première CI #52276359466 a échoué à 484/485. Le journal identifie un seul test statique qui attendait l'ancien corps de fonction. L'assertion a été mise à jour pour le nouveau contrat d'annulation ; aucune autre défaillance n'est signalée dans le résumé.
+- **Nouvelle validation :** full suite #52276460387, SHA exact `6cf0543d0c3963063b5f510daaac1071e87f9803`, statut **queued** au dernier relevé. Ne pas considérer le chantier comme validé tant que le run et son journal final ne sont pas consultés.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V399_2026-12-28.md`, mis à jour avec l'échec réel et la relance.
+- **Fichiers modifiés :** `index.html`, `welcome_bubble.test.js`, rapport V399 et présent suivi.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** relever le résultat final de #52276460387 et ses journaux ; si succès, poursuivre la vérification des transitions entre panneaux/tutoriels et le parcours de première partie jusqu'à la sauvegarde/reprise.
+
 ## V399 — éviter la superposition des voix des personnages · 28 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136`, tête `fc0ea9a435b9173a10427d444f636c27adca62c9`. README et continuité V398 relus. La suite V398 sur `232c3fd3fbc3db587d976201cd68ac939eaaae04` est documentée SUCCESS 483/483.
