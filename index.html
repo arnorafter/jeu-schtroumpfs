@@ -513,7 +513,7 @@ function tutorialOnce(key,speaker,emoji,title,message,action){
  pendingTutorialAction=action||null;
  $('#modalroot').innerHTML='<div class="modalback tutorial-backdrop"><div class="modal tutorial-modal"><div class="season">'+emoji+' '+speaker+' · petit conseil</div><h2>'+title+'</h2><p>'+message+'</p><div class="modal-actions"><button class="secondary narrator-play" onclick="speakCurrentNarrator()">🔊 Écouter</button><span id="narration-status" role="status" aria-live="polite"></span><button onclick="continueTutorial()">Compris, je continue →</button></div></div></div>';
 }
-function continueTutorial(){const action=pendingTutorialAction;pendingTutorialAction=null;$('#modalroot').innerHTML='';if(action)action();}
+function continueTutorial(){const action=pendingTutorialAction;pendingTutorialAction=null;stopCharacterVoice();$('#modalroot').innerHTML='';if(action)action();}
 function showGuide(firstStart=false){
  if(!state)return;
  const steps=[
