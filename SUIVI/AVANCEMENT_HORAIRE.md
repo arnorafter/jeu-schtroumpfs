@@ -1,3 +1,13 @@
+## V398 — réintégration et validation du repli vocal · 28 décembre 2026
+
+- **Travail concret :** ajout effectif de `narration_scope_fallback.test.js`. Deux scénarios testent le repli vers `document` quand `closest()` renvoie `null), ou quand la méthode `closest` n'existe pas. Les tests contrôlent la réplique, le statut de démarrage, la lecture, la fin et la restauration du libellé du bouton.
+- **Commit du test :** `6604c0916f9942790a89aab6cb8dd122ce21d7bb`.
+- **CI :** run full suite #52274588548, **SUCCESS** sur le SHA exact `6604c0916f9942790a89aab6cb8dd122ce21d7bb`. Journal TAP : **480 tests, 480 réussis, 0 échec, 0 annulé, 0 ignoré**. Le job et le téléversement du journal ont terminé avec succès.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V398_2026-12-28.md`, commit `2bada8b0e1d6251b4a63e25afb38bd33355cd4fc`.
+- **Fichiers modifiés :** ajout du test ; ajout du rapport ; présent suivi.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes et pourcentage officiel inchangés ; aucune dépense ni modification de facturation. Validation automatisée confirmée ; essai manuel iPhone/Safari non effectué.
+- **Prochaine priorité :** étendre les tests runtime aux trois cases BD et vérifier que chaque bouton met à jour son propre statut vocal, puis poursuivre le parcours de première partie faction → affectation → production → chantier → mois → événement → sauvegarde/reprise.
+
 ## V397 — rectifier le contrôle de présence des artefacts V396 · 28 décembre 2026
 
 - **Rectification de l'entrée V397 précédente :** une seconde lecture de la branche confirme que `narration_scope_fallback.test.js` est bien présent (blob `f2dac6d996ffacc905907b74cee0cfe91b893979`). Le premier résultat 404 était incohérent et ne doit pas être retenu comme preuve d'absence.
