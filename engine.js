@@ -476,6 +476,9 @@
       if((state.ai||[]).some(faction=>faction&&faction.research!==undefined&&(!faction.research||typeof faction.research!=='object'||Array.isArray(faction.research)||(faction.research.projects!==undefined&&!Array.isArray(faction.research.projects))||(faction.research.unlocks!==undefined&&!Array.isArray(faction.research.unlocks))||(faction.research.activeProjectId!==undefined&&faction.research.activeProjectId!==null&&typeof faction.research.activeProjectId!=='string'))))return {ok:false,reason:'invalid_ai_research'};
       if((state.ai||[]).some(faction=>faction&&faction.research!==undefined&&invalidResearchProjects(faction.research)))return {ok:false,reason:'invalid_ai_research'};
 
+      const hasInvalidMissionTeam=container=>Array.isArray(container?.missions)&&container.missions.some(mission=>mission&&mission.team!==undefined&&!Array.isArray(mission.team));
+      if(hasInvalidMissionTeam(state))return {ok:false,reason:'invalid_mission_team'};
+      if((state.ai||[]).some(hasInvalidMissionTeam))return {ok:false,reason:'invalid_ai_mission_team'};
       if(state.buildingCondition!==undefined&&(!state.buildingCondition||typeof state.buildingCondition!=='object'||Array.isArray(state.buildingCondition)||Object.values(state.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value))))return {ok:false,reason:'invalid_building_condition'};
       if((state.ai||[]).some(faction=>faction&&faction.buildingCondition!==undefined&&(!faction.buildingCondition||typeof faction.buildingCondition!=='object'||Array.isArray(faction.buildingCondition)||Object.values(faction.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value)))))return {ok:false,reason:'invalid_ai_building_condition'};
       migrateResearchState(state);
