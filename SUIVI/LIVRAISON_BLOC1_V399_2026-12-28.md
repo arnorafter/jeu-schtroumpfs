@@ -22,7 +22,9 @@
 ## CI
 - Workflow complet déclenché par push : [run #52276359466](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52276359466).
 - SHA exact : `97a5d9f0842787c30a43f9e5ffdf44df791be110`.
-- État au moment du rapport : **queued** ; aucun résultat de test n'est encore revendiqué. À confirmer avec le statut final et les journaux du run.
+- Première CI #52276359466 sur le SHA `97a5d9f0842787c30a43f9e5ffdf44df791be110` : **FAILURE**, 484/485. Le journal a isolé un unique contrat statique devenu obsolète : il attendait l'ancien sélecteur sans annulation. Le comportement runtime ajouté n'était pas en cause.
+- Correction du harnais : assertion de `welcome_bubble.test.js` mise à jour pour exiger l'annulation conditionnelle avant le changement de narrateur. Commit test corrigé : `6cf0543d0c3963063b5f510daaac1071e87f9803`.
+- Deuxième CI complète #52276460387 déclenchée sur ce SHA exact ; état observé **queued** au dernier contrôle. Résultat final à confirmer, aucun succès anticipé.
 
 ## Périmètre
 Bloc 1 seulement. Aucun changement de règle économique, de sauvegarde ou de pourcentage officiel. Bloc 2 non commencé. Aucune dépense, activation de facturation ou modification des paramètres de paiement.
