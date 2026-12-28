@@ -129,7 +129,7 @@ test('comic dialogue controls receive live narration feedback independently of t
   assert.ok(source.includes('const button=trigger||scope.querySelector(\'.narrator-play\')'), 'feedback stays on the control that started playback');
   assert.ok(source.includes("scope.querySelector('.comic-voice-status, #narration-status')"), 'each comic panel has its own live status region');
   assert.ok(html.includes('.comic-voice-status{display:block;min-height:1.3em'), 'comic narration feedback remains visible below its own button');
-  assert.ok(source.includes('selectCharacterNarrator(&quot;Grand Schtroumpf&quot;') && source.includes('décision peut changer notre avenir.&quot;,this)'), 'comic character control passes its own button');
+  assert.ok(html.includes('selectCharacterNarrator(&quot;Grand Schtroumpf&quot;') && html.includes('décision peut changer notre avenir.&quot;,this)'), 'comic character control passes its own button');
   assert.ok(source.includes("setStatus('Démarrage de la voix…')"), 'narration announces startup');
   assert.ok(source.includes("utterance.onstart=()=>setStatus('Lecture en cours…')"), 'narration reports playback start');
   assert.ok(source.includes("utterance.onend=()=>setStatus('Lecture terminée.')"), 'narration reports playback completion');
