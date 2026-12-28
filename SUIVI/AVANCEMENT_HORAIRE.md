@@ -4140,3 +4140,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Nouvelle CI complète :** workflow #52358040909 déclenché sur le SHA exact `59fc4b361e560b8854f28373485402e7ff2503b5`, statut QUEUED au dernier contrôle. Validation finale en attente ; aucun succès revendiqué.
 - **Périmètre inchangé :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
 - **Prochaine action :** consulter #52358040909, son checkout et le journal TAP final ; si succès, clôturer V411 puis choisir le prochain défaut vérifiable de Bloc 1.
+
+
+## V412 — préserver l'identité des habitants au rechargement · 28 décembre 2026, 20h08
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` présente. README et historique complet de `SUIVI/AVANCEMENT_HORAIRE.md` relus ; aucun fichier de continuité séparé n'est référencé dans le README. V411 confirmée par la suite complète #52358040909 : SUCCESS, 502/502 sur le SHA exact `59fc4b361e560b8854f28373485402e7ff2503b5`, checkout et journal TAP contrôlés.
+- **Défaut ciblé :** au chargement, `index.html` fabriquait les identifiants manquants sous la forme `blue-*` sans tenir compte de la faction réellement sauvegardée. Une ancienne sauvegarde noire ou Amazones pouvait donc recevoir des identifiants incohérents.
+- **Correction moteur :** ajout de `normalizeSavedResidents(state)` dans `engine.js`. Les identifiants manquants sont maintenant dérivés de la faction sauvegardée (blue/black/girls), ou de blue uniquement si la faction est inconnue. Un `personId` historique est conservé comme identifiant de repli. Les champs explicitement sauvegardés (origine, rôle, métier, compétences, traits, santé, fatigue, mois d'arrivée et emoji) restent préservés ; les valeurs de santé/fatigue/statut/traits gardent les mêmes valeurs par défaut que l'ancien chargeur.
+- **Intégration UI :** le chargeur de `index.html` appelle désormais le helper commun plutôt que de dupliquer sa normalisation locale.
+- **Test ajouté :** `resident_identity_save_roundtrip.test.js` couvre les identifiants historiques des trois factions, la préservation des champs explicites et le round-trip sérialisation/parsing pour blue, black et girls.
+- **Fichiers modifiés :** `engine.js`, `index.html`, nouveau `resident_identity_save_roundtrip.test.js`.
+- **Commits :** moteur `528bfa6b23919121d67697d8a25d3a83a92b9b97` ; intégration `8eb68098f70698ff7206b1ef22d6bf336ae7b3fe` ; tests `fdc47771322e0053e06c47f483065bfe9c57defb`.
+- **CI ciblées :** sur le commit moteur `528bfa6b23919121d67697d8a25d3a83a92b9b97`, affectations/repos #52365562383 SUCCESS, identité animale #52365562410 SUCCESS, provisions animales #52365562433 SUCCESS, identité mensuelle #52365562490 SUCCESS et recherche active #52365562350 SUCCESS. Sur le commit d'intégration `8eb68098f70698ff7206b1ef22d6bf336ae7b3fe`, les mêmes suites ciblées #52365571090, #52365571085 et #52365571121 sont SUCCESS.
+- **Suite complète :** #52365600738 déclenchée sur le SHA exact du test `fdc47771322e0053e06c47f483065bfe9c57defb`. Checkout et Node.js 22 réussis ; étape « Run every repository test file » encore IN_PROGRESS lors de cette entrée. Aucun résultat final ni nombre de tests n'est revendiqué.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, coefficients et pourcentage officiel inchangés ; aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochaine action :** relever le résultat final et le journal TAP de #52365600738 sur le SHA exact ; corriger toute régression éventuelle, puis relancer la suite complète avant de clore V412.
