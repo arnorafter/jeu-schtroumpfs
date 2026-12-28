@@ -86,3 +86,14 @@ test('monthly production normalizes month -1 to the last winter month without lo
  assert.equal(amazonResult.gardenFoodProd,1);
  assert.equal(amazonResult.foodProd,3);
 });
+
+
+test('wrapped spring month preserves Amazon garden and black wood production specialties',()=>{
+ const amazons={pop:0,houses:0,food:0,wood:0,fibres:0,med:0,tools:0,health:100,morale:70,security:50,fatigue:0};
+ const amazonResult=E.monthly(amazons,12,'girls',{gardener:1});
+ assert.ok(Math.abs(amazonResult.gardenFoodProd-5.33)<1e-12);
+
+ const black={pop:0,houses:0,food:0,wood:0,fibres:0,med:0,tools:0,health:100,morale:70,security:50,fatigue:0};
+ const blackResult=E.monthly(black,12,'black',{gatherer:1});
+ assert.ok(Math.abs(blackResult.woodProd-0.85)<1e-12);
+});
