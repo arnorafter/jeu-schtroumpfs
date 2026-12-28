@@ -1,3 +1,13 @@
+## V400 — suite corrective après échecs du harnais, validation finale en cours · 28 décembre 2026
+
+- **CI initiale #52286058048 : FAILURE** sur le SHA exact `e7e2460256b80d648af3ab4531d12ea637415143`. Journal : 484/486 réussis, deux échecs de portée/injection de dépendances de test : `pendingTutorialAction is not defined` dans le nouveau test et `stopCharacterVoice is not defined` dans le test existant `contextual_tutorials.test.js`.
+- **Correction du premier harnais :** commit `2c4a322f10c86763c409dcf3716c57a43f261ef2`, action différée injectée dans le contexte du test.
+- **Correction du test d'intégration existant :** `contextual_tutorials.test.js` reçoit maintenant explicitement la dépendance `stopCharacterVoice`, commit `d14b10962f8938610f79d209923cbf425e15f016`.
+- **Nouvelle CI complète :** run #52286211333 sur le SHA exact `d14b10962f8938610f79d209923cbf425e15f016), IN_PROGRESS au dernier contrôle. Résultat final non disponible à cette heure.
+- **Rapport V400** complété avec les deux échecs réels et les corrections : `SUIVI/LIVRAISON_BLOC1_V400_2026-12-28.md).
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni changement de facturation.
+- **Prochaine action :** consulter le run #52286211333 et son journal final ; corriger tout échec restant, relancer la suite complète.
+
 ## V400 — arrêter la narration au passage d'un tutoriel contextuel · 28 décembre 2026
 
 - **État initial :** branche `develop/bloc1-v136`, tête vérifiée `3ea80590999acd66353bc532f80a0eb97ac43227`. README et suivi horaire relus. La CI V399 #52276460387 est confirmée SUCCESS sur le SHA exact `6cf0543d0c3963063b5f510daaac1071e87f9803`.
