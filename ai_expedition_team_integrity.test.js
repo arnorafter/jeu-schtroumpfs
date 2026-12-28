@@ -1,0 +1,67 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const E = require('./engine.js');
+
+function actorWithBrokenExpedition(team, people) {
+  const mission = {
+    id: 'AI0-1',
+    nodeId: 'deep',
+    resource: 'wood',
+    team,
+    remaining: 0,
+    total: 1
+  };
+  return {
+    faction: 'blue',
+    aiIndex: 0,
+    pop: 2,
+    food: 20,
+    wood: 3,
+    people,
+    missions: [mission],
+    localNodes: { deep: { id: 'deep', res: 'wood', stock: 5, discovered: false } },
+    missionCooldown: 1,
+    expeditionsReturned: 0,
+    expeditionsLaunched: 1
+  };
+}
+
+test('AI expedition with a resident reserved by another mission is cancelled without reward', () => {
+  const actor = actorWithBrokenExpedition([0, 1], [
+    { id: 'p1', job: 'rest', missionId: 'other-mission', fatigue: 10 },
+    { id: 'p2', job: 'rest', missionId: 'AI0-1', fatigue: 10 }
+  ]);
+  const result = E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
+  assert.equal(result.completed[0].cancelled, true);
+  assert.equal(result.completed[0].reason, 'invalid_mission_team');
+  assert.equal(actor.wood, 3);
+  assert.equal(actor.localNodes.deep.stock, 5);
+  assert.equal(actor.expeditionsReturned, 0);
+  assert.deepEqual(actor.missions, []);
+  assert.equal(actor.people[0].missionId, 'other-mission');
+  assert.equal(actor.people[1].missionId, undefined);
+});
+
+test('AI expedition with a missing team member is cancelled and releases only its valid member', () => {
+  const actor = actorWithBrokenExpedition([0, 1], [
+    { id: 'p1', job: 'rest', missionId: 'AI0-1', fatigue: 10 }
+  ]);
+  E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
+  assert.equal(actor.wood, 3);
+  assert.equal(actor.localNodes.deep.stock, 5);
+  assert.equal(actor.expeditionsReturned, 0);
+  assert.equal(actor.people[0].missionId, undefined);
+  assert.deepEqual(actor.missions, []);
+});
+
+test('AI expedition with duplicate resident indexes is cancelled without double effects', () => {
+  const actor = actorWithBrokenExpedition([0, 0], [
+    { id: 'p1', job: 'rest', missionId: 'AI0-1', fatigue: 10 }
+  ]);
+  E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
+  assert.equal(actor.wood, 3);
+  assert.equal(actor.localNodes.deep.stock, 5);
+  assert.equal(actor.expeditionsReturned, 0);
+  assert.equal(actor.people[0].missionId, undefined);
+  assert.deepEqual(actor.missions, []);
+});
