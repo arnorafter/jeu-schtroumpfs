@@ -1,3 +1,14 @@
+## V398 — arrêter proprement la narration à la fermeture de l’introduction · 28 décembre 2026
+
+- **Code :** `index.html` : `closeWelcome()` appelle désormais la routine commune d’arrêt vocal avant de retirer la planche. `stopCharacterVoice()` annule la synthèse si `speechSynthesis.cancel` est disponible, efface `window.currentNarrator` et tolère les contextes sans `window`.
+- **Tests :** `welcome_bubble.test.js` vérifie l’arrêt à la fermeture et la suppression du contexte vocal ; `narration_scope_fallback.test.js` couvre les cas sans panneau, sans méthode `closest` et sans région de statut.
+- **CI finale sur le SHA exact** `232c3fd3fbc3db587d976201cd68ac939eaaae04` (checkout confirmé) : suite complète [#52275866278](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52275866278) SUCCESS **483/483**, 0 échec, 0 annulation, 0 ignoré.
+- **Régressions ciblées :** affectations/repos [#52275866220](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52275866220), provisions expéditions [#52275866214](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52275866214) et recherche active [#52275866233](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52275866233) : tous SUCCESS.
+- **Corrections intermédiaires consignées :** les premières tentatives ont révélé un harnais de test incomplet, puis un fragment dupliqué mal formé. Ils ont été réparés et la suite complète a été relancée jusqu’au succès final ; aucun échec n’a été écarté.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V396_2026-12-28.md`, mis à jour avec les SHA et résultats vérifiés.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et pourcentage officiel inchangés ; aucune dépense ni modification de facturation.
+- **Prochaine priorité :** tester l’arrêt vocal lors des changements de panneau et la fermeture du tutoriel contextuel, sans altérer la narration propre à chaque personnage.
+
 ## V398 — réintégration et validation du repli vocal · 28 décembre 2026
 
 - **Travail concret :** ajout effectif de `narration_scope_fallback.test.js`. Deux scénarios testent le repli vers `document` quand `closest()` renvoie `null), ou quand la méthode `closest` n'existe pas. Les tests contrôlent la réplique, le statut de démarrage, la lecture, la fin et la restauration du libellé du bouton.
