@@ -147,7 +147,7 @@ test('each of the three comic characters has an independent playable dialogue', 
     assert.ok(source.includes(speaker), 'comic panel contains ' + speaker);
     assert.ok(source.includes(label), 'comic panel exposes its own audio control: ' + speaker);
   }
-  assert.match(html, /function selectCharacterNarrator\(speaker,message,trigger\)\{if\(typeof window!==\x27undefined\x27&&window\.speechSynthesis&&typeof window\.speechSynthesis\.cancel===\x27function\x27\)window\.speechSynthesis\.cancel\(\);window\.currentNarrator=\{speaker:String\(speaker\),message:String\(message\)\};speakCurrentNarrator\(trigger\);\}/);
+  assert.ok(html.includes('function selectCharacterNarrator(speaker,message,trigger){stopCharacterVoice();window.currentNarrator={speaker:String(speaker),message:String(message)};speakCurrentNarrator(trigger);}'), 'switching characters uses the shared voice cleanup routine');
 });
 
 test('comic voice feedback stays with the character button that was tapped', () => {
