@@ -57,6 +57,10 @@
 .comic-resident-panel .trait-editor summary{font-weight:850;cursor:pointer}
 .comic-narration{margin-top:14px;padding:13px}
 @media(max-width:600px){.comic-resident-grid{grid-template-columns:1fr;gap:11px}.comic-resident-panel .person{padding:9px}}
+
+.village-comic-footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:10px}
+.village-comic-footer .village-comic-hint{margin:0;flex:1 1 220px}
+.village-comic-explore{border:2px solid #263d32;border-radius:999px;background:#fff0c8;color:#263d32;padding:9px 14px;font-weight:900;box-shadow:3px 3px 0 #d9cba5}
 </style></head><body><div class="wrap">
 <div id="start" class="start"><div class="brand"><div class="logo">🍄</div><div><h1>La Forêt Schtroumpfante</h1><div class="sub">Prototype jouable · première année · build web</div></div></div><p>Une petite vallée, des habitants à protéger et une forêt pleine de secrets. Choisis ton peuple pour commencer.</p><div class="factions" id="factions"><div class="faction chosen" data-faction="blue"><img class="faction-avatar" src="./assets/avatar-bleu.svg" alt=""><strong>Schtroumpfs bleus</strong><span>Artisanat et inventions</span></div><div class="faction" data-faction="black"><img class="faction-avatar" src="./assets/avatar-noir.svg" alt=""><strong>Schtroumpfs noirs</strong><span>Récupération et débrouillardise</span></div><div class="faction" data-faction="girls"><img class="faction-avatar" src="./assets/avatar-amazone.svg" alt=""><strong>Schtroumpfs Amazones</strong><span>Botanique et observation</span></div></div><div class="notice good">Les trois peuples partagent les mêmes règles fondamentales. Leurs spécialisations donnent des possibilités différentes, pas de ressources gratuites.</div><button id="newgame">Commencer l'aventure</button> <button class="secondary" id="loadgame">Reprendre la partie</button><div class="small" style="margin-top:12px">Sauvegarde locale sur cet appareil. Partie jouable : organise ton village, fais travailler tes habitants, construis, explore et termine les mois. Les sauvegardes restent sur cet appareil.</div></div>
 <div id="game" class="hidden"><header class="top"><div class="brand"><div class="logo">🍄</div><div><h1>La Forêt Schtroumpfante</h1><div class="sub" id="subtitle">Village bleu · Printemps, année 1</div></div></div><div class="top-actions"><button class="ghost" id="help" onclick="showGuide()">❔ Aide</button><button class="secondary" id="save">Sauvegarder</button><button class="ghost" id="reset">Nouvelle partie</button></div></header>
@@ -134,16 +138,17 @@ function renderVillageResidents(){
 function renderVillageScene(){
  const b=state.buildings||{};
  const places=[
-  {id:'homes',name:'Maisons',state:state.houses+' maisons'},
+  {id:'homes',name:'Maisons',state:state.houses+' maisons',caption:'Un village à faire grandir'},
+  {id:'kitchen',name:'Cantine',state:(b.kitchen||0)+' niveau · repas'},
   {id:'garden',name:'Potagers',state:(b.garden||0)+' niveau · récoltes'},
   {id:'warehouse',name:'Réserves',state:(b.warehouse||0)+' niveau · stockage'},
-  {id:'workshop',name:'Atelier',state:(b.workshop||0)>0?'En activité':'À construire'},
-  {id:'kitchen',name:'Cuisine',state:(b.kitchen||0)+' niveau · repas'},
-  {id:'infirmary',name:'Infirmerie',state:(b.infirmary||0)>0?'En activité':'À construire'},
-  {id:'watch',name:'Tour de guet',state:(b.watch||0)>0?'En activité':'À construire'},
-  {id:'explore',name:'Explorations',state:(state.missions||[]).length+' expédition(s) en cours'}
+  {id:'workshop',name:'Atelier',state:(b.workshop||0)>0?'En activité':'Terrain à bâtir'},
+  {id:'laboratory',name:'Laboratoire',state:state.research?.activeProjectId?'Recherche en cours':'Études et inventions'},
+  {id:'infirmary',name:'Infirmerie',state:(b.infirmary||0)>0?'En activité':'Terrain à bâtir'},
+  {id:'watch',name:'Tour de guet',state:(b.watch||0)>0?'En activité':'Terrain à bâtir'}
  ];
- return '<div class="village-comic-board" aria-label="Planche de BD interactive du village"><img src="./assets/planche-village-interactive.svg" alt="Planche de bande dessinée montrant les maisons, potagers, réserves, atelier, cuisine, infirmerie, tour de guet et explorateurs"><div class="village-comic-hotspots">'+places.map((p,i)=>'<button class="village-comic-hotspot" aria-label="'+p.name+' : '+p.state+'" onclick="'+(p.id==='explore'?"switchTab('map')":"openVillagePlace('"+p.id+"')")+'"><span class="comic-place-name">'+p.name+'</span><span class="comic-place-state">'+p.state+'</span></button>').join('')+'</div></div><p class="village-comic-hint">Choisis une case de la planche pour entrer dans le lieu, parler aux habitants et agir.</p>';
+ const board='<div class="village-comic-board" aria-label="Planche de BD interactive du village"><img src="./assets/planche-village-interactive.svg" alt="Planche de bande dessinée montrant les maisons, potagers, réserves, atelier, cuisine, infirmerie, tour de guet et explorateurs"><div class="village-comic-hotspots">'+places.map(p=>'<button class="village-comic-hotspot village-place" aria-label="'+p.name+' : '+p.state+'" onclick="openVillagePlace(\''+p.id+'\')"><span class="comic-place-name">'+p.name+'</span><span class="comic-place-state">'+p.state+'</span></button>').join('')+'</div></div>';
+ return board+'<div class="comic-village-footer"><p class="village-comic-hint">Un village à faire grandir : choisis une case pour entrer dans le lieu, parler aux habitants et agir.</p><button class="village-comic-explore" onclick="switchTab(\'map\')">🧭 Partir en exploration · '+(state.missions||[]).length+' expédition(s) en cours</button></div>';
 }
 function openVillagePlace(id){
  const b=state.buildings||{};
