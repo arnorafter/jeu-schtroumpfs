@@ -8,7 +8,10 @@
 - **Tests `prisoner_rescue_resolution.test.js` :** trois nouveaux scénarios vérifient le refus au lancement, à l'évaluation et à la résolution ; chacun compare l'état complet avant/après et garantit l'absence de dépense alimentaire, de réservation d'équipe ou de mutation.
 - **Commits :** moteur `83230f748780f7f4ba5d08b3ff1a2ef10e65b9c5` ; tests `8a673ff4eb4f760b3120fbbe2eb8f9d2b4250698`.
 - **Relecture après écriture :** les gardes de détection sont présentes dans `engine.js` ; les trois nouveaux tests sont présents dans `prisoner_rescue_resolution.test.js`.
-- **CI V426 :** workflows déclenchés sur le SHA final exact `8a673ff4eb4f760b3120fbbe2eb8f9d2b4250698` : régressions Bloc 1 #52524163946 (run 574) et suite complète #52524164043 (run 412). Au moment de cette entrée, les deux runs sont **queued** ; aucun résultat de test n'est revendiqué. Récupérer statuts, checkout SHA et journaux avant validation.
+- **CI V426 :** deux workflows terminés sur le SHA exact `8a673ff4eb4f760b3120fbbe2eb8f9d2b4250698` ; les logs confirment chacun le checkout de ce SHA.
+  - Régressions Bloc 1 #52524163946 (run 574) — **SUCCESS, 320/320**, zéro échec ; job #162500868644. Les trois nouveaux tests passent (numéros 217 à 219).
+  - Suite complète #52524164043 (run 412) — **SUCCESS, 552/552**, zéro échec ; job #162500869232. Les trois nouveaux tests passent (numéros 379 à 381).
+  - Journaux : [régressions Bloc 1](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52524163946) · [suite complète](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52524164043).
 - **Pourcentage officiel :** inchangé jusqu'à validation des deux workflows.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, coût des expéditions, rançons et paramètres de paiement non modifiés ; aucune dépense ni facturation.
 - **Prochain travail :** valider les deux workflows V426 sur le SHA exact ; puis auditer la déduplication d'identité à la création et à la migration des fiches de détention pour éviter que ces états ambigus soient produits en amont.
