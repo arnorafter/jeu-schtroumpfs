@@ -270,3 +270,25 @@ test('capture refuses a resident identity that collides with an existing custody
   assert.deepEqual(E.resolveCapture(captor,owner,-30,7),{ok:false,reason:'identity_conflict'});
   assert.equal(JSON.stringify({captor,owner}),before);
 });
+
+test('capture skips a colliding resident identity and selects the next safe ordinary resident',()=>{
+  const captor=village('blue',{
+    people:[{id:'black-resident-1',name:'Identité déjà utilisée par le captor'}]
+  });
+  const owner=village('black',{
+    pop:3,
+    people:[
+      {id:'black-resident-1',name:'Collision',role:'ordinary'},
+      {id:'black-resident-2',name:'Candidat sûr',role:'ordinary',health:81,traits:['calme']}
+    ]
+  });
+  const beforeFood=captor.food;
+  const result=E.resolveCapture(captor,owner,-30,7);
+  assert.equal(result.ok,true);
+  assert.equal(result.prisonerId,'black-resident-2');
+  assert.equal(result.captive.resident.name,'Candidat sûr');
+  assert.deepEqual(owner.people.map(p=>p.id),['black-resident-1']);
+  assert.equal(owner.pop,2);
+  assert.equal(captor.food,beforeFood-2);
+  assert.equal(captor.prisoners.length,1);
+});
