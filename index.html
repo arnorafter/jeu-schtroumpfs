@@ -268,7 +268,7 @@ function advanceMissions(){
      }
    }
    if(m.retreating){m.remaining--;if(m.remaining<=0)finishMission(m);return;}
-   const members=m.team.map(i=>state.people[i]).filter(Boolean);
+   const members=(Array.isArray(m.team)?m.team:[]).map(i=>state.people[i]).filter(Boolean);
    const avgSkill=members.length?members.reduce((s,p)=>s+(p.skill||1),0)/members.length:1;
    const avgFatigue=members.length?members.reduce((s,p)=>s+(p.fatigue||0),0)/members.length:0;
    const season=state.month<3?'spring':state.month<6?'summer':state.month<9?'autumn':'winter';
