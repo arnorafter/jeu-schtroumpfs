@@ -110,3 +110,12 @@ test('player mission return tolerates legacy missing teams and releases only uni
  assert.match(finish,/Array\.isArray\(m\.team\)\?\[\.\.\.new Set\(m\.team\)\]:\[\]/);
  assert.match(finish,/String\(state\.people\[i\]\.missionId\)===String\(m\.id\)/);
 });
+
+
+test('legacy player expedition without a team array remains safe during progress',()=>{
+ const start=html.indexOf('function advanceMissions(){');
+ const end=html.indexOf('\nfunction score()',start);
+ const advance=html.slice(start,end);
+ assert.ok(advance.includes('const members=(Array.isArray(m.team)?m.team:[]).map(i=>state.people[i]).filter(Boolean);'),
+  'legacy team-less saves must not crash when calculating expedition skill and fatigue');
+});
