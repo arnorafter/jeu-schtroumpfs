@@ -1,3 +1,15 @@
+## V428 — choisir le prochain habitant sûr après collision d’identité · 29 décembre 2026
+
+- **État initial vérifié :** branche de travail publiée `develop/bloc1-v136` ; suivi V427 et règles de capture dans `engine.js` relus ; suite `prisoner_capture_release_exchange.test.js` et workflow `.github/workflows/bloc1-regressions.yml` inspectés.
+- **Tâche Bloc 1 :** compléter la preuve de non-régression du nouveau garde d’identité V427. Le moteur parcourt les habitants admissibles et doit ignorer un candidat dont l’identifiant est déjà présent chez le captor, puis continuer avec le prochain candidat non conflictuel.
+- **Modification :** ajout dans `prisoner_capture_release_exchange.test.js` d’un scénario où le premier habitant ciblé a une identité déjà utilisée par le captor et le second a une identité sûre. Le test exige la capture du second, la conservation du premier dans le village propriétaire, la baisse de population d’une unité, la dépense exacte de deux provisions et la création d’une seule fiche de détention.
+- **Fichiers modifiés :** `prisoner_capture_release_exchange.test.js` uniquement ; aucun changement de règle ni de code moteur en V428.
+- **Commit test :** `7bf1b2019a3fbdd76f2a9b76e6cb8cf791060c4e` ; blob relu `e1621ab0d869a6ea8788357b8e3d96f5b94cd0f2`.
+- **Tests :** le workflow Bloc 1 existant surveille explicitement ce fichier et la branche `develop/bloc1-v136`. À la première interrogation après le push, aucun run n’était encore retourné pour le SHA V428. Exécution CI et journaux **en attente** ; ne pas considérer le test comme validé avant confirmation du checkout exact et du statut final.
+- **Pourcentage officiel :** inchangé. Aucun incrément déclaré avant validation CI.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune facturation, aucun paramètre de paiement ni aucune ressource Render modifiés.
+- **Prochain travail :** confirmer la CI V428 sur le SHA exact ; ensuite étendre l’audit d’identité au contexte partagé des trois factions, car le garde actuel de `resolveCapture()` ne reçoit que les deux factions participantes.
+
 ## V427 — bloquer les collisions d’identité avant une capture · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` ; suivi V426 relu ; `engine.js`, `prisoner_capture_release_exchange.test.js` et `.github/workflows/bloc1-regressions.yml` inspectés.
