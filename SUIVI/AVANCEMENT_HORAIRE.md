@@ -1,3 +1,16 @@
+## V420 — intégrité du compagnon sur les expéditions du joueur · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` présente ; V419 et V418 relues dans le suivi ; `engine.js`, `index.html`, `player_expedition_launch_contract.test.js` et `player_expedition_production_wiring.test.js` inspectés sur la branche.
+- **Défaut confirmé :** le cycle IA vérifiait désormais la réservation du compagnon avant de progresser, mais `advanceMissions()` côté joueur ne faisait pas cette vérification. Une mission du joueur pouvait donc poursuivre son trajet et finir par transférer des ressources après perte ou ambiguïté de la réservation animale.
+- **Correction :** `index.html` valide, avant la retraite, la météo, les incidents et la progression, que l'identité de `m.animalId` correspond à un seul animal non conflictuel, encore réservé par cette mission et non redevenu disponible. Sinon, l'expédition est annulée sans récompense ; seuls les villageois dont `missionId` correspond à la mission sont libérés. La libération de l'animal est déléguée à `releaseAnimalFromMission(state,m.animalId,m.id)`, qui protège les réservations étrangères et identités ambiguës.
+- **Tests ajoutés :** `player_expedition_production_wiring.test.js` — ordre de validation avant météo/retraite/progression, annulation sans récolte et libération strictement limitée à la mission.
+- **Fichiers modifiés :** `index.html`, `player_expedition_production_wiring.test.js`.
+- **Commits :** HTML `47b204911e866faa33ef116078f588107c46f426` ; tests `6b47697ed9138480f02adb6b465d78aaab84e1ae`.
+- **Validation en cours :** workflows déclenchés sur la branche après la correction : suite complète #52482201253, provisions/expéditions joueur #52482201359, régressions Bloc 1 #52482201422. Jobs GitHub Actions identifiés ; au dernier contrôle, la suite complète et les régressions étaient en cours, les tests spécialisés démarraient. Aucun succès final n'est revendiqué à cette étape. Les journaux et SHA exact doivent être contrôlés avant clôture de la validation.
+- **Pourcentage officiel :** inchangé jusqu'à validation finale.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et provisions inchangées ; aucune dépense, facturation ni modification des paramètres de paiement.
+- **Prochain travail :** vérifier les résultats CI exacts de V420, corriger toute régression, puis poursuivre les scénarios de cycle de vie des personnages et compagnons.
+
 ## V419 — validation finale des réservations de compagnons · 29 décembre 2026
 
 - **SHA exact testé :** `38558f590e033967d5651a7b3cef0680faad340d` (moteur `6e1a7fad478a621d82613850f8e86a99f35c8a23` inclus).
