@@ -193,7 +193,7 @@ function finishMission(m){
  let n=state.map.find(x=>x.id===m.nodeId);
  if(n&&!m.retreating){let result=window.SmurfEngine.resolveExpeditionReturn(m,n);let gain=result.gain;if(result.resource)state[result.resource]=(state[result.resource]||0)+gain;registerPlayerWorldDiscovery(m.route?.nodes||[n.id]);addlog(`Retour de l’expédition : ${n.name} découverte, ${gain} unités rapportées${m.incidents?.length?` après ${m.incidents.length} incident(s)`:''}.`);}
  else if(m.retreating)addlog(`L’équipe rentre prudemment de ${m.destinationName}, sans récolte. Les éclaireurs sont sains et saufs.`);
- m.team.forEach(i=>{if(state.people[i]){delete state.people[i].missionId;state.people[i].skill=Math.min(5,state.people[i].skill+.1);state.people[i].fatigue=Math.max(0,(state.people[i].fatigue||0)-3);}});
+ (Array.isArray(m.team)?[...new Set(m.team)]:[]).forEach(i=>{if(state.people[i]&&String(state.people[i].missionId)===String(m.id)){delete state.people[i].missionId;state.people[i].skill=Math.min(5,state.people[i].skill+.1);state.people[i].fatigue=Math.max(0,(state.people[i].fatigue||0)-3);}});
  if(m.animalId!=null){const companion=window.SmurfEngine.releaseAnimalFromMission(state,m.animalId,m.id);if(companion)addlog(`${companion.name} retrouve le village et se repose après le voyage.`);}
  state.missions=(state.missions||[]).filter(x=>x.id!==m.id);
  if(n&&!m.retreating){const offer=window.SmurfEngine.animalEncounter(state,n.id,rand);if(offer){queueEvent({kind:'animal',title:`Une rencontre dans ${n.name}`,text:`Un ${offer.name.toLowerCase()} s’approche prudemment. Il semble chercher un endroit sûr. Veux-tu l’accueillir ?`,offer});addlog(`Une rencontre animale a lieu près de ${n.name}.`);}}
@@ -237,6 +237,20 @@ function advanceMissions(){
      }else{
        addlog(`L’équipe de sauvetage poursuit sa route vers ${m.targetName} : ${m.remaining} mois restants.`);
      }
+     return;
+   }
+   // A player expedition must retain every resident reservation until it returns.
+   // Legacy saves with no team field remain migratable; malformed or partial modern teams
+   // are cancelled before any travel, weather, incident, or reward processing.
+   const expectedTeamIndexes=Array.isArray(m.team)?[...new Set(m.team)]:[];
+   const hasMalformedTeam=m.team!=null&&!Array.isArray(m.team);
+   const hasInvalidTeamIndex=Array.isArray(m.team)&&m.team.some(index=>!Number.isInteger(index)||index<0||index>=state.people.length);
+   const hasDuplicateTeamIndex=Array.isArray(m.team)&&expectedTeamIndexes.length!==m.team.length;
+   const hasLostTeamReservation=Array.isArray(m.team)&&m.team.length>0&&expectedTeamIndexes.some(index=>String(state.people[index]?.missionId??'')!==String(m.id));
+   if(hasMalformedTeam||(Array.isArray(m.team)&&m.team.length>0&&(hasInvalidTeamIndex||hasDuplicateTeamIndex||hasLostTeamReservation))){
+     (Array.isArray(m.team)?expectedTeamIndexes:[]).forEach(i=>{const person=state.people[i];if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
+     addlog('Expédition annulée : équipe incomplète ou réservation incohérente. Aucune ressource rapportée.');
+     state.missions=state.missions.filter(x=>x!==m);
      return;
    }
    // A player expedition must retain its exact companion reservation until it returns.
