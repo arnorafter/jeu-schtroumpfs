@@ -4691,3 +4691,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé. La planche dynamique améliore les huit pages de lieu mais ne clôt pas le Bloc 1. Bloc 2 non commencé.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
 - **Travail restant avant clôture Bloc 1 :** consolider les systèmes encore incomplets au-delà de l'interface (notamment recherche et état/réparation des bâtiments), en retrouvant d'abord les décisions et paramètres historiques validés plutôt qu'en inventant de nouveaux coefficients. Vérifier ensuite sauvegardes, trois factions et simulations longues.
+
+
+## V440 — narration BD sûre pour les habitants en mission ou en conflit d’identité · 29 décembre 2026
+
+- **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche de travail publiée `develop/bloc1-v136`. README, historique V439, `index.html`, `village_place_comic.test.js` et workflow `.github/workflows/bloc1-regressions.yml` relus. La suite ciblée inclut déjà `village_place_comic.test.js`.
+- **Tâche Bloc 1 :** compléter les tests de la narration BD des lieux sur deux états limites qui influencent directement la représentation des personnages : un habitant en mission et une liste ne contenant que des identités en conflit.
+- **Modification :** ajout de deux tests de contrat dans `village_place_comic.test.js`. Le premier vérifie qu'un habitant uniquement disponible via le dernier recours narratif est présenté avec sa réplique d'expédition, et non comme un travailleur disponible. Le second vérifie qu'un habitant marqué `identityConflict` n'est jamais affiché et que la narration utilise le repli neutre du village.
+- **Fichier modifié :** `village_place_comic.test.js` uniquement ; aucun code moteur, aucune règle économique, aucun coefficient ni aucune sauvegarde modifiés.
+- **Commit :** `684ed43b9f2ccbe669029ae9a89a92bd391fe892`.
+- **Validation locale :** aucun runtime Node local n'a été exécuté dans cette session. Le workflow GitHub existant couvre ce fichier, mais l'interrogation des runs associés au SHA exact n'a retourné aucun run au moment de ce relevé ; aucun PASS CI n'est donc revendiqué. Vérification CI à reprendre sur ce SHA exact.
+- **Pourcentage officiel :** inchangé. Aucun jalon du Bloc 1 n'est clôturé par ces tests complémentaires.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochain travail :** obtenir et contrôler les résultats GitHub Actions du SHA `684ed43b9f2ccbe669029ae9a89a92bd391fe892`, puis poursuivre l'audit fonctionnel des systèmes Bloc 1 encore incomplets (recherche et cycle de vie/réparation des bâtiments) en s'appuyant sur les décisions historiques validées.
