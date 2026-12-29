@@ -115,10 +115,10 @@ test('player save and reload preserves an active expedition and all linked progr
 test('save and reload preserves an AI rescue waiting for housing and resumes it without duplication',()=>{
   const storage=memoryStorage();
   const mission={id:'AI-RESCUE-HOUSING',kind:'prisoner_rescue',status:'awaiting_housing',
-    targetFaction:'black',prisonerId:'blue-captive',outcome:'success',team:[],remaining:0};
+    targetFaction:'black',prisonerId:'blue-captive',outcome:'success',team:[0],remaining:0};
   const owner={
     faction:'blue',name:'Village bleu',pop:2,houses:1,food:30,wood:20,fibres:10,stone:5,med:3,
-    people:[{id:'blue-resident-1',name:'Habitant',job:'rest',health:100,fatigue:0}],
+    people:[{id:'blue-resident-1',name:'Habitant',job:'rest',missionId:'AI-RESCUE-HOUSING',health:100,fatigue:0}],
     prisoners:[],missions:[mission],animals:[],diplomacyHistory:[]
   };
   const holder={
@@ -135,6 +135,7 @@ test('save and reload preserves an AI rescue waiting for housing and resumes it 
   const resumedHolder=loaded.state.ai.find(f=>f.faction==='black');
   const resumedMission=resumedOwner.missions[0];
   assert.equal(resumedMission.status,'awaiting_housing');
+  assert.deepEqual(resumedMission.team,[0]);
   assert.equal(resumedHolder.prisoners.length,1);
   assert.equal(resumedOwner.people.filter(p=>p.id==='blue-captive').length,0);
 
@@ -142,6 +143,8 @@ test('save and reload preserves an AI rescue waiting for housing and resumes it 
   const stillBlocked=E.advanceAIRescueMission(resumedOwner,resumedMission,context,()=>0);
   assert.equal(stillBlocked.reason,'housing');
   assert.equal(resumedMission.status,'awaiting_housing');
+  assert.deepEqual(resumedMission.team,[]);
+  assert.equal(resumedOwner.people[0].missionId,undefined);
   assert.equal(resumedHolder.prisoners.length,1);
   assert.equal(resumedOwner.people.filter(p=>p.id==='blue-captive').length,0);
 
