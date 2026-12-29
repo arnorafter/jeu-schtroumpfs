@@ -4672,3 +4672,22 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Conclusion :** le nouvel écran principal est livré et validé par les deux workflows sur le SHA exact. Le joueur voit le village entier et entre dans chaque bâtiment depuis son champignon.
 - **Avancement officiel :** inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V439 — planches BD dynamiques dans les huit lieux du village · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, continuité V438 relue dans le suivi ; état du moteur et de l'interface `index.html`, SVG panoramique, workflow Bloc 1 et tests de navigation consultés.
+- **Tâche Bloc 1 :** les pages des huit champignons affichaient une description et des statistiques, mais aucune scène racontée à partir de l'état réel du village. La priorité V438 demandait explicitement de relier les interactions des lieux à l'état des habitants.
+- **Livraison interface :** ajout de `renderVillagePlaceComic(id)`. Chacun des huit lieux affiche maintenant une planche originale en trois cases : un habitant réel (nom, métier et réplique issue de son état), la situation réelle du lieu (stocks, service, niveau, projet, santé ou sécurité), puis une conséquence/conseil calculé à partir de ces données.
+- **Couverture :** Maisons, Cantine, Potagers, Réserves, Atelier, Laboratoire, Infirmerie et Tour de guet. Les scènes réagissent aux valeurs courantes ; par exemple pénurie alimentaire, capacité de logement, progression du projet de recherche, santé moyenne et couverture de garde.
+- **Sécurité / compatibilité :** nom et réplique de l'habitant échappés avant insertion HTML ; aucune ressource distante ; aucune règle économique, aucun coefficient de production, coût, durée ou effet de faction modifié. Les boutons d'action et les tutoriels de lieu restent en place. Mise en page trois cases sur grand écran, empilée sur mobile.
+- **Fichiers modifiés :** `index.html` ; nouveau `village_place_comic.test.js` ; `.github/workflows/bloc1-regressions.yml` (déclenchement et exécution du nouveau test) ; présent fichier de suivi.
+- **Commits :** interface `8828bc28ae1b1b331aed34aecc8724b7e2992ac1` ; test `32038f82ac2457ca57aee1115c4bdea67ed14474` ; workflow `49c019067c3260ee2ecfe2505b026c75749a7131`.
+- **Tests GitHub Actions :**
+  - Suite complète #52576639080, commit testé `32038f82ac2457ca57aee1115c4bdea67ed14474` : **SUCCESS, 563/563**, 0 échec, 0 annulé, 0 ignoré.
+  - Régressions Bloc 1 #52576647509, commit testé `49c019067c3260ee2ecfe2505b026c75749a7131` : **SUCCESS, 331/331**, 0 échec.
+  - Recherche active #52576632782, commit testé `8828bc28ae1b1b331aed34aecc8724b7e2992ac1` : **SUCCESS, 25/25**, 0 échec.
+- **Déploiement :** Render `jeu-schtroumpfs`, commit `49c019067c3260ee2ecfe2505b026c75749a7131`, déploiement `dep-dcpuvhrki81s73bbgl9g` : **LIVE**.
+- **Avancement officiel :** inchangé. La planche dynamique améliore les huit pages de lieu mais ne clôt pas le Bloc 1. Bloc 2 non commencé.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+- **Travail restant avant clôture Bloc 1 :** consolider les systèmes encore incomplets au-delà de l'interface (notamment recherche et état/réparation des bâtiments), en retrouvant d'abord les décisions et paramètres historiques validés plutôt qu'en inventant de nouveaux coefficients. Vérifier ensuite sauvegardes, trois factions et simulations longues.
