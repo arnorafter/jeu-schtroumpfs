@@ -95,3 +95,19 @@ test('wrapped spring month preserves Amazon garden and black wood production spe
  const blackResult=E.monthly(black,12,'black',{gatherer:1});
  assert.ok(Math.abs(blackResult.woodProd-0.85)<1e-12);
 });
+
+test('monthly initialization creates full condition records for constructed buildings in all factions',()=>{
+ for(const faction of ['blue','black','girls']){
+  const actor={faction,pop:0,food:20,wood:20,fibres:20,med:0,tools:0,health:100,morale:70,security:50,fatigue:0,
+   buildings:{garden:1,kitchen:2,warehouse:0,workshop:1},buildingCondition:{garden:72}};
+  E.monthly(actor,0,faction,{});
+  assert.deepEqual(actor.buildingCondition,{garden:72,kitchen:100,workshop:100},faction);
+ }
+});
+
+test('monthly building condition initialization does not overwrite existing damage or create records for absent buildings',()=>{
+ const actor={faction:'blue',pop:0,food:20,wood:20,fibres:20,med:0,tools:0,health:100,morale:70,security:50,fatigue:0,
+  buildings:{garden:1,warehouse:0},buildingCondition:{garden:0,warehouse:43,retired:18}};
+ E.monthly(actor,0,'blue',{});
+ assert.deepEqual(actor.buildingCondition,{garden:0,warehouse:43,retired:18});
+});
