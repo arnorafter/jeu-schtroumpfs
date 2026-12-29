@@ -4901,7 +4901,7 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 
 ## V451 — simulation alimentaire avec habitants réels et allocation IA · 30 décembre 2026
 
-- **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche `develop/bloc1-v136`, HEAD au début de l'exécution `e4edadcda7da55f804f1db6edc072502d8b0a72b). Journal horaire V450 relu. `SUIVI/CONTINUITE.md` absent (404).
+- **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche `develop/bloc1-v136`, HEAD au début de l'exécution `e4edadcda7da55f804f1db6edc072502d8b0a72b`. Journal horaire V450 relu. `SUIVI/CONTINUITE.md` absent (404).
 - **Travail concret :** extension de `monthly_food_storage_annual_contract.test.js` avec une deuxième simulation annuelle qui utilise 15 vrais objets habitants par faction, `initializeAIFaction()`, `allocateAI()` puis `monthly()` à chaque mois. La fatigue des habitants évolue naturellement ; elle n'est pas remise à zéro entre les mois.
 - **Couverture :** 3 factions (`blue`, `black`, `girls`) × 3 niveaux d'entrepôt (0, 1, 3) × 2 stocks initiaux (0 et 82) × 12 mois, soit 216 transitions mensuelles. Contrôles : effectif réel, plafond de travail à 60 % de la population (9 actifs maximum pour 15 habitants), production/consommation, stock borné par la capacité, fatigue et facteurs de travail finis, puis conservation du bilan annuel avec débordement et demande alimentaire non satisfaite.
 - **Nettoyage du test :** simplification du suivi du stock précédent afin que chaque transition utilise explicitement le stock réellement persisté au mois précédent. Aucun changement de règle ou de moteur.
