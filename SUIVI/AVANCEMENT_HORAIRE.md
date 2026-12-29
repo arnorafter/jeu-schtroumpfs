@@ -1,3 +1,12 @@
+## V429 — finaliser les dialogues de la planche BD d’introduction · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` ; V428 relu ; `index.html` confirme que la planche `assets/planche-trois-peuples.svg` est déjà intégrée à l’accueil de la première partie. Inspection du SVG : trois scènes dessinées (village bleu, clan noir à la peau anthracite, Amazones), mais les trois bulles de dialogue étaient vides.
+- **Livraison visuelle :** les trois bulles sont maintenant renseignées directement dans l’illustration : « La clairière nous attend ! », « On protège les nôtres ! », « La forêt se découvre ! ». Les textes sont intégrés au SVG, donc restent nets sur iPhone et PC et ne dépendent d’aucune police ou image distante.
+- **Fichier modifié :** `assets/planche-trois-peuples.svg` uniquement ; commit `f2320a9b9a81c0b96a614577f6cbbca2dfc926a5`, blob `b0b2d5d125eccaebcd6a87ccb99e6c0d08817009`. Relecture après commit : les trois dialogues sont présents.
+- **Validation :** aucune suite CI n’a été déclenchée pour ce changement d’asset SVG seul ; ne pas lui attribuer les résultats CI V428. Déploiement Render déclenché sur ce commit, statut à confirmer après build.
+- **Limite explicite :** cette livraison termine les bulles de la planche d’introduction existante ; elle ne constitue pas encore un chapitre BD complet, ni une refonte de tous les personnages du jeu. Les mécaniques du moteur n’ont pas été modifiées dans cette exécution.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et paramètres validés inchangés ; aucune facturation ni dépense activée. Pourcentage officiel inchangé.
+
 ## V428 — choisir le prochain habitant sûr après collision d’identité · 29 décembre 2026
 
 - **État initial vérifié :** branche de travail publiée `develop/bloc1-v136` ; suivi V427 et règles de capture dans `engine.js` relus ; suite `prisoner_capture_release_exchange.test.js` et workflow `.github/workflows/bloc1-regressions.yml` inspectés.
