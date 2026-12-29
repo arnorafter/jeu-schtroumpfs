@@ -4588,3 +4588,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé. Cette livraison améliore une rubrique, mais ne clôt pas le Bloc 1.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, activation de facturation ou modification des paramètres de paiement.
 - **Prochaine priorité :** après CI verte, convertir la carte Exploration en véritable planche BD tout en gardant visibles les destinations découvertes, routes, risques, compagnons et expéditions en cours.
+
+### V435 — vérification finale
+- **Commit code testé :** `1d310ff5b0461254f973d0b5f5bfcb5c7339a7db`. Les deux journaux de test confirment explicitement le checkout de ce SHA exact sur `develop/bloc1-v136`.
+- **Régressions Bloc 1 #52548011175 :** SUCCESS, **324/324**, 0 échec ; job `162582675951`.
+- **Suite complète #52548011116 :** SUCCESS, **556/556**, 0 échec ; job `162582676891`.
+- **Recherche active #52548011073 :** SUCCESS.
+- **Provisions animaux #52548011281 :** SUCCESS ; le journal du job `162582676917` confirme le checkout du SHA exact et **49/49** tests réussis, 0 échec.
+- **Contrôle après commit :** la planche SVG et sa référence dans `index.html` sont présentes sur la branche ; les cinq actions `house`, `garden`, `workshop`, `infirmary`, `watch` sont reliées à `build(id)` ; les cartes de coûts et durées existantes restent présentes.
+- **Render :** service statique `jeu-schtroumpfs`, déploiement `dep-dcpsnuk9v7es73fdplpg` en statut **LIVE**. Il sert le commit de suivi `2ed0394f728796cd359a5801fa44883bd3bb399c`, qui inclut le code V435 testé.
+- **Conclusion :** livraison V435 validée par les quatre workflows ; aucun échec sur le SHA code testé. Les déploiements intermédiaires sont désactivés automatiquement au profit du déploiement LIVE final.
+- **Avancement officiel :** inchangé ; aucun pourcentage ajouté. Bloc 1 reste ouvert ; Bloc 2 non commencé.
