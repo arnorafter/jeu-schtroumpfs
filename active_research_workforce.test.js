@@ -86,3 +86,23 @@ test('AI pauses research below either food or wood safety reserve and resumes wh
   const safe=E.allocateAI(makeAI(100,100));
   assert.equal(safe.research,1,'research resumes once both reserves are safe');
 });
+
+test('completed research is capped at 100 percent, unlocked once and removed from active workforce', () => {
+  const actor=actorWithResearcher(true);
+  actor.research.projects[0].progress=99.9;
+  const completed=E.monthly(actor,0,'blue',{research:1},false);
+  assert.equal(actor.research.projects[0].progress,100);
+  assert.equal(actor.research.projects[0].completed,true);
+  assert.equal(completed.completedResearchProjectId,'forest_study');
+  assert.equal(actor.research.activeProjectId,null);
+  assert.deepEqual(actor.research.unlocks,[{id:'forest_study',name:'Étude de la forêt'}]);
+
+  const fatigueAfterCompletion=actor.people[0].fatigue;
+  const nextMonth=E.monthly(actor,1,'blue',{research:1},false);
+  assert.equal(nextMonth.researchProgress,0);
+  assert.equal(nextMonth.activeJobCounts.research,0);
+  assert.equal(nextMonth.completedResearchProjectId,null);
+  assert.equal(actor.research.projects[0].progress,100);
+  assert.equal(actor.research.unlocks.length,1,'completion must not duplicate unlock records');
+  assert.ok(actor.people[0].fatigue<fatigueAfterCompletion,'the former researcher is no longer overworked');
+});
