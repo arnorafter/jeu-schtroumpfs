@@ -4833,3 +4833,10 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé. Ce verrouillage de sauvegarde est un contrôle de régression supplémentaire, pas la clôture du Bloc 1. Bloc 1 ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** confirmer la CI sur le SHA exact `baa10f189b40ce455d5ce8cda2b102007b2d24fa`, puis poursuivre l'audit des effets économiques réels du niveau de potager et de leur persistance après plusieurs cycles mensuels, sans inventer de coefficients.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V447 — complément de validation CI
+
+- **Régressions Bloc 1 :** run #610, ID `52627903866`, job `legacy-rest-regressions` ID `162858610325` : exécution terminée avec succès. Les logs téléchargés donnent **343 tests réussis, 0 échec, 0 annulé, 0 ignoré**.
+- **Suite complète :** run #450, ID `52627904009`, job `full-node-test-suite` ID `162858610956` : le job avait terminé le checkout et Node.js 22, mais l'étape de test était encore en cours lors du dernier relevé ; les logs de ce job n'étaient pas encore accessibles (404 BlobNotFound). Aucun résultat complet n'est revendiqué à ce stade.
+- **SHA testé :** les deux runs sont associés au commit code/test exact `baa10f189b40ce455d5ce8cda2b102007b2d24fa`. Le commit de suivi documentaire ultérieur n'est pas le SHA testé.
