@@ -1,3 +1,15 @@
+## V418 — annuler un sauvetage IA incohérent même si la faction cible est indisponible · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` ; V417 relue dans ce fichier ; moteur `engine.js`, test `ai_prisoner_rescue.test.js` et workflows `bloc1-regressions.yml` / `full-suite.yml` récupérés directement sur cette branche. La tête documentaire V417 décrit 524/524 sur le SHA testé `076f7030103bbca3b4b5f44e3733ebde26d12254`.
+- **Défaut ciblé :** `advanceAIRescueMission()` recherchait la faction détentrice avant de vérifier les réservations de l'équipe. Si la faction était temporairement absente du contexte et qu'un membre avait perdu sa réservation, la mission restait en attente et conservait potentiellement la réservation de l'autre membre.
+- **Correction :** validation de l'équipe avant la recherche de la faction cible. Une équipe explicitement renseignée dont une réservation est perdue est annulée immédiatement ; seules les réservations encore détenues par cette mission sont libérées. Une équipe valide conserve le comportement d'attente sans mutation lorsque la faction cible est indisponible.
+- **Test ajouté :** `ai_prisoner_rescue.test.js` — réservation perdue alors que la faction détentrice est absente ; vérifie l'annulation, la conservation de la réservation étrangère et la libération de la réservation encore légitime.
+- **Fichiers modifiés :** `engine.js`, `ai_prisoner_rescue.test.js`, présent suivi.
+- **Commits moteur et test :** voir les commits consécutifs de cette livraison sur la branche ; les validations GitHub Actions déclenchées par push doivent confirmer leurs SHA exacts avant de considérer la correction comme livrée.
+- **Tests :** pas d'exécution locale revendiquée. Les workflows existants `bloc1-regressions.yml` et `full-suite.yml` sont déclenchés automatiquement sur push des deux chemins modifiés ; statut final et journaux à vérifier avant clôture.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles de coûts, provisions, durée, tactique, prisonniers et récompenses inchangées ; pourcentage officiel inchangé. Aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochain travail :** vérifier l'identité et la propriété des compagnons animaux pendant les missions de sauvetage et leur libération exacte à l'annulation/au retour.
+
 ## V417 — annuler proprement les expéditions IA dont l'équipe est désynchronisée · 28 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136` présente ; README et continuité V416 relus. La tête V416 documentait 521/521 sur le SHA testé `1d622a10f63d465d953406768e5807e30c8ac91d`.
