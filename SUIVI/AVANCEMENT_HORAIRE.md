@@ -4648,3 +4648,27 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
 - **Prochaine priorité :** approfondir les interactions racontées en cases BD dans les lieux du village, avec conséquences liées aux états réels des habitants.
+
+
+## V438 — le village panoramique devient l'écran principal · 29 décembre 2026
+- **État réel au démarrage :** dépôt public `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136`. Dernier commit de continuité V437 relu : `a027e5ec8b088381bbbe1446bd748fd72efa20d3`. README, historique complet V435–V437, rendu principal `index.html`, SVG village interactif et workflow `bloc1-regressions.yml` relus avant modification.
+- **Demande intégrée :** remplacer la succession de cases BD par une grande vue d'ensemble du village, avec les lieux installés dans des maisons-champignons clairement nommées ; un clic doit ouvrir une page dédiée au bâtiment et ses actions.
+- **Illustration créée :** `assets/village-panorama.svg`, paysage original horizontal 1500×850 : clairière, reliefs, bosquets, ruisseau, chemins et huit maisons-champignons de silhouettes/couleurs distinctes. Les libellés sont inscrits directement sur les toits : MAISONS, CANTINE, POTAGERS, RÉSERVES, ATELIER, LABORATOIRE, INFIRMERIE, TOUR DE GUET.
+- **Navigation principale :** `renderVillageScene()` affiche la grande planche panoramique au lieu de huit vignettes. Huit zones de clic transparentes sont positionnées sur les champignons et conservent les identifiants de lieux existants. Sur écran étroit, le panorama reste lisible par défilement horizontal.
+- **Page dédiée au lieu :** `openVillagePlace(id)` ouvre désormais une vraie page plein écran dans l'application, avec retour explicite au village, titre et illustration, description, données actuelles issues de la partie (habitants, niveaux, réserves, sécurité, projet actif) et raccourci vers l'onglet d'actions existant. Les tutoriels de première visite sont conservés.
+- **Compatibilité :** les huit identifiants `homes`, `kitchen`, `garden`, `warehouse`, `workshop`, `laboratory`, `infirmary`, `watch` restent raccordés à leurs onglets d'action actuels. Aucun changement de règles économiques, de calcul mensuel, d'affectation, de sauvegarde ou de simulation. Le laboratoire reste honnêtement présenté comme lieu à développer physiquement ; ses recherches restent pilotées dans l'onglet Recherche existant.
+- **Fichiers modifiés :** `assets/village-panorama.svg` (créé) ; `index.html` (panorama, zones interactives, pages plein écran, CSS responsive) ; `village_panorama_navigation.test.js` (nouveau contrat de test) ; `.github/workflows/bloc1-regressions.yml` (ajout du test ciblé).
+- **Commits principaux :** illustration `9ce6c4d563dc140c0f0d0de8056c838fe62c559d` ; intégration et navigation `28ead002e49b32d2345e7aa594098a318d58aed5`, corrections et contrat de compatibilité jusqu'à `f7a8a400ab92d4c7a57bbe25d601d23658f687a6` ; tests finalisés sur le commit `946b37ebcd8a0b0825b30ffcb3268af55d52ac39`.
+- **Débogage transparent :** les premiers essais CI ont détecté (1) un appel à `esc` dans le renderer isolé par le test existant, (2) le contrat de compatibilité qui exigeait la classe `village-place` et le texte historique « Un village à faire grandir », et (3) un matcher trop strict dans le nouveau test. Ces trois points ont été corrigés. Les runs intermédiaires en échec ne sont pas effacés de l'historique ; seuls les résultats du SHA final ci-dessous valident la livraison.
+- **Avancement officiel :** inchangé. Cette amélioration d'interface ne clôt pas le Bloc 1. Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+### V438 — tests finaux et déploiement vérifiés
+- **Commit exact testé :** `946b37ebcd8a0b0825b30ffcb3268af55d52ac39`. Les deux journaux confirment explicitement le checkout de ce SHA sur `develop/bloc1-v136`.
+- **Suite complète #52574573876 :** SUCCESS, **559/559**, 0 échec ; job `162675215205`.
+- **Régressions Bloc 1 #52574574139 :** SUCCESS, **327/327**, 0 échec ; job `162675216881`. Les trois nouveaux tests panorama/navigation sont compris dans les 327.
+- **Contrôle final du dépôt :** huit libellés sont présents dans le SVG ; `index.html` référence le panorama ; les huit hotspots conservent les identifiants métier et ouvrent la page dédiée ; les données de page sont liées à l'état courant ; les onglets d'action existants restent la destination des boutons.
+- **Render :** service statique `jeu-schtroumpfs`, déploiement `dep-dcpuq7jsgfls73d64t30`, commit `946b37ebcd8a0b0825b30ffcb3268af55d52ac39`, statut **LIVE**.
+- **Conclusion :** le nouvel écran principal est livré et validé par les deux workflows sur le SHA exact. Le joueur voit le village entier et entre dans chaque bâtiment depuis son champignon.
+- **Avancement officiel :** inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
