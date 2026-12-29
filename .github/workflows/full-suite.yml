@@ -10,6 +10,7 @@ on:
       - 'sw.js'
       - '*.test.js'
       - '.github/workflows/full-suite.yml'
+      - '.github/workflows/bloc1-regressions.yml'
   workflow_dispatch:
 
 permissions:
