@@ -65,3 +65,22 @@ test('les dialogues et noms des habitants sont échappés avant insertion HTML',
 test('un identifiant de lieu inconnu ne produit aucune fausse page', () => {
   assert.equal(makeRenderer()('unknown'), '');
 });
+test('un habitant en mission reste identifiable dans la case sans être présenté comme disponible', () => {
+  const render = makeRenderer({
+    people: [{ name: 'Éclaireur', job: 'scout', missionId: 'mission-7', fatigue: 40 }]
+  });
+  const markup = render('garden');
+  assert.match(markup, /Éclaireur/);
+  assert.match(markup, /Je pars en expédition/);
+  assert.match(markup, /CASE 1 · UN HABITANT/);
+});
+
+test('les habitants en conflit d’identité sont exclus de la narration', () => {
+  const render = makeRenderer({
+    people: [{ name: 'Doublon', job: 'gardener', identityConflict: true }]
+  });
+  const markup = render('garden');
+  assert.match(markup, /Le village/);
+  assert.match(markup, /Les habitants attendent de nouvelles consignes/);
+  assert.doesNotMatch(markup, /Doublon/);
+});
