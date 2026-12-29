@@ -75,7 +75,7 @@ test('already returned rescue resident reconciles one stale custody record witho
  assert.equal(result.resident,resident);assert.equal(owner.people.filter(p=>p.id==='captif-1').length,1);
  assert.equal(holder.prisoners.length,0);assert.equal(mission.status,'completed');
  assert.equal(mission.rescuedResidentId,'captif-1');
- assert.equal(owner.diplomacyHistory.at(-1).type,'prisoner_reconciled');
+ assert.equal(owner.diplomacyHistory[0].type,'prisoner_reconciled');
 });
 test('already returned rescue refuses ambiguous duplicate custody records without mutation',()=>{
  const {owner,holder,mission}=fixture();
@@ -88,7 +88,7 @@ test('already returned rescue refuses ambiguous duplicate custody records withou
 });
 test('rescue return refuses a different holder faction without mutating either side',()=>{
  const {owner,holder,mission}=fixture();
- mission.status='returning';mission.outcome='success';
+ mission.status='returning';mission.outcome='success';mission.targetFaction='black';
  const wrongHolder={...holder,faction:'amazon',prisoners:holder.prisoners.map(p=>({...p}))};
  const before=JSON.stringify({owner,wrongHolder,mission});
  assert.deepEqual(E.completeRescueReturn(owner,wrongHolder,mission,11),{ok:false,reason:'wrong_target_faction'});
