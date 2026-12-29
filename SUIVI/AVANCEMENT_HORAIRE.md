@@ -8,10 +8,14 @@
 - **Test ajouté dans `player_expedition_production_wiring.test.js` :** deux assertions de contrat couvrent l'ordre du garde-fou, l'annulation sûre, la libération limitée à la mission, la compatibilité des anciennes sauvegardes et la reprise après attente de logement.
 - **Commits :** code `9786f203f27ade9e6864fb5dc2d6bb4ca09da51a` ; tests `934e12844ccfe5d1b4f45544e279c7659ecbdd00`.
 - **Vérification après écriture :** les deux fichiers ont été relus sur la branche ; les blobs retournés correspondent aux versions mises à jour. Le workflow Bloc 1 existant inclut `index.html` et `player_expedition_production_wiring.test.js` dans ses chemins et sa commande de tests.
-- **CI :** recherche des workflows associés aux deux SHA exacts : aucun run retourné ; statuts combinés des commits : aucune vérification publiée. Le connecteur GitHub disponible ne fournit pas d'action de déclenchement `workflow_dispatch`. **Les tests n'ont donc pas été exécutés ni validés** ; ne pas considérer V422 comme livrée vérifiée tant que le workflow GitHub n'a pas tourné sur `934e12844ccfe5d1b4f45544e279c7659ecbdd00`.
+- **CI :** les workflows ont ensuite été détectés et terminés sur le SHA exact `934e12844ccfe5d1b4f45544e279c7659ecbdd00` (logs : checkout explicite de ce SHA et tests V422 présents).
+  - Régressions Bloc 1 #52494347059 — **SUCCESS, 314/314**, 0 échec, 0 annulation, 0 ignoré ; jobs #162400156389. Les deux nouveaux tests apparaissent aux numéros 188 et 189 et passent.
+  - Suite complète #52494347084 — **SUCCESS, 546/546**, 0 échec ; job #162400157061. Les deux nouveaux tests apparaissent aux numéros 321 et 322 et passent.
+  - Journaux récupérés et contrôlés : [régressions Bloc 1](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52494347059) · [suite complète](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52494347084).
+  - L'avertissement de dépréciation Node/punycode n'a pas fait échouer les tests.
 - **Pourcentage officiel :** inchangé ; aucun avancement chiffré déclaré avant validation CI.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et conditions de rançon non modifiées ; aucune dépense, facturation ou modification des paramètres de paiement.
-- **Prochain travail :** déclencher/obtenir l'exécution du workflow Bloc 1 sur le SHA de tests exact, lire les logs et corriger toute régression avant de poursuivre l'audit du cycle de vie des personnages.
+- **Prochain travail :** poursuivre l'audit du cycle de vie des sauvetages côté joueur, notamment la cohérence de la transition entre retour, attente de logement et réintégration du prisonnier.
 ## V421 — intégrité des équipes d'expédition côté joueur · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` ; V420, `index.html`, `engine.js`, `player_expedition_launch_contract.test.js` et `player_expedition_production_wiring.test.js` relus.
