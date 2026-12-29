@@ -4761,3 +4761,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Suite complète #52597070625 (run 440), job `full-node-test-suite` : SUCCESS.** Checkout, Node.js 22, étape « Run every repository test file » et archivage du journal : succès.
 - **Régressions Bloc 1 #52597070718 (run 600), job `legacy-rest-regressions` : SUCCESS.** Checkout, Node.js, étape « Run focused Bloc 1 regression tests » : succès.
 - Les deux exécutions sont terminées avec conclusion `success`; aucun échec résiduel signalé par les jobs.
+
+
+## V443 — initialisation des états de bâtiments dans le cycle mensuel · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`, README et historique V442 relus. `SUIVI/CONTINUITE.md` absent (404). Les contrats de maintenance mensuelle, services des trois factions, migration de sauvegarde et le workflow de régressions ont été inspectés.
+- **Constat :** V442 avait sécurisé la migration des sauvegardes, mais `buildingCondition` n'était consulté que dans le chemin de sauvegarde. Un nouvel acteur vivant exécutant `monthly()` sans avoir été préalablement chargé depuis une sauvegarde ne recevait aucun état initial pour ses bâtiments construits. Le moteur ne comporte toujours aucune règle validée de dégradation ni d'action de réparation ; aucune cadence, pénalité ou dépense de réparation n'a été inventée.
+- **Correction moteur :** à l'entrée de `monthly()`, chaque bâtiment construit (niveau strictement positif) reçoit un état initial de 100 uniquement si son entrée est absente. Les états déjà présents, y compris les bâtiments endommagés à 0 ou 72 et les enregistrements explicites d'anciens bâtiments, sont conservés. Les bâtiments au niveau zéro ne reçoivent pas de nouvel état. La règle est commune au village bleu, à la faction noire et aux Schtroumpfettes.
+- **Tests ajoutés :** `monthly_building_economy_contract.test.js` vérifie l'initialisation des trois factions, la conservation d'un état endommagé, l'absence de création pour un bâtiment non construit et la conservation des enregistrements explicites. Les coefficients d'entretien et les services restent inchangés.
+- **Fichiers modifiés :** `engine.js`, `monthly_building_economy_contract.test.js`.
+- **Commit code/tests :** `0a1ac13a7d69c9690d33cf78c5ffdb754faaf0e0` (le changement moteur est dans son parent immédiat `1daea70ef071c1c84acefda8de86d3daf4012e1c)).
+- **CI GitHub Actions :** les runs #52607402864 (suite complète, run 442) et #52607402684 (régressions Bloc 1, run 602) ont checkout le commit exact `0a1ac13a7d69c9690d33cf78c5ffdb754faaf0e0` sur `develop/bloc1-v136`. Job `full-node-test-suite` : **SUCCESS**, étapes de tests et d'archivage du journal terminées. Job `legacy-rest-regressions` : **SUCCESS**, étape de tests ciblés terminée. Artifact `bloc1-full-test-log` conservé (ID 18179639524).
+- **Avancement officiel :** inchangé. L'initialisation en mémoire est raccordée, mais la dégradation et la réparation jouables ne sont pas livrées et restent à définir/valider. Bloc 1 ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** auditer les contrats de construction et les ressources disponibles pour déterminer si une règle de réparation a déjà été validée ; sinon, conserver explicitement ce manque sans fabriquer de coûts ou coefficients. Poursuivre les autres contrôles économiques des trois factions.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
