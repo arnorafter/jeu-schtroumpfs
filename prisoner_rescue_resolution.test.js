@@ -103,3 +103,14 @@ test('already returned rescue refuses duplicate resident identities without remo
  assert.deepEqual(E.completeRescueReturn(owner,holder,mission,12),{ok:false,reason:'duplicate_resident_records'});
  assert.equal(JSON.stringify({owner,holder,mission}),before);
 });
+
+test('rescue return rejects missing or blank prisoner identity without mutating state',()=>{
+ for(const prisonerId of [undefined,null,'','   ']){
+  const {owner,holder,mission}=fixture();
+  mission.status='returning';mission.outcome='success';
+  if(prisonerId===undefined)delete mission.prisonerId;else mission.prisonerId=prisonerId;
+  const before=JSON.stringify({owner,holder,mission});
+  assert.deepEqual(E.completeRescueReturn(owner,holder,mission,13),{ok:false,reason:'invalid_prisoner_identity'});
+  assert.equal(JSON.stringify({owner,holder,mission}),before);
+ }
+});
