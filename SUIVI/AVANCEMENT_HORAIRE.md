@@ -4859,6 +4859,6 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 ### V448 — complément de validation CI
 
 - **Régressions Bloc 1 :** run #612, ID `52636449552`, job `legacy-rest-regressions` ID `162887279957` : **SUCCESS**, **346 tests réussis, 0 échec, 0 annulé, 0 ignoré**.
-- **Suite complète :** run #452, ID `52636449641`, job `full-node-test-suite` ID `162887280699` : **SUCCESS**, **578 tests réussis, 0 échec, 0 annulé, 0 ignoré**. Artifact `bloc1-full-test-log` ID `181885...` non reporté car non nécessaire à la preuve des résultats.
+- **Suite complète :** run #452, ID `52636449641`, job `full-node-test-suite` ID `162887280699` : **SUCCESS**, **578 tests réussis, 0 échec, 0 annulé, 0 ignoré**.
 - **Correspondance SHA :** les journaux des deux jobs confirment le checkout de `develop/bloc1-v136` sur le SHA exact `be8ad2f2ef52d6049166113d635be8dcc6fa5989`, qui inclut la correction du sérialiseur et les trois tests ajoutés.
 - **Conclusion :** validation ciblée et suite complète réussies ; la correction est vérifiée sur le commit livré. Avancement officiel inchangé ; Bloc 1 ouvert ; Bloc 2 non commencé.
