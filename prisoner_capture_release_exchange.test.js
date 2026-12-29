@@ -212,3 +212,34 @@ test('captured resident and custody metadata survive a complete save and reload'
   assert.equal(loaded.state.prisoners[0].resident.fatigue, 41);
   assert.deepEqual(loaded.state.prisoners[0].resident.skills, { agriculture: 5, construction: 3 });
 });
+
+test('release refuses duplicate custody records without transferring ransom or restoring twice',()=>{
+  const {captor,owner,prisoner}=capturePair();
+  captor.prisoners.push({...prisoner});
+  const before=JSON.stringify({captor,owner});
+  assert.deepEqual(E.resolvePrisonerRelease(owner,captor,prisoner.id,{resource:'food',amount:3},9),
+    {ok:false,reason:'duplicate_prisoner_records'});
+  assert.equal(JSON.stringify({captor,owner}),before);
+});
+test('reciprocal exchange refuses duplicate custody on either side atomically',()=>{
+  const blue=village('blue'),black=village('black');
+  const fromBlue=E.resolveCapture(blue,black,-30,2);
+  const fromBlack=E.resolveCapture(black,blue,-30,2);
+  assert.equal(fromBlue.ok,true);assert.equal(fromBlack.ok,true);
+  black.prisoners.push({...fromBlue.captive});
+  const before=JSON.stringify({blue,black});
+  assert.deepEqual(E.resolvePrisonerExchange(blue,black,fromBlue.prisonerId,fromBlack.prisonerId,3),
+    {ok:false,reason:'duplicate_prisoner_records'});
+  assert.equal(JSON.stringify({blue,black}),before);
+});
+test('reciprocal exchange refuses duplicate custody on the second side atomically',()=>{
+  const blue=village('blue'),black=village('black');
+  const fromBlue=E.resolveCapture(blue,black,-30,2);
+  const fromBlack=E.resolveCapture(black,blue,-30,2);
+  assert.equal(fromBlue.ok,true);assert.equal(fromBlack.ok,true);
+  blue.prisoners.push({...fromBlack.captive});
+  const before=JSON.stringify({blue,black});
+  assert.deepEqual(E.resolvePrisonerExchange(blue,black,fromBlue.prisonerId,fromBlack.prisonerId,3),
+    {ok:false,reason:'duplicate_prisoner_records'});
+  assert.equal(JSON.stringify({blue,black}),before);
+});
