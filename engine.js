@@ -79,6 +79,14 @@
     });
   }
   function monthly(actor, month, faction, jobs, isAI=false){
+    // New settlements and legacy in-memory actors use the same safe initial
+    // condition as V16 save migration: every constructed building starts at 100.
+    // Preserve existing condition records; this is initialization, not wear.
+    const condition=actor.buildingCondition&&typeof actor.buildingCondition==='object'&&!Array.isArray(actor.buildingCondition)?actor.buildingCondition:{};
+    Object.keys(actor.buildings||{}).forEach(id=>{
+      if(Number(actor.buildings[id])>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
+    });
+    actor.buildingCondition=condition;
     const normalizedMonth=((Math.floor(Number(month)||0)%12)+12)%12;
     const season=Math.floor(normalizedMonth/3), foodYield=[5,6,3,1][season];
     const keys=['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'];
