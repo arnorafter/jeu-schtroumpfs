@@ -1770,9 +1770,11 @@
   }
   function resolvePrisonerRelease(owner,holder,prisonerId,offer={},monthIndex=0){
     if(!owner||!holder||owner===holder||!Array.isArray(holder.prisoners))return {ok:false,reason:'invalid_participants'};
-    const index=holder.prisoners.findIndex(p=>p&&String(p.id??p.personId)===String(prisonerId)&&p.ownerFaction===owner.faction);
-    if(index<0)return {ok:false,reason:'not_found'};
-    const prisoner=holder.prisoners[index];
+    const matches=holder.prisoners.map((p,index)=>({p,index})).filter(({p})=>p&&String(p.id??p.personId)===String(prisonerId)&&p.ownerFaction===owner.faction);
+    if(matches.length>1)return {ok:false,reason:'duplicate_prisoner_records'};
+    if(matches.length===0)return {ok:false,reason:'not_found'};
+    const index=matches[0].index;
+    const prisoner=matches[0].p;
     const room=canReceivePrisoner(owner,prisoner);
     if(!room.ok)return room;
     const resource=offer?.resource??null;
@@ -1796,10 +1798,12 @@
   function resolvePrisonerExchange(a,b,prisonerAId,prisonerBId,monthIndex=0){
     if(!a||!b||a===b||!Array.isArray(a.prisoners)||!Array.isArray(b.prisoners))
       return {ok:false,reason:'invalid_participants'};
-    const indexA=a.prisoners.findIndex(p=>p&&String(p.id??p.personId)===String(prisonerAId)&&p.ownerFaction===b.faction);
-    const indexB=b.prisoners.findIndex(p=>p&&String(p.id??p.personId)===String(prisonerBId)&&p.ownerFaction===a.faction);
-    if(indexA<0||indexB<0)return {ok:false,reason:'not_mutual'};
-    const captiveA=a.prisoners[indexA],captiveB=b.prisoners[indexB];
+    const matchesA=a.prisoners.map((p,index)=>({p,index})).filter(({p})=>p&&String(p.id??p.personId)===String(prisonerAId)&&p.ownerFaction===b.faction);
+    const matchesB=b.prisoners.map((p,index)=>({p,index})).filter(({p})=>p&&String(p.id??p.personId)===String(prisonerBId)&&p.ownerFaction===a.faction);
+    if(matchesA.length>1||matchesB.length>1)return {ok:false,reason:'duplicate_prisoner_records'};
+    if(matchesA.length===0||matchesB.length===0)return {ok:false,reason:'not_mutual'};
+    const indexA=matchesA[0].index,indexB=matchesB[0].index;
+    const captiveA=matchesA[0].p,captiveB=matchesB[0].p;
     const roomA=canReceivePrisoner(a,captiveB);if(!roomA.ok)return roomA;
     const roomB=canReceivePrisoner(b,captiveA);if(!roomB.ok)return roomB;
     a.prisoners.splice(indexA,1);b.prisoners.splice(indexB,1);
