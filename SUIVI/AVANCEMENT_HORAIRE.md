@@ -4820,3 +4820,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé ; ce verrouillage de parité complète les tests, mais ne suffit pas à clôturer le Bloc 1. Bloc 1 ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** poursuivre l'audit des autres transitions de l'économie et des constructions, notamment la cohérence des sauvegardes et de l'évolution des niveaux de potager, sans ajouter de paramètres non validés.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V447 — verrouillage de la sauvegarde des potagers multi-niveaux · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` présente. README, journal horaire, moteur, interface, test de migration des états de bâtiments et workflow ciblé relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Constat :** les potagers sont les seuls bâtiments explicitement multi-niveaux dans l'interface de construction : chaque chantier achevé incrémente `buildings.garden`. La migration et la sauvegarde couvraient déjà les valeurs de bâtiments, mais aucun test dédié ne verrouillait simultanément la conservation des niveaux de potager et de leurs états pour les trois factions.
+- **Modification :** ajout d'un test de cycle réel `writeSaveToStorage` / `readSaveFromStorage` dans `building_condition_save_migration.test.js`. Il vérifie les niveaux 4 (joueur), 3 (faction noire) et 2 (Amazones), ainsi que les états de conservation respectifs, sans perte ni normalisation destructive. Aucun coût, rendement, durée ou règle économique n'a été changé.
+- **Fichier modifié :** `building_condition_save_migration.test.js`.
+- **Commit code/test :** `baa10f189b40ce455d5ce8cda2b102007b2d24fa`. Commit et diff vérifiés via GitHub ; fichier relu sur la branche publiée, blob `44b63d10ed530b1d13b195a06188dc93d0fe29a3`.
+- **Tests :** le workflow ciblé est configuré pour se déclencher sur ce fichier. À l'heure de cette entrée, l'API GitHub n'a pas encore exposé de run associé à ce SHA ; aucun résultat de test n'est donc revendiqué. La validation CI reste à confirmer et le test ne doit pas être considéré comme livré/vérifié avant ce retour.
+- **Avancement officiel :** inchangé. Ce verrouillage de sauvegarde est un contrôle de régression supplémentaire, pas la clôture du Bloc 1. Bloc 1 ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** confirmer la CI sur le SHA exact `baa10f189b40ce455d5ce8cda2b102007b2d24fa`, puis poursuivre l'audit des effets économiques réels du niveau de potager et de leur persistance après plusieurs cycles mensuels, sans inventer de coefficients.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
