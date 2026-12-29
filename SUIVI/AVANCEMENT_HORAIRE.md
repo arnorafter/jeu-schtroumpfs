@@ -1,4 +1,18 @@
 
+## V426 — refuser les identités de prisonniers ambiguës avant un sauvetage · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` ; V425 et le suivi historique relus ; fichiers `engine.js`, `prisoner_rescue_resolution.test.js`, `save_persistent_storage.test.js` et workflow `.github/workflows/bloc1-regressions.yml` inspectés.
+- **Validation V425 récupérée :** sur le SHA exact `a5f529b639ab2a38c9175c5cc2e25c3fb82f4ec8`, régressions Bloc 1 #52519630018 **SUCCESS 317/317**, suite complète #52519630068 **SUCCESS 549/549**, zéro échec. Les logs des deux jobs confirment le checkout exact et le scénario de reprise après logement réussi.
+- **Défaut ciblé :** `startRescueMission()` et `buildRescueAssessment()` sélectionnaient le premier prisonnier correspondant avec `find()`. Si plusieurs fiches de détention portaient le même identifiant et la même faction propriétaire, un sauvetage pouvait démarrer ou être évalué sur une identité ambiguë.
+- **Correction `engine.js` :** ces deux fonctions comptent désormais toutes les fiches correspondantes. Zéro fiche conserve `prisoner_not_found`, une fiche suit le parcours nominal, plusieurs fiches renvoient `duplicate_prisoner_records` avant toute réservation, dépense de provisions, fatigue ou mutation de mission. La résolution finale passe par `buildRescueAssessment()` et hérite donc du même refus.
+- **Tests `prisoner_rescue_resolution.test.js` :** trois nouveaux scénarios vérifient le refus au lancement, à l'évaluation et à la résolution ; chacun compare l'état complet avant/après et garantit l'absence de dépense alimentaire, de réservation d'équipe ou de mutation.
+- **Commits :** moteur `83230f748780f7f4ba5d08b3ff1a2ef10e65b9c5` ; tests `8a673ff4eb4f760b3120fbbe2eb8f9d2b4250698`.
+- **Relecture après écriture :** les gardes de détection sont présentes dans `engine.js` ; les trois nouveaux tests sont présents dans `prisoner_rescue_resolution.test.js`.
+- **CI V426 :** workflows déclenchés sur le SHA final exact `8a673ff4eb4f760b3120fbbe2eb8f9d2b4250698` : régressions Bloc 1 #52524163946 (run 574) et suite complète #52524164043 (run 412). Au moment de cette entrée, les deux runs sont **queued** ; aucun résultat de test n'est revendiqué. Récupérer statuts, checkout SHA et journaux avant validation.
+- **Pourcentage officiel :** inchangé jusqu'à validation des deux workflows.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, coût des expéditions, rançons et paramètres de paiement non modifiés ; aucune dépense ni facturation.
+- **Prochain travail :** valider les deux workflows V426 sur le SHA exact ; puis auditer la déduplication d'identité à la création et à la migration des fiches de détention pour éviter que ces états ambigus soient produits en amont.
+
 ## V425 — reprise sûre d'un sauvetage en attente de logement après rechargement · 29 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136` ; V424, V423 et V422 relues ; `engine.js`, `ai_prisoner_rescue.test.js`, `save_persistent_storage.test.js` et le workflow `.github/workflows/bloc1-regressions.yml` inspectés.
