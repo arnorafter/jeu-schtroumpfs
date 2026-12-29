@@ -706,7 +706,16 @@
     c.remaining=Math.max(0,(Number(c.remaining)||0)-1);
     if(c.remaining>0)return {advanced:true,completed:false,remaining:c.remaining,id:c.id};
     if(c.id==='house')actor.houses=(Number(actor.houses)||0)+1;
-    else {actor.buildings=actor.buildings||{};actor.buildings[c.id]=1;}
+    else {
+      actor.buildings=actor.buildings||{};
+      actor.buildings[c.id]=1;
+      // A completed structure enters play in sound condition immediately,
+      // matching save migration and monthly initialization without overwriting
+      // an explicit condition record already present in legacy state.
+      const condition=actor.buildingCondition&&typeof actor.buildingCondition==='object'&&!Array.isArray(actor.buildingCondition)?actor.buildingCondition:{};
+      if(!Object.prototype.hasOwnProperty.call(condition,c.id))condition[c.id]=100;
+      actor.buildingCondition=condition;
+    }
     actor.construction=null;
     return {advanced:true,completed:true,id:c.id,name:plan.name};
   }
