@@ -4510,3 +4510,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles de capture, capacité de logement, coûts, rançons, valeurs économiques et récompenses inchangés ; avancement officiel inchangé. Aucune dépense, facturation ou modification des paramètres de paiement.
 - **Prochaine priorité :** poursuivre l'audit des invariants de détention et de restauration des personnages à travers capture, libération, échange et sauvegarde ; ensuite revenir à une tâche fonctionnelle de gestion des personnages/économie, sans modifier les règles validées.
 
+
+
+
+## V431 — le village devient une planche de BD interactive · 29 décembre 2026
+- **Demande intégrée :** généraliser la présentation en planches de bande dessinée interactives dans tout le jeu ; le village doit montrer visuellement les maisons, potagers, réserves, atelier, cuisine, infirmerie, tour de guet et explorations.
+- **État initial vérifié :** branche `develop/bloc1-v136` ; l'écran du village utilisait huit boutons de bâtiments dessinés en CSS avec des pictogrammes, des onglets et des encadrés de gestion classiques. Les fonctions de gestion et d'ouverture des lieux existaient déjà.
+- **Livraison visuelle :** création de `assets/planche-village-interactive.svg`, une planche originale en huit scènes dessinées, et intégration dans `index.html`. Chaque case est maintenant une zone cliquable superposée à la planche : maisons, potagers, réserves, atelier, cuisine, infirmerie, tour de guet et explorations. Les actions existantes sont conservées ; la case Exploration ouvre la carte.
+- **Direction artistique commune :** premières règles de style BD appliquées au bandeau narratif, aux indicateurs, aux onglets, aux cartes de contenu, aux panneaux latéraux et aux boutons d'action. Les panneaux de gestion restent des informations du jeu, mais sont maintenant présentés comme des cases/cartouches de BD.
+- **Fichiers modifiés :** `assets/planche-village-interactive.svg`, `index.html`.
+- **Périmètre :** Bloc 1 uniquement ; aucun changement aux règles du moteur, à l'économie, aux coûts, aux coefficients ou aux sauvegardes. Aucun pourcentage global augmenté : les autres onglets doivent encore être transformés en véritables planches illustrées propres à leurs scènes ; cette livraison est la première étape de la refonte générale.
+- **Validation :** présence de la planche SVG, du lien image dans le rendu du village et des huit zones interactives vérifiées sur la branche. Aucun test automatisé moteur revendiqué pour cette livraison CSS/SVG ; déploiement à confirmer après commit du journal.
+- **Coût :** aucune dépense, aucune activation de facturation, aucun changement de moyen de paiement.
+- **Suite prioritaire :** remplacer les listes/cartes de Construction, Exploration, Habitants, Diplomatie, Recherche, Bilan et Chronique par des planches BD dédiées, avec cases cliquables et dialogues illustrés, sans perdre les contrôles ni les informations utiles.
