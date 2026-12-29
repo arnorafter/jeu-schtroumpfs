@@ -119,3 +119,33 @@ test('legacy player expedition without a team array remains safe during progress
  assert.ok(advance.includes('const members=(Array.isArray(m.team)?m.team:[]).map(i=>state.people[i]).filter(Boolean);'),
   'legacy team-less saves must not crash when calculating expedition skill and fatigue');
 });
+
+
+test('player rescue validates unique resident reservations before travel, patrol or prisoner resolution',()=>{
+ const start=html.indexOf('function advanceMissions(){');
+ const rescueStart=html.indexOf("if(m.kind==='prisoner_rescue'){",start);
+ const rescueEnd=html.indexOf('   // A player expedition must retain every resident reservation',rescueStart);
+ assert.ok(start>=0&&rescueStart>start&&rescueEnd>rescueStart,'player rescue handler must exist');
+ const rescue=html.slice(rescueStart,rescueEnd);
+ const guard=rescue.indexOf("if(m.status!=='awaiting_housing'&&m.team!=null)");
+ const malformed=rescue.indexOf('const malformedRescueTeam=',guard);
+ const invalid=rescue.indexOf('const invalidRescueTeamIndex=',guard);
+ const duplicate=rescue.indexOf('const duplicateRescueTeamIndex=',guard);
+ const lost=rescue.indexOf('const lostRescueTeamReservation=',guard);
+ const cancel=rescue.indexOf('if(malformedRescueTeam||',guard);
+ const travelling=rescue.indexOf("if(m.status==='returning')",cancel);
+ assert.ok(guard>=0&&malformed>guard&&invalid>malformed&&duplicate>invalid&&lost>duplicate&&cancel>lost,'crew integrity must be checked before rescue status progression');
+ assert.ok(travelling>cancel,'invalid crews must be cancelled before return handling');
+ assert.match(rescue,/String\(person\.missionId\)===String\(m\.id\)/,'only residents still reserved by this rescue may be released');
+ assert.match(rescue,/releaseAnimalFromMission\(state,m\.animalId,m\.id\)/,'a rescue companion must be released only through its mission-scoped helper');
+ assert.match(rescue,/Aucun prisonnier ni récompense transféré/);
+});
+
+test('player rescue preserves legacy team-less saves and housing-wait retries',()=>{
+ const start=html.indexOf('function advanceMissions(){');
+ const rescueStart=html.indexOf("if(m.kind==='prisoner_rescue'){",start);
+ const rescueEnd=html.indexOf('   // A player expedition must retain every resident reservation',rescueStart);
+ const rescue=html.slice(rescueStart,rescueEnd);
+ assert.match(rescue,/m\.status!=='awaiting_housing'&&m\.team!=null/,'housing retry must not be mistaken for a lost reservation');
+ assert.match(rescue,/Array\.isArray\(m\.team\)\?\[\.\.\.new Set\(m\.team\)\]:\[\]/,'legacy missing team data must remain tolerated');
+});
