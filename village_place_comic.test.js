@@ -25,7 +25,7 @@ function makeRenderer(overrides = {}) {
     esc: value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
     factionAvatarUrl: () => './assets/avatar-bleu.svg',
     jobName: value => value,
-    residentDialogue: person => 'Je veille sur mon travail.',
+    residentDialogue: person => person.missionId ? 'Je pars en expédition ! Je garderai les yeux grands ouverts.' : 'Je veille sur mon travail.',
     window: { SmurfEngine: { effectiveJob: person => person.job } }
   };
   vm.runInNewContext(source, context);
