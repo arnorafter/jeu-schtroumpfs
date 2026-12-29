@@ -1,3 +1,15 @@
+## V424 — identité de prisonnier obligatoire au retour · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` ; V423 relue. Vérification des statuts CI V423 effectuée avant ce nouveau chantier.
+- **Validation V423 récupérée :** sur le SHA exact `750d59c3047e971abad00101f0d74e8e5ec3fd4c`, régressions Bloc 1 #52500352666 **SUCCESS 315/315** (0 échec) et suite complète #52500352547 **SUCCESS 547/547** (0 échec). Les journaux confirment le checkout exact et le nouveau test V423 réussi dans les deux workflows.
+- **Nouveau défaut :** `completeRescueReturn()` convertissait directement `mission.prisonerId` en chaîne. Une mission mal formée sans identifiant, ou avec un identifiant vide/blanc, pouvait donc poursuivre la réconciliation sur une identité non exploitable.
+- **Correction `engine.js` :** refuser un identifiant absent, nul ou vide/blanc avec `{ok:false,reason:'invalid_prisoner_identity'}` avant toute recherche ou mutation. Les identifiants valides et les transitions existantes restent inchangés.
+- **Test `prisoner_rescue_resolution.test.js` :** quatre variantes (propriété absente, `null`, chaîne vide, espaces) ; chaque cas vérifie le motif de refus et l'absence de mutation de l'état propriétaire/capteur/mission.
+- **Commits :** moteur `d8324c071577e31b717c0891f8320072b58eb522` ; test `46159b665cceec37b2cd379894be0df46d84f636`.
+- **CI V424 :** aucune exécution associée au SHA final retournée lors de la première interrogation après le push. Résultat non encore vérifié ; consulter à nouveau les runs et journaux sur ce SHA avant de déclarer la tâche validée. Ne pas augmenter le pourcentage officiel.
+- **Pourcentage officiel :** inchangé.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, sauvegardes valides et paramètres de paiement non modifiés ; aucune dépense ni facturation.
+- **Prochain travail :** récupérer les deux workflows sur le SHA V424, corriger toute régression, puis tester la persistance du statut `awaiting_housing` à travers une sauvegarde/reprise.
 
 ## V423 — intégrité de l'identité au retour d'un sauvetage · 29 décembre 2026
 
