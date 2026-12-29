@@ -1,3 +1,16 @@
+
+## V425 — reprise sûre d'un sauvetage en attente de logement après rechargement · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` ; V424, V423 et V422 relues ; `engine.js`, `ai_prisoner_rescue.test.js`, `save_persistent_storage.test.js` et le workflow `.github/workflows/bloc1-regressions.yml` inspectés.
+- **Validation V424 récupérée :** sur le SHA exact `46159b665cceec37b2cd379894be0df46d84f636`, régressions Bloc 1 #52511296705 **SUCCESS 316/316**, suite complète #52511296693 **SUCCESS 548/548**, zéro échec. Les logs confirment le checkout exact.
+- **Défaut ciblé :** lorsqu'une mission IA `prisoner_rescue` est en `awaiting_housing`, les membres de l'équipe ont déjà regagné le village. Des sauvegardes plus anciennes peuvent néanmoins conserver leur tableau `mission.team` et les réservations `person.missionId`. La reprise du sauvetage ne nettoyait pas explicitement cet état historique avant de retenter la réception du prisonnier.
+- **Correction `engine.js` :** à l'entrée de la branche `awaiting_housing`, appeler `freeTeam()` (qui ne supprime que les réservations portant l'identifiant de cette mission), puis normaliser `mission.team=[]` avant de réessayer la libération. Cela est idempotent et ne touche ni aux autres missions ni au détenu lorsque le logement manque encore.
+- **Test d'intégration `save_persistent_storage.test.js` :** sauvegarde d'une faction IA en attente de logement avec ancienne réservation d'équipe ; écriture et rechargement ; première reprise toujours bloquée par le logement mais équipe libérée et détenu toujours en prison ; seconde reprise après disponibilité d'une place : un seul résident restauré, détenu supprimé, audit des réservations propre.
+- **Commits :** code `06c7bc3a76426cff154c840070416a5e0af636da` ; test initial `d330283adc4aeedc3596ec35255810dd8003365e` ; test final `a5f529b639ab2a38c9175c5cc2e25c3fb82f4ec8`.
+- **CI V425 :** workflows attendus sur le SHA final `a5f529b639ab2a38c9175c5cc2e25c3fb82f4ec8`. Statut final et logs à relever avant de déclarer la tâche vérifiée.
+- **Pourcentage officiel :** inchangé jusqu'à validation des deux workflows.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, coût des expéditions, rançons et paramètres de paiement non modifiés ; aucune dépense ni facturation.
+- **Prochain travail :** après CI verte, vérifier le même scénario de reprise sur les missions joueur et contrôler la persistance des réservations des trois factions.
 ## V424 — identité de prisonnier obligatoire au retour · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` ; V423 relue. Vérification des statuts CI V423 effectuée avant ce nouveau chantier.
