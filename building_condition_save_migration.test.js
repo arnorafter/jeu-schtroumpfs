@@ -135,3 +135,33 @@ test('parser rejects out-of-range AI building condition independently',()=>{
     assert.equal(parsed.reason,'invalid_ai_building_condition');
   }
 });
+
+
+test('multi-level gardens and their condition survive player and AI save/reload without level loss',()=>{
+  const state={
+    faction:'blue',year:4,month:7,people:[],missions:[],animals:[],
+    buildings:{garden:4,kitchen:1,warehouse:1},
+    buildingCondition:{garden:67,kitchen:100,warehouse:92},
+    ai:[{
+      faction:'black',people:[],missions:[],animals:[],
+      buildings:{garden:3,workshop:1},
+      buildingCondition:{garden:81,workshop:100}
+    },{
+      faction:'girls',people:[],missions:[],animals:[],
+      buildings:{garden:2},
+      buildingCondition:{garden:56}
+    }],
+    eventQueue:[],pendingEvent:null
+  };
+  let stored=null;
+  const storage={getItem(){return stored;},setItem(key,value){stored=value;}};
+  const written=E.writeSaveToStorage(()=>storage,state);
+  assert.equal(written.ok,true);
+  const loaded=E.readSaveFromStorage(()=>storage);
+  assert.equal(loaded.ok,true);
+  assert.equal(loaded.state.buildings.garden,4);
+  assert.equal(loaded.state.ai[0].buildings.garden,3);
+  assert.equal(loaded.state.ai[1].buildings.garden,2);
+  assert.deepEqual(loaded.state.buildingCondition,state.buildingCondition);
+  assert.deepEqual(loaded.state.ai.map(f=>f.buildingCondition),state.ai.map(f=>f.buildingCondition));
+});
