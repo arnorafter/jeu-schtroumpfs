@@ -95,14 +95,14 @@ test('twelve-month resident-and-AI food ledger preserves real fatigue and the 60
         let produced=0,consumed=0,overflow=0,shortage=0;
         let peakActiveWorkers=0;
         let fatigueChanged=false;
+        let stockBefore=actor.food;
 
         for(let month=0;month<12;month++){
           actor.monthIndex=month+1;
           const fatigueBefore=actor.people.map(p=>p.fatigue);
           const jobs=E.allocateAI(actor);
           const result=E.monthly(actor,month,faction,jobs,true);
-          const previousFood=month===0?initialFood:undefined;
-          const rawBalance=(month===0?previousFood:stockBefore)+result.foodProd-result.foodConsumed;
+          const rawBalance=stockBefore+result.foodProd-result.foodConsumed;
           const expectedOverflow=Math.max(0,rawBalance-result.warehouseCap);
           const expectedShortage=Math.max(0,-rawBalance);
           const expectedStock=Math.min(result.warehouseCap,Math.max(0,rawBalance));
@@ -127,7 +127,7 @@ test('twelve-month resident-and-AI food ledger preserves real fatigue and the 60
           consumed+=result.foodConsumed;
           overflow+=expectedOverflow;
           shortage+=expectedShortage;
-          var stockBefore=actor.food;
+          stockBefore=actor.food;
         }
 
         const annualBalance=initialFood+produced-consumed;
