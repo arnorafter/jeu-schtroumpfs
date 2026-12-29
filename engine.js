@@ -1319,6 +1319,10 @@
       return {ok:true,status:'completed',outcome:returned.outcome,resident:returned.resident||null};
     }
     if(mission.status==='awaiting_housing'){
+      // The team has already returned before housing is checked. Older saves may
+      // still contain its reservation; release only links still owned by this mission.
+      freeTeam();
+      mission.team=[];
       const returned=completeRescueReturn(actor,holder,mission,monthIndex);
       if(!returned.ok)return returned;
       freeTeam();mission.status='completed';actor.missionCooldown=1;
