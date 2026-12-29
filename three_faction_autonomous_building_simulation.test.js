@@ -65,7 +65,13 @@ test('three AI factions autonomously develop specialist buildings over three yea
       if(actor.construction){
         const progress=E.advanceAIConstruction(actor,result.activeJobCounts.builder||0);
         if(progress.advanced)stats[faction].constructionMonths++;
-        if(progress.completed)stats[faction].completed[progress.id]++;
+        if(progress.completed){
+          stats[faction].completed[progress.id]++;
+          if(progress.id!=='house'){
+            assert.equal(actor.buildingCondition?.[progress.id],100,
+              `${faction} must expose a completed specialist building at full condition in the same month`);
+          }
+        }
       } else {
         const started=E.startAIConstruction(actor);
         if(started.started)stats[faction].started[started.id]++;
