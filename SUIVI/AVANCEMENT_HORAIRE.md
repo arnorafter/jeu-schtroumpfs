@@ -1,3 +1,14 @@
+## V419 — validation finale des réservations de compagnons · 29 décembre 2026
+
+- **SHA exact testé :** `38558f590e033967d5651a7b3cef0680faad340d` (moteur `6e1a7fad478a621d82613850f8e86a99f35c8a23` inclus).
+- **Suite complète :** workflow #52475121993 — **SUCCESS, 532/532**, 0 échec, 0 annulation, 0 ignoré ; 132 fichiers de tests découverts. Les logs TAP du job `full-node-test-suite` ont été récupérés et vérifiés.
+- **Régressions Bloc 1 :** workflow #52475122045 — **SUCCESS, 281/281**, 0 échec, 0 annulation, 0 ignoré.
+- **Contrôles complémentaires :** identité mensuelle #52475121959 — **SUCCESS, 82/82** ; provisions des animaux #52475122177 — **SUCCESS, 49/49**. Les workflows de contrôle déclenchés sur le commit moteur ont également réussi : identité animale #52475116276 (18/18), identité mensuelle #52475116389 (79/79), provisions #52475116343 (46/46), régressions #52475116350 (278/278), suite complète #52475116583 (529/529).
+- **Résultat :** les trois nouveaux scénarios sont inclus dans la suite complète, qui passe de 529 à 532 tests. La correction est validée sur le SHA de tests exact ; aucun échec résiduel constaté dans les workflows listés.
+- **Liens :** [suite complète](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52475121993) · [régressions Bloc 1](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52475122045) · [identité mensuelle](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52475121959) · [provisions animaux](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52475122177).
+- **Pourcentage officiel :** inchangé ; cette correction clôt un défaut ciblé mais ne clôt pas le Bloc 1 dans son ensemble.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune règle économique ni provision modifiée ; aucune dépense, facturation ou modification des paramètres de paiement.
+
 ## V419 — annulation des expéditions IA dont le compagnon a perdu sa réservation · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` présente ; V418, `engine.js`, `animal_mission_lifecycle.test.js` et `animal_mission_duplicate_identity_contract.test.js` relus sur la branche.
