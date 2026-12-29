@@ -4704,3 +4704,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Pourcentage officiel :** inchangé. Aucun jalon du Bloc 1 n'est clôturé par ces tests complémentaires.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune dépense, facturation ou modification des paramètres de paiement.
 - **Prochain travail :** obtenir et contrôler les résultats GitHub Actions du SHA `684ed43b9f2ccbe669029ae9a89a92bd391fe892`, puis poursuivre l'audit fonctionnel des systèmes Bloc 1 encore incomplets (recherche et cycle de vie/réparation des bâtiments) en s'appuyant sur les décisions historiques validées.
+
+
+### V440 — rectification du fixture et seconde validation CI
+
+- Le premier passage sur `684ed43b9f2ccbe669029ae9a89a92bd391fe892` a révélé un défaut dans le test ajouté, pas dans le moteur : le renderer isolé utilisait un faux `residentDialogue` constant, qui ne reproduisait pas la réplique réelle d'un habitant en mission. Résultat initial : suite complète **564/565**, régressions ciblées **332/333** ; le scénario d'identité en conflit réussissait.
+- **Correction du test :** le fixture reproduit maintenant la branche mission de `residentDialogue` lorsqu'un `missionId` est présent. Aucun changement de code applicatif.
+- **Commit corrigé :** `b6797741efd7334af4281605a8cbf54dea4a3f87`.
+- **CI de reprise sur ce SHA exact :** régressions Bloc 1 #52584986446 (run 596) et suite complète #52584986959 (run 436) créées ; checkout exact et installation Node terminés ; exécution des tests encore en cours au relevé. Aucun résultat final PASS revendiqué. Vérifier les deux conclusions et journaux avant clôture.
+- **Avancement officiel :** inchangé ; aucun pourcentage ajouté. Bloc 1 seulement ; Bloc 2 non commencé.
