@@ -110,3 +110,47 @@ test('player save and reload preserves an active expedition and all linked progr
   assert.equal(second.ok,true);
   assert.equal(E.parseSaveState(second.serialized).ok,true);
 });
+
+
+test('save and reload preserves an AI rescue waiting for housing and resumes it without duplication',()=>{
+  const storage=memoryStorage();
+  const mission={id:'AI-RESCUE-HOUSING',kind:'prisoner_rescue',status:'awaiting_housing',
+    targetFaction:'black',prisonerId:'blue-captive',outcome:'success',team:[],remaining:0};
+  const owner={
+    faction:'blue',name:'Village bleu',pop:2,houses:1,food:30,wood:20,fibres:10,stone:5,med:3,
+    people:[{id:'blue-resident-1',name:'Habitant',job:'rest',health:100,fatigue:0}],
+    prisoners:[],missions:[mission],animals:[],diplomacyHistory:[]
+  };
+  const holder={
+    faction:'black',name:'Village noir',pop:1,houses:2,people:[],missions:[],animals:[],
+    prisoners:[{id:'blue-captive',ownerFaction:'blue',captorFaction:'black',
+      resident:{id:'blue-captive',name:'Schtroumpf capturé',health:82,fatigue:18,skill:3,job:'gatherer'}}]
+  };
+  const original={...validState(),ai:[owner,holder],missions:[],animals:[]};
+  const write=E.writeSaveToStorage(()=>storage,original);
+  assert.equal(write.ok,true);
+  const loaded=E.readSaveFromStorage(()=>storage);
+  assert.equal(loaded.ok,true);
+  const resumedOwner=loaded.state.ai.find(f=>f.faction==='blue');
+  const resumedHolder=loaded.state.ai.find(f=>f.faction==='black');
+  const resumedMission=resumedOwner.missions[0];
+  assert.equal(resumedMission.status,'awaiting_housing');
+  assert.equal(resumedHolder.prisoners.length,1);
+  assert.equal(resumedOwner.people.filter(p=>p.id==='blue-captive').length,0);
+
+  const context={factions:[resumedOwner,resumedHolder],monthIndex:12,seed:12};
+  const stillBlocked=E.advanceAIRescueMission(resumedOwner,resumedMission,context,()=>0);
+  assert.equal(stillBlocked.reason,'housing');
+  assert.equal(resumedMission.status,'awaiting_housing');
+  assert.equal(resumedHolder.prisoners.length,1);
+  assert.equal(resumedOwner.people.filter(p=>p.id==='blue-captive').length,0);
+
+  resumedOwner.pop--;
+  const completed=E.advanceAIRescueMission(resumedOwner,resumedMission,context,()=>0);
+  assert.equal(completed.status,'completed');
+  assert.equal(resumedMission.status,'completed');
+  assert.equal(resumedHolder.prisoners.length,0);
+  assert.equal(resumedOwner.people.filter(p=>p.id==='blue-captive').length,1);
+  assert.equal(resumedOwner.people.filter(p=>p.id==='blue-captive')[0].name,'Schtroumpf capturé');
+  assert.equal(E.auditWorkforceIntegrity(resumedOwner).issues.length,0);
+});
