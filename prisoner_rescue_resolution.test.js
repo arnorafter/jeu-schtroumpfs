@@ -94,3 +94,12 @@ test('rescue return refuses a different holder faction without mutating either s
  assert.deepEqual(E.completeRescueReturn(owner,wrongHolder,mission,11),{ok:false,reason:'wrong_target_faction'});
  assert.equal(JSON.stringify({owner,wrongHolder,mission}),before);
 });
+
+test('already returned rescue refuses duplicate resident identities without removing custody or mutating state',()=>{
+ const {owner,holder,mission}=fixture();
+ owner.people.push({id:'captif-1',name:'Première fiche'} ,{id:'captif-1',name:'Seconde fiche'});
+ mission.status='returning';mission.outcome='success';
+ const before=JSON.stringify({owner,holder,mission});
+ assert.deepEqual(E.completeRescueReturn(owner,holder,mission,12),{ok:false,reason:'duplicate_resident_records'});
+ assert.equal(JSON.stringify({owner,holder,mission}),before);
+});
