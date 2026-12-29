@@ -1,3 +1,12 @@
+## V430 — deuxième planche BD intégrée à l'introduction · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` ; V429 relu ; `index.html` et la planche 1 inspectés. L'écran d'accueil utilise déjà une grille BD responsive et affiche les planches dans la fenêtre d'introduction d'une nouvelle partie.
+- **Production BD :** création de `assets/planche-02-grenier.svg`, une planche autonome en quatre cases : (1) la tempête endommage le grenier ; (2) les trois peuples font l'inventaire ; (3) le menuisier explique qu'il manque des planches ; (4) le Grand Schtroumpf donne la priorité aux réserves avant l'hiver. Le clan noir conserve une peau anthracite distincte ; la Schtroumpfette garde ses cheveux cuivrés et une tenue végétale.
+- **Intégration :** `index.html` référence maintenant la planche 2 immédiatement après la planche 1, dans l'introduction de toute nouvelle partie. Le rendu réutilise la grille responsive existante, sans script externe ni ressource distante.
+- **Commits :** planche `4f38c8cf753e578af357ef6796ff09e98ac75c02` ; intégration accueil `11806450f81b65ce3003bf5b505849a5a07a806b`. Relecture après commit : SVG retrouvé sur la branche, quatre dialogues présents, référence HTML et titre PLANCHE 2 confirmés.
+- **Validation :** validation structurelle par relecture des deux fichiers et des références. Pas de résultat de test navigateur automatisé déclaré. Déploiement Render déclenché par le commit ; statut à confirmer.
+- **Périmètre :** production visuelle Bloc 1 uniquement ; aucun changement moteur ou règle économique ; Bloc 2 non commencé ; aucune facturation ni dépense activée. Pourcentage officiel inchangé.
+
 ## V429 — finaliser les dialogues de la planche BD d’introduction · 29 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136` ; V428 relu ; `index.html` confirme que la planche `assets/planche-trois-peuples.svg` est déjà intégrée à l’accueil de la première partie. Inspection du SVG : trois scènes dessinées (village bleu, clan noir à la peau anthracite, Amazones), mais les trois bulles de dialogue étaient vides.
