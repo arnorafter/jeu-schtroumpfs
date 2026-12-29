@@ -1758,9 +1758,21 @@
         (id==null||String(id).trim()===''||(identityCounts.get(String(id))||0)===1);
     });
     if(!eligible.length)return {ok:false,reason:'no_eligible_resident'};
-    const captive=eligible[0];
-    const index=target.people.indexOf(captive);
-    const id=captive.id??captive.personId??`${target.faction||'people'}-captured-${Number(monthIndex)||0}-${index+1}`;
+    // Check both participating factions before spending provisions or moving the resident.
+    const hasIdentity=(records,id,except=null)=>Array.isArray(records)&&records.some(p=>
+      p&&p!==except&&String(p.id??p.personId??'')===id);
+    let captive=null,index=-1,id=null;
+    for(const candidate of eligible){
+      const candidateIndex=target.people.indexOf(candidate);
+      const candidateId=candidate.id??candidate.personId??(String(target.faction||'people')+'-captured-'+(Number(monthIndex)||0)+'-'+(candidateIndex+1));
+      const normalizedId=String(candidateId);
+      const collision=hasIdentity(captor.people,normalizedId)||
+        hasIdentity(captor.prisoners,normalizedId)||
+        hasIdentity(target.prisoners,normalizedId)||
+        hasIdentity(target.people,normalizedId,candidate);
+      if(!collision){captive=candidate;index=candidateIndex;id=candidateId;break;}
+    }
+    if(!captive)return {ok:false,reason:'identity_conflict'};
     const resident=JSON.parse(JSON.stringify({...captive,id}));
     const prisoner={id,name:resident.name||'Habitant',ownerFaction:target.faction||null,
       captorFaction:captor.faction||null,capturedMonth:Number(monthIndex)||0,resident};
