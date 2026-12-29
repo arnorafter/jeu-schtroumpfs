@@ -1962,7 +1962,9 @@
       return {ok:false,reason:'wrong_target_faction'};
     if(mission.outcome==='failure'){mission.status='completed';return {ok:true,outcome:'failure',resident:null};}
     const prisonerId=String(mission.prisonerId);
-    const alreadyHome=(owner.people||[]).find(p=>String(p?.id??p?.personId)===prisonerId);
+    const homeMatches=(owner.people||[]).filter(p=>p&&String(p.id??p.personId)===prisonerId);
+    if(homeMatches.length>1)return {ok:false,reason:'duplicate_resident_records'};
+    const alreadyHome=homeMatches[0]||null;
     if(alreadyHome){
       const matching=Array.isArray(holder.prisoners)
         ?holder.prisoners.map((p,index)=>({p,index})).filter(({p})=>p&&String(p.id??p.personId)===prisonerId&&p.ownerFaction===owner.faction)
