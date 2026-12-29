@@ -4713,3 +4713,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Commit corrigé :** `b6797741efd7334af4281605a8cbf54dea4a3f87`.
 - **CI de reprise sur ce SHA exact :** régressions Bloc 1 #52584986446 (run 596) et suite complète #52584986959 (run 436) créées ; checkout exact et installation Node terminés ; exécution des tests encore en cours au relevé. Aucun résultat final PASS revendiqué. Vérifier les deux conclusions et journaux avant clôture.
 - **Avancement officiel :** inchangé ; aucun pourcentage ajouté. Bloc 1 seulement ; Bloc 2 non commencé.
+
+
+### V440 — validation finale CI sur le code corrigé
+
+- **SHA exact testé :** `b6797741efd7334af4281605a8cbf54dea4a3f87`. Les deux journaux confirment le fetch et le checkout de ce SHA sur `develop/bloc1-v136`.
+- **Régressions Bloc 1 #52584986446 (run 596), job `162711414656` : SUCCESS — 333/333, 0 échec, 0 annulé, 0 ignoré.** Les tests 331 et 332 couvrent respectivement l'habitant en mission et l'identité en conflit.
+- **Suite complète #52584986959 (run 436), job `162711417285` : SUCCESS — 565/565, 0 échec, 0 annulé, 0 ignoré.** Le journal conserve l'intégralité du résultat TAP.
+- **Premier essai conservé dans l'historique :** les runs #52584883570 et #52584883573 ont échoué sur le faux dialogue constant du fixture. Le fixture a été corrigé puis les deux suites ont été rejouées sur le SHA final ; aucun échec résiduel.
+- **Avancement officiel :** inchangé ; cette couverture supplémentaire ne clôt pas une tâche de suivi pondérée. Bloc 1 toujours ouvert ; Bloc 2 non commencé.
