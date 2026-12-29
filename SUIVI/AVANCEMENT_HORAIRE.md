@@ -4806,3 +4806,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé ; ce travail renforce la couverture de régression et ne clôt pas à lui seul le Bloc 1. Bloc 1 ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** poursuivre l'audit des autres chemins de construction et des transitions économiques réellement présentes, sans inventer de règles de dégradation ou de réparation.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V446 — parité des contrats de construction joueur / IA · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` relue ; journal horaire consulté ; `SUIVI/CONTINUITE.md` toujours absent (404). Audit des seuls points d'entrée construction du joueur (`build`, `advanceConstruction`) et des fonctions IA (`startAIConstruction`, `advanceAIConstruction`) dans `index.html` et `engine.js`.
+- **Constat :** les coûts et durées partagés sont actuellement alignés dans le code, mais le contrôle de régression ne comparait explicitement que l'atelier. Un futur changement pouvait donc désynchroniser la maison, l'infirmerie ou la tour de guet sans alerte.
+- **Modification :** ajout dans `ai_specialized_building_development.test.js` d'un test qui lit les contrats réels du moteur et de l'interface et compare, pour maison, atelier, infirmerie et tour de guet, les coûts bois/pierre/fibres et la durée de construction. Le potager n'est pas comparé car il n'existe pas dans le plan de construction autonome IA. Aucun coût, durée, effet ou règle de jeu n'a été modifié.
+- **Commit final de test :** `dd491132bde96279421c289d0243a6a272d93586`. Le fichier final a été relu sur la branche publiée ; le test ajouté y est présent.
+- **CI ciblée Bloc 1 :** run #609, ID `52622954375`, job `legacy-rest-regressions` ID `162841865518` : **SUCCESS**, 342 tests réussis, 0 échec. Le nouveau test apparaît comme test 42 dans les logs.
+- **Suite complète :** run #449, ID `52622954380`, job `full-node-test-suite` ID `162841863488` : **SUCCESS**, 135 fichiers découverts, **574 tests réussis, 0 échec**. Le nouveau test apparaît comme test 72. Artifact `bloc1-full-test-log` ID 18185449878 conservé.
+- **Correspondance :** les deux workflows ont testé le SHA exact `dd491132bde96279421c289d0243a6a272d93586` sur `develop/bloc1-v136`.
+- **Avancement officiel :** inchangé ; ce verrouillage de parité complète les tests, mais ne suffit pas à clôturer le Bloc 1. Bloc 1 ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** poursuivre l'audit des autres transitions de l'économie et des constructions, notamment la cohérence des sauvegardes et de l'évolution des niveaux de potager, sans ajouter de paramètres non validés.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
