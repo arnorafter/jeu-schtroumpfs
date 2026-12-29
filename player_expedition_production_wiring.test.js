@@ -33,7 +33,8 @@ test('player expedition rolls back mission, crew and provisions if animal reserv
 
 test('player mission return releases every crew reservation and numeric-zero animal identity',()=>{
   const fn=sliceFunction(html,'function finishMission(m){','function advanceMissions()','player mission return handler');
-  assert.match(fn,/m\.team\.forEach\(i=>\{if\(state\.people\[i\]\)\{delete state\.people\[i\]\.missionId/);
+  assert.match(fn,/Array\.isArray\(m\.team\)\?\[\.\.\.new Set\(m\.team\)\]:\[\]\)\.forEach/);
+  assert.match(fn,/String\(state\.people\[i\]\.missionId\)===String\(m\.id\)/);
   assert.match(fn,/if\(m\.animalId!=null\)\{const companion=window\.SmurfEngine\.releaseAnimalFromMission\(state,m\.animalId,m\.id\)/);
   assert.match(fn,/state\.missions=\(state\.missions\|\|\[\]\)\.filter\(x=>x\.id!==m\.id\)/);
 });
