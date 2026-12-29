@@ -62,7 +62,7 @@
  <g transform="translate(280 72) scale(1.02)"><use href="#blueGuy"/><path d="M-32 89 Q0 118 32 89 L35 127 Q0 154-35 127Z" fill="#d94435" stroke="#5d2622" stroke-width="4"/><path d="M-32 68 Q-18 42 0 51 Q21 40 35 65 Q22 94 0 96 Q-22 92-32 68Z" fill="#fff" stroke="#3b4242" stroke-width="3"/></g>
  <g transform="translate(485 133) scale(.77)"><use href="#blueGuy"/></g>
  <g transform="translate(620 158) scale(.65)"><use href="#blueGuy"/></g>
- <g fill="#fffdf2" stroke="#26352f" stroke-width="5"><path d="M102 24 Q160 0 229 22 Q253 57 222 80 Q175 99 121 77 L94 96 L102 66 Q79 48 102 24Z"/></g>
+ <g fill="#fffdf2" stroke="#26352f" stroke-width="5"><path d="M102 24 Q160 0 229 22 Q253 57 222 80 Q175 99 121 77 L94 96 L102 66 Q79 48 102 24Z"/></g><g font-family="Georgia,serif" font-size="13" font-weight="700" fill="#26352f" stroke="none"><text x="116" y="43">La clairière</text><text x="116" y="60">nous attend !</text></g>
  <path d="M115 50 Q162 34 211 50" fill="none" stroke="#d7d1bf" stroke-width="3"/>
 </g>
 <!-- CASE 2 : clan noir, peau anthracite et tenues brunes -->
@@ -77,7 +77,7 @@
  <g transform="translate(475 142) scale(.72)"><use href="#blackGuy"/><path d="M-34 97 Q0 119 34 97 L28 141 Q0 154-28 141Z" fill="#98623c" stroke="#151b1b" stroke-width="4"/></g>
  <g transform="translate(620 154) scale(.66)"><use href="#blackGuy"/></g>
  <g transform="translate(860 149) scale(.7)"><use href="#blackGuy"/><path d="M-5 80 L60 28" stroke="#9c7b50" stroke-width="8"/><path d="M48 22 L75 9" stroke="#ded5bd" stroke-width="7"/></g>
- <g fill="#fffdf2" stroke="#d6e0d2" stroke-width="5"><path d="M78 26 Q145 0 211 24 Q244 55 215 82 Q160 97 113 75 L86 96 L92 64 Q63 48 78 26Z"/></g>
+ <g fill="#fffdf2" stroke="#d6e0d2" stroke-width="5"><path d="M78 26 Q145 0 211 24 Q244 55 215 82 Q160 97 113 75 L86 96 L92 64 Q63 48 78 26Z"/></g><g font-family="Georgia,serif" font-size="12" font-weight="700" fill="#26352f" stroke="none"><text x="91" y="43">On protège</text><text x="91" y="59">les nôtres !</text></g>
  <circle cx="145" cy="49" r="5" fill="#1a2522"/><circle cx="166" cy="49" r="5" fill="#1a2522"/>
 </g>
 <!-- CASE 3 : Amazones bleues, chevelures cuivrées et tenues végétales -->
@@ -92,7 +92,7 @@
  <g transform="translate(500 145) scale(.73)"><use href="#amazon"/></g>
  <g transform="translate(665 142) scale(.76)"><use href="#amazon"/><path d="M40 95 L80 35" stroke="#8a5a32" stroke-width="7"/><path d="M80 35 L95 22 M80 35 L63 23" stroke="#8a5a32" stroke-width="5"/></g>
  <g transform="translate(865 147) scale(.69)"><use href="#amazon"/></g>
- <g fill="#fffdf2" stroke="#263d32" stroke-width="5"><path d="M78 25 Q144 0 213 24 Q243 56 215 82 Q165 97 112 75 L86 96 L93 64 Q64 48 78 25Z"/></g>
+ <g fill="#fffdf2" stroke="#263d32" stroke-width="5"><path d="M78 25 Q144 0 213 24 Q243 56 215 82 Q165 97 112 75 L86 96 L93 64 Q64 48 78 25Z"/></g><g font-family="Georgia,serif" font-size="12" font-weight="700" fill="#26352f" stroke="none"><text x="91" y="43">La forêt se</text><text x="91" y="59">découvre !</text></g>
  <path d="M110 52 Q150 38 196 51" fill="none" stroke="#d7d1bf" stroke-width="3"/>
 </g>
 </svg>
