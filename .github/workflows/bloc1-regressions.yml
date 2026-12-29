@@ -79,6 +79,7 @@ on:
       - 'prisoner_capture_release_exchange.test.js'
       - 'ai_research_workforce_priority.test.js'
       - '.github/workflows/bloc1-regressions.yml'
+      - '.github/workflows/full-suite.yml'
   workflow_dispatch:
 
 permissions:
