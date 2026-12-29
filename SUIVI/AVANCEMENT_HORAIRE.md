@@ -4236,3 +4236,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation complète finale :** workflow GitHub Actions #52392561644 SUCCESS sur le SHA exact 7322313eebf63f3f3166465e28840a244622b269. Le journal confirme le checkout de ce SHA, Node.js 22 et **527/527 tests réussis**, 0 échec, 0 annulation, 0 ignoré. https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52392561644
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune règle économique, aucun coefficient et aucune donnée de sauvegarde n’ont été modifiés. Le pourcentage officiel reste inchangé : cette livraison améliore l’identité visuelle, mais ne clôt pas à elle seule le Bloc 1. Aucune dépense, facturation ou modification de paiement.
 - **Prochaine priorité :** étendre cette direction artistique aux écrans jouables du village et aux personnages affichés en interaction, puis poursuivre les fonctionnalités complètes de gestion des personnages et de l’économie. Ne pas considérer la planche d’accueil comme une BD complète du jeu.
+
+
+## V418 — annuler les sauvetages IA dont l'équipe perd une réservation · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` présente ; suivi V417 relu ; moteur et tests de sauvetage récupérés. Le workflow `bloc1-regressions.yml` déclenche sur push de `engine.js` et permet également le lancement manuel.
+- **Défaut corrigé :** `advanceAIRescueMission()` pouvait faire progresser un sauvetage après la perte ou le transfert de réservation d'un membre de l'équipe. Le contrôle final de résolution refusait ensuite l'équipe, laissant la mission dans un état bloqué et ses réservations restantes actives.
+- **Correction moteur :** toute équipe explicitement renseignée et non vide doit conserver des index entiers, uniques, présents et réservés par la mission. Sinon le sauvetage est clôturé sans résolution, sans libération du prisonnier et sans récompense ; seules les réservations encore détenues par cette mission sont libérées. Le compagnon n'est libéré que si la mission le possède. Les missions historiques sans équipe explicite conservent leur chemin existant.
+- **Test ajouté :** `ai_prisoner_rescue.test.js` — perte d'une réservation au profit d'une autre mission ; vérifie l'annulation, la préservation de la réservation étrangère, la libération du seul coéquipier encore possédé, l'absence de transfert du prisonnier et l'absence de consommation supplémentaire.
+- **Workflow :** ajout du test à `.github/workflows/bloc1-regressions.yml` (déclenchement sur changement du test et exécution dans la suite ciblée).
+- **Fichiers modifiés :** `engine.js`, `ai_prisoner_rescue.test.js`, `.github/workflows/bloc1-regressions.yml`, présent suivi.
+- **Commits créés :** moteur `b59d8591dfb6d1df9fce325e9cef6d7f101d548e` ; test `409bdf30241d760932791c500cf465d6288197e5` ; workflow `12150bf1e73e846578c683db0041f385762a0baf`.
+- **Validation :** en attente du workflow déclenché par le dernier commit ; aucun résultat de test n'est annoncé avant lecture du statut final et des journaux.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, coût de lancement, durée, coefficients de sauvetage et récompenses inchangés ; pourcentage officiel inchangé. Aucune dépense ni modification de facturation/paiement.
+- **Prochain travail :** vérifier la CI V418 sur le SHA final, puis tester le cas d'une équipe de sauvetage avec animal réservé à une autre mission et le cycle multi-mois/sauvegarde.
