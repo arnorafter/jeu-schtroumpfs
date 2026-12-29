@@ -4792,3 +4792,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé. Le raccordement de l'état initial au moment de construction est terminé et vérifié ; le cycle de dégradation/réparation reste non défini par les règles disponibles. Bloc 1 ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** poursuivre l'audit des contrats économiques et de bâtiments déjà validés, sans inventer de règle de dégradation/réparation ; vérifier les autres chemins de construction et les simulations des trois factions.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V445 — simulation de construction vérifiée pour les trois factions · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` présente. README et journal horaire relus ; `SUIVI/CONTINUITE.md` reste absent (404). Les contrats de maintenance, l'initialisation mensuelle, les constructions IA, le raccordement de la boucle mensuelle et la simulation autonome des trois factions ont été inspectés.
+- **Constat / objectif :** les tests V444 couvraient l'initialisation immédiate d'un bâtiment IA sur des cas isolés, mais la simulation autonome sur trois ans ne contrôlait pas cette garantie au moment réel de chaque fin de chantier, pour chacune des trois factions.
+- **Modification de test :** dans `three_faction_autonomous_building_simulation.test.js`, chaque achèvement d'un bâtiment spécialisé (hors maison, qui reste suivie par `houses`) vérifie désormais que `buildingCondition[id]` vaut immédiatement 100. L'assertion est exécutée au fil des 36 mois simulés pour les villages bleu, noir et Amazones. Aucune règle économique, aucun coût, coefficient ou comportement de jeu n'a été changé.
+- **Commit test :** `6f7b80ffacda437d9b570e45fe8c133fc2715c9d`. Le fichier a été relu sur la branche publiée après écriture.
+- **CI ciblée Bloc 1 :** run #607, ID `52622486310`, job `legacy-rest-regressions` ID `162840267573` : **SUCCESS**, 341 tests réussis, 0 échec, 0 annulé, 0 ignoré. Le journal du job confirme le checkout de `develop/bloc1-v136` et l'exécution de la simulation trois factions.
+- **Suite complète :** run #447, ID `52622485782`, job `full-node-test-suite` ID `162840267215` : **SUCCESS**. Les logs confirment 135 fichiers de tests découverts, **573 tests réussis, 0 échec**, durée 12,05 s. L'artifact `bloc1-full-test-log` (ID 18186353286) a été conservé.
+- **Correspondance du code testé :** les deux runs ont pour SHA exact `6f7b80ffacda437d9b570e45fe8c133fc2715c9d`, branche `develop/bloc1-v136`.
+- **Avancement officiel :** inchangé ; ce travail renforce la couverture de régression et ne clôt pas à lui seul le Bloc 1. Bloc 1 ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** poursuivre l'audit des autres chemins de construction et des transitions économiques réellement présentes, sans inventer de règles de dégradation ou de réparation.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
