@@ -1822,7 +1822,9 @@
     if(!owner||!holder||owner===holder||!Array.isArray(owner.people)||!Array.isArray(holder.prisoners))
       return {ok:false,reason:'invalid_participants'};
     if(approach!=='cautious'&&approach!=='rapid')return {ok:false,reason:'invalid_approach'};
-    const prisoner=holder.prisoners.find(p=>p&&String(p.id??p.personId)===String(prisonerId)&&p.ownerFaction===owner.faction);
+    const prisonerMatches=holder.prisoners.filter(p=>p&&String(p.id??p.personId)===String(prisonerId)&&p.ownerFaction===owner.faction);
+    if(prisonerMatches.length>1)return {ok:false,reason:'duplicate_prisoner_records'};
+    const prisoner=prisonerMatches[0]||null;
     if(!prisoner)return {ok:false,reason:'prisoner_not_found'};
     const housing=Math.max(0,(Number(owner.houses)||0)*2);
     if((Number(owner.pop)||0)>=housing)return {ok:false,reason:'housing'};
@@ -1864,7 +1866,9 @@
       return {ok:false,reason:'invalid_participants'};
     if(mission.targetFaction!=null&&String(mission.targetFaction)!==String(holder.faction??''))
       return {ok:false,reason:'wrong_target_faction'};
-    const prisoner=holder.prisoners.find(p=>p&&String(p.id??p.personId)===String(mission.prisonerId)&&p.ownerFaction===owner.faction);
+    const prisonerMatches=holder.prisoners.filter(p=>p&&String(p.id??p.personId)===String(mission.prisonerId)&&p.ownerFaction===owner.faction);
+    if(prisonerMatches.length>1)return {ok:false,reason:'duplicate_prisoner_records'};
+    const prisoner=prisonerMatches[0]||null;
     if(!prisoner)return {ok:false,reason:'prisoner_not_found'};
     const expectedHolder=mission.targetFaction??prisoner.captorFaction;
     if(expectedHolder!=null&&String(expectedHolder)!==String(holder.faction))
