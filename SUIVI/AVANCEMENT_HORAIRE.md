@@ -1,3 +1,15 @@
+## V420 — validation CI finale · 29 décembre 2026
+
+- **SHA exact validé :** `6b47697ed9138480f02adb6b465d78aaab84e1ae` (inclut le changement `index.html` du commit parent `47b204911e866faa33ef116078f588107c46f426`).
+- **Suite complète :** workflow #52482206382 — SUCCESS, **534/534**, 0 échec, 0 annulation, 0 ignoré ; 132 fichiers. Les journaux confirment le fetch et checkout du SHA exact ci-dessus, puis le succès de tous les tests.
+- **Régressions Bloc 1 :** workflow #52482206522 — SUCCESS, **283/283**, 0 échec, 0 annulation, 0 ignoré ; checkout du même SHA exact confirmé dans les logs.
+- **Contrôle spécialisé compagnon/provisions :** workflow #52482201359 — SUCCESS, **49/49**, 0 échec, 0 annulation, 0 ignoré ; ce contrôle a été exécuté sur le commit moteur `47b204911e866faa33ef116078f588107c46f426`.
+- **Contrôle suite sur commit moteur :** workflow #52482201253 — SUCCESS, 532/532 ; régressions #52482201422 — SUCCESS, 281/281. Les deux validations postérieures au commit de test ci-dessus sont celles qui incluent les deux tests nouvellement ajoutés.
+- **Résultat :** les deux tests de câblage joueur ajoutés sont inclus dans la suite complète (progression de 532 à 534) et dans les régressions ciblées (281 à 283). Aucune régression observée.
+- **Liens :** [suite complète exacte](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52482206382) · [régressions exactes](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52482206522) · [test compagnon/provisions](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52482201359).
+- **Pourcentage officiel :** inchangé ; ce défaut ciblé est corrigé et vérifié, mais le Bloc 1 n'est pas déclaré terminé.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques/provisions inchangées ; aucune dépense, facturation ou modification des paramètres de paiement.
+
 ## V420 — intégrité du compagnon sur les expéditions du joueur · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` présente ; V419 et V418 relues dans le suivi ; `engine.js`, `index.html`, `player_expedition_launch_contract.test.js` et `player_expedition_production_wiring.test.js` inspectés sur la branche.
