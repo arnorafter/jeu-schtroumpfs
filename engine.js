@@ -162,7 +162,23 @@
     const researchLedger=actor.research&&typeof actor.research==='object'?actor.research:null;
     const activeResearch=researchLedger&&Array.isArray(researchLedger.projects)?researchLedger.projects.find(project=>project&&project.id===researchLedger.activeProjectId):null;
     const researchProgress=activeResearch?(Number(eff.research)||0):0;
-    if(activeResearch&&researchProgress>0)activeResearch.progress=Math.max(0,Number(activeResearch.progress)||0)+researchProgress;
+    let completedResearchProjectId=null;
+    if(activeResearch&&researchProgress>0){
+      // Research progress is a bounded percentage. Completing a project is a
+      // durable ledger event; it must not keep accumulating past 100% or
+      // remain selected as an active workforce sink in later months.
+      activeResearch.progress=clamp(Math.max(0,Number(activeResearch.progress)||0)+researchProgress,0,100);
+      if(activeResearch.progress>=100){
+        activeResearch.progress=100;
+        activeResearch.completed=true;
+        completedResearchProjectId=activeResearch.id;
+        researchLedger.unlocks=Array.isArray(researchLedger.unlocks)?researchLedger.unlocks:[];
+        if(!researchLedger.unlocks.some(unlock=>(typeof unlock==='string'?unlock:unlock?.id)===activeResearch.id)){
+          researchLedger.unlocks.push({id:activeResearch.id,name:activeResearch.name||activeResearch.title||activeResearch.id});
+        }
+        researchLedger.activeProjectId=null;
+      }
+    }
     // Services give modest, visible benefits only when a resident is actually assigned.
     const moraleGain=services.kitchen*.7;
     actor.morale=clamp((actor.morale??70)+moraleGain,0,100);
@@ -212,7 +228,7 @@
       actor.fatigue=clamp((actor.fatigue||0)+load-(jobs.rest||0)*4,0,100);
     }
     if(!Array.isArray(actor.people))Object.keys(jobs||{}).forEach(k=>{activeJobCounts[k]=Math.max(0,Number(jobs[k])||0);});
-    return {jobs,effectiveJobs:eff,activeJobCounts,researchProgress,activeResearchProjectId:activeResearch?.id||null,foodProd,gardenFoodProd,gardenBonus,foodConsumed:actor.pop||0,woodProd,fibreProd,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
+    return {jobs,effectiveJobs:eff,activeJobCounts,researchProgress,activeResearchProjectId:activeResearch?.id||null,completedResearchProjectId,foodProd,gardenFoodProd,gardenBonus,foodConsumed:actor.pop||0,woodProd,fibreProd,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
   }
   // Shared housing progress rule: a home needs two actually active builders for each of its two work months.
   // Keep simultaneous narrative events instead of silently discarding every event
