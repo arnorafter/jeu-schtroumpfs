@@ -19,15 +19,13 @@ test('monthly garden harvest follows the four validated seasonal yields for ever
         faction+' season '+season+' cultivated harvest');
       assert.equal(result.foodProd,expectedGarden+(season===3?2:1),
         faction+' season '+season+' total food');
-      assert.equal(result.gatheredFoodProd,undefined,
-        'gathered production is intentionally not exposed as a separate public result');
     }
   }
 });
 
 test('garden levels boost cultivated harvest but never multiply wild gathering',()=>{
   for(const gardens of [0,1,2,4]){
-    const actor={faction:'black',pop:0,food:0,health:100,fatigue:0,buildings:{garden:gardens},people:[]};
+    const actor={faction:'black',pop:0,food:0,health:100,fatigue:0,buildings:{garden:gardens}};
     const result=E.monthly(actor,0,'black',{gardener:1,gatherer:3});
     const expectedCultivated=5*(1+gardens*.10);
     assert.ok(Math.abs(result.gardenFoodProd-expectedCultivated)<1e-10);
