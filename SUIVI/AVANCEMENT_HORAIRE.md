@@ -4599,3 +4599,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Render :** service statique `jeu-schtroumpfs`, déploiement `dep-dcpsnuk9v7es73fdplpg` en statut **LIVE**. Il sert le commit de suivi `2ed0394f728796cd359a5801fa44883bd3bb399c`, qui inclut le code V435 testé.
 - **Conclusion :** livraison V435 validée par les quatre workflows ; aucun échec sur le SHA code testé. Les déploiements intermédiaires sont désactivés automatiquement au profit du déploiement LIVE final.
 - **Avancement officiel :** inchangé ; aucun pourcentage ajouté. Bloc 1 reste ouvert ; Bloc 2 non commencé.
+
+
+## V436 — planche BD du carnet d'exploration · 29 décembre 2026
+- **État réel au démarrage :** dépôt public, droits push disponibles, branche publiée `develop/bloc1-v136`. Dernier commit de branche : `a6f213d0c3d261f1be089edebfd8145e77b17d94`. Historique V435 et livraison de continuité V141 relus. La carte Exploration possédait déjà les chemins réels, régions découvertes/inconnues, compagnons, itinéraires calculés, risques et expéditions actives.
+- **Tâche :** donner une entrée visuelle BD à cette carte sans remplacer ni simuler les données de jeu existantes.
+- **Livraison :** création de `assets/planche-exploration.svg`, quatre cases originales (départ, compagnon, découverte, retour). Intégration dans `index.html` au-dessus de la carte dynamique, avec légende précisant que destinations, chemins, risques et équipes proviennent de l'état réel du jeu.
+- **Fichiers modifiés :** `assets/planche-exploration.svg` (créé) ; `index.html` (intégration et CSS responsive).
+- **Commits :** illustration `144ac5110390ddff5bb68de78e3a8b78d5dfe75b` ; intégration `2c216020ca194ed9a298fb45ba782afa43bef089`.
+- **Contrôle source :** le bloc Exploration existant a été relu avant modification. Carte, graphe d'itinéraires, destinations, compagnons, réservations, expéditions et boutons restent présents sous la nouvelle planche. Aucun changement de règle économique, personnage, sauvegarde ou simulation.
+- **CI déclenchée par le push du commit d'intégration :** régressions #52551693055 ; recherche active #52551693056 ; provisions animales #52551692949 ; suite complète #52551693061. Tous doivent être vérifiés sur le SHA exact avant conclusion.
+- **Avancement officiel :** inchangé ; livraison visuelle d'une rubrique, pas clôture du Bloc 1. Bloc 2 non commencé.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
