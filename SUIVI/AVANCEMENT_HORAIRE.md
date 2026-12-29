@@ -1,3 +1,16 @@
+## V419 — annulation des expéditions IA dont le compagnon a perdu sa réservation · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` présente ; V418, `engine.js`, `animal_mission_lifecycle.test.js` et `animal_mission_duplicate_identity_contract.test.js` relus sur la branche.
+- **Défaut confirmé dans le moteur :** `advanceAIMissions()` vérifiait l'intégrité de l'équipe de villageois, mais pas la réservation du compagnon animal. Une expédition arrivée à échéance pouvait donc transférer ses ressources et terminer alors que le compagnon indiqué par `mission.animalId` était absent, disponible ou réservé par une autre mission.
+- **Correction moteur :** avant toute décision, progression ou résolution du retour, le moteur vérifie qu'un compagnon explicitement assigné correspond à une identité unique, non mise en quarantaine, dont `missionId` appartient toujours à l'expédition et qui n'est pas redevenu disponible. Si ce contrat est rompu, l'expédition est annulée sans récolte ni récompense ; les villageois encore réservés par cette mission sont libérés. La fonction de libération existante reste l'autorité pour le compagnon : une réservation appartenant à une autre mission ou une identité ambiguë n'est pas modifiée.
+- **Tests ajoutés :** `animal_mission_lifecycle.test.js` — réservation perdue, compagnon désormais détenu par une autre mission, identité dupliquée ambiguë. Les tests vérifient l'absence de récompense, la libération de l'équipe et la non-altération d'un compagnon appartenant à autrui ou ambigu.
+- **Fichiers code/test :** `engine.js`, `animal_mission_lifecycle.test.js`.
+- **Commits :** moteur `6e1a7fad478a621d82613850f8e86a99f35c8a23` ; tests `38558f590e033967d5651a7b3cef0680faad340d`.
+- **Validation automatisée :** workflows déclenchés sur le commit moteur #52475116583 (suite complète), #52475116276 (identité animale), #52475116350 (régressions Bloc 1), #52475116389 (identité mensuelle), #52475116343 (provisions animaux) ; nouveaux déclenchements sur le commit de tests #52475121993, #52475121959, #52475122045 et #52475122177. Au moment de cette entrée, les jobs sont encore en cours/queue ; aucun succès n'est revendiqué avant lecture des journaux et du statut final.
+- **Pourcentage officiel :** inchangé jusqu'à validation des workflows ; aucun pourcentage artificiellement augmenté.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et provisions non modifiées ; aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochain travail :** récupérer les résultats et journaux CI sur le SHA de tests, corriger tout échec éventuel, puis poursuivre les scénarios réels de cycle de vie des compagnons.
+
 ## V418 — validation CI finale et vérification des journaux · 29 décembre 2026
 
 - **État vérifié après la livraison :** branche `develop/bloc1-v136` présente ; suivi, moteur et tests relus directement sur la branche.
