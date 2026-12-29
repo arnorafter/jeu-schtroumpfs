@@ -36,6 +36,7 @@ test('AI workshop construction pauses without one active builder and completes a
   const done=E.advanceAIConstruction(a,1);
   assert.equal(done.completed,true);
   assert.equal(a.buildings.workshop,1);
+  assert.deepEqual(a.buildingCondition,{workshop:100},'completed AI buildings enter play at full condition immediately');
   assert.equal(a.construction,null);
 });
 
@@ -71,6 +72,7 @@ test('AI watchtower responds to low security and never spends materials it does 
   assert.equal(E.advanceAIConstruction(a,1).remaining,1);
   assert.equal(E.advanceAIConstruction(a,1).completed,true);
   assert.equal(a.buildings.watch,1);
+  assert.equal(a.buildingCondition.watch,100);
 });
 
 test('AI artisans are assigned to an existing workshop and produce tools through monthly economy',()=>{
@@ -88,4 +90,12 @@ test('AI does not start a second construction while one is already active',()=>{
   const result=E.startAIConstruction(a);
   assert.equal(result.reason,'construction_active');
   assert.equal(a.wood,30);
+});
+
+
+test('AI building completion preserves an explicit pre-existing condition record',()=>{
+ const a=village({construction:{id:'workshop',name:'Atelier',remaining:1,total:3},buildingCondition:{workshop:64}});
+ const done=E.advanceAIConstruction(a,1);
+ assert.equal(done.completed,true);
+ assert.equal(a.buildingCondition.workshop,64);
 });
