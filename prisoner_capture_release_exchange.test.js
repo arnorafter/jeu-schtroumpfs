@@ -243,3 +243,30 @@ test('reciprocal exchange refuses duplicate custody on the second side atomicall
     {ok:false,reason:'duplicate_prisoner_records'});
   assert.equal(JSON.stringify({blue,black}),before);
 });
+
+test('capture refuses an identity already used by a resident in the captor faction without mutation',()=>{
+  const captor=village('blue');
+  const owner=village('black',{people:[{id:'blue-resident-1',name:'Identité déjà présente'}]});
+  const before=JSON.stringify({captor,owner});
+  assert.deepEqual(E.resolveCapture(captor,owner,-30,7),{ok:false,reason:'identity_conflict'});
+  assert.equal(JSON.stringify({captor,owner}),before);
+});
+
+test('capture refuses an identity already present in either faction custody records without mutation',()=>{
+  const captor=village('blue',{prisoners:[{id:'black-captured-7-1',ownerFaction:'black'}]});
+  const owner=village('black',{people:[{name:'Habitant sans identifiant'}]});
+  const before=JSON.stringify({captor,owner});
+  assert.deepEqual(E.resolveCapture(captor,owner,-30,7),{ok:false,reason:'identity_conflict'});
+  assert.equal(JSON.stringify({captor,owner}),before);
+});
+
+test('capture refuses a resident identity that collides with an existing custody record on the target side',()=>{
+  const captor=village('blue');
+  const owner=village('black',{
+    people:[{id:'black-captured-7-1',name:'Habitant'}],
+    prisoners:[{id:'black-captured-7-1',ownerFaction:'black',captorFaction:'amazon'}]
+  });
+  const before=JSON.stringify({captor,owner});
+  assert.deepEqual(E.resolveCapture(captor,owner,-30,7),{ok:false,reason:'identity_conflict'});
+  assert.equal(JSON.stringify({captor,owner}),before);
+});
