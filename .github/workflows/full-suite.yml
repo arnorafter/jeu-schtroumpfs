@@ -44,3 +44,5 @@ jobs:
           name: bloc1-full-test-log
           path: full-suite.tap
           if-no-files-found: ignore
+
+# Monthly garden economy coverage is included in the repository-wide test suite.
