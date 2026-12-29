@@ -1267,8 +1267,6 @@
     return {launched:true,mission:result.mission,target:holder.faction,teamSize:result.team.length,provisions:result.cost.food};
   }
   function advanceAIRescueMission(actor,mission,context={},random=Math.random){
-    const holder=(context.factions||[]).find(v=>v&&v!==actor&&v.faction===mission.targetFaction&&Array.isArray(v.prisoners));
-    if(!holder)return {ok:false,reason:'rescue_target_unavailable',pending:true};
     const monthIndex=Number(context.monthIndex)||0;
     const freeTeam=()=>missionTeamIndexes(mission,actor).forEach(i=>{const p=actor.people[i];if(p&&p.missionId===mission.id)delete p.missionId;});
     // A rescue with an explicit team must retain every unique member reservation.
@@ -1287,6 +1285,8 @@
         return {ok:true,status:'completed',cancelled:true,reason:'invalid_rescue_team'};
       }
     }
+    const holder=(context.factions||[]).find(v=>v&&v!==actor&&v.faction===mission.targetFaction&&Array.isArray(v.prisoners));
+    if(!holder)return {ok:false,reason:'rescue_target_unavailable',pending:true};
     if(mission.status==='travelling'){
       mission.remaining=Math.max(0,(Number(mission.remaining)||0)-1);
       if(mission.remaining===0){mission.status='awaiting_patrol_decision';mission.arrivedMonth=monthIndex;}
