@@ -239,6 +239,20 @@ function advanceMissions(){
      }
      return;
    }
+   // A player expedition must retain its exact companion reservation until it returns.
+   // Cancel before weather, incidents, rewards or return fatigue can mutate the mission.
+   if(m.animalId!=null){
+     const matches=(state.animals||[]).filter(a=>a&&[a.id,a.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(m.animalId)));
+     const companion=matches.length===1?matches[0]:null;
+     const valid=!!companion&&!companion.identityConflict&&String(companion.missionId)===String(m.id)&&companion.available!==true;
+     if(!valid){
+       (m.team||[]).forEach(i=>{const person=state.people[i];if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
+       window.SmurfEngine.releaseAnimalFromMission(state,m.animalId,m.id);
+       state.missions=state.missions.filter(x=>x!==m);
+       addlog('Expédition annulée : compagnon absent ou réservation incohérente. Aucune ressource rapportée.');
+       return;
+     }
+   }
    if(m.retreating){m.remaining--;if(m.remaining<=0)finishMission(m);return;}
    const members=m.team.map(i=>state.people[i]).filter(Boolean);
    const avgSkill=members.length?members.reduce((s,p)=>s+(p.skill||1),0)/members.length:1;
