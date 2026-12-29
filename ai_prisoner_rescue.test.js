@@ -69,3 +69,15 @@ test('AI rescue with a lost team reservation is cancelled without releasing a pr
  assert.equal(owner.food,foodBefore);
  assert.equal(owner.lastAIAction.includes('annulé'),true);
 });
+test('AI rescue cancels a lost team reservation even while its detaining faction is unavailable',()=>{
+ const {owner,context}=pair();
+ const launched=E.planAIRescueMission(owner,context,()=>1);assert.equal(launched.launched,true);
+ const mission=launched.mission;const [first,second]=mission.team;
+ owner.people[first].missionId='another-mission';
+ const result=E.advanceAIRescueMission(owner,mission,{...context,factions:[owner]},()=>0);
+ assert.equal(result.cancelled,true);assert.equal(result.reason,'invalid_rescue_team');
+ assert.equal(mission.status,'completed');assert.equal(mission.cancelReason,'invalid_rescue_team');
+ assert.equal(owner.people[first].missionId,'another-mission');
+ assert.equal(owner.people[second].missionId,undefined);
+ assert.equal(owner.prisoners.length,0);
+});
