@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1280" role="img" aria-labelledby="t d">
+<title id="t">Le village, grande planche de BD interactive</title><desc id="d">Huit scènes illustrées présentent les maisons, les potagers, les réserves, l'atelier, la cuisine, l'infirmerie, la tour de guet et le départ en exploration.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bce7ef"/><stop offset="1" stop-color="#e9f2c8"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#9bd17e"/><stop offset="1" stop-color="#4f9a60"/></linearGradient>
+ <linearGradient id="mush" x2="0" y2="1"><stop stop-color="#fff5d8"/><stop offset="1" stop-color="#d9b879"/></linearGradient>
+ <style>
+ .frame{stroke:#243b31;stroke-width:9;stroke-linejoin:round}.ink{stroke:#263a31;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.bubble{fill:#fffdf1;stroke:#263a31;stroke-width:5}.caption{font: bold 22px system-ui;fill:#253a30}.tiny{font:bold 17px system-ui;fill:#253a30}.white{fill:#fff}
+ </style>
+</defs>
+<rect width="1000" height="1280" fill="#f7edcf"/>
+<g transform="translate(18 18)">
+ <g transform="translate(0 0)">
+  <rect width="474" height="300" rx="18" fill="url(#sky)" class="frame"/><path d="M0 220 Q110 170 220 222 T474 210 V300 H0" fill="url(#grass)"/>
+  <path d="M40 232 Q120 100 200 232 M260 235 Q340 80 440 235" fill="#5b9b61" stroke="#315d42" stroke-width="8"/>
+  <path d="M100 222 L100 145 L165 95 L230 145 L230 222Z" fill="url(#mush)" class="ink"/><path d="M78 150 Q165 20 252 150 Q165 177 78 150" fill="#d95d50" class="ink"/><rect x="145" y="175" width="38" height="47" rx="16" fill="#986947" class="ink"/>
+  <path d="M280 215 L280 165 L330 122 L380 165 L380 215Z" fill="#f5e7c2" class="ink"/><path d="M260 166 Q330 78 400 166 Q330 186 260 166" fill="#d96d5d" class="ink"/>
+  <ellipse cx="70" cy="210" rx="22" ry="12" fill="#fff"/><circle cx="64" cy="196" r="13" fill="#fff" class="ink"/><circle cx="83" cy="194" r="13" fill="#fff" class="ink"/><path d="M61 207 L61 231 M82 207 L82 231" class="ink" fill="none"/>
+  <path d="M270 50 Q330 22 397 50 L385 105 Q322 125 270 94Z" class="bubble"/><text x="333" y="76" text-anchor="middle" class="tiny">On agrandit</text><text x="333" y="98" text-anchor="middle" class="tiny">nos maisons !</text>
+ </g>
+ <g transform="translate(490 0)">
+  <rect width="474" height="300" rx="18" fill="url(#sky)" class="frame"/><path d="M0 220 Q110 180 230 215 T474 210 V300 H0" fill="url(#grass)"/>
+  <path d="M45 230 Q80 130 120 230 M370 230 Q405 115 450 230" fill="#55955a" stroke="#315d42" stroke-width="8"/>
+  <path d="M70 215 Q105 165 140 215 M145 220 Q185 150 220 220 M240 220 Q275 145 315 220 M325 220 Q360 165 400 220" fill="none" stroke="#4d8c46" stroke-width="13"/>
+  <g fill="#e7c85e" stroke="#4e7e43" stroke-width="4"><circle cx="105" cy="190" r="12"/><circle cx="183" cy="180" r="12"/><circle cx="280" cy="180" r="12"/><circle cx="365" cy="193" r="12"/></g>
+  <path d="M205 140 Q260 95 315 140 L302 170 L218 170Z" fill="#d96b58" class="ink"/><circle cx="260" cy="127" r="23" fill="#fff" class="ink"/><path d="M260 150 L260 206 M260 166 L232 188 M260 166 L290 186" class="ink" fill="none"/>
+  <path d="M25 35 Q95 8 168 35 L158 90 Q90 105 25 80Z" class="bubble"/><text x="96" y="60" text-anchor="middle" class="tiny">Les récoltes</text><text x="96" y="82" text-anchor="middle" class="tiny">poussent !</text>
+ </g>
+ <g transform="translate(0 316)">
+  <rect width="474" height="300" rx="18" fill="#d8e9dc" class="frame"/><path d="M0 220 Q110 180 240 220 T474 210 V300 H0" fill="#8ebd78"/>
+  <path d="M85 220 V105 L150 62 L215 105 V220Z" fill="#c6a879" class="ink"/><path d="M65 110 Q150 24 235 110" fill="#8d765b" class="ink"/><rect x="120" y="150" width="60" height="70" rx="8" fill="#73583e" class="ink"/>
+  <g fill="#d7a64e" stroke="#6b4c32" stroke-width="5"><path d="M255 208 L270 160 L390 160 L405 208Z"/><path d="M270 154 L390 154 L375 125 L285 125Z"/></g>
+  <path d="M285 120 Q320 92 350 120" fill="none" class="ink"/><circle cx="320" cy="92" r="23" fill="#fff" class="ink"/><path d="M320 115 L320 174 M320 135 L292 150 M320 135 L348 150" class="ink" fill="none"/>
+  <path d="M250 32 Q330 5 425 35 L410 92 Q330 108 250 78Z" class="bubble"/><text x="337" y="58" text-anchor="middle" class="tiny">Tout doit être</text><text x="337" y="80" text-anchor="middle" class="tiny">bien rangé !</text>
+ </g>
+ <g transform="translate(490 316)">
+  <rect width="474" height="300" rx="18" fill="#d7e7e7" class="frame"/><path d="M0 220 Q120 180 245 220 T474 210 V300 H0" fill="#85b77a"/>
+  <path d="M70 220 V140 L140 85 L210 140 V220Z" fill="#e4d3ad" class="ink"/><path d="M52 145 Q140 45 228 145" fill="#738a8d" class="ink"/><rect x="115" y="165" width="50" height="55" fill="#8b6545" class="ink"/>
+  <path d="M260 205 L300 115 L340 205 M300 115 L300 205 M260 155 L340 155" fill="none" stroke="#8a6547" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M365 220 L365 150 L425 150 L425 220" fill="#d9b879" class="ink"/><path d="M350 150 L395 105 L440 150" fill="#9d6652" class="ink"/>
+  <circle cx="295" cy="90" r="22" fill="#fff" class="ink"/><path d="M295 112 L295 165 M295 130 L270 148 M295 130 L320 148" class="ink" fill="none"/>
+  <path d="M18 30 Q90 8 165 32 L155 90 Q85 108 18 78Z" class="bubble"/><text x="91" y="57" text-anchor="middle" class="tiny">On répare</text><text x="91" y="79" text-anchor="middle" class="tiny">ensemble !</text>
+ </g>
+ <g transform="translate(0 632)">
+  <rect width="474" height="300" rx="18" fill="#f4dfb8" class="frame"/><path d="M0 220 Q110 180 240 220 T474 210 V300 H0" fill="#91bd78"/>
+  <path d="M100 220 V135 L170 78 L240 135 V220Z" fill="#e9d8b5" class="ink"/><path d="M78 140 Q170 42 262 140" fill="#d5a45c" class="ink"/><rect x="145" y="165" width="50" height="55" fill="#8e5e3d" class="ink"/>
+  <path d="M270 214 Q300 140 365 214" fill="#c77d45" class="ink"/><path d="M280 160 Q320 95 360 160" fill="#fff0d4" class="ink"/><path d="M320 100 L320 60" class="ink" fill="none"/><path d="M320 60 Q355 42 366 68" fill="none" stroke="#b94f45" stroke-width="8"/>
+  <circle cx="300" cy="130" r="22" fill="#fff" class="ink"/><path d="M300 152 L300 202 M300 168 L276 185 M300 168 L324 185" class="ink" fill="none"/>
+  <path d="M24 28 Q95 5 172 30 L160 90 Q92 106 24 77Z" class="bubble"/><text x="98" y="55" text-anchor="middle" class="tiny">Le repas est</text><text x="98" y="77" text-anchor="middle" class="tiny">prêt !</text>
+ </g>
+ <g transform="translate(490 632)">
+  <rect width="474" height="300" rx="18" fill="#f4dce0" class="frame"/><path d="M0 220 Q120 180 240 220 T474 210 V300 H0" fill="#8dbd79"/>
+  <path d="M75 220 V132 L145 72 L215 132 V220Z" fill="#f5e8ce" class="ink"/><path d="M55 136 Q145 35 235 136" fill="#c97b89" class="ink"/><rect x="122" y="164" width="48" height="56" fill="#8d634b" class="ink"/>
+  <path d="M275 210 Q300 150 355 210" fill="#c1d5bc" class="ink"/><path d="M300 160 Q320 120 340 160" fill="#70a65f" class="ink"/><path d="M320 150 L320 115" stroke="#4f8d4e" stroke-width="7"/>
+  <circle cx="285" cy="112" r="22" fill="#fff" class="ink"/><path d="M285 134 L285 190 M285 150 L260 170 M285 150 L310 170" class="ink" fill="none"/><path d="M262 90 Q280 58 306 88" fill="none" stroke="#b85c73" stroke-width="9"/>
+  <path d="M260 30 Q340 5 438 32 L423 90 Q345 108 260 78Z" class="bubble"/><text x="348" y="57" text-anchor="middle" class="tiny">On prend soin</text><text x="348" y="79" text-anchor="middle" class="tiny">des blessés.</text>
+ </g>
+ <g transform="translate(0 948)">
+  <rect width="474" height="300" rx="18" fill="#dce8f1" class="frame"/><path d="M0 220 Q120 180 245 220 T474 210 V300 H0" fill="#8ab878"/>
+  <path d="M150 220 V70 L195 25 L240 70 V220Z" fill="#b9c9cc" class="ink"/><path d="M130 75 L195 8 L260 75" fill="#75878c" class="ink"/><rect x="180" y="120" width="30" height="45" fill="#7b624a" class="ink"/>
+  <path d="M285 220 L310 150 L335 220" fill="#688f68" class="ink"/><path d="M335 220 L365 130 L395 220" fill="#5a875d" class="ink"/>
+  <circle cx="90" cy="150" r="22" fill="#fff" class="ink"/><path d="M90 172 L90 220 M90 185 L65 205 M90 185 L115 205" class="ink" fill="none"/>
+  <path d="M20 28 Q95 5 165 30 L155 90 Q85 108 20 78Z" class="bubble"/><text x="92" y="56" text-anchor="middle" class="tiny">Je veille sur</text><text x="92" y="78" text-anchor="middle" class="tiny">le village !</text>
+ </g>
+ <g transform="translate(490 948)">
+  <rect width="474" height="300" rx="18" fill="#cce4d0" class="frame"/><path d="M0 220 Q110 180 245 220 T474 210 V300 H0" fill="#6fa86c"/>
+  <path d="M25 220 Q80 95 145 220 M320 220 Q380 80 455 220" fill="#397b4c" stroke="#285b3e" stroke-width="9"/>
+  <path d="M165 220 L215 130 L265 220" fill="#b8a47a" class="ink"/><path d="M180 190 L215 150 L250 190" fill="#8a7858" class="ink"/>
+  <path d="M205 130 Q240 65 275 130" fill="#fff" class="ink"/><circle cx="238" cy="110" r="22" fill="#fff" class="ink"/><path d="M238 132 L238 190 M238 150 L212 170 M238 150 L264 170" class="ink" fill="none"/>
+  <path d="M20 28 Q100 5 180 30 L165 90 Q90 108 20 78Z" class="bubble"/><text x="100" y="56" text-anchor="middle" class="tiny">La forêt nous</text><text x="100" y="78" text-anchor="middle" class="tiny">attend !</text>
+ </g>
+</g></svg>
