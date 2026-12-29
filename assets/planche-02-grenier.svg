@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="t d">
+<title id="t">Planche 2 — Le grenier après la tempête</title><desc id="d">Quatre cases racontent la tempête, l'inventaire des réserves, le besoin de planches pour réparer le grenier et la décision de protéger les provisions avant l'hiver.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6da9d2"/><stop offset="1" stop-color="#e6e9c2"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#c88a48"/><stop offset="1" stop-color="#704326"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#70d5ff"/><stop offset="1" stop-color="#0879c7"/></linearGradient>
+ <linearGradient id="charcoal" x2="0" y2="1"><stop stop-color="#57575e"/><stop offset="1" stop-color="#17191e"/></linearGradient>
+ <linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#a8d66f"/><stop offset="1" stop-color="#3d8147"/></linearGradient>
+ <pattern id="grain" width="18" height="12" patternUnits="userSpaceOnUse"><path d="M0 5 Q6 0 12 5 T24 5" fill="none" stroke="#573a24" stroke-width="1.5" opacity=".3"/></pattern>
+ <g id="hat"><path d="M-39 4 Q-27-42 0-48 Q28-42 39 4Z" fill="#fff" stroke="#26343a" stroke-width="4"/><path d="M-43 4 Q0-9 43 4 Q32 19 0 18 Q-32 18-43 4Z" fill="#f3f5ef" stroke="#26343a" stroke-width="4"/></g>
+ <g id="blueGuy" stroke="#24333a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-22 136 L-29 174 Q-15 184-2 171 L2 137 M12 137 L20 174 Q35 181 40 168 L27 134" fill="url(#blue)"/>
+  <path d="M-27 83 Q-58 94-65 122 Q-58 136-46 121 L-20 104 M27 83 Q59 92 66 117 Q62 132 48 120 L22 102" fill="url(#blue)"/>
+  <path d="M-30 90 Q0 104 30 90 L26 143 L-25 143Z" fill="#fff"/>
+  <ellipse cx="0" cy="68" rx="38" ry="43" fill="url(#blue)"/>
+  <ellipse cx="-13" cy="58" rx="9" ry="13" fill="#fff"/><ellipse cx="13" cy="58" rx="9" ry="13" fill="#fff"/>
+  <ellipse cx="-10" cy="60" rx="4" ry="6" fill="#17232b" stroke="none"/><ellipse cx="15" cy="60" rx="4" ry="6" fill="#17232b" stroke="none"/>
+  <path d="M-1 72 Q11 64 22 73 Q13 86-2 82 Q-10 79-1 72Z" fill="#117fc2"/>
+  <path d="M-10 96 Q0 103 11 95" fill="none" stroke="#713b40" stroke-width="3"/>
+  <use href="#hat" transform="translate(0 21)"/>
+ </g>
+ <g id="blackGuy" stroke="#101419" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-22 136 L-29 174 Q-15 184-2 171 L2 137 M12 137 L20 174 Q35 181 40 168 L27 134" fill="url(#charcoal)"/>
+  <path d="M-27 83 Q-58 94-65 122 Q-58 136-46 121 L-20 104 M27 83 Q59 92 66 117 Q62 132 48 120 L22 102" fill="url(#charcoal)"/>
+  <path d="M-30 90 Q0 104 30 90 L26 143 L-25 143Z" fill="#f2eee3"/>
+  <ellipse cx="0" cy="68" rx="38" ry="43" fill="url(#charcoal)"/>
+  <ellipse cx="-13" cy="58" rx="9" ry="13" fill="#fff"/><ellipse cx="13" cy="58" rx="9" ry="13" fill="#fff"/>
+  <ellipse cx="-10" cy="60" rx="4" ry="6" fill="#10151a" stroke="none"/><ellipse cx="15" cy="60" rx="4" ry="6" fill="#10151a" stroke="none"/>
+  <path d="M-1 72 Q11 64 22 73 Q13 86-2 82 Q-10 79-1 72Z" fill="#25292d"/>
+  <path d="M-10 96 Q0 91 11 96" fill="none" stroke="#e8b3a1" stroke-width="3"/>
+  <path d="M-39 105 Q0 120 39 105 L33 129 Q0 145-33 129Z" fill="#8b5a35"/>
+  <use href="#hat" transform="translate(0 21)"/>
+ </g>
+ <g id="girl" stroke="#263b32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-22 136 L-29 174 Q-15 184-2 171 L2 137 M12 137 L20 174 Q35 181 40 168 L27 134" fill="url(#blue)"/>
+  <path d="M-27 83 Q-58 94-65 122 Q-58 136-46 121 L-20 104 M27 83 Q59 92 66 117 Q62 132 48 120 L22 102" fill="url(#blue)"/>
+  <path d="M-30 90 Q0 104 30 90 L26 143 L-25 143Z" fill="url(#leaf)"/>
+  <path d="M-43 34 Q-57-7-22-25 Q8-43 34-18 Q58 4 38 66 L26 91 Q8 45-18 50 L-37 83Z" fill="#c85e32"/>
+  <ellipse cx="0" cy="68" rx="36" ry="42" fill="url(#blue)"/>
+  <ellipse cx="-13" cy="58" rx="9" ry="13" fill="#fff"/><ellipse cx="13" cy="58" rx="9" ry="13" fill="#fff"/>
+  <ellipse cx="-10" cy="60" rx="4" ry="6" fill="#17232b" stroke="none"/><ellipse cx="15" cy="60" rx="4" ry="6" fill="#17232b" stroke="none"/>
+  <path d="M-1 72 Q11 64 22 73 Q13 86-2 82 Q-10 79-1 72Z" fill="#117fc2"/>
+  <path d="M-10 96 Q0 103 11 95" fill="none" stroke="#713b40" stroke-width="3"/>
+  <path d="M-36 25 Q-25-38 0-45 Q28-40 38 25Z" fill="#fff"/><path d="M-43 24 Q0 10 43 24 Q32 38 0 37 Q-33 37-43 24Z" fill="#f3f5ef"/>
+ </g>
+ <g id="papa" stroke="#26333a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-22 136 L-29 174 Q-15 184-2 171 L2 137 M12 137 L20 174 Q35 181 40 168 L27 134" fill="url(#blue)"/>
+  <path d="M-27 83 Q-58 94-65 122 Q-58 136-46 121 L-20 104 M27 83 Q59 92 66 117 Q62 132 48 120 L22 102" fill="url(#blue)"/>
+  <path d="M-30 90 Q0 104 30 90 L26 143 L-25 143Z" fill="#e63c34"/>
+  <ellipse cx="0" cy="68" rx="38" ry="43" fill="url(#blue)"/>
+  <ellipse cx="-13" cy="58" rx="9" ry="13" fill="#fff"/><ellipse cx="13" cy="58" rx="9" ry="13" fill="#fff"/>
+  <ellipse cx="-10" cy="60" rx="4" ry="6" fill="#17232b" stroke="none"/><ellipse cx="15" cy="60" rx="4" ry="6" fill="#17232b" stroke="none"/>
+  <path d="M-1 74 Q11 66 22 75 Q13 86-2 83Z" fill="#117fc2"/>
+  <path d="M-29 78 Q0 105 29 78 Q25 123 0 132 Q-26 121-29 78Z" fill="#fff" stroke="#d4d0c4" stroke-width="3"/>
+  <path d="M-37 30 Q-30-30 0-43 Q34-39 39 29 Q8 42-37 30Z" fill="#d92725"/><path d="M-42 28 Q0 13 43 28 Q34 43 0 42 Q-34 42-42 28Z" fill="#e7352e"/>
+ </g>
+ <g id="cloud"><path d="M0 38 Q-8 9 20 7 Q30-17 55 0 Q83-10 90 18 Q120 20 112 46Z" fill="#596b78" opacity=".85"/><path d="M25 51 L15 70 M62 50 L52 70 M92 48 L83 68" stroke="#d8e6ee" stroke-width="5"/></g>
+</defs>
+<rect width="1200" height="900" fill="#182c28"/>
+<!-- panel 1 -->
+<g><rect x="8" y="8" width="584" height="432" rx="18" fill="url(#sky)" stroke="#101c20" stroke-width="12"/>
+ <path d="M8 320 Q130 260 250 319 T592 300 V440 H8Z" fill="#609b55"/>
+ <g fill="#3c7544"><path d="M35 325V95 Q92 112 105 185 Q65 170 35 325Z"/><path d="M555 322V85 Q498 112 482 190 Q520 170 555 322Z"/></g>
+ <use href="#cloud" transform="translate(420 34) scale(1.05)"/>
+ <path d="M255 322 L270 160 L405 91 L530 166 L548 322Z" fill="#d8bd8b" stroke="#63452f" stroke-width="8"/>
+ <path d="M235 170 L389 58 L550 166 L532 190 L390 104 L268 198Z" fill="#c85d3e" stroke="#63452f" stroke-width="8"/>
+ <path d="M315 324V237 Q386 177 459 238 V324Z" fill="#523927" stroke="#39281e" stroke-width="8"/>
+ <path d="M250 185 L332 133 L371 176 L306 237 M426 131 L495 195 L463 230 L405 173" stroke="#81512e" stroke-width="15" fill="none"/>
+ <path d="M290 327 L365 286 L425 325 L474 291" stroke="#9b6537" stroke-width="17" fill="none"/>
+ <g fill="#f0d7a4"><ellipse cx="140" cy="365" rx="45" ry="17"/><ellipse cx="205" cy="378" rx="55" ry="16"/></g>
+ <g transform="translate(138 206) scale(1.12)"><use href="#blueGuy"/><path d="M-25 95 Q0 112 25 95 L22 141 L-23 141Z" fill="#e34335" stroke="#722d25" stroke-width="4"/></g>
+ <g fill="#fffdf3" stroke="#1b2b30" stroke-width="5"><path d="M22 18 Q110-1 200 22 Q230 60 196 98 Q123 119 61 88 L34 112 L40 77 Q7 53 22 18Z"/></g>
+ <g fill="#24323a" font-family="Georgia,serif" font-size="25" font-weight="700" text-anchor="middle"><text x="116" y="49">La tempête a</text><text x="116" y="78">frappé le grenier !</text></g>
+ <text x="24" y="418" fill="#fff" font-family="Georgia,serif" font-size="18" font-weight="700">1 — Le lendemain matin</text>
+</g>
+<!-- panel 2 -->
+<g><rect x="608" y="8" width="584" height="432" rx="18" fill="url(#sky)" stroke="#101c20" stroke-width="12"/>
+ <path d="M608 315 Q740 264 870 319 T1192 302 V440 H608Z" fill="#6ba35c"/>
+ <g fill="#c65b3b" stroke="#69432e" stroke-width="6"><path d="M640 205V123 L700 72 L760 123 V205Z"/><path d="M620 126 Q700 42 780 126Z"/><path d="M1040 211V132 L1098 83 L1158 132 V211Z"/><path d="M1020 135 Q1098 53 1178 135Z"/></g>
+ <g transform="translate(770 197) scale(.93)"><use href="#blueGuy"/><circle cx="-13" cy="58" r="13" fill="none" stroke="#283c45" stroke-width="4"/><circle cx="13" cy="58" r="13" fill="none" stroke="#283c45" stroke-width="4"/><path d="M0 58H0" stroke="#283c45" stroke-width="4"/></g>
+ <g transform="translate(930 204) scale(.92)"><use href="#girl"/></g>
+ <g transform="translate(1080 204) scale(.88)"><use href="#blackGuy"/></g>
+ <path d="M715 300 L812 270 L876 303 L812 340Z" fill="#c58b4c" stroke="#60452e" stroke-width="6"/>
+ <path d="M742 294 L785 281 L822 296 L780 311Z" fill="#e6c77e"/>
+ <g fill="#fffdf3" stroke="#1b2b30" stroke-width="5"><path d="M710 18 Q804-3 914 20 Q950 53 919 94 Q830 115 748 88 L720 110 L727 78 Q695 52 710 18Z"/></g>
+ <g fill="#24323a" font-family="Georgia,serif" font-size="24" font-weight="700" text-anchor="middle"><text x="814" y="48">Il faut compter</text><text x="814" y="77">ce qu'il nous reste.</text></g>
+ <text x="625" y="418" fill="#fff" font-family="Georgia,serif" font-size="18" font-weight="700">2 — On fait l'inventaire</text>
+</g>
+<!-- panel 3 -->
+<g><rect x="8" y="458" width="584" height="434" rx="18" fill="#d8e9d1" stroke="#101c20" stroke-width="12"/>
+ <path d="M8 760 Q160 705 300 754 T592 747 V892 H8Z" fill="#6c9e57"/>
+ <path d="M8 590 L180 505 L315 574 L315 785 L8 785Z" fill="#a96c3c" stroke="#5d3b27" stroke-width="8"/>
+ <path d="M25 612 L168 535 L285 593 M22 660 L162 580 L289 640 M25 708 L162 630 L289 690" stroke="#e0aa63" stroke-width="12"/>
+ <g transform="translate(155 676) scale(.92)"><use href="#blueGuy"/></g>
+ <g transform="translate(405 690) scale(.8)"><use href="#blueGuy"/></g>
+ <g transform="translate(510 690) scale(.72)"><use href="#girl"/></g>
+ <path d="M185 807 L302 747 L360 774 L244 839Z" fill="url(#wood)" stroke="#563720" stroke-width="6"/>
+ <path d="M225 811 L332 756" stroke="#e2b474" stroke-width="5"/>
+ <g fill="#fffdf3" stroke="#1b2b30" stroke-width="5"><path d="M28 470 Q133 449 266 472 Q306 509 274 550 Q169 573 66 544 L39 568 L47 536 Q14 508 28 470Z"/></g>
+ <g fill="#24323a" font-family="Georgia,serif" font-size="22" font-weight="700" text-anchor="middle"><text x="153" y="500">Je peux réparer</text><text x="153" y="528">la porte, mais il</text><text x="153" y="556">manque des planches.</text></g>
+ <text x="24" y="870" fill="#fff" font-family="Georgia,serif" font-size="18" font-weight="700">3 — Le menuisier évalue les dégâts</text>
+</g>
+<!-- panel 4 -->
+<g><rect x="608" y="458" width="584" height="434" rx="18" fill="url(#sky)" stroke="#101c20" stroke-width="12"/>
+ <path d="M608 760 Q745 710 882 760 T1192 745 V892 H608Z" fill="#5b9852"/>
+ <g fill="#c95c3b" stroke="#69432e" stroke-width="6"><path d="M1000 762V610 L1080 540 L1160 610 V762Z"/><path d="M980 615 Q1080 500 1180 615Z"/></g>
+ <path d="M1037 755V667 Q1080 627 1123 667 V755Z" fill="#6a452d" stroke="#422b20" stroke-width="6"/>
+ <g transform="translate(785 685) scale(1.06)"><use href="#papa"/></g>
+ <g transform="translate(980 744) scale(.57)"><use href="#blueGuy"/></g>
+ <g transform="translate(1135 746) scale(.57)"><use href="#blackGuy"/></g>
+ <g fill="#fffdf3" stroke="#1b2b30" stroke-width="5"><path d="M654 470 Q772 447 909 470 Q949 509 914 556 Q811 578 694 547 L665 574 L674 538 Q640 509 654 470Z"/></g>
+ <g fill="#24323a" font-family="Georgia,serif" font-size="23" font-weight="700" text-anchor="middle"><text x="800" y="500">Priorité aux réserves</text><text x="800" y="529">avant l'hiver !</text></g>
+ <text x="625" y="870" fill="#fff" font-family="Georgia,serif" font-size="18" font-weight="700">4 — Une décision pour le village</text>
+</g>
+</svg>
