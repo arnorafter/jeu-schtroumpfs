@@ -505,8 +505,8 @@
       const hasInvalidMissionTeam=container=>Array.isArray(container?.missions)&&container.missions.some(mission=>mission&&mission.team!==undefined&&!Array.isArray(mission.team));
       if(hasInvalidMissionTeam(state))return {ok:false,reason:'invalid_mission_team'};
       if((state.ai||[]).some(hasInvalidMissionTeam))return {ok:false,reason:'invalid_ai_mission_team'};
-      if(state.buildingCondition!==undefined&&(!state.buildingCondition||typeof state.buildingCondition!=='object'||Array.isArray(state.buildingCondition)||Object.values(state.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value))))return {ok:false,reason:'invalid_building_condition'};
-      if((state.ai||[]).some(faction=>faction&&faction.buildingCondition!==undefined&&(!faction.buildingCondition||typeof faction.buildingCondition!=='object'||Array.isArray(faction.buildingCondition)||Object.values(faction.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value)))))return {ok:false,reason:'invalid_ai_building_condition'};
+      if(state.buildingCondition!==undefined&&(!state.buildingCondition||typeof state.buildingCondition!=='object'||Array.isArray(state.buildingCondition)||Object.values(state.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value)||value<0||value>100)))return {ok:false,reason:'invalid_building_condition'};
+      if((state.ai||[]).some(faction=>faction&&faction.buildingCondition!==undefined&&(!faction.buildingCondition||typeof faction.buildingCondition!=='object'||Array.isArray(faction.buildingCondition)||Object.values(faction.buildingCondition).some(value=>typeof value!=='number'||!Number.isFinite(value)||value<0||value>100))))return {ok:false,reason:'invalid_ai_building_condition'};
       migrateResearchState(state);
       (state.ai||[]).forEach(migrateResearchState);
       migrateBuildingCondition(state);
