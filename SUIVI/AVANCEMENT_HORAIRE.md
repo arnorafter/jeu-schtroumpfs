@@ -4523,3 +4523,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation :** présence de la planche SVG, du lien image dans le rendu du village et des huit zones interactives vérifiées sur la branche. Aucun test automatisé moteur revendiqué pour cette livraison CSS/SVG ; déploiement à confirmer après commit du journal.
 - **Coût :** aucune dépense, aucune activation de facturation, aucun changement de moyen de paiement.
 - **Suite prioritaire :** remplacer les listes/cartes de Construction, Exploration, Habitants, Diplomatie, Recherche, Bilan et Chronique par des planches BD dédiées, avec cases cliquables et dialogues illustrés, sans perdre les contrôles ni les informations utiles.
+
+
+
+## V432 — habitants présentés en cases de BD · 29 décembre 2026
+- **Périmètre :** Bloc 1 — Personnages et économie ; aucune règle économique ni donnée de sauvegarde modifiée.
+- **État initial :** l'onglet Habitants affichait une liste de fiches de gestion classiques. Chaque fiche contenait les affectations, traits, compétences, santé, fatigue et statut de mission.
+- **Modification :** les fiches des habitants sont maintenant présentées comme des cases de BD avec un cartouche de dialogue adapté à leur état (expédition, repos forcé, repos ou activité). Les informations et contrôles existants sont conservés : affectation de métier, édition des traits, compétences, état de santé, fatigue et mission. Le style est responsive et utilise les mêmes contours, bulles et fonds que la planche du village.
+- **Fichier modifié :** `index.html`.
+- **Contrôles de cohérence effectués :** le rendu contient toujours les appels `assign(i, value)` et `assignTrait(i, trait, checked)` ; le panneau de personnages contient toujours la liste des 11 postes et les détails de compétences/santé/fatigue. Le changement est limité au balisage de présentation et au CSS.
+- **Tests GitHub Actions :** lancés sur le commit exact `f9f5f70fd160fb4070c9d5e62e74e79ed551f10d` après modification de `index.html`. Résultats en attente à l'heure de cette entrée : workflow Bloc 1 régressions #52541212451 ; suite complète #52541212271 ; validation recherche active #52541212266 SUCCESS ; provisions des animaux en expédition #52541212323 SUCCESS. Le statut final des deux suites principales sera ajouté après lecture des journaux.
+- **Déploiement :** Render LIVE pour le commit `f9f5f70fd160fb4070c9d5e62e74e79ed551f10d`, déploiement `dep-dcps6e7b9u1s738uo9lg`.
+- **Avancement officiel :** inchangé ; les autres rubriques ne sont pas encore toutes converties en planches BD dédiées.
+- **Coût :** aucune dépense, aucune activation de facturation, aucun changement de paiement.
+- **Prochaine priorité :** transformer la rubrique Construction en séquence BD illustrée avec étapes de chantier et choix cliquables, puis Exploration, Relations, Recherche et Chronique, sans perdre les fonctions.
