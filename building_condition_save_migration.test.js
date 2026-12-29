@@ -165,3 +165,29 @@ test('multi-level gardens and their condition survive player and AI save/reload 
   assert.deepEqual(loaded.state.buildingCondition,state.buildingCondition);
   assert.deepEqual(loaded.state.ai.map(f=>f.buildingCondition),state.ai.map(f=>f.buildingCondition));
 });
+
+
+test('serializer rejects invalid player building condition before a save can be written',()=>{
+  for(const value of [null,[],{garden:'74'},{garden:-1},{garden:101},{garden:NaN}]){
+    const result=E.serializeSaveState({people:[],missions:[],buildings:{garden:1},buildingCondition:value,ai:[]});
+    assert.equal(result.ok,false);
+    assert.equal(result.reason,'invalid_building_condition');
+  }
+});
+
+test('serializer rejects invalid AI building condition before a save can be written',()=>{
+  for(const value of [null,[],{garden:'74'},{garden:-1},{garden:101},{garden:Infinity}]){
+    const result=E.serializeSaveState({people:[],missions:[],buildings:{garden:1},ai:[{people:[],missions:[],buildings:{garden:1},buildingCondition:value}]});
+    assert.equal(result.ok,false);
+    assert.equal(result.reason,'invalid_ai_building_condition');
+  }
+});
+
+test('invalid building condition never overwrites an existing local save',()=>{
+  let stored='previous-valid-save';
+  const storage={getItem(){return stored;},setItem(key,value){stored=value;}};
+  const result=E.writeSaveToStorage(()=>storage,{people:[],missions:[],buildings:{garden:1},buildingCondition:{garden:101},ai:[]});
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,'invalid_building_condition');
+  assert.equal(stored,'previous-valid-save');
+});
