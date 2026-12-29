@@ -53,3 +53,19 @@ test('advanceAIMissions dispatches autonomous rescue missions through arrival, r
  assert.equal(owner.people.filter(p=>p.id==='blue-captive').length,1);
  assert.ok(owner.lastAIAction.includes('rentré')||owner.lastAIAction.includes('rentrée'));
 });
+
+test('AI rescue with a lost team reservation is cancelled without releasing a prisoner or foreign reservation',()=>{
+ const {owner,holder,context}=pair();
+ const launched=E.planAIRescueMission(owner,context,()=>1);assert.equal(launched.launched,true);
+ const mission=launched.mission;const [first,second]=mission.team;
+ owner.people[first].missionId='another-mission';
+ const foodBefore=owner.food;const prisonerBefore=holder.prisoners.length;
+ E.advanceAIMissions(owner,context,()=>0);
+ assert.equal(owner.missions.includes(mission),false);
+ assert.equal(mission.status,'completed');assert.equal(mission.cancelReason,'invalid_rescue_team');
+ assert.equal(owner.people[first].missionId,'another-mission');
+ assert.equal(owner.people[second].missionId,undefined);
+ assert.equal(holder.prisoners.length,prisonerBefore);
+ assert.equal(owner.food,foodBefore);
+ assert.equal(owner.lastAIAction.includes('annulé'),true);
+});
