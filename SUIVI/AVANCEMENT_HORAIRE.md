@@ -4862,3 +4862,20 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Suite complète :** run #452, ID `52636449641`, job `full-node-test-suite` ID `162887280699` : **SUCCESS**, **578 tests réussis, 0 échec, 0 annulé, 0 ignoré**.
 - **Correspondance SHA :** les journaux des deux jobs confirment le checkout de `develop/bloc1-v136` sur le SHA exact `be8ad2f2ef52d6049166113d635be8dcc6fa5989`, qui inclut la correction du sérialiseur et les trois tests ajoutés.
 - **Conclusion :** validation ciblée et suite complète réussies ; la correction est vérifiée sur le commit livré. Avancement officiel inchangé ; Bloc 1 ouvert ; Bloc 2 non commencé.
+
+
+## V449 — couverture de l'économie mensuelle des potagers · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136` ; permissions de lecture/écriture confirmées. Dernier commit au démarrage : `ae146e50865ae6977251f9f8b77e21bbb2147e50`. Le journal horaire a été relu. `SUIVI/CONTINUITE.md` est absent (404) ; aucune continuité manquante n'a été reconstituée par supposition.
+- **Audit du moteur :** `engine.js` expose `monthly()`. Le calcul existant applique les rendements saisonniers `[5,6,3,1]`, le bonus de 10 % par niveau de potager à la seule récolte cultivée et le bonus printanier Amazones de `0.33` par jardinier avant le multiplicateur de potager. La cueillette reste indépendante. Ces paramètres validés ont été conservés ; aucun changement de production ou de coût n'a été apporté au moteur.
+- **Tests ajoutés :** nouveau fichier `monthly_garden_economy.test.js`, avec deux contrats : 12 combinaisons faction/saison (bleus, noirs, Amazones × quatre saisons) et contrôle du bonus par niveau (0, 1, 2, 4) sans multiplication de la cueillette.
+- **Correction du test pendant l'exécution :** les premiers essais ont utilisé par erreur `people: []`, ce qui active le chemin de calcul basé sur les résidents et ignore le tableau de postes. Les journaux du run #453 ont montré les deux échecs attendus de ce montage de test. Le test a été corrigé pour omettre `people` et exercer le chemin historique par postes ; les runs finaux ci-dessous valident le test corrigé. Les runs intermédiaires échoués ne sont pas masqués.
+- **Fichiers modifiés :** `monthly_garden_economy.test.js`, `.github/workflows/bloc1-regressions.yml`, `.github/workflows/full-suite.yml`. Aucun changement de `engine.js`.
+- **Commits :** ajout initial du test `4a8727d33d3c40b6bfa417387ca2c93f3c462744`, correction de l'assertion `de0cc91ebecdccefff0eafdc2bb4991ffc69e6ce`, correction du chemin de simulation `76146b2e60a883a3e3d2a942fe894ef649fab737`, intégration du nouveau test dans le workflow ciblé `a36a1a0629260c264835a26bd6800fd6cffe69aa`, harmonisation des déclencheurs `353380ecce94972f4de52c874daed61266b9498a`, puis commit final testé `3b5a00c2ae61c16c206e3a51c0da464a78af1742`.
+- **CI sur le même SHA exact `3b5a00c2ae61c16c206e3a51c0da464a78af1742` :**
+  - Bloc 1 run #615, ID `52639995781`, job `legacy-rest-regressions` ID `162899140315` : **SUCCESS**, 348 tests réussis, 0 échec, 0 annulé, 0 ignoré.
+  - Suite complète run #456, ID `52639995751`, job `full-node-test-suite` ID `162899139884` : **SUCCESS**, 580 tests réussis, 0 échec, 0 annulé, 0 ignoré.
+  - Les journaux de ces deux jobs confirment l'exécution des deux nouveaux tests et les résultats ci-dessus. Les deux workflows ont checkout la branche publiée et le SHA exact indiqué.
+- **Avancement officiel :** inchangé. Cette couverture de tests valide les règles existantes, mais ne clôt pas le travail sur les personnages et l'économie. Bloc 1 ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** tester les stocks et plafonds alimentaires sur des séquences de 12 mois avec production, consommation et entrepôt, puis étendre aux trois factions sans changer les coefficients validés.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
