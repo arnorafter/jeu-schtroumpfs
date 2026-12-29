@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+<title id="title">Le chantier du village — planche de bande dessinée</title><desc id="desc">Cinq scènes illustrent la préparation des matériaux, le choix du chantier, le travail des bâtisseurs, la progression et l'ouverture du bâtiment.</desc>
+<defs><style>
+.ink{stroke:#243b30;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.panel{fill:#fff9e8;stroke:#243b30;stroke-width:8}.blue{fill:#4da6dc}.hat{fill:#fff}.skin{fill:#8ccef0}.blackskin{fill:#41434a}.copper{fill:#c77a45}.wood{fill:#a97642}.bubble{fill:#fff;stroke:#243b30;stroke-width:4}.txt{font-family:system-ui,sans-serif;fill:#243b30;font-weight:900}.caption{font-size:23px}.small{font-size:17px}
+</style></defs>
+<rect width="960" height="620" fill="#e9efd8"/>
+<g>
+<rect class="panel" x="12" y="12" width="300" height="290" rx="18"/><rect class="panel" x="330" y="12" width="300" height="290" rx="18"/><rect class="panel" x="648" y="12" width="300" height="290" rx="18"/><rect class="panel" x="170" y="318" width="300" height="290" rx="18"/><rect class="panel" x="490" y="318" width="300" height="290" rx="18"/>
+</g>
+<!-- case 1: resource gathering -->
+<g class="ink"><path d="M35 236h250" fill="none"/><path d="M70 226l25-95 25 95M85 180h22M200 225l20-80 20 80" fill="none"/><path d="M62 227h55v25H62zM190 227h60v25h-60z" fill="#c79b61"/><circle cx="144" cy="170" r="32" class="skin"/><path d="M116 149q28-47 57 0l-7 8h-44z" class="hat"/><path d="M137 201l-13 30m34-30 13 30" fill="none"/></g>
+<rect class="bubble" x="35" y="28" width="250" height="54" rx="18"/><text class="txt caption" x="160" y="62" text-anchor="middle">1 · Les matériaux</text><text class="txt small" x="160" y="278" text-anchor="middle">Bois, pierre et fibres</text>
+<!-- case 2: plans -->
+<g class="ink"><path d="M360 235h240" fill="none"/><circle cx="475" cy="163" r="37" class="skin"/><path d="M441 141q34-50 68 0l-7 9h-54z" class="hat"/><path d="M445 202l-22 35m75-35 22 35" fill="none"/><rect x="520" y="125" width="68" height="92" rx="4" fill="#f3d994"/><path d="M532 145h44m-44 18h44m-44 18h32" fill="none"/></g>
+<rect class="bubble" x="350" y="28" width="260" height="54" rx="18"/><text class="txt caption" x="480" y="62" text-anchor="middle">2 · Le plan</text><text class="txt small" x="480" y="278" text-anchor="middle">Choisir le prochain bâtiment</text>
+<!-- case 3: build -->
+<g class="ink"><path d="M675 235h245" fill="none"/><path d="M700 210l95-90 95 90v30H700z" fill="#d88a69"/><path d="M720 210h150v30H720z" fill="#f0d7a4"/><circle cx="730" cy="158" r="25" class="skin"/><path d="M708 142q22-32 44 0l-4 7h-36z" class="hat"/><path d="M712 184l-12 35m39-35 12 35" fill="none"/><path d="M830 130l30-26m-15-10 30 30" fill="none"/></g>
+<rect class="bubble" x="668" y="28" width="260" height="54" rx="18"/><text class="txt caption" x="798" y="62" text-anchor="middle">3 · Les bâtisseurs</text><text class="txt small" x="798" y="278" text-anchor="middle">Le chantier avance chaque mois</text>
+<!-- case 4: Amazone checks progress -->
+<g class="ink"><path d="M195 542h250" fill="none"/><circle cx="310" cy="435" r="34" class="skin"/><path d="M278 417q32-48 65 0l-5 8h-54z" class="copper"/><path d="M280 463l-20 70m80-70 20 70" fill="none"/><path d="M266 475q44 20 88 0v55h-88z" fill="#6c9b62"/><rect x="365" y="410" width="70" height="100" rx="5" fill="#f3d994"/><path d="M380 435h40m-40 20h40m-40 20h28" fill="none"/></g>
+<rect class="bubble" x="185" y="334" width="270" height="54" rx="18"/><text class="txt caption" x="320" y="368" text-anchor="middle">4 · Le suivi</text><text class="txt small" x="320" y="578" text-anchor="middle">Vérifier l'équipe et les délais</text>
+<!-- case 5: finished house -->
+<g class="ink"><path d="M515 542h250" fill="none"/><path d="M535 475l105-90 105 90v70H535z" fill="#d98b6b"/><path d="M560 475h160v70H560z" fill="#f6e5bb"/><path d="M615 545v-48q25-32 50 0v48" fill="#9a6849"/><circle cx="570" cy="435" r="22" class="skin"/><path d="M550 422q20-29 40 0l-4 6h-32z" class="hat"/><circle cx="700" cy="435" r="22" class="blackskin"/><path d="M680 422q20-29 40 0l-4 6h-32z" class="hat"/></g>
+<rect class="bubble" x="505" y="334" width="270" height="54" rx="18"/><text class="txt caption" x="640" y="368" text-anchor="middle">5 · Le village grandit</text><text class="txt small" x="640" y="578" text-anchor="middle">Un nouveau lieu prend vie !</text>
+</svg>
