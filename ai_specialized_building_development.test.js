@@ -99,3 +99,27 @@ test('AI building completion preserves an explicit pre-existing condition record
  assert.equal(done.completed,true);
  assert.equal(a.buildingCondition.workshop,64);
 });
+
+
+test('AI construction plans keep the player-validated costs and durations for shared buildings',()=>{
+ const fs=require('node:fs');
+ const html=fs.readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
+ const engine=fs.readFileSync(require('node:path').join(__dirname,'engine.js'),'utf8');
+ const readEntries=(source,pattern)=>{
+  const match=source.match(pattern);
+  assert.ok(match,'construction configuration must remain discoverable');
+  return Object.fromEntries([...match[1].matchAll(/([a-z]+):\\{([^}]*)\\}/g)].map(([,id,body])=>[
+   id,Object.fromEntries([...body.matchAll(/([a-z]+):([0-9]+)/g)].map(([,key,value])=>[key,Number(value)]))
+  ]));
+ };
+ const playerCosts=readEntries(html,/let costs=\\{([\\s\\S]*?)\\}\\[id\\]/);
+ const playerDurations=Object.fromEntries([...html.match(/let duration=\\{([^}]+)\\}/)[1].matchAll(/([a-z]+):([0-9]+)/g)].map(([,id,value])=>[id,Number(value)]));
+ const aiPlans=readEntries(engine,/const AI_BUILDING_PLANS=\\{([\\s\\S]*?)\\n  \\};/);
+ for(const id of ['house','workshop','infirmary','watch']){
+  assert.deepEqual(
+   {wood:aiPlans[id].wood,stone:aiPlans[id].stone||0,fibres:aiPlans[id].fibres||0,duration:aiPlans[id].duration},
+   {wood:playerCosts[id].wood,stone:playerCosts[id].stone||0,fibres:playerCosts[id].fibres||0,duration:playerDurations[id]},
+   `${id} AI plan must match the player's shared building contract`
+  );
+ }
+});
