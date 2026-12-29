@@ -4879,3 +4879,21 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé. Cette couverture de tests valide les règles existantes, mais ne clôt pas le travail sur les personnages et l'économie. Bloc 1 ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** tester les stocks et plafonds alimentaires sur des séquences de 12 mois avec production, consommation et entrepôt, puis étendre aux trois factions sans changer les coefficients validés.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V450 — contrat annuel de stockage et de consommation alimentaire · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche `develop/bloc1-v136`, HEAD initial V449 `e40484fca279db62df1d5bc8bd0c55fad3f31e46`. Journal horaire relu ; `SUIVI/CONTINUITE.md` absent (404).
+- **Audit du moteur :** `monthly()` calcule le stock mensuel comme stock précédent + production alimentaire - population consommante, puis borne le résultat entre 0 et la capacité. Capacité existante : `90 + 30 × entrepôts + 15 × service de gestionnaire`. Les coefficients et règles existants sont conservés ; aucun changement moteur ou de règle économique.
+- **Test annuel ajouté :** `monthly_food_storage_annual_contract.test.js` exécute 12 mois pour les trois factions (`blue`, `black`, `girls`), trois niveaux d'entrepôt (0, 1, 3) et deux situations (stock excédentaire avec débordement ; stock initial nul avec déficit). Il vérifie chaque mois la consommation égale à la population, la capacité et la couverture de gestionnaire, le stock borné, le déficit alimentaire et, sur l'année, l'identité de conservation : stock initial + production - consommation = stock final + débordements - demande non satisfaite.
+- **Limite de portée explicite :** ce contrat isole le registre alimentaire via le chemin historique d'affectations `jobs` et remet la fatigue globale à zéro à chaque mois. Il ne prétend donc pas valider la dynamique annuelle des affectations individuelles, de la fatigue ou de l'IA ; c'est le prochain axe de test.
+- **Fichiers modifiés :** ajout de `monthly_food_storage_annual_contract.test.js` ; mise à jour de `.github/workflows/bloc1-regressions.yml` pour inclure ce test dans les régressions ciblées ; mise à jour de `.github/workflows/full-suite.yml` pour déclencher aussi la suite complète lorsque le workflow ciblé change.
+- **Commits :** test `b109ffce4b8b89b1e9f935bc50bc158b8dbd188c` ; workflow ciblé `336b95b7a4b248f397231f7a63cd92d1bcb0b994` ; commit final testé `54772a012f693eb53417eccf3ab7ecd68383d3f4`.
+- **CI finale sur le SHA exact `54772a012f693eb53417eccf3ab7ecd68383d3f4` :**
+  - Régressions Bloc 1 #617, run `52640771934`, job `162901717590` : **SUCCESS, 349/349**, zéro échec, zéro annulation, zéro test ignoré.
+  - Suite complète #458, run `52640772019`, job `162901717857` : **SUCCESS, 581/581**, zéro échec, zéro annulation, zéro test ignoré.
+  - Les journaux des deux jobs confirment le checkout du SHA exact et l'exécution du nouveau contrat annuel.
+  - Liens : [régressions Bloc 1](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52640771934) · [suite complète](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52640772019).
+- **Avancement officiel :** inchangé ; ce contrat de non-régression ne clôt pas à lui seul Bloc 1. Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** étendre le même bilan annuel au chemin des habitants réels (affectations, fatigue et plafond de main-d'œuvre) et aux simulations IA des trois factions, en comparant les stocks réellement persistés aux bilans mensuels.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
