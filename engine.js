@@ -1363,6 +1363,25 @@
         completed.push({mission:m,cancelled:true,reason:'invalid_mission_team'});
         return;
       }
+      // A companion explicitly assigned to an expedition must keep its unique identity
+      // and reservation for the whole mission. Never return rewards with a missing,
+      // ambiguous, available, or differently-owned companion.
+      if(m.animalId!=null){
+        const animalMatches=(actor.animals||[]).filter(animal=>animal&&
+          [animal.id,animal.animalId].some(identity=>identity!=null&&String(identity).trim()!==''&&String(identity)===String(m.animalId)));
+        const assignedAnimal=animalMatches.length===1?animalMatches[0]:null;
+        const validAnimal=!!assignedAnimal&&!assignedAnimal.identityConflict&&
+          String(assignedAnimal.missionId)===String(m.id)&&assignedAnimal.available!==true;
+        if(!validAnimal){
+          teamIndexes.forEach(i=>{const person=actor.people?.[i];if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
+          releaseAnimalFromMission(actor,m.animalId,m.id);
+          actor.missions=actor.missions.filter(x=>x!==m);
+          actor.missionCooldown=1;
+          actor.lastAIAction='Expédition annulée : compagnon absent ou réservation incohérente. Aucune ressource rapportée.';
+          completed.push({mission:m,cancelled:true,reason:'invalid_mission_animal'});
+          return;
+        }
+      }
       if(m.pendingDecision){
         const choice=chooseAIExpeditionDecision(m,actor);
         if(choice){
