@@ -24,10 +24,8 @@ test('each mushroom hotspot opens its matching dedicated place page', () => {
   assert.match(html, /function openVillagePlace\(id\)/);
   assert.match(html, /class="village-place-page"/);
   assert.match(html, /Retour au village/);
-  for (const id of places) {
-    assert.ok(html.includes(`id:'${id}'`), `missing place data: ${id}`);
-    assert.ok(html.includes(`openVillagePlace('\\''+${id}` ) || html.includes(`openVillagePlace(\\'${id}\\')`) || html.includes(`openVillagePlace(\\'${id}`), `missing navigation wiring: ${id}`);
-  }
+  assert.match(html, /onclick="openVillagePlace\\('\\+p\.id\+'\\)/);
+  for (const id of places) assert.ok(html.includes(`id:'${id}'`), `missing place data: ${id}`);
 });
 
 test('place pages expose current game state and route to existing action tabs', () => {
