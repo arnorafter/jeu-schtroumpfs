@@ -8,7 +8,7 @@ test('monthly garden harvest follows the four validated seasonal yields for ever
     for(let season=0;season<4;season++){
       const actor={
         faction,pop:0,food:0,health:100,morale:70,fatigue:0,
-        buildings:{garden:2},people:[],
+        buildings:{garden:2},
         wood:0,fibres:0,med:0,tools:0
       };
       const result=E.monthly(actor,season*3,faction,{gardener:2,gatherer:1},faction!=='blue');
