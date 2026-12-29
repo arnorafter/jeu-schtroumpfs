@@ -42,3 +42,32 @@ test('published service worker cache is versioned and includes the expedition en
   assert.match(sw,/const CACHE='foret-schtroumpfante-v64'/);
   assert.match(sw,/\['\.\/','\.\/index\.html','\.\/engine\.js','\.\/manifest\.webmanifest','\.\/icon\.svg'\]/);
 });
+
+
+test('player expedition cancels before progress or reward when companion reservation is lost',()=>{
+ const start=html.indexOf('function advanceMissions(){');
+ const end=html.indexOf('\nfunction score()',start);
+ assert.ok(start>=0&&end>start,'player mission advancement function must exist');
+ const advance=html.slice(start,end);
+ const guard=advance.indexOf('if(m.animalId!=null)');
+ const invalid=advance.indexOf('if(!valid)',guard);
+ const retreat=advance.indexOf('if(m.retreating)',invalid);
+ const weather=advance.indexOf('const weatherRoll=rand()',invalid);
+ assert.ok(guard>=0&&invalid>guard,'companion reservation must be checked');
+ assert.ok(retreat>invalid&&weather>invalid,'reservation validation must precede retreat and weather progression');
+ assert.match(advance,/String\(companion\.missionId\)===String\(m\.id\)/);
+ assert.match(advance,/companion\.available!==true/);
+ assert.match(advance,/window\.SmurfEngine\.releaseAnimalFromMission\(state,m\.animalId,m\.id\)/);
+ assert.match(advance,/state\.missions=state\.missions\.filter\(x=>x!==m\)/);
+ assert.match(advance,/Aucune ressource rapportée/);
+});
+
+test('player expedition preserves a companion reserved by another mission on cancellation',()=>{
+ const start=html.indexOf('function advanceMissions(){');
+ const end=html.indexOf('\nfunction score()',start);
+ const advance=html.slice(start,end);
+ const guard=advance.indexOf('if(m.animalId!=null)');
+ const cancel=advance.slice(guard,advance.indexOf('if(m.retreating)',guard));
+ assert.match(cancel,/releaseAnimalFromMission\(state,m\.animalId,m\.id\)/,'release must be scoped to the cancelled mission id');
+ assert.match(cancel,/String\(person\.missionId\)===String\(m\.id\)/,'only this mission may release its scouts');
+});
