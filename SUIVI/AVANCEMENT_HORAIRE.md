@@ -4739,3 +4739,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** aucun pourcentage global modifié. Le cycle technique du registre de recherche est désormais clôturé pour le projet actuellement défini. Le catalogue de recherches supplémentaires, coûts et effets demeure à spécifier avant d'être implémenté ; ce n'est pas introduit ici faute de règles validées.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, facturation ni modification des paramètres de paiement.
 - **Prochain travail Bloc 1 :** cycle de vie, état et réparation des bâtiments, en recherchant les règles historiques avant toute modification.
+
+
+## V442 — intégrité des états de bâtiments dans les sauvegardes · 29 décembre 2026
+
+- **État initial :** branche `develop/bloc1-v136`, historique V441 relu. `SUIVI/CONTINUITE.md` absent (404). Les contrats existants `building_condition_save_migration.test.js`, `monthly_building_economy_contract.test.js`, `building_services_three_faction_contract.test.js` et le workflow de régressions ont été examinés.
+- **Constat :** la migration V16 initialise les bâtiments construits à 100 % et conserve les états existants, mais le parseur acceptait des valeurs finies impossibles (inférieures à 0 ou supérieures à 100) pour les bâtiments du joueur comme pour ceux des factions IA.
+- **Correction :** le parseur de sauvegarde rejette désormais les états de bâtiment hors intervalle 0–100 avec les motifs déjà établis `invalid_building_condition` et `invalid_ai_building_condition`. Les valeurs valides existantes et la migration additive restent inchangées ; aucune dégradation, réparation automatique, coût ou coefficient nouveau n'est introduit.
+- **Tests ajoutés :** `building_condition_save_migration.test.js` couvre les bornes négatives et supérieures à 100 pour le joueur et l'IA.
+- **Fichiers applicatifs/tests :** `engine.js`, `building_condition_save_migration.test.js`.
+- **Commit code/tests :** `89e76925aeb5e4b9f1349a206938d90275a64be8`.
+- **CI déclenchée sur ce SHA exact :** suite complète #52597070625 (run 440) et régressions Bloc 1 #52597070718 (run 600). Les deux ont confirmé le checkout du SHA ; exécution encore en cours lors de la rédaction initiale de cette entrée. Conclusions finales à ajouter après vérification.
+- **Avancement officiel :** inchangé. Ce correctif ferme un défaut d'intégrité des sauvegardes, mais ne prétend pas livrer le cycle de dégradation/réparation en jeu. Bloc 1 ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** auditer le raccordement réel de `buildingCondition` au cycle mensuel et à l'interface, puis spécifier uniquement à partir de règles déjà validées les éventuelles opérations de maintenance/réparation.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
