@@ -1271,6 +1271,22 @@
     if(!holder)return {ok:false,reason:'rescue_target_unavailable',pending:true};
     const monthIndex=Number(context.monthIndex)||0;
     const freeTeam=()=>missionTeamIndexes(mission,actor).forEach(i=>{const p=actor.people[i];if(p&&p.missionId===mission.id)delete p.missionId;});
+    // A rescue with an explicit team must retain every unique member reservation.
+    // Cancel it before any travel, tactic, resolution or return effect if ownership drifted.
+    if(Array.isArray(mission.team)&&mission.team.length>0){
+      const indexes=mission.team;
+      const valid=indexes.every((i,n)=>Number.isInteger(i)&&i>=0&&i<actor.people.length&&indexes.indexOf(i)===n&&
+        actor.people[i]&&String(actor.people[i].missionId)===String(mission.id));
+      if(!valid){
+        freeTeam();
+        if(mission.animalId!=null)releaseAnimalFromMission(actor,mission.animalId,mission.id);
+        mission.status='completed';mission.outcome='cancelled';mission.cancelReason='invalid_rescue_team';
+        mission.team=[];
+        actor.missionCooldown=1;
+        actor.lastAIAction='Sauvetage annulé : équipe incomplète ou réservation incohérente. Aucun prisonnier ni récompense transféré.';
+        return {ok:true,status:'completed',cancelled:true,reason:'invalid_rescue_team'};
+      }
+    }
     if(mission.status==='travelling'){
       mission.remaining=Math.max(0,(Number(mission.remaining)||0)-1);
       if(mission.remaining===0){mission.status='awaiting_patrol_decision';mission.arrivedMonth=monthIndex;}
