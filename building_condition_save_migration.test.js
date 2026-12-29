@@ -119,3 +119,19 @@ test('parser rejects non-finite or non-numeric AI building condition entries',()
   assert.equal(parsed.ok,false);
   assert.equal(parsed.reason,'invalid_ai_building_condition');
 });
+
+test('parser rejects building condition below zero or above one hundred',()=>{
+  for(const value of [-0.01,100.01]){
+    const parsed=E.parseSaveState(JSON.stringify({people:[],missions:[],animals:[],buildings:{garden:1},buildingCondition:{garden:value},ai:[]}));
+    assert.equal(parsed.ok,false);
+    assert.equal(parsed.reason,'invalid_building_condition');
+  }
+});
+
+test('parser rejects out-of-range AI building condition independently',()=>{
+  for(const value of [-1,101]){
+    const parsed=E.parseSaveState(JSON.stringify({people:[],missions:[],animals:[],buildings:{garden:1},ai:[{people:[],missions:[],animals:[],buildings:{workshop:1},buildingCondition:{workshop:value}}]}));
+    assert.equal(parsed.ok,false);
+    assert.equal(parsed.reason,'invalid_ai_building_condition');
+  }
+});
