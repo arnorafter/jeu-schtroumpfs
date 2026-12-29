@@ -4341,3 +4341,40 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Suite complète incluant le nouveau fichier :** workflow #52463741757 déclenché sur le commit de test `409bdf30241d760932791c500cf465d6288197e5`, actuellement en cours ; son résultat final reste à confirmer.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, coût de lancement, durée, coefficients de sauvetage et récompenses inchangés ; pourcentage officiel inchangé. Aucune dépense ni modification de facturation/paiement.
 - **Prochain travail :** vérifier la CI V418 sur le SHA final, puis tester le cas d'une équipe de sauvetage avec animal réservé à une autre mission et le cycle multi-mois/sauvegarde.
+
+
+## V419 — sécuriser l’identité du compagnon au retour des expéditions IA · 29 décembre 2026
+
+- **Rattrapage de continuité :** le journal récupéré au début de cette exécution s'arrêtait à V418 alors que le moteur et les tests contenaient déjà les livraisons V419 à V421. Les jalons intermédiaires sont consignés ici sans modifier les entrées historiques précédentes.
+- **Correction :** une expédition IA ne peut plus être validée ni récompensée si son compagnon assigné a disparu, si son identité est devenue ambiguë, s'il est redevenu disponible ou s'il est réservé par une autre mission. L'annulation préserve toute réservation étrangère ou ambiguë et ne libère que les ressources appartenant à la mission.
+- **Commits connus :** moteur `6e1a7fad478a621d82613850f8e86a99f35c8a23` ; tests `38558f590e033967d5651a7b3cef0680faad340d`.
+- **CI enregistrée :** suite complète #52475121993, **532/532** ; Bloc 1 #52475122045, **281/281** ; identité mensuelle #52475121959, **82/82** ; provisions animaux #52475122177, **49/49**. Ces résultats correspondent aux SHA et exécutions archivés pour ce jalon.
+- **Périmètre :** Bloc 1 ; aucune modification des règles économiques.
+
+## V420 — vérifier le compagnon des expéditions du joueur avant toute progression · 29 décembre 2026
+
+- **Correction :** le contrôle d'identité et de réservation du compagnon est appliqué aux expéditions du joueur avant météo, retraite, incidents, progression ou attribution de récompense. Une réservation perdue, absente, ambiguë ou appartenant à une autre mission entraîne une annulation sans récompense ; seule la réservation effectivement détenue par la mission est libérée.
+- **Tests :** extension de `player_expedition_production_wiring.test.js` pour contrôler l'ordre de validation et la préservation des réservations étrangères.
+- **Périmètre :** Bloc 1 ; les règles de mission, coûts, provisions et récompenses restent inchangés.
+
+## V421 — garantir l'intégrité de l'équipe des expéditions du joueur · 29 décembre 2026
+
+- **Correction moteur :** avant tout effet de mission, les index de l'équipe sont contrôlés : entiers, uniques, présents et toujours réservés par la mission. Une équipe invalide annule l'expédition sans récompense ; seules les réservations encore détenues par cette mission sont libérées.
+- **Compatibilité :** les anciennes sauvegardes sans tableau `team` ne provoquent pas d'erreur de lecture ou de retour.
+- **Tests :** contrôles de l'ordre des validations, des libérations limitées à la mission propriétaire et du retour des missions historiques sans tableau d'équipe.
+- **Validation complète connue :** SHA exact `2a8bdd43caafead1cdc7bfe32cfa2cd98daffe91`, workflow #52484052465 SUCCESS, **538/538** ; Bloc 1 #52484052383 SUCCESS, **287/287**.
+- **Périmètre :** Bloc 1 ; pourcentage officiel inchangé.
+
+## V422 — réconcilier un personnage déjà rentré avec sa détention résiduelle · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` ; code de retour des sauvetages, tests de résolution et journal horaire consultés. Le journal présent dans le dépôt ne comportait pas encore les entrées V419 à V421 ; elles sont rétablies ci-dessus à partir des livraisons et validations déjà connues, sans écraser les anciennes entrées.
+- **Défaut corrigé :** `completeRescueReturn()` pouvait clôturer une mission dès qu'un personnage était déjà présent au village, tout en laissant sa fiche de prisonnier chez la faction détentrice. La mission ne réconciliait donc pas les deux états.
+- **Correction moteur :** si le personnage est déjà au village, une unique fiche de détention résiduelle correspondant à sa faction propriétaire est supprimée sans recréer le résident ; l'événement est consigné des deux côtés et les identifiants/noms de résident secouru sont stabilisés. Si plusieurs fiches correspondantes existent, le moteur refuse la résolution avec `duplicate_prisoner_records` sans mutation. Le retour vérifie également que la faction détentrice correspond à `mission.targetFaction`.
+- **Tests ajoutés :** trois cas dans `prisoner_rescue_resolution.test.js` : réconciliation sans doublon, refus de fiches de détention ambiguës sans mutation, refus d'une faction détentrice incorrecte sans mutation.
+- **Workflow :** ajout du fichier de test à `.github/workflows/bloc1-regressions.yml`, dans les chemins déclencheurs et la commande de régression ciblée.
+- **Commits :** moteur `2fdb2276804535b5737f69ed53894e7ab8c72497` ; tests `7e0248189e3b081c94294b660baa5b55bd281e93`, puis assertions corrigées `7716920f8c516e7e5c47f1b6ea19145a7201c9de` ; workflow `0f3266bf7d408a5f6c6b7ade795e04421e68d8eb`.
+- **Validation finale sur le SHA exact `7716920f8c516e7e5c47f1b6ea19145a7201c9de` :** suite complète #52485306554 SUCCESS, **541/541**, 0 échec ; régressions Bloc 1 #52485306426 SUCCESS, **298/298**, 0 échec. Les journaux ont confirmé le checkout de ce SHA et l'exécution des trois nouveaux tests.
+- **Échecs intermédiaires :** les premières exécutions sur les commits de test antérieurs ont échoué sur deux assertions de test (ordre du journal de relations et cible non renseignée dans le fixture). Les assertions ont été corrigées, puis les deux workflows finaux ci-dessus ont réussi ; seuls ces résultats finaux sont retenus.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, coefficients, coûts, durée et récompenses inchangés ; pourcentage officiel inchangé. Aucune dépense ni modification de facturation ou de paiement.
+- **Prochaine priorité :** poursuivre la vérification des transitions des personnages après libération, capture, échange et attente de logement, puis revenir à un chantier fonctionnel de gestion des personnages et de l'économie.
+
