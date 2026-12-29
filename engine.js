@@ -1954,10 +1954,26 @@
   function completeRescueReturn(owner,holder,mission,monthIndex=0){
     if(!owner||!holder||owner===holder||!mission||mission.kind!=='prisoner_rescue'||
       !['returning','awaiting_housing'].includes(mission.status))return {ok:false,reason:'rescue_not_returning'};
+    if(mission.targetFaction!=null&&String(mission.targetFaction)!==String(holder.faction??''))
+      return {ok:false,reason:'wrong_target_faction'};
     if(mission.outcome==='failure'){mission.status='completed';return {ok:true,outcome:'failure',resident:null};}
     const prisonerId=String(mission.prisonerId);
     const alreadyHome=(owner.people||[]).find(p=>String(p?.id??p?.personId)===prisonerId);
-    if(alreadyHome){mission.status='completed';return {ok:true,outcome:'already_returned',resident:alreadyHome};}
+    if(alreadyHome){
+      const matching=Array.isArray(holder.prisoners)
+        ?holder.prisoners.map((p,index)=>({p,index})).filter(({p})=>p&&String(p.id??p.personId)===prisonerId&&p.ownerFaction===owner.faction)
+        :[];
+      if(matching.length>1)return {ok:false,reason:'duplicate_prisoner_records'};
+      if(matching.length===1){
+        holder.prisoners.splice(matching[0].index,1);
+        recordRelation(owner,{type:'prisoner_reconciled',prisonerId,captorFaction:holder.faction||null,monthIndex:Number(monthIndex)||0});
+        recordRelation(holder,{type:'prisoner_reconciled',prisonerId,ownerFaction:owner.faction||null,monthIndex:Number(monthIndex)||0});
+      }
+      mission.rescuedResidentId=String(alreadyHome.id??alreadyHome.personId);
+      mission.rescuedResidentName=alreadyHome.name||mission.rescuedResidentName||'Habitant';
+      mission.status='completed';
+      return {ok:true,outcome:'already_returned',resident:alreadyHome};
+    }
     const released=resolvePrisonerRelease(owner,holder,prisonerId,{},monthIndex);
     if(!released.ok){if(released.reason==='housing')mission.status='awaiting_housing';return released;}
     mission.rescuedResidentId=String(released.prisonerId);mission.rescuedResidentName=released.resident?.name||mission.rescuedResidentName||'Habitant';
