@@ -71,3 +71,41 @@ test('player expedition preserves a companion reserved by another mission on can
  assert.match(cancel,/releaseAnimalFromMission\(state,m\.animalId,m\.id\)/,'release must be scoped to the cancelled mission id');
  assert.match(cancel,/String\(person\.missionId\)===String\(m\.id\)/,'only this mission may release its scouts');
 });
+
+
+test('player expedition validates every resident reservation before companion, weather, retreat or progress',()=>{
+ const start=html.indexOf('function advanceMissions(){');
+ const end=html.indexOf('\nfunction score()',start);
+ assert.ok(start>=0&&end>start,'player mission advancement function must exist');
+ const advance=html.slice(start,end);
+ const teamGuard=advance.indexOf('const hasLostTeamReservation=');
+ const teamCancel=advance.indexOf('if(hasMalformedTeam||',teamGuard);
+ const companionGuard=advance.indexOf('if(m.animalId!=null)',teamCancel);
+ const retreat=advance.indexOf('if(m.retreating)',companionGuard);
+ const weather=advance.indexOf('const weatherRoll=rand()',companionGuard);
+ assert.ok(teamGuard>=0&&teamCancel>teamGuard,'resident reservation integrity guard must exist');
+ assert.ok(companionGuard>teamCancel&&retreat>teamCancel&&weather>teamCancel,'team validation must precede all mission progression');
+ assert.match(advance,/String\(state\.people\[index\]\?\.missionId\?\?''\)===String\(m\.id\)/);
+ assert.match(advance,/hasDuplicateTeamIndex/);
+ assert.match(advance,/Aucune ressource rapportée/);
+});
+
+test('player expedition cancellation releases only residents still reserved by that mission',()=>{
+ const start=html.indexOf('function advanceMissions(){');
+ const end=html.indexOf('\nfunction score()',start);
+ const advance=html.slice(start,end);
+ const teamCancel=advance.indexOf('if(hasMalformedTeam||');
+ const companionGuard=advance.indexOf('if(m.animalId!=null)',teamCancel);
+ const cancel=advance.slice(teamCancel,companionGuard);
+ assert.match(cancel,/String\(person\.missionId\)===String\(m\.id\)/);
+ assert.match(cancel,/state\.missions=state\.missions\.filter\(x=>x!==m\)/);
+ assert.doesNotMatch(cancel,/state\.food\s*\+=/,'provisions are not refunded after an expedition has departed');
+});
+
+test('player mission return tolerates legacy missing teams and releases only unique owned members',()=>{
+ const start=html.indexOf('function finishMission(m){');
+ const end=html.indexOf('function advanceMissions()',start);
+ const finish=html.slice(start,end);
+ assert.match(finish,/Array\.isArray\(m\.team\)\?\[\.\.\.new Set\(m\.team\)\]:\[\]/);
+ assert.match(finish,/String\(state\.people\[i\]\.missionId\)===String\(m\.id\)/);
+});
