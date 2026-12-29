@@ -4573,3 +4573,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Provisions animaux en expédition #52541597544 :** SUCCESS (job #162560566574).
 - **Déploiement Render :** LIVE sur le commit `09fc13c127633d8da9d3376ab515f5be10fc4aab`, déploiement `dep-dcps7fp5efls738p12fg`.
 - **Conclusion :** régression corrigée et validations finales vertes. Les résultats d'échec précédents restent dans l'historique et ne sont pas effacés.
+
+
+## V435 — planche BD interactive de construction · 29 décembre 2026
+- **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136`. Le commit de tête avant cette livraison était `bc457095d76c6d2260632e23e7f8fb96b8a7dd41` (V434 — résultats finaux vérifiés). Le suivi V434, le moteur, le rendu du village, la rubrique Construction et le workflow `.github/workflows/bloc1-regressions.yml` ont été relus.
+- **Priorité reprise :** le suivi V432/V433 demandait explicitement de transformer Construction en séquence BD illustrée avec choix cliquables, sans perdre les contrôles ni les informations.
+- **Livraison visuelle :** création de `assets/planche-construction.svg`, planche originale en cinq cases dessinées : matériaux, plan du chantier, travail des bâtisseurs, suivi de progression et bâtiment terminé. Intégration dans l'onglet Construire avec cinq zones interactives superposées, chacune lançant le bâtiment correspondant.
+- **Compatibilité :** les cartes détaillées et leurs coûts/durées sont conservés ; la fonction `build(id)`, la file unique, les tutoriels, le débit des matériaux et la progression mensuelle restent les mécanismes existants. Les cinq hotspots sont désactivés pendant un chantier en cours. Aucun changement de règle économique ni de sauvegarde.
+- **Fichiers modifiés :** `assets/planche-construction.svg` (créé) et `index.html` (intégration + CSS responsive).
+- **Commits :** planche `c8ddc99e765918a98028f3e070e2e28cc4f88049` ; intégration `1d310ff5b0461254f973d0b5f5bfcb5c7339a7db`.
+- **Contrôle pré-CI :** relecture des sources avant modification et remplacement exact du bloc `if(tab==='build')`. L'intégration appelle les cinq identifiants déjà acceptés par `build()` : house, garden, workshop, infirmary, watch. Aucun test automatisé n'est déclaré réussi à cette étape.
+- **CI :** les workflows déclenchés par le commit final `1d310ff5b0461254f973d0b5f5bfcb5c7339a7db` doivent être relevés (statuts, SHA checkout, résultats et journaux) avant clôture de la livraison.
+- **Déploiement :** automatique via le push sur la branche publiée ; statut Render à confirmer.
+- **Avancement officiel :** inchangé. Cette livraison améliore une rubrique, mais ne clôt pas le Bloc 1.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- **Prochaine priorité :** après CI verte, convertir la carte Exploration en véritable planche BD tout en gardant visibles les destinations découvertes, routes, risques, compagnons et expéditions en cours.
