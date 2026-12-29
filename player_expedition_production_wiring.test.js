@@ -56,7 +56,7 @@ test('player expedition cancels before progress or reward when companion reserva
  const weather=advance.indexOf('const weatherRoll=rand()',invalid);
  assert.ok(guard>=0&&invalid>guard,'companion reservation must be checked');
  assert.ok(retreat>invalid&&weather>invalid,'reservation validation must precede retreat and weather progression');
- assert.match(advance,/String\(companion\.missionId\)===String\(m\.id\)/);
+ assert.ok(advance.includes("String(state.people[index]?.missionId??'')===String(m.id)"),'every resident must retain its own mission reservation');
  assert.match(advance,/companion\.available!==true/);
  assert.match(advance,/window\.SmurfEngine\.releaseAnimalFromMission\(state,m\.animalId,m\.id\)/);
  assert.match(advance,/state\.missions=state\.missions\.filter\(x=>x!==m\)/);
