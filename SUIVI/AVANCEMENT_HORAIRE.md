@@ -4635,3 +4635,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé ; une amélioration de présentation/lecture des personnages ne clôt pas le Bloc 1. Bloc 2 non commencé.
 - **Coût :** aucune dépense, activation de facturation ou modification des paiements.
 - **Prochaine priorité :** vérifier les quatre workflows et le déploiement, puis poursuivre la narration BD des interactions du village sans transformer les rubriques en simples listes.
+
+### V437 — vérification finale
+- **SHA code testé :** `7436ac2bfe6bcfb75e45086e3fc343f711f04ceb`. Les quatre journaux de jobs confirment explicitement le checkout de ce commit exact sur `develop/bloc1-v136`.
+- **Recherche active #52564056023 :** SUCCESS, **25/25**, 0 échec ; job `162638548980`.
+- **Provisions animaux #52564056010 :** SUCCESS, **49/49**, 0 échec ; job `162638548611`.
+- **Régressions affectations/repos #52564056028 :** SUCCESS, **324/324**, 0 échec ; job `162638551137`.
+- **Suite complète #52564056110 :** SUCCESS, **556/556**, 0 échec ; job `162638548798`.
+- **Avertissement non bloquant :** Node affiche `DEP0169` concernant `url.parse()` dans l'environnement de test ; les quatre jobs terminent SUCCESS avec zéro test en échec. Aucun lien démontré avec la modification de dialogue.
+- **Render :** service statique `jeu-schtroumpfs`, déploiement `dep-dcpu0029lscs73euvfbg` en statut **LIVE**, commit de suivi `aef318cea8065cc3e5ea9df2b24ccb654a4286e8` contenant le code V437 testé.
+- **Conclusion :** livraison V437 validée par les quatre workflows ; le dialogue varie désormais selon les traits et le métier effectif, tout en respectant mission et repos prioritaires. Aucun changement de mécanique ou de données sauvegardées.
+- **Avancement officiel :** inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochaine priorité :** approfondir les interactions racontées en cases BD dans les lieux du village, avec conséquences liées aux états réels des habitants.
