@@ -4549,3 +4549,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Périmètre :** Bloc 1 uniquement ; aucun changement moteur, économie, coût, coefficient, sauvegarde ou règle de faction. Pourcentage officiel inchangé.
 - **Déploiement :** en cours de construction au moment de cette entrée.
 - **Coût :** aucune dépense ni activation de facturation ; aucun paramètre de paiement modifié.
+
+
+
+## V434 — compatibilité CSS des cases de village · 29 décembre 2026
+- **Régression précise après V433 :** le contrat UI vérifiait que les boutons de lieux commençaient leur attribut de classe par `class="village-place`. Le rendu avait bien la classe, mais en seconde position derrière `village-comic-hotspot`, ce qui faisait échouer le test de compatibilité.
+- **Correction :** ordre des classes corrigé en `class="village-place village-comic-hotspot"`. Aucun changement de comportement ni de règle.
+- **Fichier :** `index.html`.
+- **Échecs intermédiaires documentés :** V432 avait omis le lieu Laboratoire ; V433 l'a réintégré et a rétabli les huit lieux ainsi que le bouton d'exploration séparé. La suite complète a alors isolé un second écart purement contractuel sur l'ordre des classes. Ces deux causes ont été corrigées, sans modifier les tests.
+- **Commit de validation courant :** `09fc13c127633d8da9d3376ab515f5be10fc4aab`.
+- **Tests sur ce commit :** Bloc 1 #52541597445 ; provisions animaux #52541597544 ; recherche active #52541597537 ; suite complète #52541597558. À cette entrée, les runs sont encore en cours/queue ; les statuts finaux seront consultés avant clôture de l'exécution.
+- **Déploiement :** Render en cours pour ce commit au moment de cette entrée.
+- **Avancement officiel :** inchangé ; aucune clôture du Bloc 1 revendiquée.
+- **Coût :** aucune dépense, aucune activation de facturation, aucun changement de paiement.
