@@ -4611,3 +4611,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **CI déclenchée par le push du commit d'intégration :** régressions #52551693055 ; recherche active #52551693056 ; provisions animales #52551692949 ; suite complète #52551693061. Tous doivent être vérifiés sur le SHA exact avant conclusion.
 - **Avancement officiel :** inchangé ; livraison visuelle d'une rubrique, pas clôture du Bloc 1. Bloc 2 non commencé.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+### V436 — résultats finaux et déploiement vérifiés
+- **Commit code exact testé :** `2c216020ca194ed9a298fb45ba782afa43bef089`. Les quatre journaux confirment explicitement le checkout de ce SHA.
+- **Régressions Bloc 1 #52551693055 :** SUCCESS, **324/324**, 0 échec ; job `162595424937`.
+- **Suite complète #52551693061 :** SUCCESS, **556/556**, 0 échec ; job `162595424890`.
+- **Recherche active #52551693056 :** SUCCESS, **25/25**, 0 échec ; job `162595425612`.
+- **Provisions animaux #52551692949 :** SUCCESS, **49/49**, 0 échec ; job `162595424797`.
+- **Render :** service statique `jeu-schtroumpfs`, déploiement `dep-dcpt15bbc2fs73ac69a0` en statut **LIVE** sur le commit de suivi `8beae388bb900610ee81a9533b0bd659a84a19bd`, qui inclut le code V436 testé.
+- **Conclusion :** les quatre workflows sont verts ; aucune régression observée par les suites exécutées. La planche BD est ajoutée au-dessus de la carte interactive réelle ; les contrôles de destinations, compagnons, routes, risques et expéditions restent dans le moteur existant.
+- **Avancement officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paiements.
