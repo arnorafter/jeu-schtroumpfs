@@ -7,6 +7,7 @@ on:
     paths:
       - 'engine.js'
       - 'building_condition_save_migration.test.js'
+      - 'building_condition_construction_completion.test.js'
       - 'building_services_three_faction_contract.test.js'
       - 'monthly_building_economy_contract.test.js'
       - 'person_skill_production_contract.test.js'
@@ -96,6 +97,7 @@ jobs:
         run: >-
           node --test
           building_condition_save_migration.test.js
+          building_condition_construction_completion.test.js
           building_services_three_faction_contract.test.js
           monthly_building_economy_contract.test.js
           person_skill_production_contract.test.js
