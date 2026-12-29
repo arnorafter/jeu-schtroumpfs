@@ -226,7 +226,7 @@ test('reciprocal exchange refuses duplicate custody on either side atomically',(
   const fromBlue=E.resolveCapture(blue,black,-30,2);
   const fromBlack=E.resolveCapture(black,blue,-30,2);
   assert.equal(fromBlue.ok,true);assert.equal(fromBlack.ok,true);
-  black.prisoners.push({...fromBlue.captive});
+  blue.prisoners.push({...fromBlue.captive});
   const before=JSON.stringify({blue,black});
   assert.deepEqual(E.resolvePrisonerExchange(blue,black,fromBlue.prisonerId,fromBlack.prisonerId,3),
     {ok:false,reason:'duplicate_prisoner_records'});
@@ -237,7 +237,7 @@ test('reciprocal exchange refuses duplicate custody on the second side atomicall
   const fromBlue=E.resolveCapture(blue,black,-30,2);
   const fromBlack=E.resolveCapture(black,blue,-30,2);
   assert.equal(fromBlue.ok,true);assert.equal(fromBlack.ok,true);
-  blue.prisoners.push({...fromBlack.captive});
+  black.prisoners.push({...fromBlack.captive});
   const before=JSON.stringify({blue,black});
   assert.deepEqual(E.resolvePrisonerExchange(blue,black,fromBlue.prisonerId,fromBlack.prisonerId,3),
     {ok:false,reason:'duplicate_prisoner_records'});
