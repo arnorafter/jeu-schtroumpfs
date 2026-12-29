@@ -11,6 +11,7 @@ on:
       - 'building_services_three_faction_contract.test.js'
       - 'monthly_building_economy_contract.test.js'
       - 'monthly_garden_economy.test.js'
+      - 'monthly_food_storage_annual_contract.test.js'
       - 'person_skill_production_contract.test.js'
       - 'workforce_single_resident_cap.test.js'
       - 'research_ledger_save_migration.test.js'
@@ -103,6 +104,7 @@ jobs:
           building_services_three_faction_contract.test.js
           monthly_building_economy_contract.test.js
           monthly_garden_economy.test.js
+          monthly_food_storage_annual_contract.test.js
           person_skill_production_contract.test.js
           research_ledger_save_migration.test.js
           research_ledger_ui_contract.test.js
