@@ -114,3 +114,32 @@ test('rescue return rejects missing or blank prisoner identity without mutating 
   assert.equal(JSON.stringify({owner,holder,mission}),before);
  }
 });
+
+
+test('starting a rescue refuses duplicate prisoner identities without charging food or reserving a team',()=>{
+ const {owner,holder}=fixture();
+ holder.prisoners.push({...holder.prisoners[0],resident:{...holder.prisoners[0].resident}});
+ owner.food=12;
+ const before=JSON.stringify({owner,holder});
+ const result=E.startRescueMission(owner,holder,'captif-1','cautious',14);
+ assert.deepEqual(result,{ok:false,reason:'duplicate_prisoner_records'});
+ assert.equal(JSON.stringify({owner,holder}),before);
+});
+
+test('rescue assessment refuses duplicate prisoner identities before evaluating the team',()=>{
+ const {owner,holder,mission}=fixture();
+ mission.status='awaiting_resolution';mission.rescueTactic='hide';
+ holder.prisoners.push({...holder.prisoners[0],resident:{...holder.prisoners[0].resident}});
+ const before=JSON.stringify({owner,holder,mission});
+ assert.deepEqual(E.buildRescueAssessment(owner,holder,mission),{ok:false,reason:'duplicate_prisoner_records'});
+ assert.equal(JSON.stringify({owner,holder,mission}),before);
+});
+
+test('rescue resolution cannot proceed when the target holds duplicate prisoner identities',()=>{
+ const {owner,holder,mission}=fixture();
+ mission.status='awaiting_resolution';mission.rescueTactic='hide';
+ holder.prisoners.push({...holder.prisoners[0],resident:{...holder.prisoners[0].resident}});
+ const before=JSON.stringify({owner,holder,mission});
+ assert.deepEqual(E.resolveRescueMission(owner,holder,mission,14,0),{ok:false,reason:'duplicate_prisoner_records'});
+ assert.equal(JSON.stringify({owner,holder,mission}),before);
+});
