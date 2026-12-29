@@ -4622,3 +4622,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Conclusion :** les quatre workflows sont verts ; aucune régression observée par les suites exécutées. La planche BD est ajoutée au-dessus de la carte interactive réelle ; les contrôles de destinations, compagnons, routes, risques et expéditions restent dans le moteur existant.
 - **Avancement officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Coût :** aucune dépense, activation de facturation ou modification des paiements.
+
+
+## V437 — dialogues vivants selon le métier et la personnalité · 29 décembre 2026
+- **État initial vérifié :** dépôt public, branche publiée `develop/bloc1-v136`, commit précédent de code V436 `2c216020ca194ed9a298fb45ba782afa43bef089`. Le README, le suivi complet (dont V435/V436), le workflow Bloc 1 et les rendus Village/Habitants/Exploration ont été relus. La fiche Habitants montrait déjà les traits, compétences, métiers, santé, fatigue et états de mission/repos, mais la réplique était presque toujours générique.
+- **Tâche Bloc 1 :** rendre les cases-dialogues des habitants plus incarnées, sans modifier les règles, les affectations ou les sauvegardes.
+- **Code :** ajout de `residentDialogue(x)` dans `index.html`. La priorité est donnée aux états de mission et de repos, puis à des traits distinctifs (curieux, prudent, généreux, farceur, grognon, courageux), puis au métier effectif (jardinier, cueilleur, bâtisseur, soigneur, cuisinier, éclaireur, chercheur, garde, artisan). Une réplique neutre reste disponible pour les autres profils. La sortie est échappée avant insertion HTML.
+- **Fichier modifié :** `index.html` uniquement. Blob avant modification `d4b6cbb086e64826fd90d4b7955fbfa2cf8ae191`, blob après `3201ff60df95d62be971b7e225504d1be38174f4`.
+- **Commit :** `7436ac2bfe6bcfb75e45086e3fc343f711f04ceb`.
+- **Compatibilité :** aucun changement au moteur, à l'économie, aux métiers, aux profils, aux données persistées ou aux calculs mensuels. Le dialogue lit uniquement l'état résident déjà utilisé par la fiche.
+- **CI GitHub Actions :** déclenchée sur le commit exact `7436ac2bfe6bcfb75e45086e3fc343f711f04ceb`. Recherche active #52564056023 SUCCESS ; provisions animales #52564056010 SUCCESS. Régressions affectations/repos #52564056028 et suite complète #52564056110 étaient encore en cours à l'écriture initiale de cette entrée ; résultats et journaux à compléter après leur terminaison.
+- **Avancement officiel :** inchangé ; une amélioration de présentation/lecture des personnages ne clôt pas le Bloc 1. Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paiements.
+- **Prochaine priorité :** vérifier les quatre workflows et le déploiement, puis poursuivre la narration BD des interactions du village sans transformer les rubriques en simples listes.
