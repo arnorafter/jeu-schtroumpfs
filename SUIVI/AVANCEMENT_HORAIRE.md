@@ -1,3 +1,20 @@
+## V421 — intégrité des équipes d'expédition côté joueur · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` ; V420, `index.html`, `engine.js`, `player_expedition_launch_contract.test.js` et `player_expedition_production_wiring.test.js` relus.
+- **Défaut confirmé :** le contrôle V420 protégeait le compagnon, mais une expédition joueur pouvait encore avancer avec une équipe dont un membre avait perdu sa réservation, un index invalide ou dupliqué. Le retour utilisait aussi directement `m.team.forEach`, et la progression `m.team.map`, ce qui rendait fragile une ancienne sauvegarde sans tableau d'équipe.
+- **Correction dans `index.html` :** avant le contrôle du compagnon, la météo, la retraite, les incidents et la progression, le moteur UI vérifie les index de l'équipe, les doublons et la propriété de chaque réservation par la mission. Une équipe moderne incohérente est annulée sans récompense ; seuls les villageois dont `missionId` correspond encore à cette mission sont libérés. Le retour déduplique les index et respecte la propriété de réservation. Les anciennes missions sans tableau d'équipe restent tolérées et leur calcul de compétence/fatigue ne plante plus.
+- **Tests ajoutés dans `player_expedition_production_wiring.test.js` :** ordre de validation avant toute progression, libération strictement limitée à la mission, robustesse des retours et progression des anciennes sauvegardes sans tableau d'équipe.
+- **Commits :** code UI `f8523b796a19e6afa9ddb586237fbca672612ebb`, tests initiaux `5353e99be16b504ae9efe74717a9a94c220658b3`, ajustements de contrat et compatibilité `6177ea92dafa8ceb333e916f42f8f014ad008737`, `a79370d5c1092b2770b69712ba9123cb9cb2f75c`, tests finaux `2a8bdd43caafead1cdc7bfe32cfa2cd98daffe91`.
+- **Validation exacte du dernier SHA :** `2a8bdd43caafead1cdc7bfe32cfa2cd98daffe91`.
+  - Suite complète #52484052465 — **SUCCESS, 538/538**, 0 échec, 0 annulation, 0 ignoré.
+  - Régressions Bloc 1 #52484052383 — **SUCCESS, 287/287**, 0 échec, 0 annulation, 0 ignoré.
+  - Journaux TAP récupérés ; checkout de branche effectué et étapes de test terminées avec succès.
+- **Itérations de test :** les premiers passages ont révélé des assertions de contrat trop strictes/inversées dans le test ajouté ; elles ont été corrigées. Le dernier SHA ci-dessus passe les deux suites, sans échec.
+- **Liens :** [suite complète](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52484052465) · [régressions Bloc 1](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52484052383).
+- **Pourcentage officiel :** inchangé ; un défaut d'intégrité supplémentaire est corrigé, mais le Bloc 1 n'est pas déclaré terminé.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques/provisions inchangées ; aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochain travail :** poursuivre l'audit des cycles de missions de sauvetage et de retour des villageois, en particulier les transitions de statut et les réservations pendant l'attente de logement.
+
 ## V420 — validation CI finale · 29 décembre 2026
 
 - **SHA exact validé :** `6b47697ed9138480f02adb6b465d78aaab84e1ae` (inclut le changement `index.html` du commit parent `47b204911e866faa33ef116078f588107c46f426`).
