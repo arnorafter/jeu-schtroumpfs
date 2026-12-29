@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 850" role="img" aria-labelledby="title desc">
+<title id="title">Le grand village des maisons-champignons</title>
+<desc id="desc">Vue panoramique d'un village de huit maisons-champignons distinctes, chacune portant directement le nom de son lieu : Maisons, Cantine, Potagers, Réserves, Atelier, Laboratoire, Infirmerie et Tour de guet. Une clairière, des arbres, un ruisseau et des chemins relient les bâtiments.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9e5ef"/><stop offset=".65" stop-color="#e6f0ca"/><stop offset="1" stop-color="#b7d99a"/></linearGradient>
+ <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#91c879"/><stop offset="1" stop-color="#4f965c"/></linearGradient>
+ <linearGradient id="stream" x2="0" y2="1"><stop stop-color="#a8e0e6"/><stop offset="1" stop-color="#65b7c5"/></linearGradient>
+ <style>.tree{stroke:#315b40;stroke-width:8;stroke-linejoin:round}.path{fill:none;stroke:#d9c596;stroke-width:34;stroke-linecap:round}.pathline{fill:none;stroke:#f6e8c5;stroke-width:4;stroke-dasharray:12 15;stroke-linecap:round}</style>
+</defs>
+<rect width="1500" height="850" fill="url(#sky)"/>
+<path d="M0 300 Q160 120 340 285 T720 260 T1120 250 T1500 290 V850 H0Z" fill="#91c58b"/>
+<path d="M0 385 Q220 245 420 355 T840 330 T1220 335 T1500 300 V850 H0Z" fill="#70ae72"/>
+<path d="M0 500 Q250 380 520 485 T1030 450 T1500 460 V850 H0Z" fill="url(#meadow)"/>
+<path d="M0 760 Q190 690 340 735 T650 750 Q810 740 930 790 T1240 765 T1500 780" fill="none" stroke="url(#stream)" stroke-width="64"/>
+<path d="M0 760 Q190 690 340 735 T650 750 Q810 740 930 790 T1240 765 T1500 780" fill="none" stroke="#e1fbf2" stroke-width="5" stroke-dasharray="18 20"/>
+<path class="path" d="M90 445 Q270 390 410 465 T760 455 T1100 465 T1440 430"/>
+<path class="pathline" d="M90 445 Q270 390 410 465 T760 455 T1100 465 T1440 430"/>
+<path class="path" d="M330 465 Q340 560 330 650 M690 455 Q700 545 690 650 M1050 465 Q1040 550 1050 650"/>
+<path class="pathline" d="M330 465 Q340 560 330 650 M690 455 Q700 545 690 650 M1050 465 Q1040 550 1050 650"/>
+<g class="tree">
+ <g transform="translate(55 270)"><path d="M0 125V210" stroke="#815f42" stroke-width="24"/><circle cx="0" cy="70" r="83" fill="#4e8c58"/><circle cx="-48" cy="100" r="46" fill="#6ba967"/><circle cx="48" cy="110" r="45" fill="#3f7b4e"/></g>
+ <g transform="translate(1450 250)"><path d="M0 130V220" stroke="#815f42" stroke-width="24"/><circle cx="0" cy="70" r="86" fill="#4e8c58"/><circle cx="-48" cy="100" r="46" fill="#6ba967"/><circle cx="48" cy="110" r="45" fill="#3f7b4e"/></g>
+ <g transform="translate(760 140)"><path d="M0 70V150" stroke="#815f42" stroke-width="18"/><circle cx="0" cy="35" r="60" fill="#75ad69"/></g>
+ <g transform="translate(128 620)"><path d="M0 50V120" stroke="#815f42" stroke-width="18"/><circle cx="0" cy="20" r="45" fill="#5c9b5b"/></g>
+</g>
+<g fill="#f8e6a8" stroke="#4e8750" stroke-width="3"><circle cx="105" cy="520" r="9"/><circle cx="130" cy="535" r="7"/><circle cx="1420" cy="520" r="9"/><circle cx="1395" cy="540" r="7"/><circle cx="750" cy="700" r="8"/><circle cx="790" cy="690" r="6"/></g>
+<g transform="translate(180 220)">
+  <ellipse cx="0" cy="205" rx="118" ry="19" fill="#426d4380"/>
+  <path d="M-70 78 Q-72 20 -48 5 Q0 -25 48 5 Q72 20 70 78 L58 177 Q0 193 -58 177Z" fill="#f5e6c6" stroke="#284b38" stroke-width="8"/>
+  <path d="M-126 76 Q-108 -31 0 -52 Q108 -31 126 76 Q112 106 0 111 Q-112 106 -126 76Z" fill="#d95e53" stroke="#284b38" stroke-width="9"/>
+  <path d="M-91 45 Q-60 -12 0 -24 Q60 -12 91 45" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="-64" cy="35" r="10" fill="#fff3dc"/><circle cx="64" cy="35" r="10" fill="#fff3dc"/><circle cx="0" cy="-2" r="9" fill="#fff3dc"/>
+  <rect x="-91" y="52" width="182" height="43" rx="13" fill="#fff8e6" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="950" fill="#284b38">MAISONS</text>
+  <rect x="-21" y="116" width="42" height="64" rx="20" fill="#986947" stroke="#284b38" stroke-width="5"/>
+  <rect x="-54" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <rect x="30" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#fff">🏡</text>
+ </g>
+<g transform="translate(525 220)">
+  <ellipse cx="0" cy="205" rx="118" ry="19" fill="#426d4380"/>
+  <path d="M-70 78 Q-72 20 -48 5 Q0 -25 48 5 Q72 20 70 78 L58 177 Q0 193 -58 177Z" fill="#f5e6c6" stroke="#284b38" stroke-width="8"/>
+  <path d="M-126 76 Q-108 -31 0 -52 Q108 -31 126 76 Q112 106 0 111 Q-112 106 -126 76Z" fill="#d99a45" stroke="#284b38" stroke-width="9"/>
+  <path d="M-91 45 Q-60 -12 0 -24 Q60 -12 91 45" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="-64" cy="35" r="10" fill="#fff3dc"/><circle cx="64" cy="35" r="10" fill="#fff3dc"/><circle cx="0" cy="-2" r="9" fill="#fff3dc"/>
+  <rect x="-91" y="52" width="182" height="43" rx="13" fill="#fff8e6" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="950" fill="#284b38">CANTINE</text>
+  <rect x="-21" y="116" width="42" height="64" rx="20" fill="#986947" stroke="#284b38" stroke-width="5"/>
+  <rect x="-54" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <rect x="30" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#fff">🥣</text>
+ </g>
+<g transform="translate(880 220)">
+  <ellipse cx="0" cy="205" rx="118" ry="19" fill="#426d4380"/>
+  <path d="M-70 78 Q-72 20 -48 5 Q0 -25 48 5 Q72 20 70 78 L58 177 Q0 193 -58 177Z" fill="#f5e6c6" stroke="#284b38" stroke-width="8"/>
+  <path d="M-126 76 Q-108 -31 0 -52 Q108 -31 126 76 Q112 106 0 111 Q-112 106 -126 76Z" fill="#72a95a" stroke="#284b38" stroke-width="9"/>
+  <path d="M-91 45 Q-60 -12 0 -24 Q60 -12 91 45" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="-64" cy="35" r="10" fill="#fff3dc"/><circle cx="64" cy="35" r="10" fill="#fff3dc"/><circle cx="0" cy="-2" r="9" fill="#fff3dc"/>
+  <rect x="-91" y="52" width="182" height="43" rx="13" fill="#fff8e6" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="950" fill="#284b38">POTAGERS</text>
+  <rect x="-21" y="116" width="42" height="64" rx="20" fill="#986947" stroke="#284b38" stroke-width="5"/>
+  <rect x="-54" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <rect x="30" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#fff">🌱</text>
+ </g>
+<g transform="translate(1240 220)">
+  <ellipse cx="0" cy="205" rx="118" ry="19" fill="#426d4380"/>
+  <path d="M-70 78 Q-72 20 -48 5 Q0 -25 48 5 Q72 20 70 78 L58 177 Q0 193 -58 177Z" fill="#f5e6c6" stroke="#284b38" stroke-width="8"/>
+  <path d="M-126 76 Q-108 -31 0 -52 Q108 -31 126 76 Q112 106 0 111 Q-112 106 -126 76Z" fill="#9b8666" stroke="#284b38" stroke-width="9"/>
+  <path d="M-91 45 Q-60 -12 0 -24 Q60 -12 91 45" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="-64" cy="35" r="10" fill="#fff3dc"/><circle cx="64" cy="35" r="10" fill="#fff3dc"/><circle cx="0" cy="-2" r="9" fill="#fff3dc"/>
+  <rect x="-91" y="52" width="182" height="43" rx="13" fill="#fff8e6" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="950" fill="#284b38">RÉSERVES</text>
+  <rect x="-21" y="116" width="42" height="64" rx="20" fill="#986947" stroke="#284b38" stroke-width="5"/>
+  <rect x="-54" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <rect x="30" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#fff">🧺</text>
+ </g>
+<g transform="translate(330 585)">
+  <ellipse cx="0" cy="205" rx="118" ry="19" fill="#426d4380"/>
+  <path d="M-70 78 Q-72 20 -48 5 Q0 -25 48 5 Q72 20 70 78 L58 177 Q0 193 -58 177Z" fill="#f5e6c6" stroke="#284b38" stroke-width="8"/>
+  <path d="M-126 76 Q-108 -31 0 -52 Q108 -31 126 76 Q112 106 0 111 Q-112 106 -126 76Z" fill="#829da0" stroke="#284b38" stroke-width="9"/>
+  <path d="M-91 45 Q-60 -12 0 -24 Q60 -12 91 45" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="-64" cy="35" r="10" fill="#fff3dc"/><circle cx="64" cy="35" r="10" fill="#fff3dc"/><circle cx="0" cy="-2" r="9" fill="#fff3dc"/>
+  <rect x="-91" y="52" width="182" height="43" rx="13" fill="#fff8e6" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="950" fill="#284b38">ATELIER</text>
+  <rect x="-21" y="116" width="42" height="64" rx="20" fill="#986947" stroke="#284b38" stroke-width="5"/>
+  <rect x="-54" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <rect x="30" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#fff">🛠</text>
+ </g>
+<g transform="translate(690 585)">
+  <ellipse cx="0" cy="205" rx="118" ry="19" fill="#426d4380"/>
+  <path d="M-70 78 Q-72 20 -48 5 Q0 -25 48 5 Q72 20 70 78 L58 177 Q0 193 -58 177Z" fill="#f5e6c6" stroke="#284b38" stroke-width="8"/>
+  <path d="M-126 76 Q-108 -31 0 -52 Q108 -31 126 76 Q112 106 0 111 Q-112 106 -126 76Z" fill="#9179bd" stroke="#284b38" stroke-width="9"/>
+  <path d="M-91 45 Q-60 -12 0 -24 Q60 -12 91 45" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="-64" cy="35" r="10" fill="#fff3dc"/><circle cx="64" cy="35" r="10" fill="#fff3dc"/><circle cx="0" cy="-2" r="9" fill="#fff3dc"/>
+  <rect x="-91" y="52" width="182" height="43" rx="13" fill="#fff8e6" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="950" fill="#284b38">LABORATOIRE</text>
+  <rect x="-21" y="116" width="42" height="64" rx="20" fill="#986947" stroke="#284b38" stroke-width="5"/>
+  <rect x="-54" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <rect x="30" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#fff">⚗</text>
+ </g>
+<g transform="translate(1050 585)">
+  <ellipse cx="0" cy="205" rx="118" ry="19" fill="#426d4380"/>
+  <path d="M-70 78 Q-72 20 -48 5 Q0 -25 48 5 Q72 20 70 78 L58 177 Q0 193 -58 177Z" fill="#f5e6c6" stroke="#284b38" stroke-width="8"/>
+  <path d="M-126 76 Q-108 -31 0 -52 Q108 -31 126 76 Q112 106 0 111 Q-112 106 -126 76Z" fill="#cf8799" stroke="#284b38" stroke-width="9"/>
+  <path d="M-91 45 Q-60 -12 0 -24 Q60 -12 91 45" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="-64" cy="35" r="10" fill="#fff3dc"/><circle cx="64" cy="35" r="10" fill="#fff3dc"/><circle cx="0" cy="-2" r="9" fill="#fff3dc"/>
+  <rect x="-91" y="52" width="182" height="43" rx="13" fill="#fff8e6" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="950" fill="#284b38">INFIRMERIE</text>
+  <rect x="-21" y="116" width="42" height="64" rx="20" fill="#986947" stroke="#284b38" stroke-width="5"/>
+  <rect x="-54" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <rect x="30" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#fff">✚</text>
+ </g>
+<g transform="translate(1370 585)">
+  <ellipse cx="0" cy="205" rx="118" ry="19" fill="#426d4380"/>
+  <path d="M-70 78 Q-72 20 -48 5 Q0 -25 48 5 Q72 20 70 78 L58 177 Q0 193 -58 177Z" fill="#f5e6c6" stroke="#284b38" stroke-width="8"/>
+  <path d="M-126 76 Q-108 -31 0 -52 Q108 -31 126 76 Q112 106 0 111 Q-112 106 -126 76Z" fill="#728b9b" stroke="#284b38" stroke-width="9"/>
+  <path d="M-91 45 Q-60 -12 0 -24 Q60 -12 91 45" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="-64" cy="35" r="10" fill="#fff3dc"/><circle cx="64" cy="35" r="10" fill="#fff3dc"/><circle cx="0" cy="-2" r="9" fill="#fff3dc"/>
+  <rect x="-91" y="52" width="182" height="43" rx="13" fill="#fff8e6" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="950" fill="#284b38">TOUR DE GUET</text>
+  <rect x="-21" y="116" width="42" height="64" rx="20" fill="#986947" stroke="#284b38" stroke-width="5"/>
+  <rect x="-54" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <rect x="30" y="115" width="24" height="26" rx="7" fill="#b9e5e9" stroke="#284b38" stroke-width="4"/>
+  <text x="0" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#fff">🛡</text>
+ </g>
+<g font-family="system-ui,sans-serif" font-weight="900" fill="#244b36">
+ <rect x="520" y="22" width="460" height="58" rx="25" fill="#fff8e8" stroke="#284b38" stroke-width="5"/>
+ <text x="750" y="59" font-size="25" text-anchor="middle">LE VILLAGE — CHOISIS UNE MAISON</text>
+ <text x="750" y="825" font-size="17" text-anchor="middle">Les chemins relient les lieux de vie, de travail et de découverte.</text>
+</g>
+</svg>
