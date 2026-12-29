@@ -1,4 +1,16 @@
 
+## V423 — intégrité de l'identité au retour d'un sauvetage · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` ; V422/V421 et les fichiers de continuité relus. Fichiers inspectés : `engine.js`, `index.html`, `prisoner_rescue_resolution.test.js`, `prisoner_capture_release_exchange.test.js`, `player_expedition_production_wiring.test.js`.
+- **Défaut ciblé :** `completeRescueReturn()` cherchait le résident déjà rentré avec `find()`. Si plusieurs fiches du village portaient le même identifiant, la fonction pouvait en choisir une arbitrairement puis supprimer la fiche de détention correspondante, laissant une identité ambiguë.
+- **Correction `engine.js` :** compter d'abord les fiches du village portant l'identifiant du prisonnier. Si plusieurs existent, renvoyer `{ok:false,reason:'duplicate_resident_records'}` avant toute mutation. Le parcours nominal, la réconciliation d'une seule fiche déjà rentrée et le contrôle des doublons de détention restent inchangés.
+- **Test ajouté `prisoner_rescue_resolution.test.js` :** deux fiches résidentes de même identifiant doivent être refusées ; état complet propriétaire/capteur/mission strictement inchangé.
+- **Commits :** moteur `2044cb092b3d09eb2d250ef7f06dc6b407ffc3ef` ; test `750d59c3047e971abad00101f0d74e8e5ec3fd4c`.
+- **CI sur SHA exact `750d59c3047e971abad00101f0d74e8e5ec3fd4c` :** deux workflows applicables détectés et lancés automatiquement ; à la dernière vérification, régressions Bloc 1 #52500352666 et suite complète #52500352547 étaient encore **in_progress**. Checkout exact du SHA confirmé pour les deux jobs ; les étapes Node et exécution des tests étaient en cours. Les logs n'étaient pas encore disponibles (404 temporaire pendant l'exécution). Aucun résultat final n'est revendiqué ici.
+- **Pourcentage officiel :** inchangé jusqu'à validation des deux workflows.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune règle économique ni donnée de paiement modifiée ; aucune dépense engagée.
+- **Prochain travail :** récupérer les statuts finaux et journaux des workflows #52500352666/#52500352547 sur le SHA exact, corriger toute régression éventuelle, puis poursuivre les tests de sauvegarde/rechargement du cycle de retour des prisonniers.
+
 ## V422 — intégrité des équipes de sauvetage côté joueur · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` ; suivi V421 relu ; `index.html`, `engine.js`, `player_expedition_production_wiring.test.js`, `player_expedition_launch_contract.test.js`, `prisoner_rescue_resolution.test.js`, `ai_prisoner_rescue.test.js` et le workflow `.github/workflows/bloc1-regressions.yml` inspectés.
