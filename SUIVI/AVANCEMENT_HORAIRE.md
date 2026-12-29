@@ -4753,3 +4753,11 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé. Ce correctif ferme un défaut d'intégrité des sauvegardes, mais ne prétend pas livrer le cycle de dégradation/réparation en jeu. Bloc 1 ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** auditer le raccordement réel de `buildingCondition` au cycle mensuel et à l'interface, puis spécifier uniquement à partir de règles déjà validées les éventuelles opérations de maintenance/réparation.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V442 — résultats définitifs CI
+
+- **SHA exact confirmé par les objets Actions :** `89e76925aeb5e4b9f1349a206938d90275a64be8`, branche `develop/bloc1-v136`.
+- **Suite complète #52597070625 (run 440), job `full-node-test-suite` : SUCCESS.** Checkout, Node.js 22, étape « Run every repository test file » et archivage du journal : succès.
+- **Régressions Bloc 1 #52597070718 (run 600), job `legacy-rest-regressions` : SUCCESS.** Checkout, Node.js, étape « Run focused Bloc 1 regression tests » : succès.
+- Les deux exécutions sont terminées avec conclusion `success`; aucun échec résiduel signalé par les jobs.
