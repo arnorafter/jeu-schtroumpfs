@@ -64,3 +64,33 @@ test('rescue cannot be resolved against a different faction holding a matching p
  assert.deepEqual(result,{ok:false,reason:'wrong_target_faction'});
  assert.equal(JSON.stringify({owner,wrongHolder,mission}),before);
 });
+
+test('already returned rescue resident reconciles one stale custody record without duplication',()=>{
+ const {owner,holder,mission}=fixture();
+ const resident={id:'captif-1',name:'Schtroumpf déjà rentré',health:80};
+ owner.people.push(resident);
+ mission.status='returning';mission.outcome='success';
+ const result=E.completeRescueReturn(owner,holder,mission,11);
+ assert.equal(result.ok,true);assert.equal(result.outcome,'already_returned');
+ assert.equal(result.resident,resident);assert.equal(owner.people.filter(p=>p.id==='captif-1').length,1);
+ assert.equal(holder.prisoners.length,0);assert.equal(mission.status,'completed');
+ assert.equal(mission.rescuedResidentId,'captif-1');
+ assert.equal(owner.diplomacyHistory.at(-1).type,'prisoner_reconciled');
+});
+test('already returned rescue refuses ambiguous duplicate custody records without mutation',()=>{
+ const {owner,holder,mission}=fixture();
+ owner.people.push({id:'captif-1',name:'Schtroumpf déjà rentré'});
+ holder.prisoners.push({...holder.prisoners[0]});
+ mission.status='returning';mission.outcome='success';
+ const before=JSON.stringify({owner,holder,mission});
+ assert.deepEqual(E.completeRescueReturn(owner,holder,mission,11),{ok:false,reason:'duplicate_prisoner_records'});
+ assert.equal(JSON.stringify({owner,holder,mission}),before);
+});
+test('rescue return refuses a different holder faction without mutating either side',()=>{
+ const {owner,holder,mission}=fixture();
+ mission.status='returning';mission.outcome='success';
+ const wrongHolder={...holder,faction:'amazon',prisoners:holder.prisoners.map(p=>({...p}))};
+ const before=JSON.stringify({owner,wrongHolder,mission});
+ assert.deepEqual(E.completeRescueReturn(owner,wrongHolder,mission,11),{ok:false,reason:'wrong_target_faction'});
+ assert.equal(JSON.stringify({owner,wrongHolder,mission}),before);
+});
