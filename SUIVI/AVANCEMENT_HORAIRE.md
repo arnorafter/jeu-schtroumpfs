@@ -1,3 +1,17 @@
+
+## V422 — intégrité des équipes de sauvetage côté joueur · 29 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` ; suivi V421 relu ; `index.html`, `engine.js`, `player_expedition_production_wiring.test.js`, `player_expedition_launch_contract.test.js`, `prisoner_rescue_resolution.test.js`, `ai_prisoner_rescue.test.js` et le workflow `.github/workflows/bloc1-regressions.yml` inspectés.
+- **Défaut confirmé :** dans `advanceMissions()`, le parcours joueur `kind==='prisoner_rescue'` contournait le contrôle de réservation de l'équipe appliqué aux expéditions ordinaires et aux sauvetages IA. Un sauvetage pouvait donc continuer après perte, duplication ou corruption de la réservation d'un éclaireur.
+- **Correction dans `index.html` :** avant les transitions de voyage, patrouille, résolution ou retour, validation des index entiers, des doublons et de la propriété de chaque réservation par la mission. En cas d'incohérence, annulation sans transfert de prisonnier ni récompense ; seuls les membres encore réservés par cette mission sont libérés. Le compagnon éventuel est libéré via le helper limité à l'identifiant de mission.
+- **Compatibilité :** les anciennes sauvegardes sans champ `team` restent tolérées ; les missions en attente de logement ne sont pas annulées au motif que l'équipe a déjà été libérée lors du premier retour.
+- **Test ajouté dans `player_expedition_production_wiring.test.js` :** deux assertions de contrat couvrent l'ordre du garde-fou, l'annulation sûre, la libération limitée à la mission, la compatibilité des anciennes sauvegardes et la reprise après attente de logement.
+- **Commits :** code `9786f203f27ade9e6864fb5dc2d6bb4ca09da51a` ; tests `934e12844ccfe5d1b4f45544e279c7659ecbdd00`.
+- **Vérification après écriture :** les deux fichiers ont été relus sur la branche ; les blobs retournés correspondent aux versions mises à jour. Le workflow Bloc 1 existant inclut `index.html` et `player_expedition_production_wiring.test.js` dans ses chemins et sa commande de tests.
+- **CI :** recherche des workflows associés aux deux SHA exacts : aucun run retourné ; statuts combinés des commits : aucune vérification publiée. Le connecteur GitHub disponible ne fournit pas d'action de déclenchement `workflow_dispatch`. **Les tests n'ont donc pas été exécutés ni validés** ; ne pas considérer V422 comme livrée vérifiée tant que le workflow GitHub n'a pas tourné sur `934e12844ccfe5d1b4f45544e279c7659ecbdd00`.
+- **Pourcentage officiel :** inchangé ; aucun avancement chiffré déclaré avant validation CI.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques et conditions de rançon non modifiées ; aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochain travail :** déclencher/obtenir l'exécution du workflow Bloc 1 sur le SHA de tests exact, lire les logs et corriger toute régression avant de poursuivre l'audit du cycle de vie des personnages.
 ## V421 — intégrité des équipes d'expédition côté joueur · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` ; V420, `index.html`, `engine.js`, `player_expedition_launch_contract.test.js` et `player_expedition_production_wiring.test.js` relus.
