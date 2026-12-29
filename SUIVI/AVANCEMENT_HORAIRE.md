@@ -1,3 +1,14 @@
+## V418 — validation CI finale et vérification des journaux · 29 décembre 2026
+
+- **État vérifié après la livraison :** branche `develop/bloc1-v136` présente ; suivi, moteur et tests relus directement sur la branche.
+- **Validation complète :** workflow #52472776408, événement push associé au commit de test `b74b28eaff0883c62eb89ae7411dd405e5000dc3` : **SUCCESS — 529/529**, 0 échec, 0 annulation, 0 ignoré. Job `full-node-test-suite` terminé avec succès ; checkout de `refs/remotes/origin/develop/bloc1-v136`, Node.js 22, tous les tests et archivage du journal réussis.
+- **Régressions ciblées Bloc 1 :** workflow #52472776359, même commit associé : **SUCCESS — 278/278**, 0 échec, 0 annulation, 0 ignoré. Job `legacy-rest-regressions` terminé avec succès ; checkout, Node.js et commande de tests ciblés réussis.
+- **Journaux récupérés :** les résumés TAP des deux jobs confirment les nombres ci-dessus. Le workflow complet confirme `# tests 529`, `# pass 529`, `# fail 0`, `# cancelled 0`, `# skipped 0`; le ciblé confirme 278/278 et aucun échec.
+- **Fichiers de code/test de V418 :** `engine.js` et `ai_prisoner_rescue.test.js` (correction et scénario de réservation perdue alors que la faction cible est absente). Aucun nouveau changement de moteur dans cette exécution de vérification.
+- **Pourcentage officiel :** inchangé ; les validations confirment la robustesse, mais ne clôturent pas à elles seules le Bloc 1.
+- **Prochain travail :** poursuivre l'analyse du cycle compagnon animal (identité stable, propriété de réservation, libération à l'annulation/au retour). Les tests existants `animal_mission_lifecycle.test.js` et `animal_mission_duplicate_identity_contract.test.js` couvrent déjà de nombreux cas ; toute modification future doit cibler un scénario manquant confirmé, sans élargir arbitrairement les règles des sauvetages.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune règle économique modifiée ; aucune dépense, facturation ou modification des paramètres de paiement.
+
 ## V418 — annuler un sauvetage IA incohérent même si la faction cible est indisponible · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` ; V417 relue dans ce fichier ; moteur `engine.js`, test `ai_prisoner_rescue.test.js` et workflows `bloc1-regressions.yml` / `full-suite.yml` récupérés directement sur cette branche. La tête documentaire V417 décrit 524/524 sur le SHA testé `076f7030103bbca3b4b5f44e3733ebde26d12254`.
