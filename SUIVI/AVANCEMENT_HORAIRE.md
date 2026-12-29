@@ -4722,3 +4722,20 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Suite complète #52584986959 (run 436), job `162711417285` : SUCCESS — 565/565, 0 échec, 0 annulé, 0 ignoré.** Le journal conserve l'intégralité du résultat TAP.
 - **Premier essai conservé dans l'historique :** les runs #52584883570 et #52584883573 ont échoué sur le faux dialogue constant du fixture. Le fixture a été corrigé puis les deux suites ont été rejouées sur le SHA final ; aucun échec résiduel.
 - **Avancement officiel :** inchangé ; cette couverture supplémentaire ne clôt pas une tâche de suivi pondérée. Bloc 1 toujours ouvert ; Bloc 2 non commencé.
+
+
+## V441 — clôture fonctionnelle du cycle de recherche et de son registre · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`. README et historique V440 relus. Le fichier `SUIVI/CONTINUITE.md` n'existe pas sur cette branche (404) ; les décisions et priorités disponibles ont été reprises depuis `SUIVI/AVANCEMENT_HORAIRE.md`. Fichiers `engine.js`, `index.html`, `research_ledger_save_migration.test.js`, `research_ledger_ui_contract.test.js`, `active_research_workforce.test.js`, `ai_research_workforce_priority.test.js` et workflow Bloc 1 inspectés.
+- **Constat :** le registre était sauvegardé et alimenté par les chercheurs, mais un projet pouvait dépasser 100 %, rester sélectionné indéfiniment et continuer à réserver inutilement des travailleurs. Le catalogue ne contient actuellement qu'un projet, `forest_study`. Aucun document de conception consulté ne fournit un catalogue, des coûts ou des effets technologiques validés ; ils n'ont donc pas été inventés.
+- **Modification moteur :** progression plafonnée à 100 %. À l'atteinte du seuil, le projet reçoit `completed: true`, un déblocage portant son identifiant et son nom est ajouté une seule fois, puis `activeProjectId` est remis à `null`. Le résultat mensuel expose `completedResearchProjectId`. Les mois suivants n'affectent plus de travailleur au projet achevé ; sa progression et son déblocage restent persistés dans le registre existant.
+- **Test ajouté :** `active_research_workforce.test.js` couvre le passage de 99,9 à 100 %, le statut terminé, le déblocage unique, la libération du poste de recherche et l'absence de progression/fatigue supplémentaire au mois suivant.
+- **Fichiers applicatifs/tests modifiés :** `engine.js`, `active_research_workforce.test.js`. Aucun changement à `index.html`, aux coûts, coefficients économiques, règles de faction ou sauvegardes historiques.
+- **Commit de code et test :** `c6b2ac326b3f1bd6405f1b3e18b66b943058ea18`. Le workflow a checkout ce SHA exact sur `develop/bloc1-v136`.
+- **CI GitHub Actions sur le SHA exact :**
+  - Validation recherche active #52592618560 (run 216), job `active-research` : **SUCCESS**.
+  - Suite complète du dépôt #52592618500 (run 438), job `full-node-test-suite` : **SUCCESS** ; étape « Run every repository test file » et conservation du journal terminées avec succès. Artifact `bloc1-full-test-log` conservé.
+  - Régressions Bloc 1 #52592618545 (run 598), job `legacy-rest-regressions` : **SUCCESS** ; étape « Run focused Bloc 1 regression tests » terminée avec succès.
+- **Avancement officiel :** aucun pourcentage global modifié. Le cycle technique du registre de recherche est désormais clôturé pour le projet actuellement défini. Le catalogue de recherches supplémentaires, coûts et effets demeure à spécifier avant d'être implémenté ; ce n'est pas introduit ici faute de règles validées.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, facturation ni modification des paramètres de paiement.
+- **Prochain travail Bloc 1 :** cycle de vie, état et réparation des bâtiments, en recherchant les règles historiques avant toute modification.
