@@ -701,3 +701,70 @@ test('stale expedition return cannot release an animal reserved by another missi
  assert.equal(actor.animals[0].fatigue,15,'a stale return must not apply return fatigue');
  assert.equal(actor.missions.some(m=>m.id==='M2'),true);
 });
+
+
+test('AI expedition with a lost companion reservation is cancelled without rewards',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:0,wood:0,fibres:0,
+  people:[{id:'P1',missionId:'M1',fatigue:20,skill:1,health:100}],
+  animals:[{id:'A1',species:'squirrel',health:100,trust:60,fatigue:15,available:true,missionId:null}],
+  missions:[{id:'M1',team:[0],animalId:'A1',remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:20,discovered:true}}
+ };
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(result.completed.length,1);
+ assert.equal(result.completed[0].cancelled,true);
+ assert.equal(result.completed[0].reason,'invalid_mission_animal');
+ assert.equal(actor.wood,0,'a mission without its assigned companion must not collect resources');
+ assert.equal(actor.people[0].missionId,undefined,'the mission team must be released');
+ assert.equal(actor.animals[0].missionId,null);
+ assert.equal(actor.animals[0].fatigue,15,'a lost reservation must not apply return fatigue');
+ assert.equal(actor.animals[0].available,true);
+ assert.equal(actor.missions.length,0);
+ assert.equal(actor.expeditionsReturned||0,0);
+});
+
+test('AI expedition cancellation preserves a companion reserved by another mission',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:0,wood:0,fibres:0,
+  people:[{id:'P1',missionId:'M1',fatigue:20,skill:1,health:100}],
+  animals:[{id:'A1',species:'squirrel',health:100,trust:60,fatigue:15,available:false,missionId:'M2'}],
+  missions:[
+   {id:'M1',team:[0],animalId:'A1',remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'},
+   {id:'M2',team:[],animalId:'A1',remaining:2,nodeId:'meadow',route:{nodes:[]},resource:'wood'}
+  ],
+  knownNodes:['village','clearing','meadow'],
+  localNodes:{clearing:{id:'clearing',stock:20,discovered:true},meadow:{id:'meadow',stock:20,discovered:true}}
+ };
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(result.completed[0].reason,'invalid_mission_animal');
+ assert.equal(actor.wood,0,'cancelled expedition cannot transfer its return reward');
+ assert.equal(actor.animals[0].missionId,'M2');
+ assert.equal(actor.animals[0].fatigue,15);
+ assert.equal(actor.animals[0].available,false);
+ assert.equal(actor.missions.length,1);
+ assert.equal(actor.missions[0].id,'M2');
+ assert.equal(actor.people[0].missionId,undefined);
+});
+
+test('AI expedition with an ambiguous duplicate companion identity is cancelled safely',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:0,wood:0,fibres:0,
+  people:[{id:'P1',missionId:'M1',fatigue:20,skill:1,health:100}],
+  animals:[
+   {id:'A1',species:'squirrel',health:100,trust:60,fatigue:15,available:false,missionId:'M1'},
+   {id:'A1',species:'owl',health:90,trust:60,fatigue:10,available:false,missionId:'M1'}
+  ],
+  missions:[{id:'M1',team:[0],animalId:'A1',remaining:0,nodeId:'clearing',retreating:true,route:{nodes:[]},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:20,discovered:true}}
+ };
+ const beforeFatigue=actor.animals.map(animal=>animal.fatigue);
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(result.completed[0].reason,'invalid_mission_animal');
+ assert.equal(actor.wood,0);
+ assert.deepEqual(actor.animals.map(animal=>animal.fatigue),beforeFatigue,'ambiguous companions must not be mutated');
+ assert.deepEqual(actor.animals.map(animal=>animal.missionId),['M1','M1'],'ambiguous reservations are not arbitrarily released');
+ assert.equal(actor.people[0].missionId,undefined);
+});
