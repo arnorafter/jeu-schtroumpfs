@@ -4562,3 +4562,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Déploiement :** Render en cours pour ce commit au moment de cette entrée.
 - **Avancement officiel :** inchangé ; aucune clôture du Bloc 1 revendiquée.
 - **Coût :** aucune dépense, aucune activation de facturation, aucun changement de paiement.
+
+
+
+### V434 — résultats finaux vérifiés
+- **Commit testé :** `09fc13c127633d8da9d3376ab515f5be10fc4aab`. Les journaux GitHub Actions confirment le checkout de ce commit exact.
+- **Bloc 1 régressions #52541597445 :** SUCCESS, **324/324**, 0 échec (job #162560566232).
+- **Suite complète #52541597558 :** SUCCESS, **556/556**, 0 échec (job #162560566719). Le test UI des huit lieux, qui échouait dans les deux itérations intermédiaires, passe maintenant.
+- **Recherche active #52541597537 :** SUCCESS (job #162560566334).
+- **Provisions animaux en expédition #52541597544 :** SUCCESS (job #162560566574).
+- **Déploiement Render :** LIVE sur le commit `09fc13c127633d8da9d3376ab515f5be10fc4aab`, déploiement `dep-dcps7fp5efls738p12fg`.
+- **Conclusion :** régression corrigée et validations finales vertes. Les résultats d'échec précédents restent dans l'historique et ne sont pas effacés.
