@@ -4537,3 +4537,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé ; les autres rubriques ne sont pas encore toutes converties en planches BD dédiées.
 - **Coût :** aucune dépense, aucune activation de facturation, aucun changement de paiement.
 - **Prochaine priorité :** transformer la rubrique Construction en séquence BD illustrée avec étapes de chantier et choix cliquables, puis Exploration, Relations, Recherche et Chronique, sans perdre les fonctions.
+
+
+
+## V433 — rétablir les huit lieux interactifs et le laboratoire · 29 décembre 2026
+- **Défaut détecté par la suite complète :** le contrôle existant `village scene displays eight interactive places and keeps their real state` a échoué sur V432/V431 : le nouveau plateau avait remplacé le laboratoire par le bouton d'exploration, et ne satisfaisait plus les contrats d'interface attendus (Cantine, Laboratoire, Terrain à bâtir, Un village à faire grandir).
+- **Correction :** la planche conserve huit lieux d'action : Maisons, Cantine, Potagers, Réserves, Atelier, Laboratoire, Infirmerie et Tour de guet. Chaque case appelle maintenant `openVillagePlace(id)`, y compris le laboratoire. L'exploration reste accessible via un bouton narratif distinct sous la planche et ouvre la carte. Les libellés de chantier et de croissance sont rétablis. La classe de compatibilité `village-place` est conservée.
+- **Fichier modifié :** `index.html`.
+- **Tests antérieurs :** sur V432, le workflow Bloc 1 #52541212451 a réussi (**324/324**). La suite complète #52541212271 a échoué (**555/556**) sur un seul contrat UI : laboratoire manquant dans la planche. Les deux autres workflows du commit V432 (#52541212266 et #52541212323) ont réussi.
+- **Revalidation demandée :** les quatre workflows ont été relancés sur le commit correctif exact `eeeb52efced591b7c40b311709b34b95f2567002` : Bloc 1 régressions #52541432589 ; provisions animaux #52541432653 ; recherche active #52541432641 ; suite complète #52541432756. Résultats finaux à compléter après lecture des journaux.
+- **Périmètre :** Bloc 1 uniquement ; aucun changement moteur, économie, coût, coefficient, sauvegarde ou règle de faction. Pourcentage officiel inchangé.
+- **Déploiement :** en cours de construction au moment de cette entrée.
+- **Coût :** aucune dépense ni activation de facturation ; aucun paramètre de paiement modifié.
