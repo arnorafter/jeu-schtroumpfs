@@ -108,13 +108,13 @@ test('AI construction plans keep the player-validated costs and durations for sh
  const readEntries=(source,pattern)=>{
   const match=source.match(pattern);
   assert.ok(match,'construction configuration must remain discoverable');
-  return Object.fromEntries([...match[1].matchAll(/([a-z]+):\\{([^}]*)\\}/g)].map(([,id,body])=>[
+  return Object.fromEntries([...match[1].matchAll(/([a-z]+):\{([^}]*)\}/g)].map(([,id,body])=>[
    id,Object.fromEntries([...body.matchAll(/([a-z]+):([0-9]+)/g)].map(([,key,value])=>[key,Number(value)]))
   ]));
  };
- const playerCosts=readEntries(html,/let costs=\\{([\\s\\S]*?)\\}\\[id\\]/);
- const playerDurations=Object.fromEntries([...html.match(/let duration=\\{([^}]+)\\}/)[1].matchAll(/([a-z]+):([0-9]+)/g)].map(([,id,value])=>[id,Number(value)]));
- const aiPlans=readEntries(engine,/const AI_BUILDING_PLANS=\\{([\\s\\S]*?)\\n  \\};/);
+ const playerCosts=readEntries(html,/let costs=\{([\s\S]*?)\}\[id\]/);
+ const playerDurations=Object.fromEntries([...html.match(/let duration=\{([^}]+)\}/)[1].matchAll(/([a-z]+):([0-9]+)/g)].map(([,id,value])=>[id,Number(value)]));
+ const aiPlans=readEntries(engine,/const AI_BUILDING_PLANS=\{([\s\S]*?)\n  \};/);
  for(const id of ['house','workshop','infirmary','watch']){
   assert.deepEqual(
    {wood:aiPlans[id].wood,stone:aiPlans[id].stone||0,fibres:aiPlans[id].fibres||0,duration:aiPlans[id].duration},
