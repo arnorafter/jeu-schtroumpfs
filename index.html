@@ -202,6 +202,24 @@ function advanceMissions(){
  (state.missions||[]).slice().forEach(m=>{
    if(m.pendingDecision||state.pendingEvent)return;
    if(m.kind==='prisoner_rescue'){
+     // A player rescue must retain its complete, unique crew reservation until
+     // the return begins. Legacy saves without a team field remain supported.
+     // A lost, duplicated or malformed modern team is cancelled before travel,
+     // patrol decisions, resolution or prisoner transfer can mutate the state.
+     if(m.status!=='awaiting_housing'&&m.team!=null){
+       const rescueTeamIndexes=Array.isArray(m.team)?[...new Set(m.team)]:[];
+       const malformedRescueTeam=!Array.isArray(m.team);
+       const invalidRescueTeamIndex=Array.isArray(m.team)&&m.team.some(index=>!Number.isInteger(index)||index<0||index>=state.people.length);
+       const duplicateRescueTeamIndex=Array.isArray(m.team)&&rescueTeamIndexes.length!==m.team.length;
+       const lostRescueTeamReservation=Array.isArray(m.team)&&m.team.length>0&&rescueTeamIndexes.some(index=>String(state.people[index]?.missionId??'')!==String(m.id));
+       if(malformedRescueTeam||(Array.isArray(m.team)&&m.team.length>0&&(invalidRescueTeamIndex||duplicateRescueTeamIndex||lostRescueTeamReservation))){
+         rescueTeamIndexes.forEach(index=>{const person=state.people[index];if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
+         if(m.animalId!=null)window.SmurfEngine.releaseAnimalFromMission(state,m.animalId,m.id);
+         state.missions=state.missions.filter(x=>x!==m);
+         addlog('Sauvetage annulé : équipe incomplète ou réservation incohérente. Aucun prisonnier ni récompense transféré.');
+         return;
+       }
+     }
      if(m.status==='awaiting_patrol_decision'||m.status==='awaiting_resolution')return;
      if(m.status==='awaiting_housing')return;
      if(m.status==='returning'){
