@@ -177,7 +177,7 @@ function renderVillageScene(){
   {id:'infirmary',name:'Infirmerie',state:(b.infirmary||0)>0?'En activité':'Terrain à bâtir',x:62,y:55,w:15.8,h:34},
   {id:'watch',name:'Tour de guet',state:(b.watch||0)>0?'En activité':'Terrain à bâtir',x:84,y:55,w:14,h:34}
  ];
- const hotspots=places.map(p=>'<button class="village-panorama-hotspot" data-place="'+p.id+'" style="left:'+p.x+'%;top:'+p.y+'%;width:'+p.w+'%;height:'+p.h+'%" aria-label="Ouvrir '+p.name+' : '+esc(p.state)+'" onclick="openVillagePlace(\''+p.id+'\')"><span class="sr-only">'+p.name+' — '+esc(p.state)+'</span></button>').join('');
+ const hotspots=places.map(p=>'<button class="village-panorama-hotspot" data-place="'+p.id+'" style="left:'+p.x+'%;top:'+p.y+'%;width:'+p.w+'%;height:'+p.h+'%" aria-label="Ouvrir '+p.name+' : '+p.state+'" onclick="openVillagePlace(\''+p.id+'\')"><span class="sr-only">'+p.name+' — '+p.state+'</span></button>').join('');
  return '<div class="village-panorama-scroll"><div class="village-panorama" aria-label="Vue panoramique du village de maisons-champignons"><img src="./assets/village-panorama.svg" alt="Grand village panoramique composé de huit maisons-champignons portant chacune le nom de son lieu : Maisons, Cantine, Potagers, Réserves, Atelier, Laboratoire, Infirmerie et Tour de guet."><div class="village-panorama-hotspots">'+hotspots+'</div></div></div><div class="village-panorama-footer"><span>Choisis directement une maison-champignon pour entrer dans son espace et découvrir ses actions.</span><button class="village-comic-explore" onclick="switchTab(\'map\')">🧭 Expéditions · '+(state.missions||[]).length+' en cours</button></div>';
 }
 function openVillagePlace(id){
