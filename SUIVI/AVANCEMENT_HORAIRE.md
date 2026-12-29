@@ -4840,3 +4840,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Régressions Bloc 1 :** run #610, ID `52627903866`, job `legacy-rest-regressions` ID `162858610325` : exécution terminée avec succès. Les logs téléchargés donnent **343 tests réussis, 0 échec, 0 annulé, 0 ignoré**.
 - **Suite complète :** run #450, ID `52627904009`, job `full-node-test-suite` ID `162858610956` : le job avait terminé le checkout et Node.js 22, mais l'étape de test était encore en cours lors du dernier relevé ; les logs de ce job n'étaient pas encore accessibles (404 BlobNotFound). Aucun résultat complet n'est revendiqué à ce stade.
 - **SHA testé :** les deux runs sont associés au commit code/test exact `baa10f189b40ce455d5ce8cda2b102007b2d24fa`. Le commit de suivi documentaire ultérieur n'est pas le SHA testé.
+
+
+## V448 — validation des états de bâtiment avant écriture de sauvegarde · 30 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` présente ; README, journal horaire, moteur, interface et tests de migration consultés. `SUIVI/CONTINUITE.md` absent (404), comme lors des vérifications précédentes.
+- **Constat reproductible :** le parseur de sauvegarde refusait les valeurs de `buildingCondition` hors plage ou de mauvais type, mais `serializeSaveState` ne réalisait pas ce même contrôle. L'API d'écriture pouvait donc accepter et stocker une sauvegarde que le lecteur rejetterait ensuite. Cela concernait l'état du joueur et celui des factions IA.
+- **Correction :** le sérialiseur applique désormais les mêmes contrôles de structure, de type numérique fini et d'intervalle 0–100 que le parseur, avec les raisons `invalid_building_condition` et `invalid_ai_building_condition`. Aucune règle d'usure, coût, production ou économie n'a été changée.
+- **Tests ajoutés :** rejets des états invalides joueur et IA (null, tableau, texte, valeurs sous 0 ou au-dessus de 100, valeurs non finies) ; vérification que l'écriture invalide ne remplace jamais une sauvegarde existante.
+- **Fichiers modifiés :** `engine.js`, `building_condition_save_migration.test.js`.
+- **Commits :** moteur `04a84fc85e7d972a5c406523f842cceea1a96ffe` ; tests `be8ad2f2ef52d6049166113d635be8dcc6fa5989`. Le second commit est celui utilisé par les workflows.
+- **CI déclenchée sur SHA exact `be8ad2f2ef52d6049166113d635be8dcc6fa5989` :** Bloc 1 run #612 (ID `52636449552`) et suite complète run #452 (ID `52636449641`). Les deux jobs avaient démarré et étaient en cours au moment de la rédaction de cette entrée ; aucun résultat n'est anticipé ni revendiqué ici.
+- **Avancement officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** confirmer les deux workflows et leurs journaux, puis reprendre la vérification des transitions économiques mensuelles sans inventer de règles.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
