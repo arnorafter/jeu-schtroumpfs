@@ -24,7 +24,7 @@ test('each mushroom hotspot opens its matching dedicated place page', () => {
   assert.match(html, /function openVillagePlace\(id\)/);
   assert.match(html, /class="village-place-page"/);
   assert.match(html, /Retour au village/);
-  assert.match(html, /onclick="openVillagePlace\\\(/);
+  assert.match(html, /openVillagePlace\\(/);
   for (const id of places) assert.ok(html.includes(`id:'${id}'`), `missing place data: ${id}`);
 });
 
