@@ -4378,3 +4378,19 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles économiques, coefficients, coûts, durée et récompenses inchangés ; pourcentage officiel inchangé. Aucune dépense ni modification de facturation ou de paiement.
 - **Prochaine priorité :** poursuivre la vérification des transitions des personnages après libération, capture, échange et attente de logement, puis revenir à un chantier fonctionnel de gestion des personnages et de l'économie.
 
+
+
+## V423 — refuser les détentions ambiguës lors d'une libération ou d'un échange · 29 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` ; journal horaire relu jusqu'à V422 ; `engine.js`, `prisoner_capture_release_exchange.test.js`, `prisoner_rescue_resolution.test.js`, `save_rescue_mission_roundtrip_three_factions.test.js` et workflow Bloc 1 relus. Les cycles de sauvetage et les attentes de logement sur plusieurs mois sont déjà couverts pour les trois factions ; la priorité utile suivante est l'intégrité de la détention dans les libérations et échanges directs.
+- **Défaut :** `resolvePrisonerRelease()` et `resolvePrisonerExchange()` sélectionnaient le premier enregistrement correspondant avec `findIndex`. En présence de plusieurs fiches de détention pour le même identifiant et la même faction propriétaire, une libération ou un échange pouvait donc déplacer un résident tout en laissant une détention résiduelle.
+- **Correction moteur :** les deux fonctions recensent désormais tous les enregistrements correspondants avant toute mutation. Zéro correspondance conserve les erreurs existantes (`not_found` / `not_mutual`) ; plusieurs correspondances renvoient `duplicate_prisoner_records` sans transfert de rançon, suppression de fiche, restauration de résident ni modification de l'autre faction. L'échange valide les deux côtés avant de toucher l'un ou l'autre.
+- **Fichiers modifiés :** `engine.js`, `prisoner_capture_release_exchange.test.js`, `.github/workflows/bloc1-regressions.yml`.
+- **Tests ajoutés :** 3 cas : détention dupliquée lors d'une libération avec rançon, duplication côté A d'un échange, duplication côté B d'un échange. Chaque test vérifie l'absence totale de mutation.
+- **Correction des tests :** les deux premiers essais d'intégration ont échoué car les fixtures dupliquaient la fiche dans la mauvaise faction détentrice. Les journaux ont permis d'identifier le mauvais côté ; les fixtures ont été corrigées, sans modifier la règle moteur.
+- **Validation ciblée finale :** workflow #52491639668 SUCCESS sur le SHA exact `2cce57a56a3138c115287a9badd2711939cc70aa`, **312/312**, 0 échec. Le journal confirme le checkout du SHA et le passage des trois nouveaux tests.
+- **Validation complète finale :** workflow #52491639628 SUCCESS sur le même SHA exact `2cce57a56a3138c115287a9badd2711939cc70aa`, **544/544**, 0 échec. Le journal confirme le checkout du SHA et les trois nouveaux tests.
+- **Résultats intermédiaires non retenus :** les runs #52491501946 et #52491489037 ont échoué à cause des fixtures mal orientées (310/312 et 542/544). Après correction, les deux runs finaux ci-dessus sont verts.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles de capture, capacité de logement, coûts, rançons, valeurs économiques et récompenses inchangés ; avancement officiel inchangé. Aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochaine priorité :** poursuivre l'audit des invariants de détention et de restauration des personnages à travers capture, libération, échange et sauvegarde ; ensuite revenir à une tâche fonctionnelle de gestion des personnages/économie, sans modifier les règles validées.
+
