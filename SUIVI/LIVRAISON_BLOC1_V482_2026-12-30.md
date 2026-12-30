@@ -18,7 +18,10 @@ Les durées non finies passées au calcul des provisions animales pouvaient prod
 - `Infinity`, `-Infinity`, `NaN` : rejet du débit et absence de mutation des stocks/cumuls.
 - Durée 1.2 mois : arrondi à 2 mois et débit normal.
 
-## Validation — EN ATTENTE
-Aucun run GitHub Actions n'est encore associé au SHA de test `2907eadc64b59a2b6d4eed2261511a84711f5b12` lors de la vérification. Le clone local est indisponible par DNS GitHub. Aucun test n'est revendiqué comme exécuté pour V482. La suite complète et les régressions doivent être lancées sur ce SHA exact avant validation.
+## Validation — EN COURS
+- Premier SHA de test `2907eadc64b59a2b6d4eed2261511a84711f5b12` : suite complète 627 PASS / 1 FAIL et régressions 401 PASS / 1 FAIL. L'unique défaut était une valeur attendue erronée dans le test : le tarif réel du `squirrel` est 1 unité/mois, et non 0,5. Le code moteur n'a pas été modifié à la suite de cet échec.
+- Test corrigé dans le commit `e4c12ca85c81c1e423e001cfc5365049e065e532` (1,2 mois arrondis à 2 mois, coût attendu 2).
+- Relance sur le SHA exact corrigé : suite complète run `52842949358` (in_progress) et régressions run `52842949335` (queued) au moment du dernier relevé. Les journaux finaux restent à récupérer.
+- Clone local indisponible par DNS GitHub. Aucun résultat local revendiqué. V482 reste non validée jusqu'au succès des deux workflows.
 
 Progression : delta +0. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense ni modification de facturation.
