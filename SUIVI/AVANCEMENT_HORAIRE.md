@@ -1,3 +1,17 @@
+## V466 — refuser un débit de provisions sur un solde alimentaire invalide · 30 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` ; entrée V465 et livraison V465 relues. `SUIVI/CONTINUITE.md` absent (404). La tête de référence V465 `dba1e35ec22ce091ea9588ae9f0c47a4f55298ca` a été contrôlée ; les workflows Bloc 1 et suite complète V465 sont SUCCESS sur ce SHA (378/378 et 601/601).
+- **Défaut ciblé :** `chargeExpeditionAnimalExtension()` convertissait le solde alimentaire en `Math.max(0, Number(food)||0)`. Un solde corrompu à `Infinity` était donc accepté comme ressource disponible infinie et la tentative de débit pouvait être validée sans rétablir un état financier exploitable.
+- **Correction moteur :** le débit d'une ration supplémentaire refuse maintenant un solde explicite négatif ou non fini avec `invalid_food_balance`, avant toute mutation. Un champ alimentaire absent reste traité comme zéro, conformément au comportement historique des anciennes sauvegardes. Aucun coût, coefficient, tarif animal ou règle de jeu nominale n'est modifié.
+- **Tests ajoutés :** `animal_mission_provision_identity_guard.test.js` couvre `Infinity`, `NaN` et un solde négatif, vérifie l'absence de débit et l'absence de mutation des compteurs de mission ; un cas vérifie le comportement historique lorsque le champ food est absent.
+- **Fichiers modifiés :** `engine.js` (commit `a70929ea45fef361c71bfef8593a24ca9b8ad9a1`, blob relu `e54e75e833fc2fbb7665813f5b4817f6436d1e46`) ; `animal_mission_provision_identity_guard.test.js` (commit `134d764ea6eb17f7b3f950008bfd8d6c42b3fee7`, blob relu `e6e556907982d01d66691fdc121ea7f7e5a66ec2`).
+- **Validation :** relecture GitHub après écriture confirme le garde moteur et les deux nouveaux tests. Aucun test local exécuté. La recherche des workflows push sur le SHA final `134d764ea6eb17f7b3f950008bfd8d6c42b3fee7` a retourné une liste vide à deux reprises ; aucun résultat vert n'est revendiqué. La validation CI exacte reste à récupérer ou à déclencher via `workflow_dispatch` (workflow existant).
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles nominales et pourcentage officiel inchangés. Aucun coût, facturation ou paramètre de paiement modifié.
+- **Prochain travail :** obtenir les deux workflows sur le SHA exact V466, lire les journaux et corriger toute régression ; poursuivre ensuite l'audit du cycle de provisions d'expédition.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V464 — réserver le soigneur uniquement aux habitants présents · 30 décembre 2026
 
 - **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136`, tête avant intervention `43f9ba9944da12587445af4e53a26e2027f16c66`. Le journal horaire a été relu jusqu'aux dernières entrées V463 ; `SUIVI/CONTINUITE.md` est absent de la branche (404). `engine.js`, `ai_health_allocation.test.js` et `.github/workflows/bloc1-regressions.yml` ont été inspectés.
