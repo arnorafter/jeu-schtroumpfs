@@ -1108,7 +1108,7 @@
     // A matching animal reservation alone is insufficient: the active mission must still own this identity.
     if(expectedMissionId!=null&&!((actor.missions||[]).some(m=>m&&String(m.id)===String(expectedMissionId)&&m.animalId!=null&&identityKeys.includes(String(m.animalId)))))return null;
     if(missionId!==null)(actor.missions||[]).forEach(m=>{if(m&&String(m.id)===missionId&&m.animalId!=null&&identityKeys.includes(String(m.animalId)))m.animalId=null;});
-    animal.missionId=null;animal.fatigue=clamp((animal.fatigue||0)+12,0,100);animal.available=animal.health>=35&&animal.trust>=25&&animal.fatigue<85;return animal;
+    animal.missionId=null;const savedFatigue=Number(animal.fatigue);animal.fatigue=clamp((Number.isFinite(savedFatigue)?savedFatigue:0)+12,0,100);animal.available=animal.health>=35&&animal.trust>=25&&animal.fatigue<85;return animal;
   }
   // Recover a single companion reservation when a legacy mission lost its animalId pointer.
   // Never guess when the mission or companion identity is ambiguous.
