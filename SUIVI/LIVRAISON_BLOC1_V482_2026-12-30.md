@@ -18,10 +18,12 @@ Les durées non finies passées au calcul des provisions animales pouvaient prod
 - `Infinity`, `-Infinity`, `NaN` : rejet du débit et absence de mutation des stocks/cumuls.
 - Durée 1.2 mois : arrondi à 2 mois et débit normal.
 
-## Validation — EN COURS
-- Premier SHA de test `2907eadc64b59a2b6d4eed2261511a84711f5b12` : suite complète 627 PASS / 1 FAIL et régressions 401 PASS / 1 FAIL. L'unique défaut était une valeur attendue erronée dans le test : le tarif réel du `squirrel` est 1 unité/mois, et non 0,5. Le code moteur n'a pas été modifié à la suite de cet échec.
-- Test corrigé dans le commit `e4c12ca85c81c1e423e001cfc5365049e065e532` (1,2 mois arrondis à 2 mois, coût attendu 2).
-- Relance sur le SHA exact corrigé : suite complète run `52842949358` (in_progress) et régressions run `52842949335` (queued) au moment du dernier relevé. Les journaux finaux restent à récupérer.
-- Clone local indisponible par DNS GitHub. Aucun résultat local revendiqué. V482 reste non validée jusqu'au succès des deux workflows.
+## Validation — NON VALIDÉE, correction de test publiée
+- SHA moteur : `aa194d4bcae860cdc6dbb994a3a5dffcd5125dcd`.
+- Premier SHA de test `2907eadc64b59a2b6d4eed2261511a84711f5b12` : 627 PASS / 1 FAIL et 401 PASS / 1 FAIL ; l'assertion de tarif était erronée (écureuil = 1 unité/mois, 1,2 mois arrondis à 2, soit 2 unités).
+- SHA corrigé `e4c12ca85c81c1e423e001cfc5365049e065e532` : 627 PASS / 1 FAIL et 401 PASS / 1 FAIL. Les journaux établissent que le tarif du squirrel est 0,5 unité/mois : 2 mois coûtent 1 unité, pas 2.
+- Fixture corrigée dans `b98c3ff0c6d0c95211c6af44ebf904d6d7ce3bea` : coût attendu 1, stock final 9 et cumul provisions 1.
+- Deux consultations GitHub Actions `push` sur ce dernier SHA n'ont pas encore retourné de workflow. Les tests après cette correction restent donc en attente. Aucun succès n'est revendiqué.
+- Clone local indisponible par DNS GitHub ; aucune exécution locale revendiquée.
 
 Progression : delta +0. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense ni modification de facturation.
