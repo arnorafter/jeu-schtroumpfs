@@ -5211,3 +5211,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Conclusion :** le soin complet n'est plus accordé gratuitement contre un reliquat insuffisant ; la règle de soin financé est conservée. Les tests de V464 et V465 sont verts sur le SHA final cité.
 - **Avancement officiel :** pourcentage inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V464 — contrat d'indépendance du financement de l'infirmerie · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136`. Tête précédente `71b69c00640432001de261ada1970c9e2b67f503`; CI de cette tête : régressions Bloc 1 et suite complète SUCCESS. `SUIVI/CONTINUITE.md` absent (404) ; décisions disponibles reprises du journal et du référentiel Bloc 1.
+- **Tâche réalisée :** renforcer le contrat de financement de l'infirmerie pour garantir que la dose fixe de traitement (0,045) et l'effet médical existant ne dépendent pas de la compétence de production du soigneur. Deux villages identiques avec compétence 0 et 10 sont comparés, avec stock initial suffisant.
+- **Fichier modifié :** `infirmary_medicine_funding_contract.test.js`. Aucun changement moteur, coefficient, coût ni règle métier.
+- **Commit de test :** `1f9d3181d48d6a3305817c59200e920501d36f4e`.
+- **CI :** régressions Bloc 1 run `52740027718` et suite complète run `52740027745`, tous deux déclenchés sur le SHA exact du test ; en attente au moment de cette entrée. Aucun PASS anticipé.
+- **Avancement officiel :** inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** relever les deux statuts finaux et les journaux du SHA `1f9d3181d48d6a3305817c59200e920501d36f4e`, corriger toute régression éventuelle, puis poursuivre les contrats de cohérence économique personnage/infrastructure.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
