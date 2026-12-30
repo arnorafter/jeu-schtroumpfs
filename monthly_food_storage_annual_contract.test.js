@@ -306,3 +306,55 @@ test('multiple expedition companions stay excluded from monthly village care acr
   assert.equal(actor.animals[1].trust,60);
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
 });
+
+
+test('second expedition companion returns after a separate village care cycle without duplicate feeding',()=>{
+  const actor={
+    faction:'blue',food:10,
+    animals:[
+      {id:'return-squirrel',species:'squirrel',health:100,trust:60,fatigue:10,available:true,missionId:null},
+      {id:'return-stork',species:'stork',health:100,trust:60,fatigue:15,available:true,missionId:null},
+      {id:'home-owl',species:'owl',health:100,trust:60,fatigue:20,available:true,missionId:null}
+    ],
+    missions:[
+      {id:'M-return-squirrel',team:[],animalId:null},
+      {id:'M-return-stork',team:[],animalId:null}
+    ]
+  };
+  assert.equal(E.assignAnimalToMission(actor,'return-squirrel','M-return-squirrel').ok,true);
+  assert.equal(E.assignAnimalToMission(actor,'return-stork','M-return-stork').ok,true);
+
+  const first=E.careAnimals(actor);
+  assert.deepEqual(first,{fed:1,shortage:0,cost:0.5,available:1});
+  assert.equal(actor.food,9.5);
+
+  const returnedSquirrel=E.releaseAnimalFromMission(actor,'return-squirrel','M-return-squirrel');
+  assert.ok(returnedSquirrel);
+  const second=E.careAnimals(actor);
+  assert.deepEqual(second,{fed:2,shortage:0,cost:1,available:2});
+  assert.equal(actor.food,8.5);
+  assert.equal(actor.animals[0].trust,62);
+  assert.equal(actor.animals[1].trust,60);
+  assert.equal(actor.animals[2].trust,64);
+
+  const storage={value:null,getItem(){return this.value;},setItem(key,value){this.value=value;}};
+  assert.equal(E.writeSaveToStorage(storage,actor).ok,true);
+  const loaded=E.readSaveFromStorage(storage);
+  assert.equal(loaded.ok,true);
+  actor.animals=loaded.state.animals;
+  actor.missions=loaded.state.missions;
+  actor.food=loaded.state.food;
+
+  assert.ok(E.releaseAnimalFromMission(actor,'return-stork','M-return-stork'));
+  const third=E.careAnimals(actor);
+  assert.deepEqual(third,{fed:3,shortage:0,cost:1.8,available:3});
+  assert.ok(Math.abs(actor.food-6.7)<1e-10);
+  assert.equal(actor.animals[0].trust,64);
+  assert.equal(actor.animals[1].trust,62);
+  assert.equal(actor.animals[2].trust,66);
+  assert.equal(actor.animals[0].missionId,null);
+  assert.equal(actor.animals[1].missionId,null);
+  assert.equal(actor.missions[0].animalId,null);
+  assert.equal(actor.missions[1].animalId,null);
+  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
