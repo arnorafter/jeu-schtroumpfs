@@ -18,7 +18,12 @@ Les durées non finies passées au calcul des provisions animales pouvaient prod
 - `Infinity`, `-Infinity`, `NaN` : rejet du débit et absence de mutation des stocks/cumuls.
 - Durée 1.2 mois : arrondi à 2 mois et débit normal.
 
-## Validation — NON VALIDÉE, correction de test publiée
+## Validation finale — VALIDÉE sur le SHA corrigé
+
+- SHA testé : `b98c3ff0c6d0c95211c6af44ebf904d6d7ce3bea`, confirmé par les checkouts des deux jobs GitHub Actions.
+- Suite complète run `52852502984`, job `163613399768` : **628 PASS, 0 FAIL, 0 skipped**.
+- Régressions affectations/repos run `52852503056`, job `163613399975` : **402 PASS, 0 FAIL, 0 skipped**.
+- Les deux tests de durée animale sont exécutés et PASS dans les deux jobs. V482 est validée pour la suite complète et le pack de régressions disponibles.
 - SHA moteur : `aa194d4bcae860cdc6dbb994a3a5dffcd5125dcd`.
 - Premier SHA de test `2907eadc64b59a2b6d4eed2261511a84711f5b12` : 627 PASS / 1 FAIL et 401 PASS / 1 FAIL ; l'assertion de tarif était erronée (écureuil = 1 unité/mois, 1,2 mois arrondis à 2, soit 2 unités).
 - SHA corrigé `e4c12ca85c81c1e423e001cfc5365049e065e532` : 627 PASS / 1 FAIL et 401 PASS / 1 FAIL. Les journaux établissent que le tarif du squirrel est 0,5 unité/mois : 2 mois coûtent 1 unité, pas 2.
