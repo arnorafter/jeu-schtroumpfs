@@ -85,3 +85,21 @@ test('mission animal provisions preserve legacy missing-food behavior as an unfu
   assert.equal(mission.animalProvisions,0);
   assert.equal(mission.totalProvisions,1);
 });
+
+test('animal adoption rejects invalid food balances before creating roster or charging',()=>{
+  for(const food of [Number.POSITIVE_INFINITY,Number.NaN,-0.5]){
+    const actor={food};
+    const offer={species:'squirrel'};
+    const result=E.adoptAnimal(actor,offer,'Pistache');
+    assert.deepEqual(result,{ok:false,reason:'invalid_food_balance'});
+    assert.equal(Object.is(actor.food,food),true);
+    assert.equal(Object.hasOwn(actor,'animals'),false,'failed adoption must not create an animal roster');
+  }
+});
+
+test('animal adoption preserves insufficient-food behavior for legacy missing balance',()=>{
+  const actor={};
+  const result=E.adoptAnimal(actor,{species:'squirrel'},'Pistache');
+  assert.deepEqual(result,{ok:false,reason:'insufficient_food'});
+  assert.deepEqual(actor.animals,[]);
+});
