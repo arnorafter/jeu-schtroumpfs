@@ -35,7 +35,7 @@ test('player mission return releases every crew reservation and numeric-zero ani
   const fn=sliceFunction(html,'function finishMission(m){','function advanceMissions()','player mission return handler');
   assert.match(fn,/Array\.isArray\(m\.team\)\?\[\.\.\.new Set\(m\.team\)\]:\[\]\)\.forEach/);
   assert.match(fn,/String\(state\.people\[i\]\.missionId\)===String\(m\.id\)/);
-  assert.match(fn,/if\(m\.animalId!=null\)\{const companion=window\.SmurfEngine\.releaseAnimalFromMission\(state,m\.animalId,m\.id\)/);
+  assert.match(fn,/window\.SmurfEngine\.releaseMissionAnimal\(state,m\.id,m\.animalId\)/);
   assert.match(fn,/state\.missions=\(state\.missions\|\|\[\]\)\.filter\(x=>x\.id!==m\.id\)/);
 });
 
@@ -58,7 +58,7 @@ test('player expedition cancels before progress or reward when companion reserva
  assert.ok(retreat>invalid&&weather>invalid,'reservation validation must precede retreat and weather progression');
  assert.ok(advance.includes("String(state.people[index]?.missionId??'')!==String(m.id)"),'a missing or foreign resident reservation must be detected');
  assert.match(advance,/companion\.available!==true/);
- assert.match(advance,/window\.SmurfEngine\.releaseAnimalFromMission\(state,m\.animalId,m\.id\)/);
+ assert.match(advance,/window\.SmurfEngine\.releaseMissionAnimal\(state,m\.id,m\.animalId\)/);
  assert.match(advance,/state\.missions=state\.missions\.filter\(x=>x!==m\)/);
  assert.match(advance,/Aucune ressource rapportée/);
 });
@@ -69,7 +69,7 @@ test('player expedition preserves a companion reserved by another mission on can
  const advance=html.slice(start,end);
  const guard=advance.indexOf('if(m.animalId!=null)');
  const cancel=advance.slice(guard,advance.indexOf('if(m.retreating)',guard));
- assert.match(cancel,/releaseAnimalFromMission\(state,m\.animalId,m\.id\)/,'release must be scoped to the cancelled mission id');
+ assert.match(cancel,/releaseMissionAnimal\(state,m\.id,m\.animalId\)/,'release must be scoped to the cancelled mission id');
  assert.match(cancel,/String\(person\.missionId\)===String\(m\.id\)/,'only this mission may release its scouts');
 });
 
@@ -137,7 +137,7 @@ test('player rescue validates unique resident reservations before travel, patrol
  assert.ok(guard>=0&&malformed>guard&&invalid>malformed&&duplicate>invalid&&lost>duplicate&&cancel>lost,'crew integrity must be checked before rescue status progression');
  assert.ok(travelling>cancel,'invalid crews must be cancelled before return handling');
  assert.match(rescue,/String\(person\.missionId\)===String\(m\.id\)/,'only residents still reserved by this rescue may be released');
- assert.match(rescue,/releaseAnimalFromMission\(state,m\.animalId,m\.id\)/,'a rescue companion must be released only through its mission-scoped helper');
+ assert.match(rescue,/releaseMissionAnimal\(state,m\.id,m\.animalId\)/,'a rescue companion must be released only through its mission-scoped helper');
  assert.match(rescue,/Aucun prisonnier ni récompense transféré/);
 });
 
