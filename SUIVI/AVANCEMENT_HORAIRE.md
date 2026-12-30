@@ -4955,3 +4955,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** après validation CI, élargir le test aux transitions multi-mois d'expédition avec plusieurs compagnons et sauvegarde/rechargement en cours de mission, sans modifier les règles.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V454 — corriger le coût alimentaire réel de la cigogne au retour d'expédition · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public, droits push présents ; branche publiée `develop/bloc1-v136`. V453 relu dans le journal ; `SUIVI/CONTINUITE.md` absent (404). Contrat annuel et fonctions `careAnimals()`, `releaseAnimalFromMission()` ainsi que `ANIMAL_SPECIES` dans `engine.js` inspectés.
+- **Résultat de CI V453 récupéré :** les deux workflows ont terminé en échec sur le SHA exact `3988ad703c6a53654fa5181d579a4693697edf44`. Régressions Bloc 1 #621 : 351/352 réussis, 1 échec ; suite complète #462 : 583/584 réussis, 1 échec. Les journaux identifient le même défaut de test : le coût attendu au retour était fixé à 1, alors que le barème réel validé est écureuil 0,5 + cigogne 0,8 = 1,3. Aucun défaut moteur constaté dans ce scénario.
+- **Correction :** mise à jour du seul contrat de test `monthly_food_storage_annual_contract.test.js` : coût attendu 1,3 et stock final 10,2 au lieu de 1 et 10,5. Les valeurs sont fondées sur `ANIMAL_SPECIES` dans le moteur, sans changer les règles.
+- **Commit correctif :** `b8a69596635e36e70fe9a726c75d589b5b8089e6`; blob `eebab4124f2eb427c7c897128e95d7be2d739bbc`. Relecture et CI sur ce SHA à effectuer avant validation finale.
+- **Fichiers modifiés :** `monthly_food_storage_annual_contract.test.js` (assertions corrigées) ; présent journal (entrée append-only).
+- **Avancement officiel :** inchangé ; Bloc 1 reste ouvert, Bloc 2 non commencé.
+- **Prochain travail :** confirmer les deux workflows sur le commit correctif ; puis étendre le scénario à une sauvegarde/reprise pendant l'absence de plusieurs compagnons.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
