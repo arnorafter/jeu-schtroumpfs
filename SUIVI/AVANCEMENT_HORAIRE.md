@@ -5512,3 +5512,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **GitHub Actions #688 / run `52822955491` :** régressions affectations/repos **396/396**, zéro échec, zéro test ignoré. Job `legacy-rest-regressions` terminé SUCCESS.
 - Les journaux ont été récupérés ; les deux scénarios de sauvegarde/rechargement (annulation et attente de logement) passent sur le SHA V478 exact. La suite couvre aussi les tests UI et les contrôles d'économie présents dans le dépôt.
 - **Progression officielle :** inchangée. Cette livraison clôt une couverture de non-régression, pas un lot fonctionnel complet du Bloc 1.
+
+
+## V479 — vérification croisée des coûts d'expédition et d'entretien sur les trois factions · 30 décembre 2026
+
+- **État initial vérifié :** dépôt `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136` (dépôt dont la branche par défaut reste `main`). Lecture du journal horaire, du référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md`, des audits V239/V244, du moteur `engine.js`, des tests de coûts animaux et d'entretien, ainsi que des workflows. `SUIVI/CONTINUITE.md` et `SUIVI/REFERENTIEL_BLOC1.md` sont absents à ces chemins ; le référentiel présent est `REFERENTIEL_PERIMETRE_BLOC1.md`.
+- **Priorité suivie :** le référentiel V277 demande de vérifier que les provisions d'animaux engagés en expédition et les charges d'exploitation des bâtiments sont effectivement imputées, sans modifier les coefficients gelés.
+- **Constat moteur :** `planAIMission` prépaie les provisions de l'animal assigné et les consigne sur la mission ; `careAnimals` ignore l'animal réservé. `monthly` calcule l'entretien des maisons et bâtiments puis déduit bois/fibres dans la même boucle commune appelée pour les trois factions. Aucun défaut moteur démontré par l'audit statique ; aucune règle économique ni coefficient n'a été changé.
+- **Travail V479 :** extension du test `animal_mission_lifecycle.test.js` pour contrôler le prépaiement exact d'une expédition IA et l'absence de seconde ration d'entretien de l'animal réservé pour les factions bleue, noire et Amazones. Extension de `monthly_building_economy_contract.test.js` pour vérifier la déduction exacte et unique de l'entretien (0,8 bois ; 0,07 fibres dans le scénario de test) dans les trois économies mensuelles, sans prélèvement de nourriture.
+- **Commit test animaux :** `c9e557f6014267cde64725ebe4c6b44e0766cf04`.
+- **Commit test entretien :** `0054502d739b6063e53df15fbe103354b295dbbc`.
+- **CI déclenchée par les pushs :** pour le commit animaux, run ciblé provisions #238 (`52829822266`), suite complète #536 (`52829822241`) et identité mensuelle #251 (`52829822062`). Pour le commit entretien, régressions affectations/repos #690 (`52829828273`) et suite complète #537 (`52829828167`). Au moment de cette entrée, les runs étaient en file/en cours ; aucun PASS n'est revendiqué avant lecture des conclusions et journaux.
+- **Fichiers modifiés :** `animal_mission_lifecycle.test.js`, `monthly_building_economy_contract.test.js`, présent journal. Aucun fichier moteur ni coefficient économique modifié.
+- **Progression officielle :** inchangée ; couverture de vérification transversale renforcée, aucune tâche métier du classeur clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- **Suite :** récupérer les statuts finaux et journaux des cinq exécutions, corriger tout échec éventuel, puis poursuivre le contrôle des charges et réserves des factions.
