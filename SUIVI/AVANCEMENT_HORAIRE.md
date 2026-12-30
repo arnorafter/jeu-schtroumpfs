@@ -5614,3 +5614,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation de la nouvelle correction :** deux consultations Actions `push` pour ce SHA ne retournent encore aucun workflow. La correction est publiée mais les tests ne sont pas encore relancés/confirmés ; V482 reste NON VALIDÉE. Ne pas confondre les 627/1 et 401/1 de l'ancien SHA avec une validation.
 - **Prochaine action :** récupérer les workflows sur `b98c3ff0c6d0c95211c6af44ebf904d6d7ce3bea`; vérifier le nouveau test, la suite complète et les régressions. Si aucun workflow n'est déclenché, documenter précisément le défaut de déclenchement et ne pas annoncer de succès.
 - **Progression :** delta +0 ; Bloc 1 uniquement, Bloc 2 non commencé. Aucune dépense ni modification de facturation.
+
+
+### Validation finale V482 — 31 décembre 2026 00:28
+
+- **État de branche vérifié :** seule branche retournée pour la recherche `bloc1-v136` : `develop/bloc1-v136`. Le journal horaire, le référentiel de périmètre et le rapport V482 ont été relus avant la reprise. La correction de fixture `b98c3ff0c6d0c95211c6af44ebf904d6d7ce3bea` est le SHA de la tête de branche confirmé par les checkouts Actions.
+- **Suite complète — run 52852502984, job 163613399768 : SUCCESS.** Checkout explicite du SHA `b98c3ff0c6d0c95211c6af44ebf904d6d7ce3bea`. Résultat : **628 tests PASS, 0 FAIL, 0 skipped**. Le nouveau test de rejet des durées non finies et le test de durée finie 1,2 mois sont tous deux présents et exécutés.
+- **Régressions affectations/repos — run 52852503056, job 163613399975 : SUCCESS.** Même SHA exact. Résultat : **402 tests PASS, 0 FAIL, 0 skipped**.
+- **Correction confirmée :** le tarif écureuil de 0,5 nourriture/mois appliqué à 1,2 mois arrondis à 2 mois donne bien 1 unité. Stock 10 -> 9 ; cumul de provisions = 1. L'échec précédent était une attente de test erronée, corrigée sans changement du moteur.
+- **V482 est désormais VALIDÉE** pour ces deux workflows et leurs journaux. Les deux anciens échecs (627/1 et 401/1) sont conservés comme historique, et non présentés comme résultat final.
+- **Fichiers de code V482 :** `engine.js` (garde-fou durée non finie, commit moteur `aa194d4bcae860cdc6dbb994a3a5dffcd5125dcd`) et `monthly_building_economy_contract.test.js` (contrats de durée, correction de fixture commit `b98c3ff0c6d0c95211c6af44ebf904d6d7ce3bea`).
+- **Prochaine priorité inchangée du référentiel :** vérifier l'imputation effective des coûts d'animaux d'expédition et des charges d'exploitation des bâtiments dans le cycle mensuel ; poursuivre les contrats ciblés sans toucher aux coefficients gelés.
+- **Progression officielle :** delta **+0** ; V482 est une validation technique et ne clôture pas à elle seule une tâche métier du classeur. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
