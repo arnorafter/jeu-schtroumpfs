@@ -5465,3 +5465,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel inchangé :** aucune tâche métier du classeur clôturée par cette correction. Bloc 1 ouvert ; Bloc 2 non commencé.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
 - **Prochaine tâche :** audit des sauvegardes/rechargements de sauvetage : annulation, retraite, retour, attente de logement et réservations des trois factions.
+
+
+## V476 — reprise d'un sauvetage IA après attente de logement et rechargement · 30 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` retrouvée. Fichiers V475, journal horaire, référentiel Bloc 1 et workflow complet relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Validation V475 récupérée :** sur le SHA exact `1b3151026149be232df98222852318a6125162bb`, suite complète #52802247271 SUCCESS (**621/621**) et régressions ciblées #52802247207 SUCCESS (**395/395**). Les deux journaux confirment le checkout exact et zéro échec.
+- **Travail V476 :** ajout dans `ai_prisoner_rescue.test.js` d'un scénario qui mène un sauvetage jusqu'à `awaiting_housing`, vérifie la libération des réservations de l'équipe, sérialise/recharge la faction, restaure une capacité de logement, puis reprend le sauvetage. Le contrat contrôle la conservation de la mission en attente, le maintien du prisonnier chez la faction détentrice, le retour d'un seul résident, la suppression de la mission achevée et l'absence de réservation résiduelle.
+- **Commit test :** `ae8fda20e97108fd93f4abd4889c7fd1233000a9`.
+- **Renforcement CI :** `.github/workflows/full-suite.yml` ajoute une étape ciblée `node --test ai_prisoner_rescue.test.js` avant la suite complète, afin de rendre les erreurs de cycle de sauvetage immédiatement visibles. Commit workflow : `be621c932d4ec47be39a1bb86c1c53c81085e11f`.
+- **Exécution des tests :** Node.js 22.16.0 est présent dans l'environnement local, mais le clone du dépôt n'a pas pu être établi car l'accès réseau à github.com échoue par résolution DNS. Recherche des exécutions Actions pour le SHA workflow `be621c932d4ec47be39a1bb86c1c53c81085e11f` : aucune exécution retournée par GitHub au moment de ce relevé. Aucun résultat de test V476 n'est revendiqué. La nouvelle étape ciblée et la suite complète sont configurées dans le workflow existant ; l'absence d'exécution doit être résolue avant validation.
+- **Fichiers modifiés :** `ai_prisoner_rescue.test.js`, `.github/workflows/full-suite.yml`, présent journal.
+- **Progression officielle :** inchangée ; test de robustesse et observabilité CI, aucune tâche métier clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** obtenir une exécution GitHub Actions sur le SHA final de V476 et lire les journaux. Si le test échoue, corriger la logique ou le scénario selon la cause prouvée, puis relancer.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
