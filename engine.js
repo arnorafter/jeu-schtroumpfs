@@ -1030,6 +1030,10 @@
       return {ok:false,reason:'duplicate_identity'};
     const companion=companions[0];
     if(!companion)return {ok:false,reason:'companion_missing'};
+    // Provisions belong to the mission that currently owns the companion reservation.
+    // A stale mission-side animalId must never debit food from an unreserved or reassigned animal.
+    if(mission.id==null||String(mission.id).trim()===''||String(companion.missionId)!==String(mission.id))
+      return {ok:false,reason:'invalid_reservation'};
     const cost=animalMissionProvisionCost(companion,duration);
     const available=Math.max(0,Number(actor.food)||0);
     if(available<cost)return {ok:false,reason:'insufficient_provisions',cost,available};
