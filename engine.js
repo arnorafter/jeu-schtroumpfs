@@ -84,7 +84,8 @@
     // Preserve existing condition records; this is initialization, not wear.
     const condition=actor.buildingCondition&&typeof actor.buildingCondition==='object'&&!Array.isArray(actor.buildingCondition)?actor.buildingCondition:{};
     Object.keys(actor.buildings||{}).forEach(id=>{
-      if(Number(actor.buildings[id])>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
+      const count=Number(actor.buildings[id]);
+      if(Number.isFinite(count)&&count>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
     });
     actor.buildingCondition=condition;
     const normalizedMonth=((Math.floor(Number(month)||0)%12)+12)%12;
