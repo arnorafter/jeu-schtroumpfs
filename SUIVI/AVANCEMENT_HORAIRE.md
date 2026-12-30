@@ -4997,3 +4997,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Régressions Bloc 1 #624, run `52670890890`, job `163001666119` : checkout exact et installation Node réussis ; exécution encore en cours à la dernière vérification.
 - Suite complète #465, run `52670890900`, job `163001665680` : checkout exact et installation Node 22 réussis ; exécution encore en cours à la dernière vérification.
 - Les deux workflows ont été retrouvés dans les exécutions récentes de la branche et correspondent au SHA correctif. Statut final et logs post-exécution restent à récupérer ; aucune réussite finale n'est déclarée.
+
+
+## V456 — retour échelonné du second compagnon après sauvegarde · 30 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` ; journal relu jusqu'à V455 ; `SUIVI/CONTINUITE.md` absent (404). Contrats `monthly_food_storage_annual_contract.test.js`, moteur `engine.js` et workflows Bloc 1 / suite complète inspectés.
+- **Validation V455 récupérée :** SHA exact `121ddc46b2ebc2116009574e868dbf3b002ce845`. Régressions Bloc 1 #624 : SUCCESS, job `163001666119`, **353/353**, zéro échec ; suite complète #465 : SUCCESS, job `163001665680`, **585/585**, zéro échec. Les journaux complets confirment les résumés TAP et les étapes checkout/Node.
+- **Tâche Bloc 1 :** compléter le cycle des compagnons en expédition avec deux retours décalés, séparés par un cycle de soins au village et une sauvegarde/reprise.
+- **Test ajouté :** `monthly_food_storage_annual_contract.test.js` vérifie le soin du seul résident pendant l'absence, le retour du premier compagnon, le soin des deux résidents, une sauvegarde/relecture, puis le retour du second compagnon et le soin des trois animaux. Les coûts, stocks, niveaux de confiance, identifiants de mission et audit d'intégrité sont contrôlés.
+- **Fichier modifié :** `monthly_food_storage_annual_contract.test.js` uniquement ; aucun changement moteur, règle économique, coefficient ou interface.
+- **Commit de code :** `941a9529e9d69c12ab88cbb2e020c2b6de0e0202`. La CI automatique sur ce SHA doit être relevée ; ne pas déclarer V456 validée avant les statuts finaux et la lecture des journaux des deux workflows.
+- **Pourcentage officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** valider V456 sur les deux workflows ; puis étendre le scénario à un retour avec stock insuffisant afin de vérifier la comptabilisation des soins manquants sans double débit.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
