@@ -177,13 +177,14 @@ test('animal expedition provision cost rejects non-finite durations without crea
 
 test('finite expedition animal ration durations retain monthly rounding and charging',()=>{
  const animal={species:'squirrel'};
- assert.equal(E.animalMissionProvisionCost(animal,1.2),2);
+ // Squirrel ration is 0.5 food per month; 1.2 months rounds up to 2 months.
+ assert.equal(E.animalMissionProvisionCost(animal,1.2),1);
  const actor={food:10,animals:[{id:'squirrel-1',species:'squirrel',missionId:'mission-1'}]};
  const mission={id:'mission-1',animalId:'squirrel-1',animalProvisions:0,totalProvisions:0};
  const result=E.chargeExpeditionAnimalExtension(actor,mission,1.2);
  assert.equal(result.ok,true);
- assert.equal(result.cost,2);
- assert.equal(actor.food,8);
- assert.equal(mission.animalProvisions,2);
- assert.equal(mission.totalProvisions,2);
+ assert.equal(result.cost,1);
+ assert.equal(actor.food,9);
+ assert.equal(mission.animalProvisions,1);
+ assert.equal(mission.totalProvisions,1);
 });
