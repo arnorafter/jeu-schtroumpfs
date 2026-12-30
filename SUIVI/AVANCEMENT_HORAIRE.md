@@ -5023,3 +5023,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** valider V457, puis couvrir la persistance d'un état de pénurie après sauvegarde/rechargement et le rétablissement des soins après réapprovisionnement.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V457 — diagnostic et correction de syntaxe du contrat de pénurie · 30 décembre 2026
+
+- **État réel vérifié :** branche `develop/bloc1-v136` retrouvée. Le journal présent sur la branche s'arrête à V457 ; `SUIVI/CONTINUITE.md` est absent (404). Le commit V457 `67af7f2de314c0a4b1a0f05c60c43777d28b6f68` existe réellement.
+- **CI V457 récupérée sur le SHA exact :** régressions Bloc 1 #626, run `52694260066`, job `163078146668` : **348/349 réussis, 1 échec** ; suite complète #467, run `52694260115`, job `163078147119` : **580/581 réussis, 1 échec**. Les deux journaux identifient la même erreur de syntaxe à la ligne 363 du fichier de test : les caractères littéraux `\\n\\n` avaient été insérés avant `test(...)`, au lieu de véritables retours à la ligne. Le checkout et Node.js 22 ont réussi ; il ne s'agit pas d'une indisponibilité de l'environnement.
+- **Correction effectuée :** remplacement de cette séquence littérale par deux vrais retours à la ligne. Aucun changement de scénario, de barème, de moteur ou de règles économiques.
+- **Fichier modifié :** `monthly_food_storage_annual_contract.test.js`. Commit correctif : `9aaaa50f9bda5be1843e6763837e3faaea985a7e` ; blob `d5419f1f225cfbd440bf43e1cc37798593534d5a`.
+- **Validation :** les workflows existants doivent maintenant s'exécuter automatiquement sur le commit correctif ; leurs statuts finaux et journaux restent à récupérer. V457 n'est pas déclarée validée avant deux résultats verts sur ce SHA exact.
+- **Avancement officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé. Aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochain travail :** confirmer la CI du correctif, puis ajouter la persistance d'un état de pénurie après sauvegarde/rechargement et le rétablissement des soins après réapprovisionnement.
