@@ -5580,3 +5580,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Quatre autres workflows :** recherche active `52835163630`, identité mensuelle `52835163619`, provisions animaux en expédition `52835163697`, identité animale `52835163646` : tous terminés SUCCESS.
 - **Total : 6 workflows SUCCESS.** Aucun correctif supplémentaire requis ; les tests nouveaux et les tests de régression sont verts.
 - **Progression officielle :** delta **+0** maintenu ; V481 est une correction de robustesse et n'achève pas une tâche métier du classeur. Bloc 1 uniquement, Bloc 2 non commencé.
+
+
+## V482 — validation des durées de provisions animales en expédition · 30 décembre 2026 22:23
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` (seule branche correspondant à la recherche `bloc1-v136`). Journal horaire, rapport V481 et référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md` relus. Les deux fichiers de continuité `SUIVI/CONTINUITE.md` et `SUIVI/REFERENTIEL_BLOC1.md` sont absents à leurs chemins historiques.
+- **Contexte de priorité :** le référentiel demande explicitement de vérifier les coûts d'animaux engagés en expédition et les charges d'exploitation dans le cycle mensuel. Cette exécution traite le premier point, sans changer les tarifs ni les coefficients.
+- **Défaut identifié :** `animalMissionProvisionCost` et `chargeExpeditionAnimalExtension` convertissaient la durée avec `Math.ceil(Number(months)||0)`. `Infinity` restait infini ; le helper de calcul pouvait donc produire un coût non fini et le chemin de facturation ne rejetait pas explicitement une durée corrompue.
+- **Modification moteur :** commit `aa194d4bcae860cdc6dbb994a3a5dffcd5125dcd`. Les durées non finies produisent désormais un coût nul dans le helper pur et sont refusées par le chemin de débit avec `{ok:false,reason:'invalid_duration'}`, avant toute modification du stock ou des cumuls de provisions. Les durées finies conservent l'arrondi au mois supérieur.
+- **Tests ajoutés :** commit `2907eadc64b59a2b6d4eed2261511a84711f5b12`, dans `monthly_building_economy_contract.test.js`. Deux contrats couvrent les durées `Infinity`, `-Infinity`, `NaN`, et une durée finie 1.2 mois pour confirmer l'arrondi et le débit normal.
+- **Validation au moment de ce relevé :** aucun workflow Actions n'est encore retourné pour le SHA de test `2907eadc64b59a2b6d4eed2261511a84711f5b12` (requêtes push répétées, liste vide). Le clone local reste indisponible par DNS GitHub ; aucune exécution locale n'est revendiquée. **V482 n'est pas validée** tant que les nouveaux tests, la suite complète et les régressions n'ont pas tourné sur le SHA exact.
+- **Fichiers modifiés :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal et rapport V482.
+- **Progression officielle :** delta **+0** ; aucun pourcentage touché. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochaine action impérative :** récupérer les workflows GitHub Actions pour le SHA `2907eadc64b59a2b6d4eed2261511a84711f5b12`, lire leurs journaux, corriger tout échec puis relancer la suite complète et les régressions sur le commit corrigé. Ne pas annoncer V482 validée avant cette vérification.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
