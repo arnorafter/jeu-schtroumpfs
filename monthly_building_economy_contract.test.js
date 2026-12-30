@@ -156,3 +156,34 @@ test('non-finite garden counts do not multiply monthly food production',()=>{
  assert.equal(result.gardenFoodProd,5);
  assert.equal(actor.food,5);
 });
+
+
+test('animal expedition provision cost rejects non-finite durations without creating non-finite totals',()=>{
+ const animal={species:'squirrel'};
+ for(const months of [Infinity,-Infinity,NaN]){
+  assert.equal(E.animalMissionProvisionCost(animal,months),0);
+ }
+ const actor={food:20,animals:[{id:'squirrel-1',species:'squirrel',missionId:'mission-1'}]};
+ const mission={id:'mission-1',animalId:'squirrel-1',animalProvisions:0,totalProvisions:0};
+ for(const months of [Infinity,-Infinity,NaN]){
+  const before=actor.food;
+  const result=E.chargeExpeditionAnimalExtension(actor,mission,months);
+  assert.deepEqual(result,{ok:false,reason:'invalid_duration'});
+  assert.equal(actor.food,before);
+  assert.equal(mission.animalProvisions,0);
+  assert.equal(mission.totalProvisions,0);
+ }
+});
+
+test('finite expedition animal ration durations retain monthly rounding and charging',()=>{
+ const animal={species:'squirrel'};
+ assert.equal(E.animalMissionProvisionCost(animal,1.2),0.5);
+ const actor={food:10,animals:[{id:'squirrel-1',species:'squirrel',missionId:'mission-1'}]};
+ const mission={id:'mission-1',animalId:'squirrel-1',animalProvisions:0,totalProvisions:0};
+ const result=E.chargeExpeditionAnimalExtension(actor,mission,1.2);
+ assert.equal(result.ok,true);
+ assert.equal(result.cost,1);
+ assert.equal(actor.food,9);
+ assert.equal(mission.animalProvisions,1);
+ assert.equal(mission.totalProvisions,1);
+});
