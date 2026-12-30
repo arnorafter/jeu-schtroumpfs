@@ -156,7 +156,7 @@
     const woodCap=120+20*(b.warehouse||0);
     const fibreCap=120+20*(b.warehouse||0);
     const toolProd=services.workshop*.25;
-    const infirmaryMedicineDemand=.05*services.infirmary;
+    const infirmaryMedicineDemand=Number((.05*services.infirmary).toFixed(3));
     // Never consume a partial dose while granting the full monthly treatment effect.
     const medUse=infirmaryMedicineDemand>0&&(Number(actor.med)||0)>=infirmaryMedicineDemand?infirmaryMedicineDemand:0;
     const foodBalance=(actor.food||0)+foodProd-(actor.pop||0);
