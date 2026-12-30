@@ -358,3 +358,39 @@ test('second expedition companion returns after a separate village care cycle wi
   assert.equal(actor.missions[1].animalId,null);
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
 });
+
+
+\n\ntest('monthly food shortage never creates negative stock and applies one penalty per unfed companion',()=>{
+  const actor={
+    faction:'blue',food:0.6,
+    animals:[
+      {id:'shortage-squirrel',species:'squirrel',health:100,trust:60,fatigue:10,available:true,missionId:null},
+      {id:'shortage-stork',species:'stork',health:100,trust:60,fatigue:20,available:true,missionId:null}
+    ],
+    missions:[]
+  };
+
+  const first=E.careAnimals(actor);
+  assert.deepEqual(first,{fed:1,shortage:1,cost:0.5,available:2},
+    'the first companion is fed; the second is recorded as a shortage');
+  assert.equal(actor.food,0.1,'only the affordable 0.5 ration is debited');
+  assert.equal(actor.animals[0].trust,62);
+  assert.equal(actor.animals[0].health,100);
+  assert.equal(actor.animals[0].fatigue,0);
+  assert.equal(actor.animals[1].trust,54);
+  assert.equal(actor.animals[1].health,97);
+  assert.equal(actor.animals[1].fatigue,25);
+
+  const second=E.careAnimals(actor);
+  assert.deepEqual(second,{fed:0,shortage:2,cost:0,available:2},
+    'the remaining 0.1 food cannot fund either complete ration');
+  assert.equal(actor.food,0,'shortage never creates a negative village stock');
+  assert.equal(actor.animals[0].trust,56);
+  assert.equal(actor.animals[0].health,97);
+  assert.equal(actor.animals[0].fatigue,5);
+  assert.equal(actor.animals[1].trust,48);
+  assert.equal(actor.animals[1].health,94);
+  assert.equal(actor.animals[1].fatigue,30);
+  assert.ok(actor.animals.every(a=>a.health>=0&&a.trust>=0&&a.fatigue>=0));
+  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
