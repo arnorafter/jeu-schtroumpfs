@@ -1,3 +1,17 @@
+## V467 — protéger l'adoption animale contre un solde alimentaire invalide · 30 décembre 2026
+
+- **État initial et validation V466 :** branche `develop/bloc1-v136` vérifiée ; continuité et suivi horaire relus. La CI V466 est maintenant terminée avec succès sur le SHA exact `134d764ea6eb17f7b3f950008bfd8d6c42b3fee7` : suite complète **603/603**, régressions ciblées **380/380**, zéro échec. Les deux journaux confirment le checkout du SHA, Node.js 22 et l'exécution réussie des deux tests ajoutés V466.
+- **Nouvelle anomalie :** `adoptAnimal()` utilisait `(actor.food||0)<2`. Un solde explicite `Infinity` pouvait passer le contrôle de prix et être décrémenté sans devenir valide ; les soldes `NaN` ou négatifs n'étaient pas explicitement rejetés. De plus, la liste `animals` était initialisée avant le contrôle des ressources.
+- **Correction moteur :** validation du solde alimentaire avant toute création de liste ou dépense. Solde explicite non fini ou négatif => `invalid_food_balance`. Champ absent reste un solde nul et conserve le refus historique `insufficient_food`.
+- **Tests ajoutés :** trois soldes invalides ; vérification que le solde ne change pas et qu'aucune liste d'animaux n'est créée. Cas de compatibilité pour une sauvegarde sans champ `food`.
+- **Fichiers modifiés :** `engine.js` commit `8df72797bc53589d593f16b36a22bfe71acda38c` ; `animal_mission_provision_identity_guard.test.js` commit `05ca9b047bc04c8409233b5aa390127920e5ebec`.
+- **Validation V467 :** modifications relues après publication. CI du SHA final en attente au moment de cette entrée ; aucun résultat V467 n'est revendiqué avant achèvement des workflows.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; règles nominales, coûts et pourcentage officiel inchangés. Aucune dépense ni modification de facturation/paiement.
+- **Prochain travail :** valider V467 par les deux workflows, examiner les journaux et poursuivre l'audit des autres opérations d'adoption/soins qui consomment des ressources.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V467 — aucune prise en charge animale avec un stock alimentaire corrompu · 30 décembre 2026
 
 - **État initial :** branche `develop/bloc1-v136` vérifiée ; continuité `SUIVI/CONTINUITE.md` absente (404) ; journal horaire et livraison V465 relus. La V466 a été relue dans `engine.js` et dans ses tests.
