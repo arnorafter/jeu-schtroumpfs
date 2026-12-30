@@ -1449,7 +1449,7 @@
         const validAnimal=!!assignedAnimal&&!assignedAnimal.identityConflict&&
           String(assignedAnimal.missionId)===String(m.id)&&assignedAnimal.available!==true;
         if(!validAnimal){
-          teamIndexes.forEach(i=>{const person=actor.people?.[i];if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
+          (actor.people||[]).forEach(person=>{if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
           releaseAnimalFromMission(actor,m.animalId,m.id);
           actor.missions=actor.missions.filter(x=>x!==m);
           actor.missionCooldown=1;
