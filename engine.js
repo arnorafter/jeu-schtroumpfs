@@ -1025,11 +1025,15 @@
   function animalMissionProvisionCost(animal,months){
     const species=animal?.species||animal?.type;
     const monthlyFood=ANIMAL_SPECIES[species]?.food??.5;
-    const duration=Math.max(0,Math.ceil(Number(months)||0));
+    const rawDuration=Number(months);
+    if(!Number.isFinite(rawDuration))return 0;
+    const duration=Math.max(0,Math.ceil(rawDuration));
     return Number((monthlyFood*duration).toFixed(2));
   }
   function chargeExpeditionAnimalExtension(actor,mission,months=1){
-    const duration=Math.max(0,Math.ceil(Number(months)||0));
+    const rawDuration=Number(months);
+    if(!Number.isFinite(rawDuration))return {ok:false,reason:'invalid_duration'};
+    const duration=Math.max(0,Math.ceil(rawDuration));
     if(!duration||mission?.animalId==null)return {ok:true,cost:0};
     const companions=(Array.isArray(actor.animals)?actor.animals:[]).filter(animal=>
       animal&&[animal.id,animal.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(mission.animalId)));
