@@ -73,6 +73,7 @@ on:
       - 'fifty_year_three_faction_building_services_simulation.test.js'
       - 'manual_assignment_identity_conflict_contract.test.js'
       - 'animal_mission_duplicate_identity_contract.test.js'
+      - 'animal_mission_provision_identity_guard.test.js'
       - 'animal_monthly_duplicate_identity_contract.test.js'
       - 'animal_mission_release_duplicate_identity_contract.test.js'
       - 'ai_prisoner_rescue.test.js'
@@ -166,6 +167,7 @@ jobs:
           fifty_year_three_faction_building_services_simulation.test.js
           manual_assignment_identity_conflict_contract.test.js
           animal_mission_duplicate_identity_contract.test.js
+          animal_mission_provision_identity_guard.test.js
           animal_monthly_duplicate_identity_contract.test.js
           animal_mission_release_duplicate_identity_contract.test.js
           ai_prisoner_rescue.test.js
