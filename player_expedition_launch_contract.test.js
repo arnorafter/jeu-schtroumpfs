@@ -33,7 +33,7 @@ test('player mission return releases numeric zero animal identity',()=>{
  const end=html.indexOf('function advanceMissions()',start);
  assert.ok(start>=0&&end>start,'player mission return function must exist');
  const finish=html.slice(start,end);
- assert.match(finish,/if\(m\.animalId!=null\)\{const companion=window\.SmurfEngine\.releaseAnimalFromMission/);
+ assert.match(finish,/window\.SmurfEngine\.releaseMissionAnimal\(state,m\.id,m\.animalId\)/);
  assert.doesNotMatch(finish,/if\(m\.animalId\)\{/);
 });
 
