@@ -5010,3 +5010,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Pourcentage officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** valider V456 sur les deux workflows ; puis étendre le scénario à un retour avec stock insuffisant afin de vérifier la comptabilisation des soins manquants sans double débit.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+## V457 — pénurie alimentaire lors des soins des compagnons · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public arnorafter/jeu-schtroumpfs, droits push présents ; branche develop/bloc1-v136 retrouvée. HEAD avant travail : 138c113c25dba101a1ab40ebfe366da2353d8c82. SUIVI/CONTINUITE.md absent (404). Journal historique relu jusqu'à V456.
+- **Validation V456 vérifiée :** workflow Bloc 1 #625, run 52679221775, SUCCESS sur SHA 941a9529e9d69c12ab88cbb2e020c2b6de0e0202. Le précédent compte rendu avait annoncé à tort un identifiant de suite complète #466 ; seule l'exécution #625 est confirmée par la liste Actions récupérée dans cette vérification. Ne pas reprendre l'affirmation #466 comme preuve.
+- **Tâche Bloc 1 :** ajout d'un contrat de pénurie alimentaire dans monthly_food_storage_annual_contract.test.js, sans changer le moteur ni les règles.
+- **Scénario :** deux animaux (écureuil coût 0,5, cigogne coût 0,8), stock initial 0,6. Premier passage : un animal nourri, un en pénurie, coût exact 0,5 et stock 0,1. Second passage : stock insuffisant pour les deux rations, deux pénuries, coût nul et stock ramené à zéro sans devenir négatif.
+- **Assertions :** nombre nourri/en pénurie, débit, stock, évolutions de confiance/santé/fatigue selon les règles actuelles, valeurs finies/non négatives et audit d'intégrité sans anomalie.
+- **Fichier de code modifié :** monthly_food_storage_annual_contract.test.js uniquement. Commit de code : 67af7f2de314c0a4b1a0f05c60c43777d28b6f68. Aucun changement de engine.js, aucune règle, aucun coefficient, aucune interface.
+- **Tests :** les workflows Actions existants doivent être relevés sur le SHA exact du commit de code. Statut final et journaux à confirmer ; aucun succès n'est revendiqué à cette étape.
+- **Avancement officiel :** inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** valider V457, puis couvrir la persistance d'un état de pénurie après sauvegarde/rechargement et le rétablissement des soins après réapprovisionnement.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
