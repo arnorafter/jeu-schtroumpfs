@@ -79,7 +79,7 @@ test('a sick resident away on a mission does not disable the normal health tie-b
     {id:'healthy',name:'Robuste',role:'gardener',job:'rest',fatigue:20,health:100,skill:3},
     {id:'mission-sick',name:'En expédition',role:'scout',job:'scout',fatigue:20,health:60,skill:3,missionId:'expedition-1',illnessMonths:4}
   ]);
-  actor.pop=2;
+  actor.pop=4;
   actor.buildings={infirmary:1};
   const jobs=Engine.allocateAI(actor);
   assert.equal(jobs.gardener,1);
