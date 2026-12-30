@@ -5603,3 +5603,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Correction du test uniquement :** la fixture attend maintenant 1 unité par mois, donc 2 unités pour 1,2 mois arrondis à 2. Aucun changement moteur supplémentaire. Commit de test corrigé : `e4c12ca85c81c1e423e001cfc5365049e065e532`.
 - **Relance sur le SHA corrigé :** suite complète run `52842949358` et régressions run `52842949335`, tous deux déclenchés sur `e4c12ca85c81c1e423e001cfc5365049e065e532`. Au moment de cette mise à jour, la suite complète est `in_progress` et les régressions `queued`. Résultats finaux et journaux à récupérer avant de déclarer V482 validée.
 - **Progression officielle :** delta +0 ; aucun pourcentage modifié.
+
+
+### Reprise V482 — analyse des échecs et correction de fixture · 30 décembre 2026 23:24
+
+- **État du dépôt recontrôlé :** branche publiée `develop/bloc1-v136`. Référentiel Bloc 1, journal horaire et rapport V482 relus avant intervention. Le code moteur actuel contient bien le garde-fou de durée non finie.
+- **Résultats récupérés sur SHA corrigé initial `e4c12ca85c81c1e423e001cfc5365049e065e532` :** suite complète run `52842949358` = 627 PASS / 1 FAIL ; régressions run `52842949335` = 401 PASS / 1 FAIL.
+- **Cause exacte dans les deux journaux :** le test `finite expedition animal ration durations retain monthly rounding and charging` attendait 2 unités pour un écureuil sur 1,2 mois, alors que le code et `ANIMAL_SPECIES` fixent la ration à 0,5 unité/mois. L'arrondi à 2 mois donne donc 1 unité. Ce n'est pas une régression moteur ; l'assertion de coût était erronée.
+- **Correction du test uniquement :** attente ramenée à 1 unité, stock final 9 au lieu de 8, provisions de mission et total à 1. Commentaire explicite du tarif de 0,5/mois ajouté. Nouveau commit : `b98c3ff0c6d0c95211c6af44ebf904d6d7ce3bea`. Aucun changement supplémentaire du moteur.
+- **Validation de la nouvelle correction :** deux consultations Actions `push` pour ce SHA ne retournent encore aucun workflow. La correction est publiée mais les tests ne sont pas encore relancés/confirmés ; V482 reste NON VALIDÉE. Ne pas confondre les 627/1 et 401/1 de l'ancien SHA avec une validation.
+- **Prochaine action :** récupérer les workflows sur `b98c3ff0c6d0c95211c6af44ebf904d6d7ce3bea`; vérifier le nouveau test, la suite complète et les régressions. Si aucun workflow n'est déclenché, documenter précisément le défaut de déclenchement et ne pas annoncer de succès.
+- **Progression :** delta +0 ; Bloc 1 uniquement, Bloc 2 non commencé. Aucune dépense ni modification de facturation.
