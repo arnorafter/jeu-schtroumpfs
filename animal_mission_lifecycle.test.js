@@ -768,3 +768,44 @@ test('AI expedition with an ambiguous duplicate companion identity is cancelled 
  assert.deepEqual(actor.animals.map(animal=>animal.missionId),['M1','M1'],'ambiguous reservations are not arbitrarily released');
  assert.equal(actor.people[0].missionId,undefined);
 });
+
+
+test('AI expedition cancellation releases a unique legacy orphaned animal reservation',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:30,wood:0,fibres:0,
+  people:[{id:'P-cancel',missionId:'M-cancel',fatigue:20,health:100,skill:1}],
+  animals:[{id:'A-orphan',species:'squirrel',health:100,trust:60,fatigue:15,available:false,missionId:'M-cancel'}],
+  missions:[{id:'M-cancel',team:'corrupt-team',remaining:2,nodeId:'clearing',route:{nodes:['village','clearing']},resource:'wood'}],
+  knownNodes:['village','clearing'],localNodes:{clearing:{id:'clearing',stock:5,discovered:true}}
+ };
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(result.completed.length,1);
+ assert.equal(result.completed[0].reason,'invalid_mission_team');
+ assert.equal(actor.animals[0].missionId,null);
+ assert.equal(actor.animals[0].fatigue,27);
+ assert.equal(actor.animals[0].available,true);
+ assert.equal(actor.missions.length,0);
+ assert.equal(actor.people[0].missionId,undefined);
+ assert.equal(actor.wood,0,'cancelled expedition must not grant resources');
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
+
+test('AI expedition cancellation preserves ambiguous legacy orphaned animal reservations',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:30,wood:0,fibres:0,
+  people:[{id:'P-cancel-ambiguous',missionId:'M-cancel-ambiguous',fatigue:20,health:100,skill:1}],
+  animals:[
+   {id:'A-orphan-1',species:'squirrel',health:100,trust:60,fatigue:15,available:false,missionId:'M-cancel-ambiguous'},
+   {id:'A-orphan-2',species:'owl',health:100,trust:60,fatigue:15,available:false,missionId:'M-cancel-ambiguous'}
+  ],
+  missions:[{id:'M-cancel-ambiguous',team:'corrupt-team',remaining:2,nodeId:'clearing',route:{nodes:['village','clearing']},resource:'wood'}],
+  knownNodes:['village','clearing'],localNodes:{clearing:{id:'clearing',stock:5,discovered:true}}
+ };
+ const before=actor.animals.map(a=>({...a}));
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(result.completed.length,1);
+ assert.equal(result.completed[0].reason,'invalid_mission_team');
+ assert.deepEqual(actor.animals,before,'ambiguous identity must not release an arbitrary companion');
+ assert.equal(actor.missions.length,0);
+ assert.equal(actor.wood,0,'cancelled expedition must not grant resources');
+});
