@@ -4938,3 +4938,20 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Liens CI :** [régressions Bloc 1 #620](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52646108017) · [suite complète #461](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52646107978).
 - **Conclusion :** scénario annuel avec compagnons et quatre cycles sauvegarde/rechargement vérifié par les deux workflows verts. Aucun échec ou test ignoré. Le pourcentage officiel reste inchangé.
 
+
+
+## V453 — cycle alimentaire du compagnon pendant une expédition · 30 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136` présente. Journal horaire V452 relu. `SUIVI/CONTINUITE.md` absent (404). Fichiers de référence relus : `monthly_food_storage_annual_contract.test.js`, `animal_mission_lifecycle.test.js`, `animal_mission_duplicate_identity_contract.test.js`, `save_animal_reservation_integrity.test.js`, `engine.js`.
+- **Tâche Bloc 1 :** ajout d'un contrat ciblé dans `monthly_food_storage_annual_contract.test.js` vérifiant qu'un compagnon réservé à une expédition ne reçoit pas les soins alimentaires du village et ne consomme aucune ration du stock villageois pendant son absence ; après libération par le retour de mission, il est repris dans le cycle de soins exactement une fois.
+- **Assertions :** premier cycle : seul l'écureuil résident est nourri (coût 0,5), la cigogne en mission conserve intégralement son état et sa réservation ; retour : la réservation mission est effacée, la fatigue de retour est appliquée une seule fois ; cycle suivant : les deux animaux sont nourris (coût 1), les niveaux de confiance évoluent une fois et l'intégrité des réservations reste valide.
+- **Règles et moteur :** aucune modification de `engine.js`, des coûts alimentaires, des soins ou des règles de mission. Test de contrat uniquement.
+- **Fichier modifié :** `monthly_food_storage_annual_contract.test.js`.
+- **Commit de test :** `3988ad703c6a53654fa5181d579a4693697edf44`.
+- **CI GitHub Actions déclenchée automatiquement sur le push, SHA exact :**
+  - Régressions Bloc 1 #621, run `52654983525` : en attente au moment de la rédaction de cette entrée.
+  - Suite complète #462, run `52654983541` : en attente au moment de la rédaction de cette entrée.
+  - Aucun résultat vert n'est revendiqué tant que les deux exécutions ne sont pas terminées et leurs journaux vérifiés.
+- **Avancement officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** après validation CI, élargir le test aux transitions multi-mois d'expédition avec plusieurs compagnons et sauvegarde/rechargement en cours de mission, sans modifier les règles.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
