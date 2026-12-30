@@ -54,3 +54,16 @@ test('monthly animal care quarantines canonical-to-legacy alias collisions befor
   assert.equal(actor.animals[2].trust,62);
   assert.equal(actor.animals[2].health,81);
 });
+
+test('monthly animal care repairs corrupt food balances before feeding and never grants free care',()=>{
+  for(const food of [Number.POSITIVE_INFINITY,Number.NaN,-2]){
+    const animal={id:'owl-corrupt-food',species:'owl',health:80,trust:60,fatigue:10,available:true};
+    const actor={food,animals:[animal]};
+    const result=E.careAnimals(actor);
+    assert.deepEqual(result,{fed:0,shortage:1,cost:0,available:1});
+    assert.equal(actor.food,0);
+    assert.equal(animal.health,77);
+    assert.equal(animal.trust,54);
+    assert.equal(animal.fatigue,15);
+  }
+});
