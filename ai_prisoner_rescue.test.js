@@ -137,23 +137,24 @@ test('AI rescue preserves awaiting-housing state across save/load and retries ex
  assert.equal(owner.people.filter(p=>p.id==='blue-captive').length,0);
  assert.ok(owner.people.every(p=>!p.missionId));
 
- const saved=E.serializeSaveState(owner);assert.equal(saved.ok,true);
+ const saved=E.serializeSaveState({...owner,ai:[holder]});assert.equal(saved.ok,true);
  const loaded=E.parseSaveState(saved.serialized);assert.equal(loaded.ok,true);
  const restored=loaded.state;
+ const restoredHolder=restored.ai.find(faction=>faction.faction==='black');
+ assert.ok(restoredHolder);
  const restoredMission=restored.missions.find(m=>m.id===missionId);
  assert.ok(restoredMission);
  assert.equal(restoredMission.status,'awaiting_housing');
  assert.deepEqual(restoredMission.team,[]);
- assert.equal(holder.prisoners.length,1);
+ assert.equal(restoredHolder.prisoners.length,1);
 
  restored.pop--;
  context.monthIndex=9;
- const returned=E.advanceAIMissions(restored,{...context,factions:[restored,holder]},random);
+ const returned=E.advanceAIMissions(restored,{...context,factions:[restored,...restored.ai]},random);
  assert.equal(returned.completed.length,1);
  assert.equal(returned.completed[0].rescue.outcome,'success');
  assert.equal(restored.missions.some(m=>m.id===missionId),false);
  assert.equal(restored.people.filter(p=>p.id==='blue-captive').length,1);
- assert.equal(holder.prisoners.length,0);
- assert.equal(restored.people.filter(p=>p.id==='blue-captive').length,1);
+ assert.equal(restoredHolder.prisoners.length,0);
  assert.ok(restored.people.every(p=>!p.missionId));
 });
