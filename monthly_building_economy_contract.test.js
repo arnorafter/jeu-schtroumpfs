@@ -73,7 +73,8 @@ test('building upkeep is charged exactly once for blue, black and Amazon monthly
    buildings:{garden:1,kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1}
   };
   const result=E.monthly(actor,0,faction,{},faction!=='blue');
-  assert.deepEqual(result.upkeep,{wood:0.8,fibres:0.07},faction+' upkeep ledger');
+  assert.equal(result.upkeep.wood,0.8,faction+' wood upkeep ledger');
+  assert.ok(Math.abs(result.upkeep.fibres-0.07)<1e-12,faction+' fibre upkeep ledger');
   assert.equal(actor.wood,19.2,faction+' wood charged once');
   assert.ok(Math.abs(actor.fibres-19.93)<1e-12,faction+' fibres charged once');
   assert.equal(actor.food,100,faction+' upkeep must not debit food');
