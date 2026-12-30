@@ -5124,3 +5124,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Conclusion :** V461 validée sur la tête publiée ; l'IA ne réserve plus de nourriture pour des compagnons qu'elle ne peut pas soigner. Les règles de soins et les coûts par espèce restent inchangés.
 - **Avancement officiel :** pourcentage inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V462 — réserve alimentaire IA et collisions d'identité canonique / historique · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public arnorafter/jeu-schtroumpfs, branche de travail publiée develop/bloc1-v136. Le journal horaire a été relu jusqu'à V461. SUIVI/CONTINUITE.md est absent de cette branche (404) ; aucune décision manquante n'a été reconstituée par supposition.
+- **Validation V461 récupérée avant intervention :** commit cc304659750c121df9cc8201bcb7f17752b7cd3b. Régressions Bloc 1 #635 / run 52720364640, job 163164318036 : **362/362 réussis, 0 échec**. Suite complète #477 / run 52720364647, job 163164318131 : statut **success** ; checkout, Node.js 22 et exécution complète terminés. Les logs des deux jobs ont été récupérés ; le résumé ciblé affiche 362 tests réussis. L'entrée V461 précédente annonce 592 tests pour la suite complète ; son décompte détaillé n'a pas été extrait dans cette exécution.
+- **Tâche Bloc 1 réalisée :** extension du contrat ai_legacy_animal_food_reserve.test.js pour couvrir une collision d'identité entre alias canoniques et historiques : le animalId du premier compagnon correspond au id du second. Les deux enregistrements doivent être exclus de la prévision de réserve, comme dans le cycle de soins mensuels ; l'allocation IA doit être identique à celle d'un village sans ces compagnons.
+- **Assertions :** comparaison des affectations IA avec le village témoin ; vérification que le calcul de réserve ne modifie aucun enregistrement animal.
+- **Fichier modifié :** ai_legacy_animal_food_reserve.test.js uniquement. Commit 8432f98e2ad00b8d0e4cefc9be120ff2c920f2a0, blob b6f2c33cd5349178a5a79f82366098f701d002e9. Commit créé sur develop/bloc1-v136.
+- **Tests V462 :** interrogation GitHub Actions sur le SHA exact 8432f98e2ad00b8d0e4cefc9be120ff2c920f2a0 (événement push) : aucun workflow retourné. L'accès disponible permet de lire les runs et journaux mais ne fournit pas d'action de déclenchement manuel workflow_dispatch. Aucun test local n'a été lancé et aucun succès V462 n'est revendiqué. La CI V462 reste à exécuter sur ce SHA exact.
+- **Périmètre :** aucun changement moteur, aucune règle économique inventée, aucune modification du choix de priorité alimentaire documenté en V460. Bloc 1 uniquement ; Bloc 2 non commencé. Pourcentage officiel inchangé.
+- **Prochain travail :** déclencher/obtenir les deux workflows existants sur 8432f98e2ad00b8d0e4cefc9be120ff2c920f2a0 et lire leurs journaux. Ensuite, poursuivre un audit indépendant du Bloc 1 ; ne pas arbitrer la priorité alimentaire des compagnons sans décision métier validée.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
