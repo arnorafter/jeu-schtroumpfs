@@ -5045,3 +5045,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation :** les workflows push du dépôt doivent tester ce nouveau SHA ; au moment de cette entrée, aucune exécution associée n'était encore retournée. Ne pas déclarer V457 validée avant le succès des régressions Bloc 1 et de la suite complète sur le SHA exact.
 - **Avancement officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé. Aucune dépense, facturation ni modification des paramètres de paiement.
 - **Prochain travail :** confirmer les deux workflows sur le commit `819f45d1ed98055e64d069394c24e7813c98f2dc`. Si verts, poursuivre V458 : sauvegarde/rechargement d'un village en pénurie, puis réapprovisionnement et reprise des soins sans double comptabilisation.
+
+## V457 — correction de la seconde assertion de pénurie · 30 décembre 2026
+
+- **État initial :** branche `develop/bloc1-v136` retrouvée ; journal relu jusqu'à la correction précédente ; contrat alimentaire relu ; `SUIVI/CONTINUITE.md` absent (404).
+- **CI de la correction précédente :** régressions Bloc 1 #628 et suite complète #469 terminées en échec sur le SHA `819f45d1ed98055e64d069394c24e7813c98f2dc`. Checkout exact et Node.js 22 réussis dans les deux jobs. Un seul scénario échouait encore : après une première ration de 0,5 sur 0,6, la seconde ration complète de 0,8 est inabordable ; le moteur conserve correctement le reliquat `0.09999999999999998` au lieu de le débiter ou de créer un stock négatif.
+- **Correction :** la seconde assertion stricte `actor.food === 0` a été remplacée par une comparaison tolérante autour de 0,1. L'assertion reflète la règle du moteur : une ration complète non finançable n'est pas débitée. Aucun code moteur ni coût de ration modifié.
+- **Fichier :** `monthly_food_storage_annual_contract.test.js`, commit `587c7679651749226b296782c76c6ca7eb849a41`, blob `6d76f6f0fb94ac78c6304050b8586d9a3d387944`. Relecture après écriture confirmée.
+- **Validation :** les workflows push doivent être vérifiés sur le SHA `587c7679651749226b296782c76c6ca7eb849a41`; aucun résultat final n'est revendiqué avant consultation des journaux.
+- **Avancement officiel :** inchangé ; Bloc 1 ouvert, Bloc 2 non commencé. Aucune dépense ni modification de facturation/paiement.
+- **Prochain travail :** valider les deux workflows sur ce SHA. Si verts, commencer V458 : sauvegarder/recharger un village en pénurie puis réapprovisionner et vérifier la reprise des soins sans double comptabilisation.
