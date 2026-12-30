@@ -5374,3 +5374,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement :** aucun pourcentage modifié. Ce contrat renforce une correction de robustesse déjà intégrée ; il ne clôt pas une tâche métier du classeur. Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** lire les résultats et journaux des deux workflows V470 ; corriger toute régression éventuelle puis relancer. Ensuite poursuivre l'audit du cycle d'expédition, notamment cohérence entre réservations des résidents, animaux et sauvegarde/reprise.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V471 — réservations orphelines après annulation pour compagnon invalide · 30 décembre 2026
+
+- État initial : dépôt public accessible, branche develop/bloc1-v136. Journal V470 et test ai_expedition_team_integrity.test.js relus. SUIVI/CONTINUITE.md absent (404 confirmé). V470 vert sur SHA 02d16fd2317709245ca5280ece9bac25c5d00106 : 392/392 ciblés et 616/616 complets.
+- Défaut : lors d'une annulation pour compagnon animal invalide, advanceAIMissions ne libérait que les habitants indexés dans l'équipe. Une réservation résiduelle portée par un habitant hors équipe pouvait rester orpheline.
+- Correction : la branche invalid_mission_animal parcourt maintenant tous les habitants et supprime uniquement les missionId correspondant exactement à la mission annulée. Les réservations d'autres missions sont conservées.
+- Contrat ajouté : compagnon absent, membre valide, réservation d'une autre mission et habitant hors équipe réservé à la mission annulée ; vérifications du nettoyage sélectif, de la fatigue inchangée et de l'absence de récompense.
+- Fichiers : engine.js (commit 8141a521ea9ea259315de53859f660d9b84e0b4b) ; ai_expedition_team_integrity.test.js (commit final bea60ba32810cd7bc07b2f734fb711ced1d29b62).
+- Tests : pas d'exécution Node locale. La recherche GitHub Actions par SHA final et événement push n'a retourné aucun run à l'heure de cette entrée. Le workflow ciblé surveille engine.js et le test ; résultat CI en attente, aucune réussite revendiquée.
+- Avancement officiel inchangé. Bloc 1 ouvert ; Bloc 2 non commencé.
+- Prochain travail : récupérer le run déclenché par bea60ba32810cd7bc07b2f734fb711ced1d29b62, vérifier checkout et journaux, corriger toute régression, puis poursuivre le cycle expéditions/sauvegardes.
+- Coût : aucune dépense, activation de facturation ou modification des paramètres de paiement.
