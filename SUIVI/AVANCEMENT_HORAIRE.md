@@ -1,3 +1,16 @@
+## V475 — contrat de sauvegarde/rechargement avant annulation d'un sauvetage IA · 30 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`. HEAD initial constaté dans l'historique : `2c51b8db7514cc7934d4970ac3c53fb7f326743c`, avec V474 déjà livré. Référentiel Bloc 1 et livraisons V471/V474 relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Travail concret :** ajout dans `ai_prisoner_rescue.test.js` d'un scénario qui lance un sauvetage IA, sérialise/recharge l'état, corrompt ensuite une réservation d'équipier, crée une réservation orpheline hors équipe, puis vérifie l'annulation sélective.
+- **Contrat vérifié par assertions dans le nouveau test :** la réservation étrangère reste intacte ; l'équipier encore lié est libéré ; l'habitant hors équipe portant l'identifiant de mission est libéré ; la mission est retirée ; le prisonnier reste détenu ; les provisions ne sont pas remboursées/consommées une seconde fois ; aucune mission de remplacement n'est lancée dans le même tick.
+- **Fichier et commit :** `ai_prisoner_rescue.test.js`, commit `1b3151026149be232df98222852318a6125162bb`. Aucun changement moteur ni règle économique.
+- **Tests GitHub Actions :** le workflow ciblé `Bloc 1 — régressions affectations et repos` (#52802247207) a bien été déclenché par le push et a vérifié le checkout du SHA exact `1b3151026149be232df98222852318a6125162bb`. À l'instant de cette entrée, le job `legacy-rest-regressions` était encore **in_progress** ; étape Node.js terminée, exécution des tests en cours. Aucun résultat final n'est revendiqué ici. Aucun run de suite complète n'a été déclenché par ce fichier seul.
+- **Avancement officiel :** delta **+0** ; aucun pourcentage modifié, car un test de robustesse ne clôt pas une tâche métier du classeur. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** récupérer le statut final et les journaux du run #52802247207 ; si succès, poursuivre l'audit des transitions de sauvetage après rechargement, sans toucher aux coefficients économiques. Si échec, corriger la cause et relancer.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+---
+
 ## V471 — libération des compagnons au retour des expéditions IA historiques · 30 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136`, HEAD de départ `f546b837d0493383f520fa1dba877999f865c826`. Journal horaire et référentiel Bloc 1 relus. `SUIVI/CONTINUITE.md` absent (404), sans création fictive.
