@@ -36,3 +36,29 @@ test('mission animal provisions still charge the uniquely identified legacy comp
   assert.equal(mission.animalProvisions,0.5);
   assert.equal(mission.totalProvisions,1.5);
 });
+
+test('mission extension cannot charge an animal whose reservation belongs to another mission',()=>{
+  const actor={food:10,animals:[{
+    id:'animal-reserved-elsewhere',species:'stork',missionId:'M2',available:false
+  }]};
+  const mission={id:'M1',animalId:'animal-reserved-elsewhere',animalProvisions:1,totalProvisions:2};
+  const before=JSON.stringify({food:actor.food,animals:actor.animals,mission});
+
+  const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
+
+  assert.deepEqual(result,{ok:false,reason:'invalid_reservation'});
+  assert.equal(JSON.stringify({food:actor.food,animals:actor.animals,mission}),before);
+});
+
+test('mission extension cannot charge an animal whose reservation link is missing',()=>{
+  const actor={food:10,animals:[{
+    id:'animal-orphaned',species:'owl',missionId:null,available:true
+  }]};
+  const mission={id:'M3',animalId:'animal-orphaned',animalProvisions:0,totalProvisions:1};
+  const before=JSON.stringify({food:actor.food,animals:actor.animals,mission});
+
+  const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
+
+  assert.deepEqual(result,{ok:false,reason:'invalid_reservation'});
+  assert.equal(JSON.stringify({food:actor.food,animals:actor.animals,mission}),before);
+});
