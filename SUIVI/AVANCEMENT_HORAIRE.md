@@ -5108,3 +5108,19 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** pourcentage inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** poursuivre l'audit d'autres règles économiques/personnages indépendantes de cette décision, puis revenir à la priorité alimentaire lorsque la politique sera validée.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V461 — cohérence de la réserve alimentaire IA et des compagnons en quarantaine · 30 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` présente ; journal relu jusqu'à V460 ; `SUIVI/CONTINUITE.md` toujours absent (404). Relecture de `engine.js`, `careAnimals`, `allocateAI`, des contrats d'identité animale et des tests de réserve alimentaire.
+- **Défaut établi par test rouge :** un compagnon déjà marqué `identityConflict` était exclu des soins mensuels et des missions, mais restait inclus dans `animalFoodDemand`. Avec 20 habitants et 32 nourritures, un faux besoin de réserve faisait passer l'allocation de 5 à 6 jardiniers. Le test a échoué sur le SHA `e4e3cee694591fac7e4de90efbbf9310006f4d1e` ; journal CI du run `52720173804`.
+- **Deuxième cas couvert :** les identités animales dupliquées mais pas encore marquées en conflit au moment de `allocateAI` doivent également être ignorées, car le passage `careAnimals` les mettra en quarantaine plus tard dans le cycle mensuel.
+- **Correction moteur :** le calcul de demande alimentaire construit un comptage des alias d'identité et exclut les compagnons en mission, déjà signalés en conflit ou impliqués dans une collision d'identité. Le calcul n'altère pas les enregistrements animaux ; il ne fait qu'aligner la prévision de réserve sur les règles de soins.
+- **Tests ajoutés :** `ai_legacy_animal_food_reserve.test.js` couvre les compagnons explicitement mis en quarantaine et les doublons détectables avant la phase de soins. Le workflow Bloc 1 a été ajusté pour inclure explicitement ce contrat.
+- **Commits :** test initial `e4e3cee694591fac7e4de90efbbf9310006f4d1e` ; extension doublons `7238b3cb5442f71859ea4f6919153a46230a54b1` ; correction moteur `4d1642a4e3f7ed5539e78c80e3472a25ebb32584` ; correction/validation du workflow `cc304659750c121df9cc8201bcb7f17752b7cd3b`. La tête de branche vérifiée est ce dernier SHA.
+- **Régressions Bloc 1 :** run `52720364640`, job `163164318036`, checkout du SHA de tête `cc304659750c121df9cc8201bcb7f17752b7cd3b` : **362 tests, 362 réussis, 0 échec**.
+- **Suite complète :** run `52720364647`, job `163164318131`, checkout du même SHA : **592 tests, 592 réussis, 0 échec**.
+- **Vérification complémentaire :** les workflows ciblés identité animale, identité mensuelle, provisions d'expédition et recherche active ont également réussi sur le commit moteur `4d1642a4e3f7ed5539e78c80e3472a25ebb32584`.
+- **Conclusion :** V461 validée sur la tête publiée ; l'IA ne réserve plus de nourriture pour des compagnons qu'elle ne peut pas soigner. Les règles de soins et les coûts par espèce restent inchangés.
+- **Avancement officiel :** pourcentage inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
