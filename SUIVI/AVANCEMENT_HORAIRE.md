@@ -5479,3 +5479,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** inchangée ; test de robustesse et observabilité CI, aucune tâche métier clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochain travail :** obtenir une exécution GitHub Actions sur le SHA final de V476 et lire les journaux. Si le test échoue, corriger la logique ou le scénario selon la cause prouvée, puis relancer.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V477 — sauvegarde multi-factions du sauvetage en attente de logement · 30 décembre 2026 20:10
+
+- **État réel contrôlé :** branche `develop/bloc1-v136`, journal horaire, test `ai_prisoner_rescue.test.js`, moteur `engine.js` et workflow `.github/workflows/full-suite.yml` relus. `SUIVI/CONTINUITE.md` et `SUIVI/REFERENTIEL_BLOC1.md` ne sont pas présents à ces chemins (404) ; aucune continuité n'est inventée.
+- **Défaut de couverture identifié dans V476 :** le test sérialisait uniquement la faction propriétaire (`serializeSaveState(owner)`) et gardait la faction détentrice du prisonnier dans une variable externe. Il ne prouvait donc pas la persistance du prisonnier détenu dans la sauvegarde multi-factions réellement représentative.
+- **Correction du test :** sérialisation de l'état racine avec `ai:[holder]`, récupération de la faction noire depuis l'état rechargé, puis reprise du sauvetage avec les factions rechargées. Vérification du maintien du prisonnier avant reprise et de sa libération après retour. Suppression d'une assertion dupliquée sur le nombre de résidents.
+- **Commit test :** `4a6f053d2ee9c179299841c871040a14d3d96a72`.
+- **Validation :** aucun test local revendiqué à ce stade ; accès réseau GitHub indisponible depuis le conteneur. La suite V476 n'a pas encore d'exécution Actions associée connue ; le nouveau commit doit être vérifié avant de conclure sur les tests.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Avancement officiel inchangé, car il s'agit d'un renforcement de test et non d'une tâche métier clôturée.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
