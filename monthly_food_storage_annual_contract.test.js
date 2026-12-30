@@ -254,3 +254,55 @@ test('monthly food care excludes expedition companions and resumes exactly once 
     'return fatigue is applied once before the next village care cycle');
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
 });
+
+
+test('multiple expedition companions stay excluded from monthly village care across save reloads',()=>{
+  const storage={value:null,getItem(){return this.value;},setItem(key,value){this.value=value;}};
+  const actor=residentSettlement('blue',1,8,91);
+  actor.animals=[
+    {id:'away-squirrel',species:'squirrel',health:100,trust:60,fatigue:10,available:true,missionId:null},
+    {id:'away-stork',species:'stork',health:100,trust:60,fatigue:15,available:true,missionId:null},
+    {id:'resident-owl',species:'owl',health:100,trust:60,fatigue:20,available:true,missionId:null}
+  ];
+  actor.missions=[
+    {id:'M-squirrel',team:[],animalId:null},
+    {id:'M-stork',team:[],animalId:null}
+  ];
+  assert.equal(E.assignAnimalToMission(actor,'away-squirrel','M-squirrel').ok,true);
+  assert.equal(E.assignAnimalToMission(actor,'away-stork','M-stork').ok,true);
+
+  for(let month=1;month<=2;month++){
+    const awayBefore=actor.animals.slice(0,2).map(a=>JSON.stringify(a));
+    const care=E.careAnimals(actor);
+    assert.deepEqual(care,{fed:1,shortage:0,cost:0.5,available:1},
+      'only the resident owl receives village care in month '+month);
+    assert.equal(actor.food,7.5-month*0.5);
+    assert.deepEqual(actor.animals.slice(0,2).map(a=>JSON.stringify(a)),awayBefore,
+      'both expedition companions remain unchanged during month '+month);
+
+    const saved=E.writeSaveToStorage(storage,actor);
+    assert.equal(saved.ok,true,'save month '+month);
+    const loaded=E.readSaveFromStorage(storage);
+    assert.equal(loaded.ok,true,'reload month '+month);
+    actor.animals=loaded.state.animals;
+    actor.missions=loaded.state.missions;
+    actor.people=loaded.state.people;
+    actor.food=loaded.state.food;
+    assert.equal(actor.animals[0].missionId,'M-squirrel');
+    assert.equal(actor.animals[1].missionId,'M-stork');
+    assert.equal(actor.missions[0].animalId,'away-squirrel');
+    assert.equal(actor.missions[1].animalId,'away-stork');
+  }
+
+  assert.ok(E.releaseAnimalFromMission(actor,'away-squirrel','M-squirrel'));
+  const returnMonth=E.careAnimals(actor);
+  assert.deepEqual(returnMonth,{fed:2,shortage:0,cost:1,available:2},
+    'returned squirrel and resident owl are cared for once; the stork remains away');
+  assert.equal(actor.food,6);
+  assert.equal(actor.animals[0].missionId,null);
+  assert.equal(actor.animals[1].missionId,'M-stork');
+  assert.equal(actor.animals[2].trust,66);
+  assert.equal(actor.animals[0].trust,62);
+  assert.equal(actor.animals[1].trust,60);
+  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
