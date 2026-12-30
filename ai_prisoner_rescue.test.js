@@ -97,3 +97,27 @@ test('AI rescue cancellation also releases orphan reservations outside its decla
  assert.equal(owner.missions.includes(mission),false);
  assert.equal(context.factions[1].prisoners.length,1);
 });
+
+
+test('AI rescue cancellation after save/load clears only its own orphan reservations',()=>{
+ const {owner,holder,context}=pair();
+ const launched=E.planAIRescueMission(owner,context,()=>1);assert.equal(launched.launched,true);
+ const missionId=launched.mission.id;
+ const saved=E.serializeSaveState(owner);assert.equal(saved.ok,true);
+ const loaded=E.parseSaveState(saved.serialized);assert.equal(loaded.ok,true);
+ const restored=loaded.state;
+ const mission=restored.missions.find(item=>item.id===missionId);assert.ok(mission);
+ const [first,second]=mission.team;
+ restored.people[first].missionId='foreign-mission';
+ restored.people[2].missionId=missionId;
+ const foodBefore=restored.food;
+ const result=E.advanceAIMissions(restored,{...context,factions:[restored,holder]},()=>0);
+ assert.equal(result.completed[0].rescue.reason,'invalid_rescue_team');
+ assert.equal(restored.people[first].missionId,'foreign-mission');
+ assert.equal(restored.people[second].missionId,undefined);
+ assert.equal(restored.people[2].missionId,undefined);
+ assert.equal(restored.missions.some(item=>item.id===missionId),false);
+ assert.equal(holder.prisoners.length,1);
+ assert.equal(restored.food,foodBefore);
+ assert.equal(result.completed.some(item=>item.launched),false);
+});
