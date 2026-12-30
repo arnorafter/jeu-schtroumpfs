@@ -28,22 +28,22 @@ function settlement(medicine) {
 }
 
 test('insufficient medicine does not grant a full infirmary treatment or consume a partial dose', () => {
-  const actor = settlement(0.049);
+  const actor = settlement(0.044);
   const result = E.monthly(actor, 0, 'blue', {}, false);
 
   assert.equal(result.peopleTreated, 0);
   assert.equal(result.medUse, 0);
-  assert.equal(actor.med, 0.049);
+  assert.equal(actor.med, 0.044);
   assert.equal(actor.people[1].illnessMonths, 3,
     'without a funded treatment, the illness should advance only by its natural monthly recovery');
 });
 
 test('a fully funded infirmary service keeps the existing treatment effect', () => {
-  const actor = settlement(0.05);
+  const actor = settlement(0.045);
   const result = E.monthly(actor, 0, 'blue', {}, false);
 
   assert.equal(result.peopleTreated, 1);
-  assert.ok(Math.abs(result.medUse - 0.05) < 1e-9);
+  assert.ok(Math.abs(result.medUse - 0.045) < 1e-9);
   assert.equal(actor.med, 0);
   assert.equal(actor.people[1].illnessMonths, 2);
 });
