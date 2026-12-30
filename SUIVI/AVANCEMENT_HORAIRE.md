@@ -1,3 +1,16 @@
+## V467 — aucune prise en charge animale avec un stock alimentaire corrompu · 30 décembre 2026
+
+- **État initial :** branche `develop/bloc1-v136` vérifiée ; continuité `SUIVI/CONTINUITE.md` absente (404) ; journal horaire et livraison V465 relus. La V466 a été relue dans `engine.js` et dans ses tests.
+- **Validation V466 récupérée :** sur le SHA de code `134d764ea6eb17f7b3f950008bfd8d6c42b3fee7`, le workflow complet #500 est SUCCESS : 603 tests réussis, 0 échec ; le workflow de régressions #655 est SUCCESS : 380 tests réussis, 0 échec. Les jobs ont tous terminé en SUCCESS ; les journaux ont été récupérés. Avertissements de dépréciation Node/actions seulement, aucun échec de test.
+- **Tâche V467 :** ajouter un contrat de non-régression à `animal_monthly_duplicate_identity_contract.test.js`. Les valeurs alimentaires `Infinity`, `NaN` et négatives doivent être assainies à zéro par `careAnimals`, sans nourrir gratuitement un compagnon ; le résultat attendu est une pénurie normale, avec santé, confiance et fatigue mises à jour selon la règle de manque de nourriture.
+- **Code moteur :** inchangé dans V467 ; le comportement déjà présent est désormais verrouillé par un test de contrat. Aucun coût d'alimentation ni règle nominale modifiés.
+- **Fichier modifié :** `animal_monthly_duplicate_identity_contract.test.js`, blob vérifié `2d8a1e560ec54b23a1398343508ba66f03e6c4da`; commit `4d27c71492ffae2739af59875b79740bae44c938`.
+- **CI V467 :** trois workflows déclenchés sur le commit V467 : régressions #656 (run `52749428786`), suite complète #501 (`52749428713`) et identité animale #107 (`52749428807`). Au moment de cette entrée, les trois jobs sont encore en cours ; aucun résultat final n'est revendiqué.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; pourcentage officiel inchangé. Aucun frais, facturation ou paramètre de paiement modifié.
+- **Prochain travail :** récupérer les statuts finaux et journaux des trois workflows V467, corriger toute régression éventuelle puis poursuivre les contrats d'intégrité des ressources animales et des expéditions.
+
+---
+
 ## V466 — refuser un débit de provisions sur un solde alimentaire invalide · 30 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136` ; entrée V465 et livraison V465 relues. `SUIVI/CONTINUITE.md` absent (404). La tête de référence V465 `dba1e35ec22ce091ea9588ae9f0c47a4f55298ca` a été contrôlée ; les workflows Bloc 1 et suite complète V465 sont SUCCESS sur ce SHA (378/378 et 601/601).
