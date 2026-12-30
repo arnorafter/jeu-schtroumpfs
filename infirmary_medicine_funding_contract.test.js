@@ -48,19 +48,17 @@ test('a fully funded infirmary service keeps the existing treatment effect', () 
   assert.equal(actor.people[1].illnessMonths, 2);
 });
 
-test('funded treatment dose is independent of healer production skill', () => {
-  const lowSkill = settlement(1);
-  const highSkill = settlement(1);
-  lowSkill.people[0].skill = 0;
-  highSkill.people[0].skill = 10;
+test('fully funded infirmary treatment dose does not scale with medicine reserves', () => {
+  const lowReserve = settlement(0.05);
+  const highReserve = settlement(1);
 
-  const lowResult = E.monthly(lowSkill, 0, 'blue', {}, false);
-  const highResult = E.monthly(highSkill, 0, 'blue', {}, false);
+  const lowResult = E.monthly(lowReserve, 0, 'blue', {}, false);
+  const highResult = E.monthly(highReserve, 0, 'blue', {}, false);
 
   assert.equal(lowResult.peopleTreated, 1);
   assert.equal(highResult.peopleTreated, 1);
   assert.equal(lowResult.medUse, 0.045);
   assert.equal(highResult.medUse, 0.045);
-  assert.equal(lowSkill.people[1].illnessMonths, 2);
-  assert.equal(highSkill.people[1].illnessMonths, 2);
+  assert.equal(lowReserve.people[1].illnessMonths, 2);
+  assert.equal(highReserve.people[1].illnessMonths, 2);
 });
