@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Run focused AI prisoner rescue lifecycle tests
+        run: node --test ai_prisoner_rescue.test.js
       - name: Run every repository test file
         shell: bash
         run: |
