@@ -58,3 +58,17 @@ test('AI keeps skill priority ahead of the health tie-break',()=>{
   assert.equal(actor.people.find(p=>p.id==='skilled').job,'gardener');
   assert.equal(actor.people.find(p=>p.id==='healthier').job,'rest');
 });
+
+
+test('AI keeps the healthy-resident tie-break when medical needs cannot be treated without an infirmary',()=>{
+  const actor=village([
+    {id:'less-healthy',name:'Moins robuste',role:'gardener',job:'rest',fatigue:20,health:75,skill:3},
+    {id:'healthy',name:'Robuste',role:'gardener',job:'rest',fatigue:20,health:100,skill:3}
+  ]);
+  actor.buildings={};
+  const jobs=Engine.allocateAI(actor);
+  assert.equal(jobs.gardener,1);
+  assert.equal(actor.people.find(p=>p.id==='healthy').job,'gardener',
+    'without an infirmary, an untreated health issue must not disable the normal health tie-break');
+  assert.equal(actor.people.find(p=>p.id==='less-healthy').job,'rest');
+});
