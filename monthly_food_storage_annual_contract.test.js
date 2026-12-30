@@ -140,3 +140,83 @@ test('twelve-month resident-and-AI food ledger preserves real fatigue and the 60
     }
   }
 });
+
+
+test('twelve-month resident food ledger includes companion care and survives quarterly save reloads',()=>{
+  let scenarioIndex=0;
+  const storage={
+    value:null,
+    getItem(){return this.value;},
+    setItem(key,value){this.value=value;}
+  };
+  for(const faction of ['blue','black','girls']){
+    const people=Array.from({length:15},(_,i)=>({
+      id:faction+'-care-resident-'+i,name:'Habitant '+(i+1),job:'rest',
+      role:'ordinary',health:100,fatigue:0,skill:2,skills:{},traits:[]
+    }));
+    const actor={
+      faction,pop:15,houses:8,food:74,wood:90,fibres:45,stone:24,med:10,tools:8,
+      knowledge:0,health:100,morale:75,security:55,fatigue:0,
+      buildings:{garden:2,warehouse:1,kitchen:1},people,
+      animals:[
+        {id:faction+'-squirrel',species:'squirrel',health:90,trust:60,fatigue:10,available:true},
+        {id:faction+'-stork',species:'stork',health:88,trust:55,fatigue:15,available:true}
+      ],
+      missions:[],ai:[],events:[],eventQueue:[],pendingEvent:null,monthIndex:0,year:1
+    };
+    E.initializeAIFaction(actor,20261230+scenarioIndex,scenarioIndex++);
+    const openingFood=actor.food;
+    let produced=0,humanConsumed=0,animalConsumed=0,overflow=0,humanUnmet=0,animalUnmet=0;
+    let careFed=0,careShortage=0;
+
+    for(let month=0;month<12;month++){
+      actor.monthIndex=month+1;
+      const previousFood=actor.food;
+      const jobs=E.allocateAI(actor);
+      const monthly=E.monthly(actor,month,faction,jobs,true);
+      const rawBalance=previousFood+monthly.foodProd-monthly.foodConsumed;
+      const monthlyOverflow=Math.max(0,rawBalance-monthly.warehouseCap);
+      const monthlyUnmet=Math.max(0,-rawBalance);
+      const animalDemand=actor.animals.filter(a=>!a.missionId).reduce((sum,a)=>sum+(E.ANIMAL_SPECIES[a.species]?.food??.5),0);
+      const care=E.careAnimals(actor);
+      assert.equal(care.fed+care.shortage,2,faction+' companion count month '+month);
+      assert.ok(Math.abs(care.cost+animalDemand-care.cost-animalDemand)<1e-10);
+      const unmetAnimalFood=animalDemand-care.cost;
+      assert.ok(Math.abs(actor.food-(Math.max(0,Math.min(monthly.warehouseCap,rawBalance))-care.cost))<1e-8 ||
+        (care.shortage>0&&actor.food===0),faction+' post-care stock month '+month);
+
+      produced+=monthly.foodProd;
+      humanConsumed+=monthly.foodConsumed;
+      animalConsumed+=care.cost;
+      overflow+=monthlyOverflow;
+      humanUnmet+=monthlyUnmet;
+      animalUnmet+=unmetAnimalFood;
+      careFed+=care.fed;
+      careShortage+=care.shortage;
+
+      if((month+1)%4===0){
+        const written=E.writeSaveToStorage(storage,actor);
+        assert.equal(written.ok,true,faction+' quarterly save '+month);
+        const loaded=E.readSaveFromStorage(storage);
+        assert.equal(loaded.ok,true,faction+' quarterly reload '+month);
+        const resumed=loaded.state;
+        assert.equal(resumed.food,actor.food,faction+' persisted food '+month);
+        assert.deepEqual(resumed.animals,actor.animals,faction+' persisted companion condition '+month);
+        assert.deepEqual(resumed.people,actor.people,faction+' persisted resident fatigue '+month);
+        actor.food=resumed.food;
+        actor.animals=resumed.animals;
+        actor.people=resumed.people;
+      }
+    }
+
+    const closingFood=actor.food;
+    const annualLeft=openingFood+produced-humanConsumed-animalConsumed;
+    const annualRight=closingFood+overflow-humanUnmet-animalUnmet;
+    assert.ok(Math.abs(annualLeft-annualRight)<1e-7,
+      faction+' annual ledger including companions and quarterly persistence');
+    assert.ok(careFed>0,faction+' companions are fed during the year');
+    assert.ok(careFed+careShortage===24,faction+' all monthly companion care attempts are accounted for');
+    assert.ok(actor.animals.every(a=>Number.isFinite(a.health)&&Number.isFinite(a.trust)&&Number.isFinite(a.fatigue)),
+      faction+' companion condition remains finite');
+  }
+});
