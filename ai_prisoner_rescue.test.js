@@ -81,3 +81,19 @@ test('AI rescue cancels a lost team reservation even while its detaining faction
  assert.equal(owner.people[second].missionId,undefined);
  assert.equal(owner.prisoners.length,0);
 });
+
+
+test('AI rescue cancellation also releases orphan reservations outside its declared team',()=>{
+ const {owner,context}=pair();
+ const launched=E.planAIRescueMission(owner,context,()=>1);assert.equal(launched.launched,true);
+ const mission=launched.mission;const [first,second]=mission.team;
+ owner.people[first].missionId='another-mission';
+ owner.people[2].missionId=mission.id;
+ const result=E.advanceAIMissions(owner,context,()=>0);
+ assert.equal(result.completed[0].rescue.reason,'invalid_rescue_team');
+ assert.equal(owner.people[first].missionId,'another-mission');
+ assert.equal(owner.people[second].missionId,undefined);
+ assert.equal(owner.people[2].missionId,undefined);
+ assert.equal(owner.missions.includes(mission),false);
+ assert.equal(context.factions[1].prisoners.length,1);
+});
