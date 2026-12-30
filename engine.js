@@ -1007,6 +1007,8 @@
   }
   function adoptAnimal(actor,offer,name){
     if(!offer||!ANIMAL_SPECIES[offer.species])return {ok:false,reason:'invalid_offer'};
+    const savedFood=Number(actor.food??0);
+    if(!Number.isFinite(savedFood)||savedFood<0)return {ok:false,reason:'invalid_food_balance'};
     const animals=actor.animals||(actor.animals=[]);
     if(animals.length>=4||animals.some(a=>a.species===offer.species))return {ok:false,reason:'species_limit'};
     if((actor.food||0)<2)return {ok:false,reason:'insufficient_food'};
