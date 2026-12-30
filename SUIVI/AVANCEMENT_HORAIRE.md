@@ -1,3 +1,16 @@
+## V452 — bilan annuel nourriture des compagnons et reprise après sauvegarde · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public et écriture GitHub accessibles ; branche publiée `develop/bloc1-v136`. HEAD initial constaté : `507d063370030662a5fb3d6b9d8743594e495d08`. L'historique V451 relu : prochain axe explicitement demandé, intégrer les animaux présents au village à la consommation alimentaire annuelle et couvrir des sauvegardes/rechargements intermédiaires. `SUIVI/CONTINUITE.md` et `CONTINUITE.md` absents (404) ; aucune décision n'a été reconstituée par supposition.
+- **Tâche Bloc 1 réalisée :** extension de `monthly_food_storage_annual_contract.test.js` avec une simulation de 12 mois pour chacune des trois factions, comprenant 15 habitants réels, allocation IA, deux compagnons (écureuil et cigogne), soins alimentaires mensuels via `careAnimals()` et sauvegardes/rechargements après chacun des trimestres.
+- **Contrats vérifiés par le nouveau scénario :** consommation humaine, demande alimentaire des animaux, coût effectivement payé, déficit animal non servi, stock réel après soins, conservation du bilan annuel avec débordement et déficit, persistance du stock, de l'état des animaux et de la fatigue des habitants à travers quatre cycles de sauvegarde.
+- **Règles et moteur :** aucun changement à `engine.js`, aux coefficients, aux coûts, aux rendements, aux priorités IA ou aux règles économiques. Le scénario appelle les fonctions existantes `monthly()`, `allocateAI()`, `careAnimals()`, `writeSaveToStorage()` et `readSaveFromStorage()`.
+- **Fichier modifié :** `monthly_food_storage_annual_contract.test.js` uniquement ; relecture après commit confirmée, blob `9c2a19a3510d98777be7aafac3384d62874800e4`.
+- **Commit de test :** `e0d705514dab60c1351d6b709227b057ab8b2c89`.
+- **CI GitHub sur le SHA exact :** les deux workflows ont été déclenchés automatiquement et ont terminé leur checkout sur ce SHA. Régressions Bloc 1 #620, run `52646108017`, job `162919691156` : en cours lors du relevé. Suite complète #461, run `52646107978`, job `162919690686` : en cours lors du relevé. Aucun résultat final ni nombre de tests n'est revendiqué à ce stade ; récupérer les statuts, journaux et résultats des deux jobs avant de déclarer la livraison vérifiée.
+- **Pourcentage officiel :** inchangé. Le test ajouté n'est pas comptabilisé comme vérifié tant que les deux workflows ne sont pas terminés avec succès.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé ; aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- **Prochain travail :** confirmer la CI V452 sur le SHA exact ; si elle est verte, poursuivre l'intégration des animaux au bilan annuel avec les transitions d'expédition et les périodes où un compagnon est réservé hors du village, sans double-compter sa nourriture.
+
 ## V430 — deuxième planche BD intégrée à l'introduction · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` ; V429 relu ; `index.html` et la planche 1 inspectés. L'écran d'accueil utilise déjà une grille BD responsive et affiche les planches dans la fenêtre d'introduction d'une nouvelle partie.
