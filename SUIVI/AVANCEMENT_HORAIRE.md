@@ -5055,3 +5055,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation :** les workflows push doivent être vérifiés sur le SHA `587c7679651749226b296782c76c6ca7eb849a41`; aucun résultat final n'est revendiqué avant consultation des journaux.
 - **Avancement officiel :** inchangé ; Bloc 1 ouvert, Bloc 2 non commencé. Aucune dépense ni modification de facturation/paiement.
 - **Prochain travail :** valider les deux workflows sur ce SHA. Si verts, commencer V458 : sauvegarder/recharger un village en pénurie puis réapprovisionner et vérifier la reprise des soins sans double comptabilisation.
+
+
+## V458 — persistance de la pénurie et reprise des soins après réapprovisionnement · 30 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` ; journal relu jusqu'à V457 ; fichier `SUIVI/CONTINUITE.md` absent (404). Le contrat alimentaire et le moteur `engine.js` ont été relus avant intervention.
+- **Validation V457 :** commit de code `587c7679651749226b296782c76c6ca7eb849a41`. Workflow régressions Bloc 1 #629, run `52712355865`, job `163137472812` : **355/355 réussis**. Suite complète #470, run `52712355914`, job `163137474843` : **587/587 réussis**. Les deux jobs ont effectué le checkout du commit testé et exécuté Node.js ; les journaux confirment zéro échec. V457 est validée.
+- **Travail V458 réalisé :** ajout d'un contrat couvrant la séquence complète : pénurie partielle, sauvegarde du village, rechargement, conservation du reliquat alimentaire et des états santé/confiance/fatigue, réapprovisionnement, puis retour aux soins normaux des deux compagnons sans double débit.
+- **Règles vérifiées par le scénario :** une ration complète non finançable n'est pas débitée ; le reliquat de 0,1 est préservé ; après ajout de 1,2 unité, les rations de 0,5 et 0,8 sont débitées une seule fois ; les soins restaurent les statistiques conformément à `careAnimals`. Aucun changement de règle ou de moteur.
+- **Fichier de code modifié :** `monthly_food_storage_annual_contract.test.js` uniquement. Commit `862359ef248e356b4b5b8a57e96680709c59ec99`, blob `a88f2eeab2bf67c5b7dd4f4caee05acf389ea83c`. Relecture après écriture confirmée.
+- **Validation V458 en cours sur le SHA exact `862359ef248e356b4b5b8a57e96680709c59ec99` :** régressions Bloc 1 #630, run `52714921684`, job `163146028505` ; suite complète #471, run `52714921795`, job `163146028913`. Checkout et installation Node.js réussis ; étapes de tests encore en cours au moment de cette entrée. Aucun succès V458 revendiqué avant lecture des statuts finaux et journaux.
+- **Avancement officiel :** pourcentage inchangé jusqu'à validation V458 ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** récupérer les deux résultats et leurs journaux sur le SHA exact ; corriger toute régression avant d'ajouter un autre scénario Bloc 1.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
