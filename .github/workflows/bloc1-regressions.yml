@@ -55,6 +55,7 @@ on:
       - 'ai_autumn_timber_guard_priority.test.js'
       - 'mission_low_timber_deferral_comparison.test.js'
       - 'ai_mission_timber_reserve.test.js'
+      - 'ai_expedition_team_integrity.test.js'
       - 'seasonal_mission_deferral_moderate_weather.test.js'
       - 'seasonal_mission_deferral_intermediate_weather.test.js'
       - 'seasonal_mission_deferral_intermediate_weather_24seeds.test.js'
