@@ -1,3 +1,16 @@
+## V464 — réserver le soigneur uniquement aux habitants présents · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136`, tête avant intervention `43f9ba9944da12587445af4e53a26e2027f16c66`. Le journal horaire a été relu jusqu'aux dernières entrées V463 ; `SUIVI/CONTINUITE.md` est absent de la branche (404). `engine.js`, `ai_health_allocation.test.js` et `.github/workflows/bloc1-regressions.yml` ont été inspectés.
+- **Tâche Bloc 1 :** verrouiller la règle déjà commentée dans `allocateAI` : un habitant malade qui est en mission ne peut pas recevoir les soins mensuels et ne doit donc pas, à lui seul, réserver un poste de soigneur au village.
+- **Test ajouté :** scénario avec deux jardiniers disponibles aux compétences/fatigue égales (santé 95 et 100), une infirmerie, et un troisième habitant malade (santé 60) mais réservé à une expédition. Le poste de jardinier doit revenir au résident en meilleure santé ; le compagnon en mission conserve son rôle et sa réservation.
+- **Fichier modifié :** `ai_health_allocation.test.js` uniquement. Commit `7fb7c9d7cdd572dd4d322244d08a9ac6a078a9ff`, blob `3bcc7ce1f9eb715de8a8c0e97f862b1c9bd85c05`. Le commit est créé sur `develop/bloc1-v136`.
+- **CI :** la recherche des runs GitHub Actions pour l'événement push et le SHA exact `7fb7c9d7cdd572dd4d322244d08a9ac6a078a9ff` n'a pas encore retourné de workflow au moment de cette entrée. Aucun test local n'a été exécuté et aucun succès V464 n'est revendiqué. La validation CI reste à récupérer sur ce SHA exact.
+- **Périmètre :** test de régression uniquement, aucun changement moteur ou de règle économique ; Bloc 1 uniquement ; Bloc 2 non commencé. Pourcentage officiel inchangé.
+- **Prochain travail :** récupérer les workflows Bloc 1 et suite complète sur le SHA V464, lire les journaux, corriger toute régression éventuelle puis relancer les tests.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V430 — deuxième planche BD intégrée à l'introduction · 29 décembre 2026
 
 - **État initial vérifié :** branche `develop/bloc1-v136` ; V429 relu ; `index.html` et la planche 1 inspectés. L'écran d'accueil utilise déjà une grille BD responsive et affiche les planches dans la fenêtre d'introduction d'une nouvelle partie.
