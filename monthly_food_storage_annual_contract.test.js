@@ -220,3 +220,36 @@ test('twelve-month resident food ledger includes companion care and survives qua
       faction+' companion condition remains finite');
   }
 });
+
+
+test('monthly food care excludes expedition companions and resumes exactly once after return',()=>{
+  const actor={
+    faction:'blue',food:12,
+    animals:[
+      {id:'resident-squirrel',species:'squirrel',health:100,trust:60,fatigue:10,available:true,missionId:null},
+      {id:'away-stork',species:'stork',health:100,trust:60,fatigue:20,available:false,missionId:'M-away'}
+    ],
+    missions:[{id:'M-away',team:[],animalId:'away-stork'}]
+  };
+  const awayBefore=JSON.stringify(actor.animals[1]);
+  const first=E.careAnimals(actor);
+  assert.deepEqual(first,{fed:1,shortage:0,cost:0.5,available:1});
+  assert.equal(actor.food,11.5);
+  assert.equal(actor.animals[0].trust,62);
+  assert.equal(actor.animals[1].trust,60);
+  assert.equal(JSON.stringify(actor.animals[1]),awayBefore,
+    'an expedition companion receives no village care or food debit while away');
+
+  const returned=E.releaseAnimalFromMission(actor,'away-stork','M-away');
+  assert.ok(returned);
+  assert.equal(returned.available,true);
+  assert.equal(actor.missions[0].animalId,null);
+  const second=E.careAnimals(actor);
+  assert.deepEqual(second,{fed:2,shortage:0,cost:1,available:2});
+  assert.equal(actor.food,10.5);
+  assert.equal(actor.animals[0].trust,64);
+  assert.equal(actor.animals[1].trust,62);
+  assert.equal(actor.animals[1].fatigue,22,
+    'return fatigue is applied once before the next village care cycle');
+  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
