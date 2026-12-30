@@ -121,3 +121,39 @@ test('AI rescue cancellation after save/load clears only its own orphan reservat
  assert.equal(restored.food,foodBefore);
  assert.equal(result.completed.some(item=>item.launched),false);
 });
+
+
+test('AI rescue preserves awaiting-housing state across save/load and retries exactly once',()=>{
+ const {owner,holder,context}=pair();
+ const launched=E.planAIRescueMission(owner,context,()=>1);assert.equal(launched.launched,true);
+ const missionId=launched.mission.id;const random=()=>0;
+ for(let month=4;month<=7;month++){context.monthIndex=month;E.advanceAIRescueMission(owner,launched.mission,context,random);}
+ owner.pop=owner.houses*2;context.monthIndex=8;
+ const blocked=E.advanceAIRescueMission(owner,launched.mission,context,random);
+ assert.equal(blocked.reason,'housing');
+ assert.equal(launched.mission.status,'awaiting_housing');
+ assert.deepEqual(launched.mission.team,[]);
+ assert.equal(holder.prisoners.length,1);
+ assert.equal(owner.people.filter(p=>p.id==='blue-captive').length,0);
+ assert.ok(owner.people.every(p=>!p.missionId));
+
+ const saved=E.serializeSaveState(owner);assert.equal(saved.ok,true);
+ const loaded=E.parseSaveState(saved.serialized);assert.equal(loaded.ok,true);
+ const restored=loaded.state;
+ const restoredMission=restored.missions.find(m=>m.id===missionId);
+ assert.ok(restoredMission);
+ assert.equal(restoredMission.status,'awaiting_housing');
+ assert.deepEqual(restoredMission.team,[]);
+ assert.equal(holder.prisoners.length,1);
+
+ restored.pop--;
+ context.monthIndex=9;
+ const returned=E.advanceAIMissions(restored,{...context,factions:[restored,holder]},random);
+ assert.equal(returned.completed.length,1);
+ assert.equal(returned.completed[0].rescue.outcome,'success');
+ assert.equal(restored.missions.some(m=>m.id===missionId),false);
+ assert.equal(restored.people.filter(p=>p.id==='blue-captive').length,1);
+ assert.equal(holder.prisoners.length,0);
+ assert.equal(restored.people.filter(p=>p.id==='blue-captive').length,1);
+ assert.ok(restored.people.every(p=>!p.missionId));
+});
