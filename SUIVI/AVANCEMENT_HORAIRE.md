@@ -5594,3 +5594,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** delta **+0** ; aucun pourcentage touché. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochaine action impérative :** récupérer les workflows GitHub Actions pour le SHA `2907eadc64b59a2b6d4eed2261511a84711f5b12`, lire leurs journaux, corriger tout échec puis relancer la suite complète et les régressions sur le commit corrigé. Ne pas annoncer V482 validée avant cette vérification.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### Résultats intermédiaires et correction du test V482 — 30 décembre 2026 22:23
+
+- Le push initial du test a déclenché deux workflows : suite complète #? run `52842841833` et régressions #? run `52842842081`, sur le SHA `2907eadc64b59a2b6d4eed2261511a84711f5b12`.
+- **Échec initial identifié précisément :** le test avait supposé à tort que le tarif alimentaire du `squirrel` était 0,5 par mois. Le journal de test montre un tarif réel de 1 ; le moteur n'était pas en cause. Suite complète : 627 PASS / 1 FAIL ; régressions : 401 PASS / 1 FAIL, même assertion erronée.
+- **Correction du test uniquement :** la fixture attend maintenant 1 unité par mois, donc 2 unités pour 1,2 mois arrondis à 2. Aucun changement moteur supplémentaire. Commit de test corrigé : `e4c12ca85c81c1e423e001cfc5365049e065e532`.
+- **Relance sur le SHA corrigé :** suite complète run `52842949358` et régressions run `52842949335`, tous deux déclenchés sur `e4c12ca85c81c1e423e001cfc5365049e065e532`. Au moment de cette mise à jour, la suite complète est `in_progress` et les régressions `queued`. Résultats finaux et journaux à récupérer avant de déclarer V482 validée.
+- **Progression officielle :** delta +0 ; aucun pourcentage modifié.
