@@ -360,7 +360,9 @@ test('second expedition companion returns after a separate village care cycle wi
 });
 
 
-\n\ntest('monthly food shortage never creates negative stock and applies one penalty per unfed companion',()=>{
+
+
+test('monthly food shortage never creates negative stock and applies one penalty per unfed companion',()=>{
   const actor={
     faction:'blue',food:0.6,
     animals:[
