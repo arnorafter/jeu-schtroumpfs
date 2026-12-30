@@ -1,3 +1,18 @@
+## V471 — libération des compagnons au retour des expéditions IA historiques · 30 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, HEAD de départ `f546b837d0493383f520fa1dba877999f865c826`. Journal horaire et référentiel Bloc 1 relus. `SUIVI/CONTINUITE.md` absent (404), sans création fictive.
+- **Anomalie reproduite :** `advanceAIMissions()` ne libérait un compagnon au retour normal que si `mission.animalId` était renseigné. Une sauvegarde historique pouvait perdre ce pointeur mais conserver `animal.missionId`, laissant l'animal réservé après la fin de mission.
+- **Test rouge préalable :** ajout d'un scénario de retour IA historique sans `animalId` dans `animal_mission_lifecycle.test.js`, commit `2014c737e37a27124d4e1056de1093ee2271fdb5`. Le workflow provisions #52770527824 a reproduit l'échec attendu : `missionId` de l'animal restait `M-legacy-return`. Ce run sur le commit de test est volontairement rouge ; ne pas le confondre avec la validation finale.
+- **Correction moteur :** le retour IA appelle désormais `releaseMissionAnimal(actor,m.id,m.animalId??null)` avant le retrait de la mission. Le helper conserve les vérifications d'identité/propriété pour les pointeurs explicites et récupère une seule réservation historique si le pointeur est absent. Les identités ambiguës restent réservées, sans choix arbitraire. Aucune règle économique, provision, récompense ou coefficient n'a changé.
+- **Fichiers et commits :** test `animal_mission_lifecycle.test.js`, commit `2014c737e37a27124d4e1056de1093ee2271fdb5`, blob `ca6cf0128837c862947e4719ba3d63a4799fb354`. Moteur `engine.js`, commit final code `8b586c7f1a0b0ed380da4a8dc8deb6dee40e38d5`, blob `2b3242e5627643038844930d136eb175da0189cb`.
+- **Validation CI sur le SHA final exact `8b586c7f1a0b0ed380da4a8dc8deb6dee40e38d5` :** suite complète #52770625955 **617/617**, régressions Bloc 1 #52770625836 **393/393**, identité animale #52770625750 **26/26**, provisions animaux #52770625925 **53/53**, identité mensuelle #52770625915 **85/85**, recherche active #52770625770 **26/26**. Six workflows SUCCESS, zéro échec. Les métadonnées confirment le SHA exact ; journaux de jobs consultés et résultats vérifiés. Node.js 22 pour la suite complète, Node.js 20 pour le workflow mensuel.
+- **Livraison détaillée :** `SUIVI/LIVRAISON_BLOC1_V471_2026-12-30.md`, commit documentaire `e012e377c79910d755d64889c84b2d5daadfd823`.
+- **Périmètre et progression :** Bloc 1 uniquement ; Bloc 2 non commencé. Pourcentage officiel inchangé : correction de robustesse et compatibilité des sauvegardes historiques, sans clôture d'une tâche métier complète. Aucune dépense, facturation ou modification des paramètres de paiement ; automatisations inchangées.
+- **Prochain travail :** comparer les chemins de retour/annulation des expéditions joueur et IA, en particulier les sauvetages, et vérifier la cohérence des réservations après sauvegarde/rechargement.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V470 — annulation sûre d'une expédition IA à équipe corrompue · 30 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136`, HEAD avant livraison V470 `85d336669f167e7e7d513fea7d80ae1e126827a1`. Journal horaire relu ; référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md` relu. `SUIVI/CONTINUITE.md` reste absent (404), sans créer de fichier fictif.
