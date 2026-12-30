@@ -5343,3 +5343,19 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Les journaux ont été récupérés ; les étapes checkout exact du commit et installation de Node.js 22 ont réussi. L'échec exploratoire V464 est donc corrigé au niveau du test et la nouvelle couverture est verte.
 - Livraison détaillée : `SUIVI/LIVRAISON_BLOC1_V465_2026-12-30.md`.
 - **Avancement officiel inchangé** : cette tâche de contrat de non-régression ne clôture pas à elle seule une tâche métier du classeur. Bloc 1 ouvert ; Bloc 2 non commencé.
+
+---
+
+## V470 — libérer toutes les réservations orphelines d'une expédition IA annulée · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public `arnorafter/jeu-schtroumpfs`, branche de travail publiée `develop/bloc1-v136`. Dernier commit antérieur observé : `85d336669f167e7e7d513fea7d80ae1e126827a1`. Le commit corrigeait déjà le nettoyage de toutes les réservations de résidents liées à une mission IA malformée. Le fichier `SUIVI/CONTINUITE.md` est absent ; le présent journal, la livraison V469 et le référentiel de périmètre ont été relus.
+- **Tâche réalisée :** transformer la correction V470 en contrat de non-régression explicite. Un cas de mission IA dont un membre déclaré est réservé par une autre mission et dont un troisième résident conserve une réservation orpheline sur la mission annulée vérifie maintenant que seuls les marqueurs de la mission annulée sont supprimés.
+- **Assertions :** annulation pour `invalid_mission_team`, aucune récompense/mission conservée, réservation d'une autre mission intacte, réservations orphelines des deux résidents libérées, fatigue du résident hors équipe inchangée.
+- **Fichiers modifiés :**
+  - `ai_expedition_team_integrity.test.js` — commit `57fb0fd6ade023504fb759a3adf2c4d8d41ddcb9`.
+  - `.github/workflows/bloc1-regressions.yml` — ajout du test au déclencheur du workflow ; commit final `02d16fd2317709245ca5280ece9bac25c5d00106`.
+  - `SUIVI/AVANCEMENT_HORAIRE.md` — présente entrée append-only.
+- **Tests GitHub Actions :** lancés sur le SHA final exact `02d16fd2317709245ca5280ece9bac25c5d00106`. Suite complète #52770464216 (job `163333640104`) et régressions Bloc 1 #52770464168 (job `163333639693`). Au moment de l'écriture du suivi, les deux exécutions sont encore `in_progress` ; aucun résultat de test n'est revendiqué avant leurs conclusions. Les deux workflows ont bien pris le commit final.
+- **Avancement :** aucun pourcentage modifié. Ce contrat renforce une correction de robustesse déjà intégrée ; il ne clôt pas une tâche métier du classeur. Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** lire les résultats et journaux des deux workflows V470 ; corriger toute régression éventuelle puis relancer. Ensuite poursuivre l'audit du cycle d'expédition, notamment cohérence entre réservations des résidents, animaux et sauvegarde/reprise.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
