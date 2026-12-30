@@ -11,6 +11,13 @@
 
 ---
 
+### Complément de validation V467 — 30 décembre 2026 13:24
+
+- Workflow ciblé identité animale #107 : **SUCCESS**, job `163262358308`, **20/20 tests réussis**, dont le nouveau contrat de solde alimentaire corrompu. Journal récupéré et vérifié : aucun échec.
+- Workflows régressions #656 (job `163262358854`) et suite complète #501 (job `163262357737`) : encore `in_progress` au dernier contrôle ; leurs résultats finaux restent en attente et ne sont pas déclarés réussis.
+- Commit exact testé : `4d27c71492ffae2739af59875b79740bae44c938` (commit de test V467). La mise à jour documentaire ci-dessous n'altère pas ce SHA testé.
+
+
 ## V466 — refuser un débit de provisions sur un solde alimentaire invalide · 30 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136` ; entrée V465 et livraison V465 relues. `SUIVI/CONTINUITE.md` absent (404). La tête de référence V465 `dba1e35ec22ce091ea9588ae9f0c47a4f55298ca` a été contrôlée ; les workflows Bloc 1 et suite complète V465 sont SUCCESS sur ce SHA (378/378 et 601/601).
