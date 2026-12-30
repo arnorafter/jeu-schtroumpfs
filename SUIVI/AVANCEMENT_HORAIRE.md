@@ -5151,3 +5151,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Périmètre :** test uniquement, aucun changement de moteur ni règle économique ; Bloc 1 uniquement ; Bloc 2 non commencé. Pourcentage officiel inchangé.
 - **Prochain travail :** confirmer la suite complète V463 sur le SHA exact ; poursuivre ensuite l'audit des contrats de cohérence entre prévision alimentaire, quarantaine d'identité et soins mensuels, sans modifier la règle de priorité alimentaire documentée en V460.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V463 — priorité de santé IA sans capacité de soins · 30 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` présente. Journal relu jusqu'à V462. `SUIVI/CONTINUITE.md` reste absent (404). Les validations V462 ont été confirmées dans les journaux CI : commit `8432f98e2ad00b8d0e4cefc9be120ff2c920f2a0`, régressions Bloc 1 run `52721011200` : **363/363 réussis** ; suite complète run `52721011199` : **593/593 réussis**.
+- **Anomalie Bloc 1 trouvée :** dans `allocateAI`, le critère de santé servant à départager les habitants à fatigue, rôle et compétences équivalents était désactivé dès qu'un besoin médical existait, même si le village ne possédait aucune infirmerie. Le commentaire moteur indiquait pourtant que cette neutralisation ne devait s'appliquer que pendant une récupération médicale active.
+- **Test rouge reproductible :** ajout d'un cas où deux habitants équivalents ont respectivement 75 et 100 de santé, sans infirmerie. L'IA choisissait le premier (moins en santé) parce que `medicalNeed` supprimait le départage. Le test a échoué sur `5b2f2daaecbf6a81427c2b4f481264fb49ba4601`, run suite complète `52728772558` ; le journal indique `'rest' !== 'gardener'`.
+- **Correction minimale :** le départage de santé est maintenant neutralisé uniquement lorsque `reserveHealer` est effectivement actif (besoin médical **et** infirmerie disponible). Sans capacité de soins, le départage normal favorise de nouveau l'habitant en meilleure santé. Les règles de seuils de santé, la capacité de travail, la priorité du soigneur et les coefficients de production ne changent pas.
+- **Fichiers et commits :** test `ai_health_allocation.test.js`, commit `5b2f2daaecbf6a81427c2b4f481264fb49ba4601`, blob `e24f238db2520bd87dd400094a59d843326ff917`. Workflow Bloc 1 étendu pour exécuter ce contrat, commit `db8a2ea6ea76d76dc16275ab4aad0bf304fcb8d5`, blob `b4912eeefbc4193fa8d0ffd8fb8444b7693de5b0`. Correction moteur, commit validé `c4467dc46ca2a5dcc0adb929339909580b995549`, blob `b337b28f3c0e1d45334833598ac6601910e8a004`.
+- **Régressions Bloc 1 :** run `52728909241`, job `163193131011`, checkout du SHA moteur `c4467dc46ca2a5dcc0adb929339909580b995549` : **369 tests, 369 réussis, 0 échec**.
+- **Suite complète :** run `52728908961`, job `163193130662`, même SHA : **595 tests, 595 réussis, 0 échec**.
+- **Contrôles complémentaires :** validation recherche active run `52728908996`, identité animale run `52728908963`, provisions animales en expédition run `52728908924`, identité mensuelle run `52728909009` : tous **success** sur le même SHA moteur.
+- **Conclusion :** anomalie corrigée et testée en rouge puis en vert ; le départage de santé est cohérent avec la capacité réelle de traitement du village. Aucune règle médicale nouvelle n'a été créée.
+- **Avancement officiel :** pourcentage inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
