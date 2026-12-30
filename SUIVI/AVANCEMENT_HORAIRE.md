@@ -1,3 +1,11 @@
+### V452 — complément de validation CI
+
+- **Régressions Bloc 1 :** run #620, ID `52646108017`, job `legacy-rest-regressions` ID `162919691156` : **SUCCESS**, **351 tests réussis, 0 échec, 0 annulé, 0 ignoré**. Le nouveau scénario « twelve-month resident food ledger includes companion care and survives quarterly save reloads » est confirmé réussi (test 170).
+- **Suite complète :** run #461, ID `52646107978`, job `full-node-test-suite` ID `162919690686` : **SUCCESS**, **583 tests réussis, 0 échec, 0 annulé, 0 ignoré**. Le même scénario est confirmé réussi (test 280). L'artifact de journal complet a été conservé, ID `18197737300`.
+- **SHA et branche testés :** les deux journaux confirment le checkout de `develop/bloc1-v136` sur le commit exact `e0d705514dab60c1351d6b709227b057ab8b2c89`. Le commit documentaire V452 postérieur n'est pas présenté comme ayant été testé.
+- **Liens CI :** [régressions Bloc 1 #620](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52646108017) · [suite complète #461](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52646107978).
+- **Conclusion :** scénario annuel avec compagnons et quatre cycles sauvegarde/rechargement vérifié par les deux workflows verts. Aucun échec ou test ignoré. Le pourcentage officiel reste inchangé : cette couverture ferme un axe de vérification, pas le Bloc 1 dans son ensemble.
+
 ## V452 — bilan annuel nourriture des compagnons et reprise après sauvegarde · 30 décembre 2026
 
 - **État initial vérifié :** dépôt public et écriture GitHub accessibles ; branche publiée `develop/bloc1-v136`. HEAD initial constaté : `507d063370030662a5fb3d6b9d8743594e495d08`. L'historique V451 relu : prochain axe explicitement demandé, intégrer les animaux présents au village à la consommation alimentaire annuelle et couvrir des sauvegardes/rechargements intermédiaires. `SUIVI/CONTINUITE.md` et `CONTINUITE.md` absents (404) ; aucune décision n'a été reconstituée par supposition.
