@@ -1340,7 +1340,7 @@
   }
   function advanceAIRescueMission(actor,mission,context={},random=Math.random){
     const monthIndex=Number(context.monthIndex)||0;
-    const freeTeam=()=>missionTeamIndexes(mission,actor).forEach(i=>{const p=actor.people[i];if(p&&p.missionId===mission.id)delete p.missionId;});
+    const freeTeam=()=>{if(mission.id==null)return;(Array.isArray(actor.people)?actor.people:[]).forEach(p=>{if(p&&String(p.missionId??'')===String(mission.id))delete p.missionId;});};
     // A rescue with an explicit team must retain every unique member reservation.
     // Cancel it before any travel, tactic, resolution or return effect if ownership drifted.
     if(Array.isArray(mission.team)&&mission.team.length>0){
