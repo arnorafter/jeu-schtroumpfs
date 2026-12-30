@@ -5570,3 +5570,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers modifiés :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal et rapport V481.
 - **Prochaine action impérative :** déclencher/récupérer la suite de tests existante sur le SHA `e5f68cd1fa49bb56ad85e77044f3db8bdf481dd9`, confirmer les nouveaux tests et les tests de régression, corriger tout échec puis relancer. Ne pas clôturer V481 ni augmenter les pourcentages avant ces résultats.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### Validation finale V481 — 30 décembre 2026 21:38
+
+- **SHA exact testé :** `e5f68cd1fa49bb56ad85e77044f3db8bdf481dd9`. Le log du workflow confirme le fetch du SHA puis le checkout de ce commit exact sur `develop/bloc1-v136`.
+- **Suite complète #541 / run `52835163563` : SUCCESS — 626/626 PASS, 0 échec, 0 ignoré.** Les deux nouveaux tests sont explicitement verts : `invalid warehouse counts cannot expand or shrink monthly storage capacities` (test 292) et `non-finite garden counts do not multiply monthly food production` (test 293).
+- **Régressions affectations/repos #694 / run `52835163564` : SUCCESS — 400/400 PASS, 0 échec, 0 ignoré.**
+- **Quatre autres workflows :** recherche active `52835163630`, identité mensuelle `52835163619`, provisions animaux en expédition `52835163697`, identité animale `52835163646` : tous terminés SUCCESS.
+- **Total : 6 workflows SUCCESS.** Aucun correctif supplémentaire requis ; les tests nouveaux et les tests de régression sont verts.
+- **Progression officielle :** delta **+0** maintenu ; V481 est une correction de robustesse et n'achève pas une tâche métier du classeur. Bloc 1 uniquement, Bloc 2 non commencé.
