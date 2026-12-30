@@ -5555,3 +5555,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** delta **+0**, aucun pourcentage modifié ; correctif de robustesse, aucune tâche métier complète du classeur clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochain travail :** poursuivre l'audit du cycle mensuel des bâtiments, notamment limites de stockage et effets de service sur sauvegardes dégradées, sans toucher aux coefficients gelés.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V481 — normalisation des décomptes de bâtiments dans les capacités mensuelles · 30 décembre 2026 21:36
+
+- **État réel vérifié :** dépôt `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136`. Référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md` et journal horaire relus. `SUIVI/CONTINUITE.md` et `SUIVI/REFERENTIEL_BLOC1.md` restent absents (404). Les six workflows rattachés au commit V480 `e82ca56c0e638a1f5ca8252b1455c44d6b4d9ffc` sont SUCCESS.
+- **Constat de code :** après V480, `maintenance()` neutralisait les décomptes négatifs/non finis, mais `monthly()` réutilisait encore les valeurs brutes pour les capacités du stock (`food/wood/fibres/med`), le bonus du jardin et la couverture des services. Une valeur `warehouse: Infinity` pouvait donc supprimer de fait le plafond de stockage ; un décompte négatif diminuait indûment les capacités.
+- **Test de non-régression ajouté :** `monthly_building_economy_contract.test.js` couvre `warehouse: Infinity`, `NaN` et `-1` avec des stocks au-dessus des plafonds de base, ainsi que `garden: Infinity` pour la production alimentaire.
+- **Commit test :** `c91d25e39a4e07e3790715a72d1cafa30fa6abb7`.
+- **Correction moteur :** commit `e5f68cd1fa49bb56ad85e77044f3db8bdf481dd9`. `monthly()` emploie maintenant un normaliseur local fini/non négatif pour la couverture des services, le bonus jardin et toutes les capacités liées à l'entrepôt. Les valeurs nominales et coefficients gelés ne changent pas.
+- **Diff vérifié :** le commit `e5f68cd1fa49bb56ad85e77044f3db8bdf481dd9` ne modifie que `engine.js` ; le commit précédent porte les deux tests ajoutés. Le contenu publié de ces deux fichiers a été relu après écriture.
+- **Validation :** le checkout local a échoué car la résolution DNS de `github.com` est indisponible. Node.js 22 est installé, mais les sources complètes du dépôt n'ont pas pu être clonées. Aucun run GitHub Actions n'est associé au commit de test ou au commit moteur dans la réponse de l'API Actions (`push` : liste vide). L'intégration GitHub disponible ne propose pas d'action de dispatch manuel. **Les nouveaux tests ne sont donc pas encore exécutés ; V481 n'est pas déclarée validée.** Les workflows SUCCESS de V480 portent sur l'ancien SHA et ne valident pas V481.
+- **Progression officielle :** delta **+0**, aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Fichiers modifiés :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal et rapport V481.
+- **Prochaine action impérative :** déclencher/récupérer la suite de tests existante sur le SHA `e5f68cd1fa49bb56ad85e77044f3db8bdf481dd9`, confirmer les nouveaux tests et les tests de régression, corriger tout échec puis relancer. Ne pas clôturer V481 ni augmenter les pourcentages avant ces résultats.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
