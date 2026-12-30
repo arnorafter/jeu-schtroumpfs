@@ -1504,7 +1504,8 @@
         actor.missions=actor.missions.filter(x=>x.id!==m.id);
       }
     });
-    if(!actor.missions.length){
+    const cancelledMissionThisTick=completed.some(item=>item&&(item.cancelled===true||item.rescue?.cancelled===true));
+    if(!actor.missions.length&&!cancelledMissionThisTick){
       const rescue=planAIRescueMission(actor,context,random);
       if(rescue.launched)completed.push({launched:rescue.mission});
       else {const launched=planAIMission(actor,context,random);if(launched.launched)completed.push({launched:launched.mission});}
