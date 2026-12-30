@@ -5429,3 +5429,25 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Correction complémentaire moteur :** `advanceAIMissions` ne planifie plus de nouvelle expédition/sauvetage dans le même tick lorsqu'une mission vient d'être annulée (annulation expédition ou sauvetage). Le tick suivant pourra reprendre la planification normalement. Le nettoyage ciblé V473 et les bonus des seuls membres déclarés restent inchangés.
 - **Commit moteur final de cette correction :** `30c0ec08323e0bc9aae0a6121c304efcf4d76a68`.
 - **Validation :** les workflows précédents sont considérés comme échoués ; une nouvelle campagne complète est déclenchée sur le nouveau SHA. Aucun succès final V473 revendiqué avant lecture des nouveaux journaux.
+
+
+### V473 — validation finale après correction de l'annulation dans le même tick
+
+- La première campagne sur le commit intermédiaire `d6a69a7cf75530a046e9791a27405abcbc208a6f` avait échoué : 393/394 régressions et 619/620 tests complets. Le test a montré qu'après l'annulation, le planificateur pouvait tenter de lancer une nouvelle mission dans le même tick.
+- Garde-fou ajouté dans `advanceAIMissions` : aucune nouvelle expédition/sauvetage n'est planifiée pendant le tick où une mission est annulée. La planification reprend au tick suivant.
+- Commit de correction : `30c0ec08323e0bc9aae0a6121c304efcf4d76a68`.
+- Validation finale sur ce SHA exact : suite complète #52798759553 SUCCESS **620/620** ; régressions Bloc 1 #52798759717 SUCCESS **394/394**. Les deux journaux confirment le checkout du SHA exact. Les quatre workflows complémentaires ont également terminé SUCCESS : identité animale 26/26 (#52798759609), identité mensuelle 85/85 (#52798759539), provisions animales 53/53 (#52798759614), recherche active 26/26 (#52798759611).
+
+## V474 — nettoyage des réservations orphelines après annulation d'un sauvetage IA · 30 décembre 2026 18:04
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, HEAD documentaire `17326537cf554a15f529d04ff3e911f74c131c70` avant la présente livraison ; journal horaire et référentiel Bloc 1 relus. `SUIVI/CONTINUITE.md` reste absent (404).
+- **V472 récupérée et validée :** commit de test `bea7f5134676689fcb8de704f271293f3a76f3ca`, régressions 393/393 (#52791230378) et suite complète 618/618 (#52791230453).
+- **Défaut reproduit :** l'annulation d'un sauvetage IA pour équipe invalide ne libérait que les habitants déclarés dans `mission.team`. Un habitant hors équipe pouvait conserver une réservation `missionId` orpheline.
+- **Test rouge :** commit `f980d95363e897d56ba4818e0b7a4be0b7273510`. Régressions #52798509392 : 393/394 ; suite complète #52798509409 : 618/619. Les journaux identifient la réservation résiduelle `rescue-3-1`.
+- **Correction moteur :** `freeTeam` dans `advanceAIRescueMission` parcourt désormais tous les habitants et ne supprime que les réservations portant exactement l'identifiant de la mission. Les réservations étrangères sont conservées. Commit `69aba3ef2fa0642f209f12d29fd4e772dd5a35ae`.
+- **Interaction de planification corrigée :** le garde-fou du commit `30c0ec08323e0bc9aae0a6121c304efcf4d76a68` empêche le lancement d'une nouvelle expédition/sauvetage dans le même tick qu'une annulation. Il est inclus dans la validation finale.
+- **Validation finale sur SHA exact `30c0ec08323e0bc9aae0a6121c304efcf4d76a68` :** suite complète 620/620 (#52798759553), régressions Bloc 1 394/394 (#52798759717), identité animale 26/26 (#52798759609), identité mensuelle 85/85 (#52798759539), provisions animaux 53/53 (#52798759614), recherche active 26/26 (#52798759611). Six workflows SUCCESS ; les journaux principaux confirment le checkout du SHA exact.
+- **Fichiers :** `ai_prisoner_rescue.test.js` et `engine.js`. Livraison détaillée : `SUIVI/LIVRAISON_BLOC1_V474_2026-12-30.md`.
+- **Avancement officiel inchangé :** aucune tâche métier du classeur clôturée par cette correction. Bloc 1 ouvert ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- **Prochaine tâche :** audit des sauvegardes/rechargements de sauvetage : annulation, retraite, retour, attente de logement et réservations des trois factions.
