@@ -84,3 +84,17 @@ test('weather extension tops up one month of animal provisions before extending 
  assert.ok(extend>charge,'mission duration must only increase after the animal ration is secured');
  assert.match(advance,/if\(ration\.ok\)/);
 });
+
+
+test('all player mission completion and cancellation paths release companions by mission ownership',()=>{
+ const finishStart=html.indexOf('function finishMission(m){');
+ const finishEnd=html.indexOf('function advanceMissions()',finishStart);
+ assert.ok(finishStart>=0&&finishEnd>finishStart);
+ const finish=html.slice(finishStart,finishEnd);
+ assert.match(finish,/releaseMissionAnimal\(state,m\.id,m\.animalId\)/);
+ const advanceStart=html.indexOf('function advanceMissions(){');
+ const advanceEnd=html.indexOf('\nfunction ',advanceStart+10);
+ const advance=html.slice(advanceStart,advanceEnd>advanceStart?advanceEnd:undefined);
+ assert.ok((advance.match(/releaseMissionAnimal\(state,m\.id,m\.animalId\)/g)||[]).length>=4,
+   'rescue return, retreat and cancellation plus expedition cancellation must release the mission companion');
+});
