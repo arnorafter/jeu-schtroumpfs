@@ -1,3 +1,22 @@
+## V469 — normaliser la fatigue lors de la libération d'une mission historique · 30 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`, tête avant suivi `95f9653ff6513dcecb74ae2f1d0cfa1fab1d03a4`. Dépôt public, droits push disponibles. Le fichier `SUIVI/CONTINUITE.md` reste absent ; décisions reprises du journal horaire et du référentiel Bloc 1.
+- **Anomalie trouvée :** V468 avait normalisé les fatigues non finies dans `releaseAnimalFromMission()`, mais le chemin de compatibilité `releaseMissionAnimal(actor, missionId, null)` conservait une logique différente : `Infinity` pouvait produire 100 au lieu de 12, contrairement au contrat V468.
+- **Test rouge préalable :** ajout de trois cas `Infinity`, `-Infinity`, `NaN` pour une mission historique sans pointeur `animalId`. Commit du test `a9364871002e0e671b85b16d1d897347ad3e75c7` ; le workflow ciblé identité animale #52759674807 a échoué avant correction (confirmation du défaut).
+- **Correction moteur :** le chemin mission-scopé applique maintenant la même conversion explicite et le même repli à zéro pour toute fatigue non finie, puis ajoute 12 et borne le résultat entre 0 et 100. Aucun coût, seuil de disponibilité, gain, coefficient ou règle de mission n'a changé.
+- **Fichiers modifiés :** `engine.js` (commit `95f9653ff6513dcecb74ae2f1d0cfa1fab1d03a4`) ; `animal_mission_release_duplicate_identity_contract.test.js` (commit `a9364871002e0e671b85b16d1d897347ad3e75c7`).
+- **Validation CI sur le SHA final exact `95f9653ff6513dcecb74ae2f1d0cfa1fab1d03a4` :**
+  - Régressions Bloc 1 #52759681493 : SUCCESS, **390/390**, 0 échec ; job `163296949360`, checkout et Node.js confirmés.
+  - Suite complète #52759681456 : SUCCESS, **613/613**, 0 échec ; job `163296950495`, journal complet relu, checkout exact et Node.js 22 confirmés.
+  - Identité animale #52759681509 : SUCCESS, **26/26**, 0 échec ; job `163296949870`.
+  - Provisions animales #52759681504 : SUCCESS, **50/50**, 0 échec ; job `163296948959`.
+  - Identité mensuelle #52759681414 : SUCCESS, **82/82**, 0 échec ; job `163296949494`.
+- **Conclusion :** le repli de compatibilité historique est désormais aligné sur le chemin standard. La suite complète et les régressions ciblées passent sur le même SHA final. Aucun pourcentage officiel augmenté : correctif de robustesse et contrat de non-régression, sans clôture d'une tâche métier complète. Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** poursuivre l'audit du cycle complet des expéditions (annulation, provisions, retour, fatigue et sauvegarde/rechargement), en gardant la règle d'identité stricte ; reprendre séparément la décision métier non validée sur la priorité d'alimentation des compagnons en pénurie avant toute modification correspondante.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V468 — fiabiliser la fatigue des compagnons au retour de mission · 30 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136` ; tête finale avant cette entrée de suivi `39b83457a7efbbbecc7d29a045b265d340c54292`. Journal horaire relu. `SUIVI/CONTINUITE.md` absent (404), sans créer de fichier de continuité fictif.
