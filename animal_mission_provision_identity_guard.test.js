@@ -62,3 +62,26 @@ test('mission extension cannot charge an animal whose reservation link is missin
   assert.deepEqual(result,{ok:false,reason:'invalid_reservation'});
   assert.equal(JSON.stringify({food:actor.food,animals:actor.animals,mission}),before);
 });
+
+test('mission animal provisions reject non-finite or negative food balances without mutation',()=>{
+  for(const food of [Number.POSITIVE_INFINITY,Number.NaN,-0.5]){
+    const actor={food,animals:[{id:'A1',species:'squirrel',missionId:'M1',available:false}]};
+    const mission={id:'M1',animalId:'A1',animalProvisions:0,totalProvisions:1};
+    const beforeFood=actor.food;
+    const beforeMission=JSON.stringify(mission);
+    const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
+    assert.deepEqual(result,{ok:false,reason:'invalid_food_balance'});
+    assert.equal(Object.is(actor.food,beforeFood),true,'invalid food balance must remain untouched');
+    assert.equal(JSON.stringify(mission),beforeMission,'mission provision ledgers must remain untouched');
+  }
+});
+
+test('mission animal provisions preserve legacy missing-food behavior as an unfunded balance',()=>{
+  const actor={animals:[{id:'A1',species:'squirrel',missionId:'M1',available:false}]};
+  const mission={id:'M1',animalId:'A1',animalProvisions:0,totalProvisions:1};
+  const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
+  assert.deepEqual(result,{ok:false,reason:'insufficient_provisions',cost:0.5,available:0});
+  assert.equal(actor.food,undefined);
+  assert.equal(mission.animalProvisions,0);
+  assert.equal(mission.totalProvisions,1);
+});
