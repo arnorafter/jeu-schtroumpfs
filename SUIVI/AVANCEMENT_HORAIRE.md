@@ -5034,3 +5034,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation :** les workflows existants doivent maintenant s'exécuter automatiquement sur le commit correctif ; leurs statuts finaux et journaux restent à récupérer. V457 n'est pas déclarée validée avant deux résultats verts sur ce SHA exact.
 - **Avancement officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé. Aucune dépense, facturation ou modification des paramètres de paiement.
 - **Prochain travail :** confirmer la CI du correctif, puis ajouter la persistance d'un état de pénurie après sauvegarde/rechargement et le rétablissement des soins après réapprovisionnement.
+
+## V457 — correction de l'assertion décimale du contrat de pénurie · 30 décembre 2026
+
+- **État initial :** branche `develop/bloc1-v136` ; journal historique relu jusqu'à V457 ; fichier `monthly_food_storage_annual_contract.test.js` relu. Le fichier `SUIVI/CONTINUITE.md` est absent (404).
+- **Résultats V457 précédents :** régressions Bloc 1 #627 et suite complète #468 terminées en échec sur le SHA `9aaaa50f9bda5be1843e6763837e3faaea985a7e`. Les deux jobs ont bien effectué le checkout exact et installé Node.js 22.
+- **Diagnostic des journaux :** un seul test échoue : `monthly food shortage never creates negative stock and applies one penalty per unfed companion`. L'assertion stricte attendait `0.1`, tandis que les calculs IEEE-754 retournaient `0.09999999999999998`. Le moteur et les autres assertions sont inchangés.
+- **Correction :** remplacer l'égalité stricte du stock résiduel par `Math.abs(actor.food-0.1)<1e-10`. Le seuil absorbe uniquement l'erreur d'arrondi flottant et conserve le contrôle de conservation de ration. Aucun changement de `engine.js`, des coûts alimentaires, de la santé ou de la confiance.
+- **Fichier modifié :** `monthly_food_storage_annual_contract.test.js` ; commit `819f45d1ed98055e64d069394c24e7813c98f2dc`, blob `4376011ca6fe118e07feeaf8231759d2fd714118`. Relecture après écriture : assertion corrigée retrouvée sur la branche.
+- **Validation :** les workflows push du dépôt doivent tester ce nouveau SHA ; au moment de cette entrée, aucune exécution associée n'était encore retournée. Ne pas déclarer V457 validée avant le succès des régressions Bloc 1 et de la suite complète sur le SHA exact.
+- **Avancement officiel :** inchangé. Bloc 1 reste ouvert ; Bloc 2 non commencé. Aucune dépense, facturation ni modification des paramètres de paiement.
+- **Prochain travail :** confirmer les deux workflows sur le commit `819f45d1ed98055e64d069394c24e7813c98f2dc`. Si verts, poursuivre V458 : sauvegarde/rechargement d'un village en pénurie, puis réapprovisionnement et reprise des soins sans double comptabilisation.
