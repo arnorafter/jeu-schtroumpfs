@@ -107,3 +107,30 @@ test('AI expedition with an invalid companion releases every reservation owned b
   assert.equal(actor.people[3].missionId, 'other-mission');
   assert.equal(actor.expeditionsReturned, 0);
 });
+
+
+test('AI expedition return clears stale same-mission reservations outside the team without granting return bonuses',()=>{
+ const actor=actorWithBrokenExpedition([0,1],[
+  {id:'p1',job:'rest',missionId:'AI0-1',fatigue:20,skill:1},
+  {id:'p2',job:'rest',missionId:'AI0-1',fatigue:30,skill:2},
+  {id:'p3',job:'rest',missionId:'AI0-1',fatigue:4,skill:1},
+  {id:'p4',job:'rest',missionId:'other-mission',fatigue:6,skill:1}
+ ]);
+ actor.pop=4;
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:1},()=>0.99);
+ assert.equal(result.completed.length,1);
+ assert.equal(result.completed[0].cancelled,undefined);
+ assert.equal(actor.missions.length,0);
+ assert.equal(actor.people[0].missionId,undefined);
+ assert.equal(actor.people[0].fatigue,17);
+ assert.equal(actor.people[0].skill,1.05);
+ assert.equal(actor.people[1].missionId,undefined);
+ assert.equal(actor.people[1].fatigue,27);
+ assert.equal(actor.people[1].skill,2.05);
+ assert.equal(actor.people[2].missionId,undefined);
+ assert.equal(actor.people[2].fatigue,4);
+ assert.equal(actor.people[2].skill,1);
+ assert.equal(actor.people[3].missionId,'other-mission');
+ assert.equal(actor.people[3].fatigue,6);
+ assert.equal(actor.expeditionsReturned,1);
+});
