@@ -72,3 +72,19 @@ test('AI keeps the healthy-resident tie-break when medical needs cannot be treat
     'without an infirmary, an untreated health issue must not disable the normal health tie-break');
   assert.equal(actor.people.find(p=>p.id==='less-healthy').job,'rest');
 });
+
+test('a sick resident away on a mission does not disable the normal health tie-break',()=>{
+  const actor=village([
+    {id:'less-healthy',name:'Moins robuste',role:'gardener',job:'rest',fatigue:20,health:95,skill:3},
+    {id:'healthy',name:'Robuste',role:'gardener',job:'rest',fatigue:20,health:100,skill:3},
+    {id:'mission-sick',name:'En expédition',role:'scout',job:'scout',fatigue:20,health:60,skill:3,missionId:'expedition-1',illnessMonths:4}
+  ]);
+  actor.pop=2;
+  actor.buildings={infirmary:1};
+  const jobs=Engine.allocateAI(actor);
+  assert.equal(jobs.gardener,1);
+  assert.equal(actor.people.find(p=>p.id==='healthy').job,'gardener',
+    'a resident away on a mission cannot receive monthly care and must not reserve the healer slot');
+  assert.equal(actor.people.find(p=>p.id==='less-healthy').job,'rest');
+  assert.equal(actor.people.find(p=>p.id==='mission-sick').job,'scout');
+});
