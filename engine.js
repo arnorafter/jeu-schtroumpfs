@@ -1037,7 +1037,9 @@
     if(mission.id==null||String(mission.id).trim()===''||String(companion.missionId)!==String(mission.id))
       return {ok:false,reason:'invalid_reservation'};
     const cost=animalMissionProvisionCost(companion,duration);
-    const available=Math.max(0,Number(actor.food)||0);
+    const savedFood=Number(actor.food??0);
+    if(!Number.isFinite(savedFood)||savedFood<0)return {ok:false,reason:'invalid_food_balance'};
+    const available=savedFood;
     if(available<cost)return {ok:false,reason:'insufficient_provisions',cost,available};
     actor.food=Number((available-cost).toFixed(2));
     mission.animalProvisions=Number(((Number(mission.animalProvisions)||0)+cost).toFixed(2));
