@@ -1431,7 +1431,7 @@
       // Older saves can contain team-less expeditions; keep those migratable.
       // A non-empty team, however, must retain every unique resident reservation.
       if(hasMalformedTeam||(Array.isArray(m.team)&&m.team.length>0&&(hasInvalidTeamIndex||teamIndexes.length!==expectedTeamIndexes.length))){
-        teamIndexes.forEach(i=>{const person=actor.people?.[i];if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
+        (actor.people||[]).forEach(person=>{if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
         releaseMissionAnimal(actor,m.id,m.animalId??null);
         actor.missions=actor.missions.filter(x=>x!==m);
         actor.missionCooldown=1;
