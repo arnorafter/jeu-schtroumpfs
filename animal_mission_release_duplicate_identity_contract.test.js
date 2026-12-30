@@ -77,3 +77,28 @@ test('missing animalId does not override a conflicting explicit mission animal i
   assert.equal(E.releaseMissionAnimal(actor,'M6',null),null);
   assert.equal(JSON.stringify(actor),before);
 });
+
+
+test('animal release normalizes a legacy numeric-string fatigue before applying return fatigue',()=>{
+  const animal={id:'legacy-fatigue-owl',species:'owl',available:false,health:90,trust:70,fatigue:'10',missionId:'M12'};
+  const actor={animals:[animal],missions:[{id:'M12',animalId:'legacy-fatigue-owl'}]};
+  const result=E.releaseAnimalFromMission(actor,'legacy-fatigue-owl');
+  assert.equal(result,animal);
+  assert.equal(animal.fatigue,22);
+  assert.equal(animal.missionId,null);
+  assert.equal(animal.available,true);
+  assert.equal(actor.missions[0].animalId,null);
+});
+
+test('animal release repairs non-finite legacy fatigue before applying return fatigue',()=>{
+  for(const fatigue of [Number.POSITIVE_INFINITY,Number.NaN]){
+    const animal={id:'corrupt-fatigue-owl',species:'owl',available:false,health:90,trust:70,fatigue,missionId:'M13'};
+    const actor={animals:[animal],missions:[{id:'M13',animalId:'corrupt-fatigue-owl'}]};
+    const result=E.releaseAnimalFromMission(actor,'corrupt-fatigue-owl');
+    assert.equal(result,animal);
+    assert.equal(animal.fatigue,12);
+    assert.equal(animal.missionId,null);
+    assert.equal(animal.available,true);
+    assert.equal(actor.missions[0].animalId,null);
+  }
+});
