@@ -5406,3 +5406,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel inchangé :** aucun pourcentage augmenté. Bloc 1 ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** vérifier les workflows déclenchés par le commit `bea7f5134676689fcb8de704f271293f3a76f3ca`, lire les journaux, corriger toute anomalie puis relancer.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V473 — libération des réservations résidentes orphelines au retour d'expédition IA · 30 décembre 2026 18:04
+
+- **État initial vérifié :** branche `develop/bloc1-v136` présente. V472 relu ; `SUIVI/CONTINUITE.md` absent (404) ; référentiel Bloc 1 et workflows existants relus.
+- **Validation V472 récupérée sur le SHA exact `bea7f5134676689fcb8de704f271293f3a76f3ca` :** régressions ciblées #52791230378 SUCCESS, **393/393** ; suite complète #52791230453 SUCCESS, **618/618**. Les deux journaux confirment checkout du SHA exact et Node.js 22. Journaux de tests consultés ; aucune défaillance.
+- **Anomalie V473 :** au retour normal d'une expédition IA, le moteur supprimait `missionId` uniquement aux membres indexés dans `mission.team`. Un résident hors équipe qui conservait une réservation résiduelle portant l'identifiant de cette mission pouvait rester bloqué après la suppression de la mission.
+- **Correction :** les bonus normaux de retour (fatigue et compétence) restent strictement réservés aux membres déclarés de l'équipe. Après ces bonus, le moteur parcourt les résidents et supprime uniquement les réservations dont `missionId` correspond exactement à la mission qui vient de rentrer. Les réservations d'autres missions sont conservées ; aucun bonus n'est accordé au résident orphelin.
+- **Test de non-régression :** scénario avec deux membres d'équipe, un résident hors équipe réservé à la même mission et un résident réservé à une autre mission. Vérifie le nettoyage ciblif, les bonus uniquement sur les deux membres, l'absence de bonus sur le résident orphelin, la conservation de la réservation étrangère et le retour effectif.
+- **Fichiers modifiés :** `ai_expedition_team_integrity.test.js` commit `3166efbcf1632ddb609b817945dd71621bae1f69` ; `engine.js` commit final code `d6a69a7cf75530a046e9791a27405abcbc208a6f`.
+- **Validation V473 :** workflows de régressions Bloc 1 et suite complète déclenchés par le commit moteur final ; résultats à récupérer sur le SHA final. Aucun résultat de test V473 revendiqué avant achèvement.
+- **Progression :** pourcentage officiel inchangé. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune modification de coût, provision, récompense ou coefficient.
+- **Prochain travail :** vérifier les deux workflows et leurs journaux sur le SHA final ; poursuivre ensuite l'audit des annulations/retours et des réservations après sauvegarde/rechargement.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
