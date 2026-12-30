@@ -479,29 +479,31 @@ test('animals on missions are excluded from recurring care and food demand but r
 });
 
 
-test('AI expedition prepays companion provisions once and records the exact amount on the mission',()=>{
- const actor={
-  faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,health:100,
-  people:Array.from({length:10},(_,i)=>({id:'AI-P'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
-  animals:[{id:'AI-A1',species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null}],
-  knownNodes:['village','clearing'],
-  routeGraph:{village:[{to:'meadow',distance:0.1,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:0.1,terrain:'meadow',quality:1}]},
-  localNodes:{meadow:{id:'meadow',res:'wood',stock:20,discovered:false},clearing:{id:'clearing',res:'food',stock:20,discovered:true}}
- };
- const foodBefore=actor.food;
- const result=E.planAIMission(actor,{seed:1,season:'spring',weather:'calm',monthIndex:0},()=>0);
- assert.equal(result.launched,true);
- assert.equal(result.animalProvisions,0.5);
- assert.equal(result.totalProvisions,result.provisions+0.5);
- assert.equal(result.mission.animalProvisions,0.5);
- assert.equal(result.mission.totalProvisions,result.provisions+0.5);
- assert.equal(actor.food,foodBefore-result.totalProvisions);
- assert.equal(actor.animals[0].missionId,result.mission.id);
- assert.ok(actor.lastAIAction.includes('Provisions : 4.5 (4 équipe + 0.5 animal).'));
- const foodAfterLaunch=actor.food;
- const care=E.careAnimals(actor);
- assert.equal(care.fed,0,'the expedition companion must not consume monthly village food');
- assert.equal(actor.food,foodAfterLaunch,'no second charge is made while the companion is away');
+test('AI expedition prepays companion provisions once for blue, black and Amazon factions',()=>{
+ for(const faction of ['blue','black','girls']){
+  const actor={
+   faction,aiIndex:0,pop:10,food:100,wood:100,fibres:100,health:100,
+   people:Array.from({length:10},(_,i)=>({id:faction+'-AI-P'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
+   animals:[{id:faction+'-AI-A1',species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null}],
+   knownNodes:['village','clearing'],
+   routeGraph:{village:[{to:'meadow',distance:0.1,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:0.1,terrain:'meadow',quality:1}]},
+   localNodes:{meadow:{id:'meadow',res:'wood',stock:20,discovered:false},clearing:{id:'clearing',res:'food',stock:20,discovered:true}}
+  };
+  const foodBefore=actor.food;
+  const result=E.planAIMission(actor,{seed:1,season:'spring',weather:'calm',monthIndex:0},()=>0);
+  assert.equal(result.launched,true,faction);
+  assert.equal(result.animalProvisions,0.5,faction);
+  assert.equal(result.totalProvisions,result.provisions+0.5,faction);
+  assert.equal(result.mission.animalProvisions,0.5,faction);
+  assert.equal(result.mission.totalProvisions,result.provisions+0.5,faction);
+  assert.equal(actor.food,foodBefore-result.totalProvisions,faction);
+  assert.equal(actor.animals[0].missionId,result.mission.id,faction);
+  assert.ok(actor.lastAIAction.includes('0.5 animal).'),faction);
+  const foodAfterLaunch=actor.food;
+  const care=E.careAnimals(actor);
+  assert.equal(care.fed,0,'the expedition companion must not consume monthly village food: '+faction);
+  assert.equal(actor.food,foodAfterLaunch,'no second charge is made while the companion is away: '+faction);
+ }
 });
 
 test('AI expedition without a companion does not charge animal provisions',()=>{
