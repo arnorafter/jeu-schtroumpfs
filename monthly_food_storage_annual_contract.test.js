@@ -245,8 +245,9 @@ test('monthly food care excludes expedition companions and resumes exactly once 
   assert.equal(returned.available,true);
   assert.equal(actor.missions[0].animalId,null);
   const second=E.careAnimals(actor);
-  assert.deepEqual(second,{fed:2,shortage:0,cost:1,available:2});
-  assert.equal(actor.food,10.5);
+  assert.deepEqual(second,{fed:2,shortage:0,cost:1.3,available:2},
+    'the returned stork costs 0.8 food and the resident squirrel costs 0.5');
+  assert.equal(actor.food,10.2);
   assert.equal(actor.animals[0].trust,64);
   assert.equal(actor.animals[1].trust,62);
   assert.equal(actor.animals[1].fatigue,22,
