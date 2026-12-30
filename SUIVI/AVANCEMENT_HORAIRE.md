@@ -4989,3 +4989,11 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Correction du test :** formule du stock corrigée en `8 - month * 0.5`, ce qui donne 7,5 après le premier mois et 7 après le deuxième. Le coût mensuel et les règles moteur restent inchangés.
 - **Commit correctif :** `121ddc46b2ebc2116009574e868dbf3b002ce845`, blob `7371e0ed54a6bdf836aba8799c0def4a6e541b6e`. CI automatique sur ce nouveau SHA à récupérer ; aucune validation finale n'est revendiquée à ce stade.
 - **Conclusion provisoire :** V455 n'est pas clôturée tant que les deux workflows du SHA correctif n'ont pas terminé avec succès et que leurs journaux n'ont pas été relus.
+
+
+### V455 — relance CI sur le correctif
+
+- SHA exact testé : `121ddc46b2ebc2116009574e868dbf3b002ce845`.
+- Régressions Bloc 1 #624, run `52670890890`, job `163001666119` : checkout exact et installation Node réussis ; exécution encore en cours à la dernière vérification.
+- Suite complète #465, run `52670890900`, job `163001665680` : checkout exact et installation Node 22 réussis ; exécution encore en cours à la dernière vérification.
+- Les deux workflows ont été retrouvés dans les exécutions récentes de la branche et correspondent au SHA correctif. Statut final et logs post-exécution restent à récupérer ; aucune réussite finale n'est déclarée.
