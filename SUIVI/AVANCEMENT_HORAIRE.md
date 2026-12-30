@@ -5387,3 +5387,10 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Avancement officiel inchangé. Bloc 1 ouvert ; Bloc 2 non commencé.
 - Prochain travail : récupérer le run déclenché par bea60ba32810cd7bc07b2f734fb711ced1d29b62, vérifier checkout et journaux, corriger toute régression, puis poursuivre le cycle expéditions/sauvegardes.
 - Coût : aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+### V471 — correction après CI initiale
+
+- Sur le SHA bea60ba32810cd7bc07b2f734fb711ced1d29b62, le workflow ciblé #52780300113 a terminé SUCCESS avec 393/393. La suite complète #52780300104 a révélé 617/618 : le nouveau test plaçait le résident orphelin hors de la population déclarée (`pop: 2` pour trois entrées), ce qui déclenchait d'abord `invalid_mission_team` au lieu du scénario animal visé.
+- Correction du seul fixture : `actor.pop = 3`, afin que le troisième résident appartienne bien à la population et reste hors de l'équipe d'expédition. Aucun changement de règle métier supplémentaire.
+- Nouveau commit de test : 35194d2f04e6a2f47571aafe876164ed8877b3bb. La suite complète doit être relancée et son résultat confirmé avant validation de V471.
