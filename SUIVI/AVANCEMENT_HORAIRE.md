@@ -5094,3 +5094,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** pourcentage inchangé ; les cas de stocks invalides et de seuils exacts sont couverts, mais le Bloc 1 reste ouvert. Bloc 2 non commencé.
 - **Prochain travail :** poursuivre l'audit des cas limites du cycle de vie économique des compagnons, notamment la priorité d'alimentation en cas de stock insuffisant et la stabilité de l'ordre des animaux. Ne modifier cette règle que si une décision de conception existante ou un défaut reproductible le justifie.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V460 — audit de priorité alimentaire des compagnons · 30 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136` présente ; journal relu jusqu'à V459 ; `SUIVI/CONTINUITE.md` toujours absent (404). Moteur, contrat alimentaire et tests de soins/identité/mission relus.
+- **Constat moteur :** `careAnimals(actor)` parcourt le tableau `actor.animals` sans tri ni rotation. Chaque ration complète est payée dans l'ordre de la liste.
+- **Défaut reproductible :** avec 0,8 nourriture, [écureuil (0,5), cigogne (0,8)] nourrit l'écureuil et pénalise la cigogne ; l'ordre inverse nourrit la cigogne et pénalise l'écureuil. La priorité dépend donc de l'ordre d'enregistrement.
+- **Recherche des contrats :** les tests existants couvrent les coûts, seuils, pénuries, sauvegardes et identités, mais aucun document/test consulté ne définit une priorité métier de distribution en pénurie. Les tests de pénurie existants caractérisent seulement l'ordre actuel.
+- **Livrable :** création de `AUDIT_PRIORITE_ALIMENTATION_ANIMAUX_V460.md`, commit `19a9c380343e1ca1cf096e050e968de3ff0af02a`. Le rapport décrit le constat, l'exemple reproductible, les règles recherchées et les quatre politiques possibles.
+- **Décision prudente :** aucun changement moteur ni règle inventée. Une décision de conception est nécessaire avant d'implémenter une priorité (ordre fixe, état de santé/confiance, rotation équitable ou ordre d'enregistrement explicite).
+- **Tests :** pas de nouveau test exécuté pour cette livraison documentaire ; aucune modification de code. Les derniers tests de code confirmés restent V459 : 358/358 régressions Bloc 1 et 590/590 suite complète, sur le SHA `91a585512e0d77d296618b07d7c5a9678c5b81cb`.
+- **Avancement officiel :** pourcentage inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** poursuivre l'audit d'autres règles économiques/personnages indépendantes de cette décision, puis revenir à la priorité alimentaire lorsque la politique sera validée.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
