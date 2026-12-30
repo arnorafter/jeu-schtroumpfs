@@ -396,3 +396,50 @@ test('monthly food shortage never creates negative stock and applies one penalty
   assert.ok(actor.animals.every(a=>a.health>=0&&a.trust>=0&&a.fatigue>=0));
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
 });
+
+
+test('food shortage survives save reload and companion care recovers after village resupply',()=>{
+  const storage={value:null,getItem(){return this.value;},setItem(key,value){this.value=value;}};
+  const actor={
+    faction:'blue',food:0.6,
+    animals:[
+      {id:'recover-squirrel',species:'squirrel',health:100,trust:60,fatigue:10,available:true,missionId:null},
+      {id:'recover-stork',species:'stork',health:100,trust:60,fatigue:20,available:true,missionId:null}
+    ],
+    missions:[]
+  };
+
+  const shortage=E.careAnimals(actor);
+  assert.deepEqual(shortage,{fed:1,shortage:1,cost:0.5,available:2});
+  assert.ok(Math.abs(actor.food-0.1)<1e-10);
+  assert.deepEqual(actor.animals.map(a=>({health:a.health,trust:a.trust,fatigue:a.fatigue})),[
+    {health:100,trust:62,fatigue:0},
+    {health:97,trust:54,fatigue:25}
+  ]);
+
+  const saved=E.writeSaveToStorage(storage,actor);
+  assert.equal(saved.ok,true,'the village can save while companions are affected by a food shortage');
+  const loaded=E.readSaveFromStorage(storage);
+  assert.equal(loaded.ok,true,'the shortage state can be restored');
+  actor.food=loaded.state.food;
+  actor.animals=loaded.state.animals;
+  actor.missions=loaded.state.missions;
+  assert.ok(Math.abs(actor.food-0.1)<1e-10,'the saved food remainder is preserved');
+  assert.deepEqual(actor.animals.map(a=>({health:a.health,trust:a.trust,fatigue:a.fatigue})),[
+    {health:100,trust:62,fatigue:0},
+    {health:97,trust:54,fatigue:25}
+  ]);
+
+  actor.food=Number((actor.food+1.2).toFixed(2));
+  assert.ok(Math.abs(actor.food-1.3)<1e-10,'resupply adds food without erasing the saved remainder');
+  const recovery=E.careAnimals(actor);
+  assert.deepEqual(recovery,{fed:2,shortage:0,cost:1.3,available:2},
+    'both complete rations are funded after resupply');
+  assert.ok(Math.abs(actor.food)<1e-10,'both companions receive exactly one funded ration');
+  assert.deepEqual(actor.animals.map(a=>({health:a.health,trust:a.trust,fatigue:a.fatigue,available:a.available})),[
+    {health:100,trust:64,fatigue:0,available:true},
+    {health:98,trust:56,fatigue:15,available:true}
+  ]);
+  assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[],
+    'food recovery does not introduce workforce reservation inconsistencies');
+});
