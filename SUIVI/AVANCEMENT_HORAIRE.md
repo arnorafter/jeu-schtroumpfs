@@ -1,3 +1,19 @@
+## V470 — annulation sûre d'une expédition IA à équipe corrompue · 30 décembre 2026
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`, HEAD avant livraison V470 `85d336669f167e7e7d513fea7d80ae1e126827a1`. Journal horaire relu ; référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md` relu. `SUIVI/CONTINUITE.md` reste absent (404), sans créer de fichier fictif.
+- **Anomalie reproduite :** lorsqu'une mission IA possède une équipe mal formée, `missionTeamIndexes()` renvoie une liste vide. Le chemin `invalid_mission_team` libérait les membres via ces indices et laissait donc des habitants avec un `missionId` orphelin. Pour les anciennes sauvegardes sans `animalId`, un compagnon unique pouvait aussi rester réservé.
+- **Tests rouges préalables :** commit de tests `709b7ac55f423295e191dd5c771bd7c5e100e586`. Les workflows ont reproduit l'échec attendu : compagnon toujours réservé. Première correction moteur `d4132aa142722af4ca36481d772d6ae1872c1304` : la libération du compagnon passait, mais les journaux ont révélé l'habitant encore réservé. Ce défaut résiduel a été corrigé avant validation finale.
+- **Correction finale moteur :** dans l'annulation `invalid_mission_team`, le moteur parcourt maintenant les habitants et libère ceux dont `missionId` correspond exactement à la mission annulée. Il appelle également `releaseMissionAnimal(actor,m.id,m.animalId??null)`, qui libère uniquement un compagnon unique et conserve les réservations animales ambiguës. Aucune récompense n'est accordée à une mission annulée. Aucun coût, seuil, coefficient, provision ou règle nominale n'a changé.
+- **Tests ajoutés :** `animal_mission_lifecycle.test.js` couvre (1) équipe corrompue avec habitant et compagnon uniques réservés : libération des deux, fatigue normale du compagnon, aucune récompense et audit d'intégrité propre ; (2) deux compagnons orphelins ambigus : aucun choix arbitraire, réservations conservées.
+- **Fichiers et commits :** test `animal_mission_lifecycle.test.js`, commit `709b7ac55f423295e191dd5c771bd7c5e100e586`, blob `daf0802d9e8264170ffc7ae325c65228804f200d`. Moteur `engine.js`, commit final code `85d336669f167e7e7d513fea7d80ae1e126827a1`, blob `37f9b42a41caa9edb39ef05208e2d7aafae77896`.
+- **Validation CI sur le SHA final exact `85d336669f167e7e7d513fea7d80ae1e126827a1` :** suite complète #52760577145 **615/615**, régressions Bloc 1 #52760577196 **392/392**, identité animale #52760577134 **26/26**, provisions animaux #52760577180 **52/52**, identité mensuelle #52760577242 **84/84**, recherche active #52760577136 **26/26**. Six workflows SUCCESS, zéro échec. Les métadonnées confirment le SHA exact ; les journaux confirment le checkout et les résultats. Node.js 22 pour cinq jobs, Node.js 20 pour le workflow mensuel.
+- **Livraison détaillée :** `SUIVI/LIVRAISON_BLOC1_V470_2026-12-30.md`, commit documentaire `4973c037a2b01d63b750e4579d9c4bdbc9287b6f`.
+- **Périmètre et progression :** Bloc 1 uniquement ; Bloc 2 non commencé. Pourcentage officiel inchangé : correctif de robustesse et contrats de régression, sans clôture d'une tâche métier complète. Aucun paiement, dépense ou activation de facturation ; aucune modification d'automatisation.
+- **Prochain travail :** poursuivre l'audit des annulations et retours d'expéditions joueur/IA : réservations habitants/animaux, provisions, récompenses, sauvegarde/rechargement ; garder les identités ambiguës en quarantaine.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V469 — normaliser la fatigue lors de la libération d'une mission historique · 30 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136`, tête avant suivi `95f9653ff6513dcecb74ae2f1d0cfa1fab1d03a4`. Dépôt public, droits push disponibles. Le fichier `SUIVI/CONTINUITE.md` reste absent ; décisions reprises du journal horaire et du référentiel Bloc 1.
