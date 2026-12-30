@@ -4967,3 +4967,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé ; Bloc 1 reste ouvert, Bloc 2 non commencé.
 - **Prochain travail :** confirmer les deux workflows sur le commit correctif ; puis étendre le scénario à une sauvegarde/reprise pendant l'absence de plusieurs compagnons.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V455 — compagnons multiples en expédition : soins villageois et persistance · 30 décembre 2026
+
+- **État initial vérifié :** dépôt public, droits push confirmés ; branche develop/bloc1-v136 présente, HEAD initial 0e0f4911824209ba54a72ae7aadb4db73ac06093. Journal relu jusqu'à V454 ; SUIVI/CONTINUITE.md absent (404). Fichiers inspectés : engine.js, monthly_food_storage_annual_contract.test.js, animal_mission_lifecycle.test.js, save_animal_reservation_integrity.test.js et workflows.
+- **Validation V454 récupérée :** commit exact b8a69596635e36e70fe9a726c75d589b5b8089e6 ; régressions Bloc 1 #622 SUCCESS, job 162974893792, 352/352 ; suite complète #463, job 162974893868, succès. Checkout et Node 22 confirmés ; logs sans échec.
+- **Tâche Bloc 1 :** compléter le contrat alimentaire multi-compagnons avec deux compagnons simultanément en expédition et un animal résident, sauvegardes/rechargements après deux cycles mensuels, puis retour d'un seul compagnon.
+- **Test ajouté :** monthly_food_storage_annual_contract.test.js vérifie que seuls les animaux résidents sont nourris pendant l'absence, que les deux réservations et liens mission/animal persistent après chaque sauvegarde, qu'un seul retour réactive les soins pour le compagnon revenu, et que le second compagnon reste exclu. Vérification du coût, de la confiance, du stock et de l'audit des réservations.
+- **Moteur et règles :** engine.js inchangé ; aucun coût, coefficient, calendrier ou comportement de mission modifié.
+- **Fichier de code modifié :** monthly_food_storage_annual_contract.test.js ; commit 99c4a97ecc8fd5e8c9f1aa7f6ee4470cd7045839, blob c7caae09cbe843a2512f1fe99c8ffaf3264523d2.
+- **CI déclenchée sur SHA exact 99c4a97ecc8fd5e8c9f1aa7f6ee4470cd7045839 :** régressions Bloc 1 #623, run 52670812991 ; suite complète #464, run 52670812872. Les deux étaient en cours au moment de cette entrée. Ne pas déclarer la tâche validée avant les statuts finaux et la lecture des journaux.
+- **Pourcentage officiel :** inchangé ; Bloc 1 reste ouvert et Bloc 2 non commencé.
+- **Prochain travail :** après CI verte, compléter la couverture avec le retour du second compagnon après un nouveau cycle et vérifier les réservations croisées lorsqu'un compagnon revient tandis que l'autre reste en mission.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
