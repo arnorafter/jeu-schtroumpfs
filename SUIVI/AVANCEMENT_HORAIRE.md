@@ -5394,3 +5394,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Sur le SHA bea60ba32810cd7bc07b2f734fb711ced1d29b62, le workflow ciblé #52780300113 a terminé SUCCESS avec 393/393. La suite complète #52780300104 a révélé 617/618 : le nouveau test plaçait le résident orphelin hors de la population déclarée (`pop: 2` pour trois entrées), ce qui déclenchait d'abord `invalid_mission_team` au lieu du scénario animal visé.
 - Correction du seul fixture : `actor.pop = 3`, afin que le troisième résident appartienne bien à la population et reste hors de l'équipe d'expédition. Aucun changement de règle métier supplémentaire.
 - Nouveau commit de test : 35194d2f04e6a2f47571aafe876164ed8877b3bb. La suite complète doit être relancée et son résultat confirmé avant validation de V471.
+
+
+## V472 — fixture cohérent pour l'annulation d'une expédition à compagnon invalide · 30 décembre 2026 17:24
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`. Le commit de test V471 `35194d2f04e6a2f47571aafe876164ed8877b3bb` a été inspecté. `SUIVI/CONTINUITE.md` et `SUIVI/README.md` sont absents (404) ; le journal horaire et `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md` ont été relus.
+- **Résultats V471 vérifiés :** workflow ciblé #52780441617 SUCCESS, 393/393 ; suite complète #52780441652 FAILURE, 617/618. Les deux jobs ont checkouté le SHA exact `35194d2f04e6a2f47571aafe876164ed8877b3bb`. Le journal complet a identifié un seul échec : le scénario annonçait `invalid_mission_animal` mais le second membre de l'équipe était réservé par `other-mission`, provoquant correctement `invalid_mission_team` avant l'inspection du compagnon.
+- **Correction du fixture uniquement :** les deux membres déclarés de l'équipe portent désormais la réservation `AI0-1`; le troisième habitant conserve la réservation orpheline de la mission annulée ; un quatrième habitant porte `other-mission` afin de vérifier qu'une réservation étrangère reste intacte. Population déclarée réglée à 4. Le test vérifie les quatre états, la fatigue du résident hors équipe, l'absence de récompense et la suppression de la mission.
+- **Fichier modifié :** `ai_expedition_team_integrity.test.js`, commit `bea7f5134676689fcb8de704f271293f3a76f3ca`. Aucun changement moteur ni règle économique.
+- **Validation :** le commit de correction du test vient d'être publié. Les workflows de régression et suite complète doivent encore être vérifiés sur ce nouveau SHA ; aucun résultat vert n'est revendiqué à cette étape.
+- **Avancement officiel inchangé :** aucun pourcentage augmenté. Bloc 1 ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** vérifier les workflows déclenchés par le commit `bea7f5134676689fcb8de704f271293f3a76f3ca`, lire les journaux, corriger toute anomalie puis relancer.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
