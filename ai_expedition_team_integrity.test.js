@@ -94,6 +94,7 @@ test('AI expedition with an invalid companion releases every reservation owned b
     { id: 'p2', job: 'rest', missionId: 'other-mission', fatigue: 8 },
     { id: 'p3', job: 'rest', missionId: 'AI0-1', fatigue: 4 }
   ]);
+  actor.pop = 3; // Keep the third resident in the declared population while outside the expedition team.
   actor.missions[0].animalId = 'missing-wolf';
   const result = E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
   assert.equal(result.completed[0].cancelled, true);
