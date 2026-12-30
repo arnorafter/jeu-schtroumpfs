@@ -101,3 +101,39 @@ test('AI food reserve excludes duplicate animal identities before monthly care q
     'allocation must calculate safe demand without mutating the saved animal records'
   );
 });
+
+test('AI food reserve excludes canonical-to-legacy animal identity alias collisions', () => {
+  const ordinaryVillage = villageWithAnimal(null);
+  const aliasCollisionVillage = villageWithAnimal(null);
+  aliasCollisionVillage.food = 32;
+  ordinaryVillage.food = 32;
+  aliasCollisionVillage.animals = [
+    {
+      id: 'canonical-squirrel',
+      animalId: 'shared-legacy-identity',
+      species: 'squirrel',
+      health: 100,
+      trust: 60,
+      fatigue: 0,
+      available: true
+    },
+    {
+      id: 'shared-legacy-identity',
+      animalId: 'legacy-stork',
+      species: 'stork',
+      health: 100,
+      trust: 60,
+      fatigue: 0,
+      available: true
+    }
+  ];
+
+  const before = JSON.stringify(aliasCollisionVillage.animals);
+  assert.deepEqual(
+    E.allocateAI(aliasCollisionVillage),
+    E.allocateAI(ordinaryVillage),
+    'both records sharing an identity through canonical/legacy aliases are excluded from reserve demand'
+  );
+  assert.equal(JSON.stringify(aliasCollisionVillage.animals), before,
+    'reserve planning detects cross-alias collisions without mutating saved companions');
+});
