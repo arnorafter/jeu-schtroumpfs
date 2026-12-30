@@ -1432,7 +1432,7 @@
       // A non-empty team, however, must retain every unique resident reservation.
       if(hasMalformedTeam||(Array.isArray(m.team)&&m.team.length>0&&(hasInvalidTeamIndex||teamIndexes.length!==expectedTeamIndexes.length))){
         teamIndexes.forEach(i=>{const person=actor.people?.[i];if(person&&String(person.missionId)===String(m.id))delete person.missionId;});
-        if(m.animalId!=null)releaseAnimalFromMission(actor,m.animalId,m.id);
+        releaseMissionAnimal(actor,m.id,m.animalId??null);
         actor.missions=actor.missions.filter(x=>x!==m);
         actor.missionCooldown=1;
         actor.lastAIAction='Expédition annulée : équipe incomplète ou réservation incohérente. Aucune ressource rapportée.';
