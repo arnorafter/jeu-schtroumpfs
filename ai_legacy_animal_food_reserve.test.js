@@ -77,3 +77,27 @@ test('AI food reserve ignores quarantined companions that cannot receive monthly
     'an identity-conflicted companion is excluded from care and must not inflate the AI food reserve'
   );
 });
+
+
+test('AI food reserve excludes duplicate animal identities before monthly care quarantines them', () => {
+  const ordinaryVillage = villageWithAnimal(null);
+  const duplicateVillage = villageWithAnimal(null);
+  duplicateVillage.animals = [
+    { id: 'shared-animal-id', species: 'squirrel', health: 100, trust: 60, fatigue: 0, available: true },
+    { id: 'shared-animal-id', species: 'stork', health: 100, trust: 60, fatigue: 0, available: true }
+  ];
+  ordinaryVillage.food = 32;
+  duplicateVillage.food = 32;
+
+  const ordinaryJobs = E.allocateAI(ordinaryVillage);
+  const duplicateJobs = E.allocateAI(duplicateVillage);
+
+  assert.deepEqual(
+    duplicateJobs,
+    ordinaryJobs,
+    'animal identities that the monthly care pass will quarantine must not inflate food demand in advance'
+  );
+  assert.ok(duplicateVillage.animals.every(animal => animal.identityConflict !== true),
+    'allocation must calculate safe demand without mutating the saved animal records'
+  );
+});
