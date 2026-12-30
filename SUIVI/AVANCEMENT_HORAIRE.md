@@ -5490,3 +5490,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Validation :** aucun test local revendiqué à ce stade ; accès réseau GitHub indisponible depuis le conteneur. La suite V476 n'a pas encore d'exécution Actions associée connue ; le nouveau commit doit être vérifié avant de conclure sur les tests.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Avancement officiel inchangé, car il s'agit d'un renforcement de test et non d'une tâche métier clôturée.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V478 — annulation de sauvetage : sauvegarde multi-factions · 30 décembre 2026 20:24
+
+- **État réel contrôlé :** dépôt public `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136` (branche par défaut du dépôt : `main`). Le moteur, les tests, le workflow complet et le journal ont été relus. `SUIVI/CONTINUITE.md` et `SUIVI/REFERENTIEL_BLOC1.md` sont absents à ces chemins (404) ; aucune règle non présente n'est supposée.
+- **Validation V477 récupérée sur le SHA exact :** commit de test `4a6f053d2ee9c179299841c871040a14d3d96a72`. GitHub Actions #534 / run `52820719524` : étape ciblée sauvetage **11/11**, suite complète **622/622**, zéro échec. Checkout du job confirmé par le journal : SHA exact `4a6f053d2ee9c179299841c871040a14d3d96a72`. Régressions affectations/repos #687 / run `52820717596` : **396/396**, zéro échec, même checkout exact.
+- **Travail V478 :** le test d'annulation après sauvegarde/rechargement sérialisait encore uniquement la faction propriétaire et conservait le détenteur du prisonnier hors sauvegarde. Il sérialise maintenant `{...owner, ai:[holder]}`, récupère le détenteur depuis l'état rechargé et vérifie que le prisonnier y reste après l'annulation, sans transfert ni perte de ressources et sans libérer une réservation étrangère.
+- **Commit test V478 :** `ee9b8adf8ab035c83ffbc7dbd353a84ad15f0cd9`.
+- **Validation V478 :** en attente de l'exécution Actions déclenchée par ce commit ; aucun résultat n'est anticipé. Les résultats V477 ci-dessus ne sont pas présentés comme tests de V478.
+- **Fichiers modifiés dans V478 :** `ai_prisoner_rescue.test.js`, présent journal.
+- **Progression officielle :** inchangée ; couverture de test renforcée, aucune tâche métier clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** vérifier l'exécution ciblée et la suite complète sur le SHA V478 exact, lire les journaux, puis continuer l'audit des cycles de missions/sauvegardes des factions.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
