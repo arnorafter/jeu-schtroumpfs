@@ -5420,3 +5420,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression :** pourcentage officiel inchangé. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune modification de coût, provision, récompense ou coefficient.
 - **Prochain travail :** vérifier les deux workflows et leurs journaux sur le SHA final ; poursuivre ensuite l'audit des annulations/retours et des réservations après sauvegarde/rechargement.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+### V473 — correction après première CI
+
+- **Première campagne sur `d6a69a7cf75530a046e9791a27405abcbc208a6f` :** workflow identité animale #52798539062 SUCCESS ; provisions animales #52798538981 SUCCESS ; recherche active #52798538955 SUCCESS ; identité mensuelle #52798539010 SUCCESS. Régressions Bloc 1 #52798539121 FAILURE (**393/394**) et suite complète #52798539041 FAILURE (**619/620**).
+- **Échec identifié dans les journaux :** le test préexistant `AI rescue cancellation also releases orphan reservations outside its declared team` retrouvait une réservation `rescue-3-1` après annulation. Le cycle pouvait tenter de planifier une nouvelle mission dans le même tick que l'annulation, ce qui rendait le contrôle de réservation ambigu.
+- **Correction complémentaire moteur :** `advanceAIMissions` ne planifie plus de nouvelle expédition/sauvetage dans le même tick lorsqu'une mission vient d'être annulée (annulation expédition ou sauvetage). Le tick suivant pourra reprendre la planification normalement. Le nettoyage ciblé V473 et les bonus des seuls membres déclarés restent inchangés.
+- **Commit moteur final de cette correction :** `30c0ec08323e0bc9aae0a6121c304efcf4d76a68`.
+- **Validation :** les workflows précédents sont considérés comme échoués ; une nouvelle campagne complète est déclenchée sur le nouveau SHA. Aucun succès final V473 revendiqué avant lecture des nouveaux journaux.
