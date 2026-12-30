@@ -5503,3 +5503,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** inchangée ; couverture de test renforcée, aucune tâche métier clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochain travail :** vérifier l'exécution ciblée et la suite complète sur le SHA V478 exact, lire les journaux, puis continuer l'audit des cycles de missions/sauvegardes des factions.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+### Complément de validation V478 — 30 décembre 2026 20:25
+
+- **SHA effectivement testé et confirmé dans le log checkout :** `ee9b8adf8ab035c83ffbc7dbd353a84ad15f0cd9`.
+- **GitHub Actions #535 / run `52822955579` :** étape ciblée `ai_prisoner_rescue.test.js` **11/11**, puis suite complète **622/622**, zéro échec, zéro test ignoré. Job `full-node-test-suite` terminé SUCCESS.
+- **GitHub Actions #688 / run `52822955491` :** régressions affectations/repos **396/396**, zéro échec, zéro test ignoré. Job `legacy-rest-regressions` terminé SUCCESS.
+- Les journaux ont été récupérés ; les deux scénarios de sauvegarde/rechargement (annulation et attente de logement) passent sur le SHA V478 exact. La suite couvre aussi les tests UI et les contrôles d'économie présents dans le dépôt.
+- **Progression officielle :** inchangée. Cette livraison clôt une couverture de non-régression, pas un lot fonctionnel complet du Bloc 1.
