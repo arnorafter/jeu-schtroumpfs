@@ -41,3 +41,39 @@ test('legacy animal alias releases its unique canonical reservation safely',()=>
   assert.equal(result.available,true);
   assert.equal(actor.missions[0].animalId,null);
 });
+
+
+test('legacy mission with a missing animalId safely releases its single orphaned companion',()=>{
+  const actor={
+    animals:[{id:'owl-orphan',species:'owl',available:false,health:90,trust:70,fatigue:10,missionId:'M4'}],
+    missions:[{id:'M4'}]
+  };
+  const result=E.releaseMissionAnimal(actor,'M4',null);
+  assert.equal(result,actor.animals[0]);
+  assert.equal(result.missionId,null);
+  assert.equal(result.fatigue,22);
+  assert.equal(result.available,true);
+});
+
+test('ambiguous orphaned companion reservations are preserved rather than released by array order',()=>{
+  const actor={
+    animals:[
+      {id:'owl-orphan-a',species:'owl',available:false,health:90,trust:70,fatigue:10,missionId:'M5'},
+      {id:'owl-orphan-b',species:'owl',available:false,health:90,trust:70,fatigue:10,missionId:'M5'}
+    ],
+    missions:[{id:'M5'}]
+  };
+  const before=JSON.stringify(actor);
+  assert.equal(E.releaseMissionAnimal(actor,'M5',null),null);
+  assert.equal(JSON.stringify(actor),before);
+});
+
+test('missing animalId does not override a conflicting explicit mission animal identity',()=>{
+  const actor={
+    animals:[{id:'owl-orphan',species:'owl',available:false,health:90,trust:70,fatigue:10,missionId:'M6'}],
+    missions:[{id:'M6',animalId:'another-animal'}]
+  };
+  const before=JSON.stringify(actor);
+  assert.equal(E.releaseMissionAnimal(actor,'M6',null),null);
+  assert.equal(JSON.stringify(actor),before);
+});
