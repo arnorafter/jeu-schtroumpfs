@@ -443,3 +443,54 @@ test('food shortage survives save reload and companion care recovers after villa
   assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[],
     'food recovery does not introduce workforce reservation inconsistencies');
 });
+
+
+test('companion care sanitizes corrupt food stocks without granting free rations',()=>{
+  const invalidStocks=[NaN,Infinity,-Infinity,-2,'not-a-number'];
+  for(const [index,food] of invalidStocks.entries()){
+    const actor={
+      faction:'blue',food,
+      animals:[{id:'invalid-stock-'+index,species:'squirrel',health:100,trust:60,fatigue:10,available:true,missionId:null}],
+      missions:[]
+    };
+    const result=E.careAnimals(actor);
+    assert.deepEqual(result,{fed:0,shortage:1,cost:0,available:1},
+      'invalid stock '+String(food)+' must not fund companion care');
+    assert.equal(actor.food,0,'invalid stock '+String(food)+' is normalized to zero');
+    assert.equal(actor.animals[0].trust,54);
+    assert.equal(actor.animals[0].health,97);
+    assert.equal(actor.animals[0].fatigue,15);
+    assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+  }
+});
+
+test('companion care funds exact species ration thresholds and rejects a shortfall',()=>{
+  for(const [species,need] of [['squirrel',0.5],['stork',0.8]]){
+    const exact={
+      faction:'blue',food:need,
+      animals:[{id:'exact-'+species,species,health:100,trust:60,fatigue:10,available:true,missionId:null}],
+      missions:[]
+    };
+    const funded=E.careAnimals(exact);
+    assert.deepEqual(funded,{fed:1,shortage:0,cost:need,available:1},
+      species+' receives care when the stock exactly matches its ration');
+    assert.ok(Math.abs(exact.food)<1e-10,species+' exact ration consumes the available stock once');
+    assert.equal(exact.animals[0].trust,62);
+    assert.equal(exact.animals[0].health,100);
+    assert.equal(exact.animals[0].fatigue,0);
+
+    const short={
+      faction:'blue',food:Number((need-0.01).toFixed(2)),
+      animals:[{id:'short-'+species,species,health:100,trust:60,fatigue:10,available:true,missionId:null}],
+      missions:[]
+    };
+    const rejected=E.careAnimals(short);
+    assert.deepEqual(rejected,{fed:0,shortage:1,cost:0,available:1},
+      species+' is not fed when stock is below its complete ration');
+    assert.ok(Math.abs(short.food-(need-0.01))<1e-10,
+      species+' shortfall must not consume a partial ration');
+    assert.equal(short.animals[0].trust,54);
+    assert.equal(short.animals[0].health,97);
+    assert.equal(short.animals[0].fatigue,15);
+  }
+});
