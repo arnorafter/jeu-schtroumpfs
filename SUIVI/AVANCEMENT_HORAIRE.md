@@ -5527,3 +5527,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** inchangée ; couverture de vérification transversale renforcée, aucune tâche métier du classeur clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
 - **Suite :** récupérer les statuts finaux et journaux des cinq exécutions, corriger tout échec éventuel, puis poursuivre le contrôle des charges et réserves des factions.
+
+
+### Complément de validation et correction V479 — 30 décembre 2026 20:07
+
+- **Échec intermédiaire identifié précisément :** sur le commit `0054502d739b6063e53df15fbe103354b295dbbc`, la régression #690 et la suite #537 échouaient uniquement sur l'égalité stricte du test d'entretien : le calcul IEEE 754 renvoyait `0.06999999999999999` pour les fibres au lieu de la représentation décimale `0.07`. Aucun défaut du calcul de l'entretien n'était mis en évidence ; le test comparait une somme flottante sans tolérance.
+- **Correction du test :** comparaison du bois exact à 0,8 et des fibres avec une tolérance de `1e-12`. Commit de correction : `2a0b3d4eaf43de7b310ec68367c21c5128268f8a`.
+- **Validation finale sur le SHA exact `2a0b3d4eaf43de7b310ec68367c21c5128268f8a` :**
+  - GitHub Actions full suite #538 / run `52829952729` : checkout du SHA exact confirmé dans le log ; étape ciblée sauvetage **11/11**, suite complète **623/623**, zéro échec, zéro ignoré ; job `full-node-test-suite` SUCCESS.
+  - GitHub Actions régressions affectations/repos #691 / run `52829953248` : checkout du SHA exact confirmé ; **397/397**, zéro échec, zéro ignoré ; job `legacy-rest-regressions` SUCCESS.
+- **Validation complémentaire de la première modification :** workflow provisions animales #238 / run `52829822266` sur le commit `c9e557f6014267cde64725ebe4c6b44e0766cf04` : `animal_mission_lifecycle.test.js` **53/53 PASS**. Suite complète #536 et régressions #689 également SUCCESS sur ce commit ; la validation finale #538/#691 sur son descendant couvre le test corrigé.
+- **Bilan V479 :** les coûts d'expédition des animaux et l'entretien mensuel des bâtiments sont maintenant couverts explicitement pour les factions bleue, noire et Amazones. Aucune valeur économique ni règle moteur n'a été modifiée ; seul le test de précision flottante a été corrigé. Les résultats intermédiaires en échec sont conservés dans l'historique, avec leur cause et leur correction.
+- **Progression officielle :** inchangée. Couverture de validation renforcée, aucune tâche métier du classeur clôturée par ces seuls tests. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- **Prochaine tâche :** poursuivre l'audit fonctionnel du cycle mensuel et des effets des bâtiments, sans modifier les coefficients gelés ; distinguer toute règle non spécifiée avant implémentation.
