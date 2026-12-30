@@ -5234,3 +5234,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé ; Bloc 1 ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** attendre et lire les journaux des deux workflows V465 ; si le test échoue encore, corriger sur preuve du journal avant toute conclusion. Aucun pourcentage ne sera augmenté sans validation verte.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+### Addendum V465 — validation finale · 30 décembre 2026
+
+- Régressions Bloc 1 run `52740155548`, job `163231057946`, SHA testé `dba1e35ec22ce091ea9588ae9f0c47a4f55298ca` : **SUCCESS, 378/378, 0 échec**.
+- Suite complète run `52740155555`, job `163231058181`, même SHA : **SUCCESS, 601/601, 0 échec**.
+- Les journaux ont été récupérés ; les étapes checkout exact du commit et installation de Node.js 22 ont réussi. L'échec exploratoire V464 est donc corrigé au niveau du test et la nouvelle couverture est verte.
+- Livraison détaillée : `SUIVI/LIVRAISON_BLOC1_V465_2026-12-30.md`.
+- **Avancement officiel inchangé** : cette tâche de contrat de non-régression ne clôture pas à elle seule une tâche métier du classeur. Bloc 1 ouvert ; Bloc 2 non commencé.
