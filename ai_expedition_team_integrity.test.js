@@ -87,22 +87,23 @@ test('AI expedition cancellation clears orphaned reservations outside its declar
   assert.equal(actor.expeditionsReturned, 0);
 });
 
- 
 test('AI expedition with an invalid companion releases every reservation owned by the cancelled mission', () => {
   const actor = actorWithBrokenExpedition([0, 1], [
     { id: 'p1', job: 'rest', missionId: 'AI0-1', fatigue: 10 },
-    { id: 'p2', job: 'rest', missionId: 'other-mission', fatigue: 8 },
-    { id: 'p3', job: 'rest', missionId: 'AI0-1', fatigue: 4 }
+    { id: 'p2', job: 'rest', missionId: 'AI0-1', fatigue: 8 },
+    { id: 'p3', job: 'rest', missionId: 'AI0-1', fatigue: 4 },
+    { id: 'p4', job: 'rest', missionId: 'other-mission', fatigue: 6 }
   ]);
-  actor.pop = 3; // Keep the third resident in the declared population while outside the expedition team.
+  actor.pop = 4;
   actor.missions[0].animalId = 'missing-wolf';
   const result = E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
   assert.equal(result.completed[0].cancelled, true);
   assert.equal(result.completed[0].reason, 'invalid_mission_animal');
   assert.deepEqual(actor.missions, []);
   assert.equal(actor.people[0].missionId, undefined);
-  assert.equal(actor.people[1].missionId, 'other-mission');
+  assert.equal(actor.people[1].missionId, undefined);
   assert.equal(actor.people[2].missionId, undefined);
   assert.equal(actor.people[2].fatigue, 4);
+  assert.equal(actor.people[3].missionId, 'other-mission');
   assert.equal(actor.expeditionsReturned, 0);
 });
