@@ -102,7 +102,7 @@ test('a retreat returns the rescue team next month and frees every reserved scou
   };
   const log=[];
   const advance = new Function('state','addlog','mindex','window',
-    source+'; return advanceMissions;')(state,x=>log.push(x),()=>3,{});
+    source+'; return advanceMissions;')(state,x=>log.push(x),()=>3,{SmurfEngine:{releaseMissionAnimal:()=>null}});
   advance();
   assert.equal(state.missions.length,0);
   assert.equal(state.people[0].missionId,undefined);
@@ -128,7 +128,7 @@ test('a resolved rescue keeps the team reserved until the return is complete',()
   const source=html.slice(start,end);
   const state={pendingEvent:null,people:[{id:'s1',missionId:'r1'},{id:'s2',missionId:'r1'}],ai:[],missions:[{id:'r1',kind:'prisoner_rescue',status:'returning',outcome:'success',remaining:1,team:[0,1]}]};
   const logs=[];
-  const window={SmurfEngine:{completeRescueReturn:(owner,holder,mission)=>{mission.status='completed';return {ok:true,outcome:'success',resident:{name:'Schtroumpf libéré'}};}}};
+  const window={SmurfEngine:{completeRescueReturn:(owner,holder,mission)=>{mission.status='completed';return {ok:true,outcome:'success',resident:{name:'Schtroumpf libéré'}};},releaseMissionAnimal:()=>null}};
   const advance=new Function('state','addlog','mindex','window',source+';return advanceMissions;')(state,x=>logs.push(x),()=>12,window);
   advance();assert.equal(state.missions.length,0);assert.equal(state.people[0].missionId,undefined);assert.equal(state.people[1].missionId,undefined);
   assert.ok(logs.some(x=>x.includes('Schtroumpf libéré')));
