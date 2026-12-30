@@ -127,3 +127,11 @@ test('monthly building condition initialization does not overwrite existing dama
  E.monthly(actor,0,'blue',{});
  assert.deepEqual(actor.buildingCondition,{garden:0,warehouse:43,retired:18});
 });
+
+
+test('monthly condition initialization ignores invalid non-finite or negative building counts',()=>{
+ const actor={faction:'blue',pop:0,food:20,wood:20,fibres:20,med:0,tools:0,health:100,morale:70,security:50,fatigue:0,
+  buildings:{garden:Infinity,kitchen:NaN,warehouse:-1,workshop:1},buildingCondition:{warehouse:43}};
+ E.monthly(actor,0,'blue',{});
+ assert.deepEqual(actor.buildingCondition,{warehouse:43,workshop:100});
+});
