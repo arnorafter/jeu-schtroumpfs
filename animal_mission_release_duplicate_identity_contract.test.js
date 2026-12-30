@@ -102,3 +102,15 @@ test('animal release repairs non-finite legacy fatigue before applying return fa
     assert.equal(actor.missions[0].animalId,null);
   }
 });
+
+test('mission-scoped legacy release normalizes non-finite fatigue consistently',()=>{
+  for(const fatigue of [Number.POSITIVE_INFINITY,Number.NEGATIVE_INFINITY,Number.NaN]){
+    const animal={id:'legacy-mission-fatigue',species:'owl',available:false,health:90,trust:70,fatigue,missionId:'M14'};
+    const actor={animals:[animal],missions:[{id:'M14',animalId:null}]};
+    const result=E.releaseMissionAnimal(actor,'M14',null);
+    assert.equal(result,animal);
+    assert.equal(animal.fatigue,12);
+    assert.equal(animal.missionId,null);
+    assert.equal(animal.available,true);
+  }
+});
