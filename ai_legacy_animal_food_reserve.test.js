@@ -10,7 +10,7 @@ function villageWithAnimal(animal) {
     wood: 100,
     security: 90,
     buildings: { garden: 1, kitchen: 1, warehouse: 1 },
-    animals: [animal],
+    animals: animal ? [animal] : [],
     people: Array.from({ length: 20 }, (_, i) => ({
       id: 'resident-' + (i + 1),
       name: 'Habitant ' + (i + 1),
@@ -50,4 +50,30 @@ test('AI food reserve planning uses the same demand for current and legacy anima
   const current = villageWithAnimal({ id: 'current-stork', species: 'stork', health: 100, trust: 60, fatigue: 0, available: true });
 
   assert.deepEqual(E.allocateAI(legacy), E.allocateAI(current));
+});
+
+
+test('AI food reserve ignores quarantined companions that cannot receive monthly care', () => {
+  const ordinaryVillage = villageWithAnimal(null);
+  const quarantinedVillage = villageWithAnimal({
+    id: 'quarantined-stork',
+    species: 'stork',
+    health: 100,
+    trust: 60,
+    fatigue: 0,
+    available: false,
+    identityConflict: true,
+    missionId: null
+  });
+  ordinaryVillage.food = 32;
+  quarantinedVillage.food = 32;
+
+  const ordinaryJobs = E.allocateAI(ordinaryVillage);
+  const quarantinedJobs = E.allocateAI(quarantinedVillage);
+
+  assert.deepEqual(
+    quarantinedJobs,
+    ordinaryJobs,
+    'an identity-conflicted companion is excluded from care and must not inflate the AI food reserve'
+  );
 });
