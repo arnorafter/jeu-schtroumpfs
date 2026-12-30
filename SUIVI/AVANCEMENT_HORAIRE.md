@@ -5223,3 +5223,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** inchangé ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** relever les deux statuts finaux et les journaux du SHA `1f9d3181d48d6a3305817c59200e920501d36f4e`, corriger toute régression éventuelle, puis poursuivre les contrats de cohérence économique personnage/infrastructure.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V465 — corriger le contrat d'infirmerie après un test rouge · 30 décembre 2026
+
+- **Retour V464 :** les deux workflows sur le SHA `1f9d3181d48d6a3305817c59200e920501d36f4e` ont échoué. Régressions Bloc 1 run `52740027718` : 377/378 ; suite complète run `52740027745` : 600/601. Les journaux identifient un unique test rouge : le niveau de compétence du soigneur modifie aussi la couverture de service de l'infirmerie ; l'hypothèse d'une dose identique entre compétences 0 et 10 n'était donc pas isolée et ne constitue pas un invariant du moteur.
+- **Correction du test :** comparaison de deux villages identiques avec stock de médecine initial de 0,05 et 1, tous deux suffisants pour financer le traitement. Le contrat vérifie que la dose et l'effet médical restent identiques lorsque le niveau de réserve varie au-dessus du seuil, sans modifier la compétence du soigneur ni les paramètres de service.
+- **Fichier modifié :** `infirmary_medicine_funding_contract.test.js` uniquement. Commit correctif `dba1e35ec22ce091ea9588ae9f0c47a4f55298ca`.
+- **CI V465 :** régressions Bloc 1 run `52740155548` et suite complète run `52740155555`, déclenchés sur le SHA exact `dba1e35ec22ce091ea9588ae9f0c47a4f55298ca`, encore en attente au moment de cette entrée.
+- **Avancement officiel :** inchangé ; Bloc 1 ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** attendre et lire les journaux des deux workflows V465 ; si le test échoue encore, corriger sur preuve du journal avant toute conclusion. Aucun pourcentage ne sera augmenté sans validation verte.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
