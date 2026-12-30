@@ -809,3 +809,26 @@ test('AI expedition cancellation preserves ambiguous legacy orphaned animal rese
  assert.equal(actor.missions.length,0);
  assert.equal(actor.wood,0,'cancelled expedition must not grant resources');
 });
+
+
+test('AI expedition return releases a unique companion reservation when a legacy save lost animalId',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:1,food:0,wood:0,fibres:0,
+  people:[{id:'P-legacy-return',missionId:'M-legacy-return',fatigue:20,skill:1,health:100}],
+  animals:[{id:'A-legacy-return',species:'squirrel',health:100,trust:60,fatigue:15,available:false,missionId:'M-legacy-return'}],
+  missions:[{id:'M-legacy-return',team:[0],remaining:0,nodeId:'clearing',retreating:true,route:{nodes:['village','clearing']},resource:'wood'}],
+  knownNodes:['village','clearing'],
+  localNodes:{clearing:{id:'clearing',stock:20,discovered:true}}
+ };
+ const result=E.advanceAIMissions(actor,{seed:1,monthIndex:0},()=>0.5);
+ assert.equal(result.completed.length,1);
+ assert.equal(result.completed[0].mission.id,'M-legacy-return');
+ assert.equal(result.completed[0].cancelled,undefined);
+ assert.equal(actor.animals[0].missionId,null,'legacy companion reservation must be released on successful return');
+ assert.equal(actor.animals[0].fatigue,27,'normal return fatigue must be applied once');
+ assert.equal(actor.animals[0].available,true);
+ assert.equal(actor.people[0].missionId,undefined);
+ assert.equal(actor.missions.length,0);
+ assert.equal(actor.expeditionsReturned,1);
+ assert.equal(actor.wood,0,'a retreating expedition must not grant resources');
+});
