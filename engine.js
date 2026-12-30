@@ -1127,7 +1127,7 @@
     const identityKeys=[animal.id,animal.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String);
     if(missions.some(m=>m&&String(m.id)!==String(missionId)&&m.animalId!=null&&identityKeys.includes(String(m.animalId))))return null;
     animal.missionId=null;
-    animal.fatigue=clamp((Number(animal.fatigue)||0)+12,0,100);
+    const savedFatigue=Number(animal.fatigue);animal.fatigue=clamp((Number.isFinite(savedFatigue)?savedFatigue:0)+12,0,100);
     animal.available=animal.health>=35&&animal.trust>=25&&animal.fatigue<85;
     return animal;
   }
