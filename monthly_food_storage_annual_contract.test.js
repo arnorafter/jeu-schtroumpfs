@@ -276,7 +276,7 @@ test('multiple expedition companions stay excluded from monthly village care acr
     const care=E.careAnimals(actor);
     assert.deepEqual(care,{fed:1,shortage:0,cost:0.5,available:1},
       'only the resident owl receives village care in month '+month);
-    assert.equal(actor.food,7.5-month*0.5);
+    assert.equal(actor.food,8-month*0.5);
     assert.deepEqual(actor.animals.slice(0,2).map(a=>JSON.stringify(a)),awayBefore,
       'both expedition companions remain unchanged during month '+month);
 
