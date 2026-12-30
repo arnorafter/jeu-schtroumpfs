@@ -375,7 +375,7 @@ test('monthly food shortage never creates negative stock and applies one penalty
   const first=E.careAnimals(actor);
   assert.deepEqual(first,{fed:1,shortage:1,cost:0.5,available:2},
     'the first companion is fed; the second is recorded as a shortage');
-  assert.equal(actor.food,0.1,'only the affordable 0.5 ration is debited');
+  assert.ok(Math.abs(actor.food-0.1)<1e-10,'only the affordable 0.5 ration is debited');
   assert.equal(actor.animals[0].trust,62);
   assert.equal(actor.animals[0].health,100);
   assert.equal(actor.animals[0].fatigue,0);
