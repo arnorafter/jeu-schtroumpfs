@@ -4981,3 +4981,11 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Pourcentage officiel :** inchangé ; Bloc 1 reste ouvert et Bloc 2 non commencé.
 - **Prochain travail :** après CI verte, compléter la couverture avec le retour du second compagnon après un nouveau cycle et vérifier les réservations croisées lorsqu'un compagnon revient tandis que l'autre reste en mission.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V455 — diagnostic CI et correction du contrat
+
+- **Premier résultat CI sur 99c4a97ecc8fd5e8c9f1aa7f6ee4470cd7045839 :** régressions Bloc 1 #623 en échec, 352/353 réussis ; le journal identifie une assertion du nouveau test, qui attendait 7 au premier mois alors que le stock correct après une seule ration de 0,5 est 7,5. Aucun défaut moteur signalé. La suite complète #464 a également échoué sur ce même scénario.
+- **Correction du test :** formule du stock corrigée en `8 - month * 0.5`, ce qui donne 7,5 après le premier mois et 7 après le deuxième. Le coût mensuel et les règles moteur restent inchangés.
+- **Commit correctif :** `121ddc46b2ebc2116009574e868dbf3b002ce845`, blob `7371e0ed54a6bdf836aba8799c0def4a6e541b6e`. CI automatique sur ce nouveau SHA à récupérer ; aucune validation finale n'est revendiquée à ce stade.
+- **Conclusion provisoire :** V455 n'est pas clôturée tant que les deux workflows du SHA correctif n'ont pas terminé avec succès et que leurs journaux n'ont pas été relus.
