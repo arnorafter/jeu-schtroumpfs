@@ -135,3 +135,24 @@ test('monthly condition initialization ignores invalid non-finite or negative bu
  E.monthly(actor,0,'blue',{});
  assert.deepEqual(actor.buildingCondition,{warehouse:43,workshop:100});
 });
+
+
+test('invalid warehouse counts cannot expand or shrink monthly storage capacities',()=>{
+ for(const warehouse of [Infinity,NaN,-1]){
+  const actor={faction:'blue',pop:0,houses:0,food:200,wood:200,fibres:200,med:100,tools:0,
+   health:100,morale:70,security:50,fatigue:0,buildings:{warehouse}};
+  E.monthly(actor,0,'blue',{});
+  assert.equal(actor.food,90,'food capacity uses the safe base when warehouse count is invalid');
+  assert.equal(actor.wood,120,'wood capacity uses the safe base when warehouse count is invalid');
+  assert.equal(actor.fibres,120,'fibre capacity uses the safe base when warehouse count is invalid');
+  assert.equal(actor.med,60,'medicine capacity uses the safe base when warehouse count is invalid');
+ }
+});
+
+test('non-finite garden counts do not multiply monthly food production',()=>{
+ const actor={faction:'blue',pop:0,houses:0,food:0,wood:0,fibres:0,med:0,tools:0,
+  health:100,morale:70,security:50,fatigue:0,buildings:{garden:Infinity}};
+ const result=E.monthly(actor,0,'blue',{gardener:1});
+ assert.equal(result.gardenFoodProd,5);
+ assert.equal(actor.food,5);
+});
