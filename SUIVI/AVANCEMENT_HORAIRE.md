@@ -5080,3 +5080,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** aucun pourcentage modifié : un contrat de régression supplémentaire est terminé, mais cela ne justifie pas à lui seul une hausse du taux global du Bloc 1. Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** poursuivre le Bloc 1 par un audit ciblé des cas limites de l'économie alimentaire des compagnons (stocks invalides, ordre des espèces, ration exacte au seuil), sans changer les règles sans preuve d'un défaut.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V459 — stocks invalides et seuil exact des rations · 30 décembre 2026
+
+- **État initial :** branche `develop/bloc1-v136` vérifiée ; journal relu ; `SUIVI/CONTINUITE.md` absent (404). Relecture du contrat alimentaire et de `engine.js` avant choix de la tâche.
+- **Constat moteur :** `careAnimals` normalise déjà un stock non fini à zéro et un stock négatif à zéro avant calcul. Le paiement d'une ration exige que le stock couvre son coût complet. Aucun changement de règle ni de moteur justifié.
+- **Travail réalisé :** ajout de deux tests dans `monthly_food_storage_annual_contract.test.js` : (1) `NaN`, `Infinity`, `-Infinity`, stock négatif et chaîne invalide ne financent aucun soin et sont ramenés à zéro ; (2) le stock exactement égal à 0,5 pour un écureuil et 0,8 pour une cigogne finance une ration, tandis qu'un stock inférieur de 0,01 ne finance pas de ration partielle.
+- **Commit code :** `91a585512e0d77d296618b07d7c5a9678c5b81cb`, blob `a2dd1f6892e7ad20e4dc8f4a1076a62753ddebaa`. Relecture après écriture confirmée.
+- **Régressions Bloc 1 #631 :** run `52716421546`, job `163151106469`, checkout du SHA exact ci-dessus, conclusion **success** ; journal final **358 tests, 358 réussis, 0 échec**.
+- **Suite complète #472 :** run `52716421558`, job `163151106346`, checkout du même SHA, conclusion **success** ; journal final **590 tests, 590 réussis, 0 échec**.
+- **Conclusion :** V459 validée sur le commit exact ; aucune régression détectée. Aucune modification du moteur.
+- **Avancement officiel :** pourcentage inchangé ; les cas de stocks invalides et de seuils exacts sont couverts, mais le Bloc 1 reste ouvert. Bloc 2 non commencé.
+- **Prochain travail :** poursuivre l'audit des cas limites du cycle de vie économique des compagnons, notamment la priorité d'alimentation en cas de stock insuffisant et la stabilité de l'ordre des animaux. Ne modifier cette règle que si une décision de conception existante ou un défaut reproductible le justifie.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
