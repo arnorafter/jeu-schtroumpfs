@@ -5068,3 +5068,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** pourcentage inchangé jusqu'à validation V458 ; Bloc 1 reste ouvert ; Bloc 2 non commencé.
 - **Prochain travail :** récupérer les deux résultats et leurs journaux sur le SHA exact ; corriger toute régression avant d'ajouter un autre scénario Bloc 1.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+### V458 — résultats de validation confirmés · 30 décembre 2026
+
+- **SHA testé :** `862359ef248e356b4b5b8a57e96680709c59ec99`, correspondant au commit V458 du contrat de sauvegarde/réapprovisionnement.
+- **Régressions Bloc 1 #630 :** run `52714921684`, job `163146028505`, conclusion **success** ; journal final : **356 tests, 356 réussis, 0 échec**.
+- **Suite complète #471 :** run `52714921795`, job `163146028913`, conclusion **success** ; journal final : **588 tests, 588 réussis, 0 échec**.
+- **Exécution :** checkout exact, installation Node.js et étape de tests terminés avec succès dans les deux jobs. Journaux récupérés ; aucun échec ni régression détecté.
+- **Conclusion :** V458 est validée. Le scénario de pénurie sauvegardée/rechargée puis de reprise après réapprovisionnement fonctionne conformément au moteur existant.
+- **Avancement officiel :** aucun pourcentage modifié : un contrat de régression supplémentaire est terminé, mais cela ne justifie pas à lui seul une hausse du taux global du Bloc 1. Bloc 1 reste ouvert ; Bloc 2 non commencé.
+- **Prochain travail :** poursuivre le Bloc 1 par un audit ciblé des cas limites de l'économie alimentaire des compagnons (stocks invalides, ordre des espèces, ration exacte au seuil), sans changer les règles sans preuve d'un défaut.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
