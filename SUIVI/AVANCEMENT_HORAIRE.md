@@ -5541,3 +5541,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** inchangée. Couverture de validation renforcée, aucune tâche métier du classeur clôturée par ces seuls tests. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
 - **Prochaine tâche :** poursuivre l'audit fonctionnel du cycle mensuel et des effets des bâtiments, sans modifier les coefficients gelés ; distinguer toute règle non spécifiée avant implémentation.
+
+
+## V480 — ignorer les décomptes de bâtiments invalides à l'initialisation mensuelle · 30 décembre 2026 21:30
+
+- **État initial vérifié :** dépôt réel `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136`, HEAD de départ `91262edb2dc68f062e5cf434db6f043f9ce3fa13`. Journal horaire et référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md` relus. `SUIVI/CONTINUITE.md` et `SUIVI/REFERENTIEL_BLOC1.md` absents à ces chemins (404).
+- **Travail concret :** ajout d'un contrat dans `monthly_building_economy_contract.test.js` pour une sauvegarde contenant `garden: Infinity`, `kitchen: NaN`, `warehouse: -1` et `workshop: 1`, avec conservation d'une condition existante `warehouse: 43`.
+- **Défaut reproduit avant correction :** le test rouge a montré la création erronée de `garden: 100` pour le décompte Infinity. Commit de test `7e758670e9d5bb12aa6cc31a5c3cf34d5896f2c4`. Actions #539 : 623/624, un échec attendu ; #692 : 397/398, un échec attendu.
+- **Correction moteur :** `engine.js` convertit une seule fois le décompte et ne crée un enregistrement de condition que si la valeur est finie et strictement positive. Les conditions déjà enregistrées sont préservées. Aucun coefficient ni coût/rendement nominal modifié.
+- **Commit final :** `e82ca56c0e638a1f5ca8252b1455c44d6b4d9ffc`.
+- **Validation Actions sur le SHA final exact :** suite complète #540 **624/624**, étape ciblée sauvetage 11/11 ; régressions #693 **398/398** ; identité animale #122 **26/26** ; provisions animales #239 **53/53** ; identité mensuelle #252 **85/85** ; recherche active #240 SUCCESS. Six workflows SUCCESS, zéro échec. Journaux récupérés ; checkout exact du SHA final confirmé dans la suite complète et les régressions.
+- **Fichiers modifiés :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal et `SUIVI/LIVRAISON_BLOC1_V480_2026-12-30.md`.
+- **Progression officielle :** delta **+0**, aucun pourcentage modifié ; correctif de robustesse, aucune tâche métier complète du classeur clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** poursuivre l'audit du cycle mensuel des bâtiments, notamment limites de stockage et effets de service sur sauvegardes dégradées, sans toucher aux coefficients gelés.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
