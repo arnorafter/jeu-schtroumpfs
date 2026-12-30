@@ -69,3 +69,20 @@ test('AI expedition with duplicate indexes keeps one valid resident and applies 
   assert.equal(actor.people[0].fatigue, 7);
   assert.deepEqual(actor.missions, []);
 });
+
+test('AI expedition cancellation clears orphaned reservations outside its declared team', () => {
+  const actor = actorWithBrokenExpedition([0, 1], [
+    { id: 'p1', job: 'rest', missionId: 'other-mission', fatigue: 10 },
+    { id: 'p2', job: 'rest', missionId: 'AI0-1', fatigue: 10 },
+    { id: 'p3', job: 'rest', missionId: 'AI0-1', fatigue: 4 }
+  ]);
+  const result = E.advanceAIMissions(actor, { seed: 1, monthIndex: 1 }, () => 0.99);
+  assert.equal(result.completed[0].cancelled, true);
+  assert.equal(result.completed[0].reason, 'invalid_mission_team');
+  assert.deepEqual(actor.missions, []);
+  assert.equal(actor.people[0].missionId, 'other-mission');
+  assert.equal(actor.people[1].missionId, undefined);
+  assert.equal(actor.people[2].missionId, undefined);
+  assert.equal(actor.people[2].fatigue, 4);
+  assert.equal(actor.expeditionsReturned, 0);
+});
