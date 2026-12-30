@@ -127,7 +127,10 @@
       Object.keys(jobs||{}).forEach(k=>{eff[k]=(jobs[k]||0)*f;});
     }
     const b=actor.buildings||{};
-    const coverage=(job,building)=>b[building]>0?clamp((eff[job]||0)/Math.max(1,b[building]),0,1):0;
+    // Treat malformed building counts as absent consistently across upkeep,
+    // service coverage, production bonuses and storage capacities.
+    const buildingCount=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,n):0;};
+    const coverage=(job,building)=>buildingCount(b[building])>0?clamp((eff[job]||0)/Math.max(1,buildingCount(b[building])),0,1):0;
     const services={
       kitchen:coverage('cook','kitchen'),
       warehouse:coverage('steward','warehouse'),
@@ -141,7 +144,7 @@
     actor.serviceLast={...services};
     // Every garden level improves the settlement's food yield by 10%.
     // Keep the faction's existing seasonal specialty inside the same multiplier.
-    const gardenBonus=1+Math.max(0,Number(b.garden)||0)*.10;
+    const gardenBonus=1+buildingCount(b.garden)*.10;
     // The potager improves cultivated harvest only; wild gathering is unaffected.
     let gardenFoodProd=eff.gardener*foodYield;
     if(faction==='girls' && season===0) gardenFoodProd+=eff.gardener*.33;
@@ -153,9 +156,10 @@
     let fibreProd=eff.gatherer*.25;
     let medProd=eff.healer*.2;
     const upkeep=maintenance(actor);
-    const warehouseCap=90+30*(b.warehouse||0)+15*services.warehouse;
-    const woodCap=120+20*(b.warehouse||0);
-    const fibreCap=120+20*(b.warehouse||0);
+    const warehouseCount=buildingCount(b.warehouse);
+    const warehouseCap=90+30*warehouseCount+15*services.warehouse;
+    const woodCap=120+20*warehouseCount;
+    const fibreCap=120+20*warehouseCount;
     const toolProd=services.workshop*.25;
     const infirmaryMedicineDemand=Number((.05*services.infirmary).toFixed(3));
     // Never consume a partial dose while granting the full monthly treatment effect.
@@ -165,7 +169,7 @@
     actor.food=clamp(foodBalance,0,warehouseCap);
     actor.wood=clamp((actor.wood||0)+woodProd-upkeep.wood,0,woodCap);
     actor.fibres=clamp((actor.fibres||0)+fibreProd-upkeep.fibres,0,fibreCap);
-    actor.med=clamp((actor.med||0)+medProd-medUse,0,60+20*(b.warehouse||0));
+    actor.med=clamp((actor.med||0)+medProd-medUse,0,60+20*warehouseCount);
     actor.tools=clamp((actor.tools||0)+toolProd,0,40);
     // Practical knowledge is gained through construction in every settlement;
     // faction differences remain in their existing specialties, not access to learning.
