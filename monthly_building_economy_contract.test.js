@@ -65,6 +65,21 @@ test('monthly economy does not credit resources from negative building upkeep',(
 });
 
 
+test('building upkeep is charged exactly once for blue, black and Amazon monthly economies',()=>{
+ for(const faction of ['blue','black','girls']){
+  const actor={
+   faction,pop:0,houses:2,food:100,wood:20,fibres:20,med:0,tools:0,
+   health:100,morale:70,security:50,fatigue:0,people:[],animals:[],missions:[],
+   buildings:{garden:1,kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1}
+  };
+  const result=E.monthly(actor,0,faction,{},faction!=='blue');
+  assert.deepEqual(result.upkeep,{wood:0.8,fibres:0.07},faction+' upkeep ledger');
+  assert.equal(actor.wood,19.2,faction+' wood charged once');
+  assert.ok(Math.abs(actor.fibres-19.93)<1e-12,faction+' fibres charged once');
+  assert.equal(actor.food,100,faction+' upkeep must not debit food');
+ }
+});
+
 test('monthly production normalizes month 12 to the first spring month',()=>{
  const actor={pop:0,houses:0,food:0,wood:0,fibres:0,med:0,tools:0,health:100,morale:70,security:50,fatigue:0};
  const result=E.monthly(actor,12,'blue',{gardener:1,gatherer:1});
