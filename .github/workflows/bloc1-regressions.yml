@@ -78,7 +78,8 @@ on:
       - 'ai_prisoner_rescue.test.js'
       - 'prisoner_rescue_resolution.test.js'
       - 'prisoner_capture_release_exchange.test.js'
-      - 'ai_research_workforce_priority.test.js'\n      - 'ai_legacy_animal_food_reserve.test.js'
+      - 'ai_research_workforce_priority.test.js'
+      - 'ai_legacy_animal_food_reserve.test.js'
       - '.github/workflows/bloc1-regressions.yml'
       - '.github/workflows/full-suite.yml'
   workflow_dispatch:
@@ -169,5 +170,6 @@ jobs:
           prisoner_rescue_resolution.test.js
           prisoner_capture_release_exchange.test.js
           ai_research_workforce_priority.test.js
+          ai_legacy_animal_food_reserve.test.js
           village_panorama_navigation.test.js
           village_place_comic.test.js
