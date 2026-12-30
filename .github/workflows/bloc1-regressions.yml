@@ -81,6 +81,7 @@ on:
       - 'ai_research_workforce_priority.test.js'
       - 'ai_legacy_animal_food_reserve.test.js'
       - 'ai_health_allocation.test.js'
+      - 'infirmary_medicine_funding_contract.test.js'
       - '.github/workflows/bloc1-regressions.yml'
       - '.github/workflows/full-suite.yml'
   workflow_dispatch:
@@ -173,5 +174,6 @@ jobs:
           ai_research_workforce_priority.test.js
           ai_legacy_animal_food_reserve.test.js
           ai_health_allocation.test.js
+          infirmary_medicine_funding_contract.test.js
           village_panorama_navigation.test.js
           village_place_comic.test.js
