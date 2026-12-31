@@ -1055,14 +1055,14 @@
     const species=animal?.species||animal?.type;
     const monthlyFood=ANIMAL_SPECIES[species]?.food??.5;
     const rawDuration=typeof months==='number'?months:
-      (typeof months==='string'&&/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)$/.test(months.trim())?Number(months.trim()):NaN);
+      (typeof months==='string'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(months.trim())?Number(months.trim()):NaN);
     if(!Number.isFinite(rawDuration))return 0;
     const duration=Math.max(0,Math.ceil(rawDuration));
     return Number((monthlyFood*duration).toFixed(2));
   }
   function chargeExpeditionAnimalExtension(actor,mission,months=1){
     const rawDuration=typeof months==='number'?months:
-      (typeof months==='string'&&/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)$/.test(months.trim())?Number(months.trim()):NaN);
+      (typeof months==='string'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(months.trim())?Number(months.trim()):NaN);
     if(!Number.isFinite(rawDuration))return {ok:false,reason:'invalid_duration'};
     const duration=Math.max(0,Math.ceil(rawDuration));
     if(!duration||mission?.animalId==null)return {ok:true,cost:0};
