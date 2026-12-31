@@ -5953,3 +5953,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Prochaine action :** consulter le résultat final et les métriques du run #52950955010 ; corriger toute anomalie démontrée et relancer les tests sur le nouveau SHA si nécessaire.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
 - **Workflow :** https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52950955010
+
+
+### V498 — analyse du premier échec et correction du scénario · 31 décembre 2026
+
+- Le workflow #52950955010 a terminé FAILURE sur le SHA initial `00a1dfb88b6739969c25907797081fe6bc8bca09` : **661/662 PASS**, un seul échec.
+- Le journal montre que le moteur a choisi `garden` avant `house` lorsque le stock alimentaire passe sous le seuil de sécurité. C'est cohérent avec la priorité alimentaire déjà codée ; l'assertion du nouveau test imposait à tort une maison immédiate.
+- Correction limitée au test `three_faction_long_term_housing_growth.test.js` : il accepte maintenant la priorité existante `garden` ou `house`, tout en maintenant les exigences finales (25 habitants, au moins cinq maisons, aucune arrivée en attente et capacité jamais dépassée).
+- Commit du test corrigé : `768c495ee917f8ed76cdcc223a3c09d09603923b`. Aucun changement moteur, coût ou coefficient.
+- La suite complète doit être relancée sur ce SHA exact ; aucun résultat final n'est revendiqué à ce stade.
+- Bloc 1 uniquement ; Bloc 2 non commencé ; progression officielle inchangée.
+- Rapport : `SUIVI/LIVRAISON_BLOC1_V498_2026-12-31.md`.
