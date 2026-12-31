@@ -164,8 +164,12 @@
     const foodBalance=(actor.food||0)+foodProd-(actor.pop||0);
     healthShortage=foodBalance<0?Math.min(actor.pop||0,Math.ceil(-foodBalance)):0;
     actor.food=clamp(foodBalance,0,warehouseCap);
-    actor.wood=clamp((actor.wood||0)+woodProd-upkeep.wood,0,woodCap);
-    actor.fibres=clamp((actor.fibres||0)+fibreProd-upkeep.fibres,0,fibreCap);
+    // Keep gross production, upkeep and net resource movements explicit so the
+    // monthly ledger can be audited without recomputing or charging upkeep twice.
+    const woodNet=woodProd-upkeep.wood;
+    const fibreNet=fibreProd-upkeep.fibres;
+    actor.wood=clamp((actor.wood||0)+woodNet,0,woodCap);
+    actor.fibres=clamp((actor.fibres||0)+fibreNet,0,fibreCap);
     actor.med=clamp((actor.med||0)+medProd-medUse,0,60+20*warehouseCount);
     actor.tools=clamp((actor.tools||0)+toolProd,0,40);
     // Practical knowledge is gained through construction in every settlement;
@@ -240,7 +244,7 @@
       actor.fatigue=clamp((actor.fatigue||0)+load-(jobs.rest||0)*4,0,100);
     }
     if(!Array.isArray(actor.people))Object.keys(jobs||{}).forEach(k=>{activeJobCounts[k]=Math.max(0,Number(jobs[k])||0);});
-    return {jobs,effectiveJobs:eff,activeJobCounts,researchProgress,activeResearchProjectId:activeResearch?.id||null,completedResearchProjectId,foodProd,gardenFoodProd,gardenBonus,foodConsumed:actor.pop||0,woodProd,fibreProd,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
+    return {jobs,effectiveJobs:eff,activeJobCounts,researchProgress,activeResearchProjectId:activeResearch?.id||null,completedResearchProjectId,foodProd,gardenFoodProd,gardenBonus,foodConsumed:actor.pop||0,woodProd,fibreProd,woodNet,fibreNet,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
   }
   // Shared housing progress rule: a home needs two actually active builders for each of its two work months.
   // Keep simultaneous narrative events instead of silently discarding every event
