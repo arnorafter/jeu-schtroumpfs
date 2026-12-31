@@ -5903,3 +5903,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Prochaine action :** consulter les journaux finaux de #52931593238 ; corriger toute anomalie démontrée et relancer la suite. Ensuite, étendre la campagne aux logements construits au fil de la croissance et à la soutenabilité des ressources sur plusieurs décennies.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucun coût/coefficient validé modifié. Aucune dépense, facturation ou modification des paramètres de paiement.
 - **Preuve :** [Livraison V496](LIVRAISON_BLOC1_V496_2026-12-31.md).
+
+## V497 — conserver le mois réel du jalon d'arrivée démographique · 31 décembre 2026
+
+- **État initial vérifié :** branche `develop/bloc1-v136`. La livraison V496 a été recontrôlée : run #52931593238 terminé SUCCESS sur SHA `ad6ca653715376a3059fcdf373323c5d5ed58e20`; journal complet : **659/659 PASS**, 0 échec, 0 annulé, 0 ignoré.
+- **Anomalie reproduite par test :** `processPopulationGrowth(actor, 24)` transmet le mois 24 au traitement, mais `addResident` enregistrait `arrivalMonth` depuis `actor.monthIndex`. Si l'horloge du village est encore à 23 au moment de l'appel, l'habitant est créé avec le mauvais mois d'arrivée.
+- **Correction :** `addResident` accepte désormais le mois d'arrivée explicite fourni par `processPopulationGrowth`; les appels historiques sans ce champ conservent le repli sur `actor.monthIndex`. Aucun rythme, coût, plafond, capacité ou coefficient n'est modifié.
+- **Fichiers :** nouveau test `population_arrival_month_identity.test.js`, commit `e5fff08a9b4b736e03d14672bf077f288f6a0018`; moteur `engine.js`, commit `01e95fd796027a10bfc57566c65136a231c38b10`.
+- **CI V497 :** recherche de workflow associée au SHA final effectuée ; aucun run push n'est encore retourné au moment de la publication de cette entrée. Validation finale non revendiquée ; contrôler le déclenchement et les journaux au prochain relevé.
+- **Progression officielle :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** valider V497 par la suite complète, puis couvrir les campagnes de croissance où les logements sont construits progressivement et où la population reste en attente faute de capacité.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+---
