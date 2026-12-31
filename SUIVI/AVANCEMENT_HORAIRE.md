@@ -5939,3 +5939,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Le commit `b7e4ec8af54f968f64d396a917079564423cd567` est donc validé par la suite complète. Le HEAD de branche comprend ensuite ce relevé documentaire ; aucun changement de code supplémentaire n'a été apporté après le SHA testé.
 - Progression officielle inchangée : delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
 - Prochaine priorité : reprendre la campagne économique de longue durée avec construction progressive des logements, croissance démographique en attente et soutenabilité des ressources ; vérifier les règles source avant de modifier des coefficients.
+
+
+## V498 — campagne longue de logements et croissance démographique · 31 décembre 2026
+
+- **État initial :** dépôt réel public, accès push confirmé ; branche `develop/bloc1-v136`. Référentiel Bloc 1 et suivi horaire relus. `SUIVI/CONTINUITE.md` absent (404) ; aucune continuité fictive créée.
+- **Travail concret :** ajout de `three_faction_long_term_housing_growth.test.js`. Le scénario exécute 600 mois pour chacune des factions bleue, noire et filles. Il couple le moteur économique mensuel, l'allocation réelle des deux bâtisseurs, la progression des maisons IA et les arrivées démographiques périodiques. Il vérifie chaque mois la capacité d'habitat, la cohérence population/résidents, les stocks non négatifs et l'intégrité de la main-d'œuvre. Critères finaux : 25 habitants, au moins cinq maisons construites, aucune arrivée en attente.
+- **Commit de test :** `00a1dfb88b6739969c25907797081fe6bc8bca09` ; blob du test `1428bc19acb668867e9a8b8a3ecea1eea65df236`.
+- **Tests :** Node.js local v22.16.0 est présent, mais le clone GitHub local a échoué à cause de la résolution DNS indisponible. Le workflow GitHub Actions existant a été utilisé. Run #52950955010 / job #163940210141 : checkout du commit exact, Node.js 22 et test ciblé IA réussis ; la suite complète est encore en cours au moment de ce relevé. Aucun résultat global PASS n'est revendiqué.
+- **Règles :** aucun coût, rendement, coefficient, délai ou seuil validé modifié. Aucun pourcentage officiel modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Fichier de code ajouté :** `three_faction_long_term_housing_growth.test.js`.
+- **Documentation :** `SUIVI/LIVRAISON_BLOC1_V498_2026-12-31.md`.
+- **Prochaine action :** consulter le résultat final et les métriques du run #52950955010 ; corriger toute anomalie démontrée et relancer les tests sur le nouveau SHA si nécessaire.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+- **Workflow :** https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52950955010
