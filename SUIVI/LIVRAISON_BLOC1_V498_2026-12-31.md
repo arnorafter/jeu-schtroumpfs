@@ -33,3 +33,10 @@ Date : 31 décembre 2026.
 - Bloc 2 non commencé.
 
 Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+## Revalidation après correction
+
+- Workflow relancé automatiquement sur le commit corrigé exact `768c495ee917f8ed76cdcc223a3c09d09603923b`.
+- Run #52951048903 (run number 591), job #163940520550 : statut **QUEUED** au dernier contrôle ; aucun résultat de test n'est encore disponible.
+- La correction porte uniquement sur l'assertion de priorité de construction du test. Le moteur n'a pas été modifié.
+- Ne pas considérer V498 comme validée avant la fin du workflow et la lecture de ses journaux.
