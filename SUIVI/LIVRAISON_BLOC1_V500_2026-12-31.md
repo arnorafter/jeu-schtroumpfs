@@ -29,3 +29,11 @@ Workflow : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/5295793555
 - Cause : expression régulière échappée deux fois dans le fichier source. Correction du motif publiée dans `engine.js` au commit `95ec82ba04d499513244a565207853e97ab1636b`.
 - Workflow complet #598 : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52958050854 — IN_PROGRESS au relevé.
 - Le workflow CI affiche désormais le SHA testé et l'inventaire des tests (commit `00c2ad050a3c3318966c5a2b9cf970df9c1e3895`).
+
+
+## Résultat de validation V500
+- Workflow #598 / run `52958050854` : **SUCCESS**.
+- Tests ciblés IA : **11/11 PASS**. Suite complète : **666/666 PASS, 0 FAIL** ; 146 fichiers de test découverts.
+- Commit code/test validé : `95ec82ba04d499513244a565207853e97ab1636b`.
+- Workflow #599 / run `52958079969` : validation supplémentaire du commit CI `00c2ad050a3c3318966c5a2b9cf970df9c1e3895`, en cours au moment de ce relevé.
+- L'échec précédent était un défaut de regex, corrigé puis revalidé avec la suite complète.
