@@ -6027,3 +6027,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Workflow #599 / run `52958079969`, job `163963908243`, commit CI exact `00c2ad050a3c3318966c5a2b9cf970df9c1e3895` : **SUCCESS**.
 - Tests ciblés IA : **11/11 PASS** ; suite complète : **666/666 PASS, 0 FAIL**, 146 fichiers découverts. Le log confirme explicitement le SHA testé et le nombre de fichiers.
 - V500 est confirmée sur le commit code corrigé `95ec82ba04d499513244a565207853e97ab1636b`, puis revalidée avec le commit CI suivant.
+
+
+### V501 — validation stricte de la durée des provisions animales en expédition · 31 décembre 2026
+
+- État réel avant intervention : branche publiée `develop/bloc1-v136`; la V500 était documentée et validée. Le dépôt ne contient pas de `SUIVI/CONTINUITE.md`; le référentiel de périmètre et le suivi horaire constituent les références de continuité.
+- Tâche Bloc 1 choisie : empêcher les coercitions implicites de durée dans le calcul et le débit des provisions animales d'expédition. Avant correction, `Number(months)` acceptait aussi `true`, des tableaux ou des objets convertibles, ce qui ne respecte pas un contrat d'entrée numérique explicite.
+- Code modifié : `engine.js` — durée acceptée uniquement si elle est un nombre fini ou une chaîne numérique décimale explicite (espaces extérieurs tolérés). Les valeurs booléennes, tableaux, objets et null sont rejetés ; les durées négatives et fractionnaires conservent leur traitement antérieur (plafond à zéro / arrondi supérieur).
+- Tests modifiés : `animal_mission_provision_identity_guard.test.js` — ajout de cas de non-mutation pour les coercitions invalides et test de compatibilité pour une chaîne décimale valide.
+- Commits : moteur `875420393892dcb42ace66dcd93c85df88abce16`; tests `f0751198c6b6ff21ef00a11d71d2e32ec4b29cc6`.
+- Validation : GitHub Actions a lancé le workflow complet #601 / run `52964432215` sur le SHA exact `f0751198c6b6ff21ef00a11d71d2e32ec4b29cc6`. Dernier état consulté : **IN_PROGRESS** ; aucun résultat de test n'est revendiqué à ce stade. Le workflow ciblé provisions animaux #258 / run `52964422552` a été déclenché sur le commit moteur précédent `875420393892dcb42ace66dcd93c85df88abce16` et est encore à vérifier. Les workflows de régression supplémentaires sont également déclenchés.
+- Progression officielle inchangée : aucune tâche de référence du classeur n'est clôturée par cette correction technique. Bloc 2 non commencé.
+- Prochaine action : relever la conclusion et les journaux du run #601 (et du ciblé #258), corriger tout échec puis relancer sur le SHA corrigé.
+- Aucun coût, facturation ou paramètre de paiement modifié.
