@@ -2,6 +2,8 @@
    Règles partagées joueur/IA. Les valeurs sont des paramètres de prototype. */
 (function(root){
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  // Building inventories are discrete. Share one sanitizer across upkeep, monthly effects and condition initialization.
+  const buildingCount=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;};
   function fatigueFactor(f){return f<=25?1:f<=50?.95:f<=70?.85:f<=88?.65:.4;}
   function skillFactor(s){return .8+clamp(Number(s)||1,1,5)*.05;}
   // Character profile: explicit domain skills override the legacy general skill. Trait effects are provisional balancing values.
@@ -38,13 +40,10 @@
   function assignPerson(actor,personRef,job){const matches=typeof personRef==='number'?(actor.people?.[personRef]?[actor.people[personRef]]:[]):(actor.people||[]).filter(x=>[x?.id,x?.personId].some(id=>id!=null&&String(id)===String(personRef)));if(matches.length>1)return {ok:false,reason:'duplicate_identity'};const p=matches[0];if(!p)return {ok:false,reason:'person_not_found'};if(Array.isArray(actor.people))normalizePersonIdentityConflicts(actor,'manual');if(p.identityConflict)return {ok:false,reason:'duplicate_identity'};if(p.missionId)return {ok:false,reason:'on_mission'};if(!['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'].includes(job))return {ok:false,reason:'invalid_job'};if(job==='research'){const ledger=actor.research;const active=ledger&&Array.isArray(ledger.projects)&&ledger.projects.some(project=>project&&project.id===ledger.activeProjectId);if(!active)return {ok:false,reason:'no_active_research'};}if(job!=='rest'&&!canWork(p,job))return {ok:false,reason:'unfit'};if(job!=='rest'){const people=Array.isArray(actor.people)?actor.people:[];const totalWorkCap=workforceLimit(actor.pop,people.length);const missionWorkers=people.filter(person=>!!person.missionId&&!person.identityConflict).length;const workCap=Math.max(0,totalWorkCap-missionWorkers);const hasActiveResearch=!!(actor.research&&Array.isArray(actor.research.projects)&&actor.research.projects.some(project=>project&&project.id===actor.research.activeProjectId));const targetCandidate={...p,job};const candidates=people.map(person=>person===p?targetCandidate:person).filter(person=>!person.missionId&&!person.identityConflict&&effectiveJob(person)!=='rest'&&(effectiveJob(person)!=='research'||hasActiveResearch)&&canWork(person,effectiveJob(person))).sort((a,b)=>(Number(a.fatigue)||0)-(Number(b.fatigue)||0)||personWorkFactor(b,b.job)-personWorkFactor(a,a.job)||(Number(b.skill)||1)-(Number(a.skill)||1));if(!candidates.slice(0,workCap).includes(targetCandidate))return {ok:false,reason:'workforce_capacity'};}p.job=job;p.assignmentMonth=actor.monthIndex??null;return {ok:true,person:p,job};}
   function maintenance(actor){
     const b=actor.buildings||{};
-    // Invalid negative or non-finite save values must never turn upkeep into
-    // a resource grant. Valid building counts and their frozen coefficients
-    // retain the exact existing monthly costs.
-    const count=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;};
-    const houses=count(actor.houses);
-    const garden=count(b.garden),kitchen=count(b.kitchen),warehouse=count(b.warehouse);
-    const workshop=count(b.workshop),infirmary=count(b.infirmary),watch=count(b.watch);
+    // Invalid, negative and fractional save values use the same whole-building rule as monthly effects.
+    const houses=buildingCount(actor.houses);
+    const garden=buildingCount(b.garden),kitchen=buildingCount(b.kitchen),warehouse=buildingCount(b.warehouse);
+    const workshop=buildingCount(b.workshop),infirmary=buildingCount(b.infirmary),watch=buildingCount(b.watch);
     return {
       wood:houses*.12+garden*.08+kitchen*.08+warehouse*.08+workshop*.12+infirmary*.08+watch*.12,
       fibres:houses*.02+workshop*.02+infirmary*.01
@@ -84,8 +83,7 @@
     // Preserve existing condition records; this is initialization, not wear.
     const condition=actor.buildingCondition&&typeof actor.buildingCondition==='object'&&!Array.isArray(actor.buildingCondition)?actor.buildingCondition:{};
     Object.keys(actor.buildings||{}).forEach(id=>{
-      const count=Number(actor.buildings[id]);
-      if(Number.isFinite(count)&&Math.floor(count)>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
+      if(buildingCount(actor.buildings[id])>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
     });
     actor.buildingCondition=condition;
     const normalizedMonth=((Math.floor(Number(month)||0)%12)+12)%12;
@@ -129,7 +127,6 @@
     const b=actor.buildings||{};
     // Treat malformed building counts as absent consistently across upkeep,
     // service coverage, production bonuses and storage capacities.
-    const buildingCount=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;};
     const coverage=(job,building)=>buildingCount(b[building])>0?clamp((eff[job]||0)/Math.max(1,buildingCount(b[building])),0,1):0;
     const services={
       kitchen:coverage('cook','kitchen'),
