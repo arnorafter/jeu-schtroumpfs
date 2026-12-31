@@ -37,3 +37,9 @@ Workflow : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/5295793555
 - Commit code/test validé : `95ec82ba04d499513244a565207853e97ab1636b`.
 - Workflow #599 / run `52958079969` : validation supplémentaire du commit CI `00c2ad050a3c3318966c5a2b9cf970df9c1e3895`, en cours au moment de ce relevé.
 - L'échec précédent était un défaut de regex, corrigé puis revalidé avec la suite complète.
+
+
+## Revalidation CI finale
+- Workflow #599 / run `52958079969`, job `163963908243` : **SUCCESS**.
+- SHA de la branche testé : `00c2ad050a3c3318966c5a2b9cf970df9c1e3895`.
+- Le log confirme explicitement le SHA testé, 146 fichiers de test, tests ciblés IA 11/11 PASS et suite complète 666/666 PASS, 0 FAIL.
