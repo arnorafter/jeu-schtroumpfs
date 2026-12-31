@@ -5750,3 +5750,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement, Bloc 2 non commencé.
 - **Prochaine action :** contrôler suite complète et régressions V489, puis poursuivre l'analyse de l'orchestration de soins animaux sans double débit.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V490 — protection du cycle de soins contre un registre animal malformé · 31 décembre 2026 08:04
+
+- **État réel du dépôt :** branche publiée `develop/bloc1-v136` confirmée. Arbre Git courant avant modification : `0082b9c311202502aa8c512bc18691b942ed3540`. Référentiel de périmètre, journal horaire, rapport V489, `engine.js`, `index.html`, `monthly_animal_care_wiring.test.js`, `animal_mission_lifecycle.test.js` et tests de soins animaux relus.
+- **V489 validée :** sur le SHA exact `ca2f6240fc840237ca79153feddc37b928103644`, suite complète run `52915392789` SUCCESS **637/637 PASS, 0 FAIL** ; régressions run `52915392875` SUCCESS **411/411 PASS, 0 FAIL**. Les logs des deux jobs confirment fetch/checkout du SHA exact.
+- **Audit d'orchestration :** `index.html::nextMonth()` appelle les soins du joueur une fois après `monthlyEconomy()` et avant `advanceMissions()`. La boucle `state.ai.forEach` applique le même ordre à chaque faction IA. Les compagnons en mission sont ignorés par `careAnimals()`; une mission qui revient après le passage des soins libère son compagnon, qui reprend les soins au cycle suivant. Le test existant `monthly_animal_care_wiring.test.js` vérifie les appels uniques et leur ordre. Aucun changement de cette orchestration n'a été nécessaire.
+- **Anomalie V490 :** `careAnimals()` utilisait `actor.animals||[]`. Une valeur persistée non nulle mais non-array (objet, chaîne, nombre) passait le fallback puis provoquait une exception sur `.forEach()`, pouvant interrompre le cycle de soins. Un registre absent était déjà toléré.
+- **Correction moteur :** commit `4b1dcb1909d879f404377f68dc17d0b56c8d0a61`. La fonction traite maintenant un registre qui n'est pas un tableau comme une liste vide, sans réécrire la valeur persistée. Le solde de nourriture est conservé et aucun débit n'est effectué.
+- **Tests ajoutés :** commit `c8a740c3e4c9b4c64d1e586ca1661395631b58ae`, dans `animal_care_invalid_food_balance.test.js`. Trois formes malformées (objet, chaîne, nombre) sont testées, ainsi que l'absence de registre. Les assertions vérifient absence d'exception, zéro coût, conservation du stock et conservation du champ malformé d'origine.
+- **CI :** l'API Actions push ne retourne encore aucun run pour le SHA de tests `c8a740c3e4c9b4c64d1e586ca1661395631b58ae` après deux interrogations. Les tests V490 ne sont donc pas déclarés exécutés ni validés. Attendre les workflows automatiques, puis vérifier SHA exact, statuts et logs. Aucun dispatch manuel n'est disponible via les actions GitHub connectées.
+- **Fichiers modifiés :** `engine.js`, `animal_care_invalid_food_balance.test.js`, présent journal et rapport V490. Aucun changement des tarifs, seuils, soins normaux ou règles d'expédition.
+- **Progression officielle :** delta **+0** ; V490 est une correction de robustesse en attente de CI, aucune tâche métier du classeur n'est clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochaine action :** récupérer et valider les workflows V490. Puis poursuivre les tests d'intégration de cycle mensuel (soins village, provisions d'expédition, libération au retour) sans ajouter une deuxième passe de soins.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
