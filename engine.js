@@ -662,6 +662,7 @@
   }
 
   const AI_BUILDING_PLANS={
+    garden:{name:'Potager',wood:5,stone:0,fibres:2,duration:2,builders:1},
     workshop:{name:'Atelier',wood:8,stone:4,fibres:0,duration:3,builders:1},
     infirmary:{name:'Infirmerie',wood:7,stone:0,fibres:3,duration:3,builders:1},
     watch:{name:'Tour de guet',wood:6,stone:5,fibres:0,duration:2,builders:1},
@@ -690,6 +691,12 @@
     if(!(actor.buildings?.infirmary>0)&&medicalNeed)candidates.push('infirmary');
     if(!(actor.buildings?.workshop>0)&&(Number(actor.tools)||0)<8)candidates.push('workshop');
     if(!(actor.buildings?.watch>0)&&(Number(actor.security??50)<40))candidates.push('watch');
+    // Match the existing workforce food reserve: invest in a garden when recurring food demand is not covered.
+    const animals=Array.isArray(actor.animals)?actor.animals:[];
+    const animalFoodDemand=animals.filter(animal=>animal&&!animal.missionId&&!animal.identityConflict)
+      .reduce((sum,animal)=>sum+(ANIMAL_SPECIES[animal.species||animal.type]?.food??.5),0);
+    const foodSafetyThreshold=pop*1.5+animalFoodDemand*6;
+    if((Number(actor.food)||0)<foodSafetyThreshold)candidates.push('garden');
     if(pop>=houses*2&&Number(actor.food||0)>30)candidates.push('house');
     for(const id of candidates){
       const plan=AI_BUILDING_PLANS[id];
@@ -718,7 +725,7 @@
     if(c.id==='house')actor.houses=(Number(actor.houses)||0)+1;
     else {
       actor.buildings=actor.buildings||{};
-      actor.buildings[c.id]=1;
+      actor.buildings[c.id]=c.id==='garden'?(Number(actor.buildings[c.id])||0)+1:1;
       // A completed structure enters play in sound condition immediately,
       // matching save migration and monthly initialization without overwriting
       // an explicit condition record already present in legacy state.
