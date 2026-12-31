@@ -40,3 +40,10 @@ Aucune dépense, activation de facturation ou modification des paramètres de pa
 - Run #52951048903 (run number 591), job #163940520550 : statut **QUEUED** au dernier contrôle ; aucun résultat de test n'est encore disponible.
 - La correction porte uniquement sur l'assertion de priorité de construction du test. Le moteur n'a pas été modifié.
 - Ne pas considérer V498 comme validée avant la fin du workflow et la lecture de ses journaux.
+
+## Deuxième résultat et correction du scénario
+
+- Run #52951048903 sur le SHA `768c495ee917f8ed76cdcc223a3c09d09603923b` : **661/662 PASS**, échec du scénario long terme car la faction bleue termine à 22 habitants au lieu de 25.
+- Diagnostic : le test appelait `monthly()` sans appeler au préalable `allocateAI()`. Il conservait donc des affectations initiales statiques au lieu de reproduire l'arbitrage autonome mensuel de la main-d'œuvre. Ce n'est pas une preuve d'un défaut de croissance du moteur.
+- Correction : appel de `E.allocateAI(actor)` avant chaque cycle mensuel, comme requis pour tester les décisions d'affectation IA. Commit : `a826f21e00fb9f427e9b47ce8692d5cb45e53812`.
+- Aucun changement au moteur, aux coûts, coefficients ou règles. Le scénario corrigé doit encore être validé par le workflow complet.
