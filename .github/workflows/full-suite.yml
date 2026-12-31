@@ -34,6 +34,7 @@ jobs:
         run: |
           set -o pipefail
           mapfile -t test_files < <(git ls-files '*.test.js' | sort)
+          echo "Testing commit: $(git rev-parse HEAD)"
           echo "Discovered ${#test_files[@]} test files"
           printf "Included test file: %s\\n" "${test_files[@]}"
           if [ "${#test_files[@]}" -eq 0 ]; then
