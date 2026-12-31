@@ -43,4 +43,4 @@ Aucune modification du système de recherche, des coefficients économiques, des
 
 ## Suite
 
-Obtenir le résultat final du run #52925994028. Après validation, intégrer la construction du potager dans la simulation comparative des trois factions, puis poursuivre les fonctionnalités métier manquantes du Bloc 1. La priorité reste la livraison de fonctionnalités jouables, pas la multiplication des audits périphériques.
+V492 est validée. Prochaine livraison : intégrer et mesurer la construction autonome des potagers dans la simulation comparative des trois factions, puis poursuivre directement les fonctionnalités métier manquantes du Bloc 1. La priorité reste la livraison de fonctionnalités jouables, pas la multiplication des audits périphériques.
