@@ -188,3 +188,22 @@ test('finite expedition animal ration durations retain monthly rounding and char
  assert.equal(mission.animalProvisions,1);
  assert.equal(mission.totalProvisions,1);
 });
+
+
+test('fractional saved building counts are floored consistently for upkeep, production, storage and condition records',()=>{
+ const actor={faction:'blue',pop:0,houses:1.8,food:200,wood:200,fibres:200,med:100,tools:0,
+  health:100,morale:70,security:50,fatigue:0,
+  buildings:{garden:0.8,warehouse:1.9,workshop:0.4},
+  buildingCondition:{}};
+ const upkeep=E.maintenance(actor);
+ assert.deepEqual(upkeep,{wood:0.2,fibres:0.02});
+ const result=E.monthly(actor,0,'blue',{gardener:1});
+ assert.equal(result.gardenFoodProd,5,'fractional garden must not grant a partial building bonus');
+ assert.equal(result.upkeep.wood,0.2);
+ assert.equal(result.upkeep.fibres,0.02);
+ assert.equal(actor.food,120,'one complete warehouse gives the base 120 food capacity plus no service');
+ assert.equal(actor.wood,140,'one complete warehouse gives 140 wood capacity');
+ assert.equal(actor.fibres,140,'one complete warehouse gives 140 fibre capacity');
+ assert.equal(actor.med,80,'one complete warehouse gives 80 medicine capacity');
+ assert.deepEqual(actor.buildingCondition,{},'fractional-only garden/workshop must not create condition records');
+});
