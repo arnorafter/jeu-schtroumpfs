@@ -6040,3 +6040,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Progression officielle inchangée : aucune tâche de référence du classeur n'est clôturée par cette correction technique. Bloc 2 non commencé.
 - Prochaine action : relever la conclusion et les journaux du run #601 (et du ciblé #258), corriger tout échec puis relancer sur le SHA corrigé.
 - Aucun coût, facturation ou paramètre de paiement modifié.
+
+
+### V501 — diagnostic CI, correction regex et revalidation — 31 décembre 2026
+
+- Contrôle de la branche publiée : `develop/bloc1-v136`. HEAD initial constaté : `30195e3801819f4ba97768ded96123e747a1e1ad`.
+- Résultat définitif du workflow complet #601 / run `52964432215`, SHA testé `f0751198c6b6ff21ef00a11d71d2e32ec4b29cc6` : **FAIL**, 667 PASS / 1 FAIL sur 668 tests. Échec exact : `expedition animal duration keeps numeric and decimal-string compatibility` (test 171, ligne 122 du fichier de test).
+- Cause : le motif regex publié dans les deux fonctions contenait des antislashs doublés. Il ne reconnaissait donc pas correctement les chiffres décimaux ; le test de compatibilité de la chaîne `' 1.2 '` a révélé le défaut.
+- Correction moteur publiée dans `engine.js` : motif regex ramené à des échappements JavaScript corrects dans `animalMissionProvisionCost` et `chargeExpeditionAnimalExtension`.
+- Commit correctif : `cef2fada91cc71f8be43e153f8e33d11bbe93dfc`. Aucun changement de règle, coût, rendement ou seuil de gameplay.
+- La suite complète et les tests ciblés ont été relancés automatiquement sur le SHA exact `cef2fada91cc71f8be43e153f8e33d11bbe93dfc`. Runs en attente au relevé : full suite #603 / `52972403000`; provisions #259 / `52972403061`; identité animale #139 / `52972402975`; autres régressions également en file.
+- V501 n'est pas encore validée globalement. Progression officielle inchangée ; Bloc 1 uniquement ; Bloc 2 non commencé.
+- Prochaine action : relever les conclusions et journaux des runs du SHA correctif, corriger tout nouvel échec puis relancer.
+- Aucune dépense, facturation ou modification des paramètres de paiement.
