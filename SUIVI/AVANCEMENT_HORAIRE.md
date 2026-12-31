@@ -5674,3 +5674,10 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Aucun résultat de test local n'est revendiqué. La correction est une tolérance d'assertion, pas une modification de calcul économique.
 - Progression +0 ; Bloc 1 uniquement, Bloc 2 non commencé. Aucune dépense ni modification de facturation.
 - Prochaine action : vérifier le run complet sur `d510a92a...`, retrouver/déclencher le workflow existant sur `cd1afa627...` si le déclenchement automatique n'apparaît pas, lire les journaux et relancer jusqu'à vert.
+
+
+### Relance CI V484 après correction de précision — 31 décembre 2026 02:25
+
+- Suite complète du SHA précédent `d510a92a39d2ad61229b62cb75a759ab4c97bbeb` : run #554 / `52878209688` terminé **FAIL**, 630 PASS / 1 FAIL / 0 skipped. L'unique échec est la même assertion de flottants bois `0.8799999999999999` vs `0.88`. Les autres tests passent.
+- Sur le SHA corrigé `cd1afa62790322951cbba0fa5d1b9a48934262d3`, deux nouveaux workflows sont maintenant visibles : suite complète #554 / `52878278826` **queued**, régressions #707 / `52878278950` **in_progress**.
+- Pas de conclusion finale V484 à ce stade. Récupérer les deux statuts et journaux sur ce SHA exact.
