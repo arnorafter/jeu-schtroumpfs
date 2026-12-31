@@ -5709,3 +5709,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers modifiés :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal et rapport V486.
 - **Prochaine action :** récupérer les workflows complets et régressions du SHA V486 exact, vérifier les tests 11/11 ciblés et les suites complètes, corriger tout échec puis relancer. Ensuite poursuivre le rapprochement des coûts des animaux engagés et des animaux restant au village pour prévenir toute double imputation mensuelle.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V486 validée et V487 — exclusion des animaux en expédition des soins du village — 31 décembre 2026 05:30
+
+- **État réel :** branche publiée `develop/bloc1-v136` confirmée. Référentiel de périmètre, rapport V486 et présent journal relus. `SUIVI/CONTINUITE.md` et `SUIVI/REFERENTIEL_BLOC1.md` restent absents à leurs chemins historiques.
+- **V486 validée sur SHA exact** `041975839e290ca5b29bda7fbbdca02305873be6` : suite complète run `52893721064` SUCCESS **634/634 PASS, 0 FAIL, 0 skipped** ; régressions run `52893721068` SUCCESS **408/408 PASS, 0 FAIL, 0 skipped**. Les deux journaux confirment fetch et checkout du SHA exact. Les tests de registre corrompu (test 300) et de compatibilité des missions anciennes (test 301) sont PASS.
+- **Tâche V487 :** audit du cycle de soins des animaux au village. Le code existant de `careAnimals()` ignore déjà les animaux portant un `missionId`, ce qui évite de leur facturer une ration de village pendant leur expédition. Une fois la réservation retirée, ils réintègrent les soins ordinaires. Aucun changement moteur n'était nécessaire ; ajout de deux tests de contrat pour verrouiller cette règle économique.
+- **Tests V487 ajoutés** dans `monthly_building_economy_contract.test.js` : (1) un animal en expédition est ignoré tandis qu'un animal au village reçoit sa ration et ses soins ; (2) un compagnon revenu sans `missionId` reprend les soins au cycle suivant. Le test vérifie nourriture, santé, confiance et fatigue.
+- **Commit V487 tests :** `22cc97aad5255aad66f1de0362a43026e689d7f0`.
+- **CI V487 :** à la première interrogation de l'API Actions immédiatement après le commit, aucun workflow push n'était encore retourné. Les nouveaux tests ne sont pas déclarés exécutés ; récupérer les workflows sur le SHA exact, lire les logs, corriger tout échec puis relancer.
+- **Progression officielle :** delta +0. V486 est une correction de robustesse validée ; V487 verrouille une règle existante par tests et reste en attente CI. Aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Fichiers modifiés dans ce cycle :** `monthly_building_economy_contract.test.js`, présent journal et rapport V486. `engine.js` n'a pas été modifié dans V487 : le contrôle existant était déjà correct.
+- **Prochaine action :** valider V487 sur GitHub Actions, puis examiner l'intégration des soins animaux dans le cycle mensuel global et la cohérence de la transition retour d'expédition vers village, sans doubler les rations.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
