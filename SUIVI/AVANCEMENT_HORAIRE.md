@@ -5989,3 +5989,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Tests ciblés IA : **11 PASS / 0 FAIL**. Suite complète : **665 PASS / 0 FAIL** (durée rapportée ~15,96 s pour la suite complète).
 - Artifact du journal TAP : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52956896134/artifacts/18326771093
 - V499 est techniquement validée. La branche a ensuite reçu des commits de documentation uniquement ; le commit de code/test validé reste le SHA ci-dessus.
+
+
+### 31 décembre 2026 — V500 : validation stricte du type de mois
+
+- V499 est confirmée : workflow #594 / run `52956896134`, commit testé `139ee94546291a46982d46a8c7f552c7050fd34c`, **665/665 PASS**, tests ciblés IA **11/11 PASS**.
+- V500 : l'analyse a révélé que `Number(monthNumber)` acceptait aussi des valeurs non prévues par le contrat métier (booléens, tableaux, objets) lorsqu'elles se convertissaient implicitement en entier. La fonction accepte désormais un nombre entier sûr ou une chaîne composée de chiffres (espaces extérieurs tolérés), et rejette les coercitions implicites.
+- Tests étendus dans `population_growth_month_validation.test.js` : ajout de `true`, `false`, `[]`, `[24]`, `{}`, `null`, `'24.0'` et `'+24'` aux entrées rejetées ; la chaîne numérique `' 24 '` reste acceptée.
+- Commits V500 : moteur `8d68233827bbb1486070b7f89dc1df35f7fe7b60`, tests `60ec8ab1226244cfee6fd75533b2233114e1260b`.
+- Workflow complet #596 / run `52957935552` lancé sur le commit exact des tests `60ec8ab1226244cfee6fd75533b2233114e1260b`. Une mise à jour CI a également été publiée pour afficher dans les logs l'inventaire exact des fichiers de test exécutés. Statut du run #596 : **IN_PROGRESS** au relevé.
+- Commit CI : `4bec142b1ff01a4d7b24539aef28fcf7f5172ff7`.
+- Aucun coût, rendement, coefficient, délai ou seuil de jeu modifié. Progression officielle inchangée. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense ni activation de facturation.
+- Workflow V500 : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52957935552
