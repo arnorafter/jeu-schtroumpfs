@@ -6001,3 +6001,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Commit CI : `4bec142b1ff01a4d7b24539aef28fcf7f5172ff7`.
 - Aucun coût, rendement, coefficient, délai ou seuil de jeu modifié. Progression officielle inchangée. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense ni activation de facturation.
 - Workflow V500 : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52957935552
+
+
+### V500 — diagnostic CI et correction du défaut de regex
+
+- Les workflows #596 (run `52957935552`) et #597 (run `52957966095`) ont échoué sur le test `population growth accepts a valid integer month supplied as a numeric string`. Bilan du run #596 : 666 tests, 665 PASS, 1 FAIL ; les tests ciblés IA restent 11/11 PASS.
+- Cause exacte dans le code publié : le motif regex contenait deux antislashs littéraux (`/^\\\\d+$/` dans le fichier), ce qui recherchait un antislash suivi de d au lieu de chiffres. Le test strict a correctement détecté le défaut.
+- Correction publiée : commit moteur `95ec82ba04d499513244a565207853e97ab1636b`, motif corrigé en `/^\\d+$/`.
+- Nouveau run de suite #598 / run ID `52958050854`, lancé sur le commit code corrigé `95ec82ba04d499513244a565207853e97ab1636b` ; statut IN_PROGRESS au relevé.
+- Le workflow CI a aussi été amélioré pour afficher le SHA réellement testé et l'inventaire des fichiers de test ; commit `00c2ad050a3c3318966c5a2b9cf970df9c1e3895`.
+- Aucun paramètre de gameplay, coût ou coefficient n'a été modifié. Progression officielle inchangée ; Bloc 2 non commencé.
