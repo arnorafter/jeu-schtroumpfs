@@ -605,7 +605,7 @@
       origin:resident.origin||'adaptation_univers_jeu',
       skill:Math.max(1,Math.min(5,Number(resident.skill)||1)),fatigue:0,
       health:100,healthStatus:'stable',traits:[],skills:{},
-      arrivalMonth:Number(actor.monthIndex)||0
+      arrivalMonth:Number(resident.arrivalMonth??actor.monthIndex)||0
     };
     actor.people.push(person);
     actor.pop=population+1;
@@ -622,7 +622,7 @@
     actor.pendingPopulationArrival=true;
     const capacity=Math.max(0,Number(actor.houses||0)*2);
     if(population>=capacity)return {ok:false,reason:'housing_full',pending:true,population,capacity};
-    const arrival=addResident(actor,{...resident,id:resident.id??`${actor.faction||'village'}-arrival-${month}`});
+    const arrival=addResident(actor,{...resident,arrivalMonth:month,id:resident.id??`${actor.faction||'village'}-arrival-${month}`});
     if(!arrival.ok)return {...arrival,pending:true};
     actor.pendingPopulationArrival=false;
     return {...arrival,month,pending:false};
