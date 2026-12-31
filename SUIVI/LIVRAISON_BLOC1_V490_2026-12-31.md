@@ -22,7 +22,7 @@ Dans `index.html::nextMonth()`, les soins du joueur sont exécutés une fois apr
 - `animal_care_invalid_food_balance.test.js` : commit `c8a740c3e4c9b4c64d1e586ca1661395631b58ae`. Quatre tests ajoutés : objet, chaîne, nombre et registre absent. Vérification du zéro débit, zéro coût et conservation de la donnée initiale.
 
 ## Validation V490 — EN ATTENTE
-Deux vérifications de l'API GitHub Actions pour l'événement push n'ont pas encore retourné de workflow pour le SHA `c8a740c3e4c9b4c64d1e586ca1661395631b58ae`. Les tests V490 ne sont donc pas déclarés exécutés ou réussis. Vérifier les workflows automatiques, leur SHA, statuts finaux et journaux avant validation.
+Le workflow automatique `Bloc 1 — full repository test suite` est apparu pour le SHA exact `c8a740c3e4c9b4c64d1e586ca1661395631b58ae` : run `52920335224`, job `163838626607`, statut `in_progress`. Le checkout du commit et l'installation de Node.js 22 sont terminés ; l'exécution de tous les tests est en cours. Aucun résultat final n'est disponible. La recherche par SHA ne retourne pour l'instant qu'un seul workflow ; les régressions restent à vérifier séparément. V490 n'est pas déclarée validée.
 
 ## Progression et périmètre
 Delta officiel : +0. Aucun pourcentage augmenté. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, activation de facturation ou modification des paramètres de paiement.
