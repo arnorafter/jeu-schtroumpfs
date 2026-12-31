@@ -41,7 +41,7 @@
     // Invalid negative or non-finite save values must never turn upkeep into
     // a resource grant. Valid building counts and their frozen coefficients
     // retain the exact existing monthly costs.
-    const count=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,n):0;};
+    const count=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;};
     const houses=count(actor.houses);
     const garden=count(b.garden),kitchen=count(b.kitchen),warehouse=count(b.warehouse);
     const workshop=count(b.workshop),infirmary=count(b.infirmary),watch=count(b.watch);
@@ -85,7 +85,7 @@
     const condition=actor.buildingCondition&&typeof actor.buildingCondition==='object'&&!Array.isArray(actor.buildingCondition)?actor.buildingCondition:{};
     Object.keys(actor.buildings||{}).forEach(id=>{
       const count=Number(actor.buildings[id]);
-      if(Number.isFinite(count)&&count>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
+      if(Number.isFinite(count)&&Math.floor(count)>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
     });
     actor.buildingCondition=condition;
     const normalizedMonth=((Math.floor(Number(month)||0)%12)+12)%12;
@@ -129,7 +129,7 @@
     const b=actor.buildings||{};
     // Treat malformed building counts as absent consistently across upkeep,
     // service coverage, production bonuses and storage capacities.
-    const buildingCount=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,n):0;};
+    const buildingCount=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;};
     const coverage=(job,building)=>buildingCount(b[building])>0?clamp((eff[job]||0)/Math.max(1,buildingCount(b[building])),0,1):0;
     const services={
       kitchen:coverage('cook','kitchen'),
