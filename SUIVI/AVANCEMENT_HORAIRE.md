@@ -5840,3 +5840,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Le rapport de livraison V492 est publié dans `SUIVI/LIVRAISON_BLOC1_V492_2026-12-31.md`.
 - **Progression officielle :** delta +0 ; aucun pourcentage du classeur n'a été modifié. La fonctionnalité IA potager est développée et vérifiée, mais le statut du classeur doit être réconcilié avec la ligne source avant tout delta officiel.
 - **Suite de développement :** intégrer les potagers IA dans une campagne comparative des trois factions, puis poursuivre directement les fonctionnalités métier manquantes du Bloc 1. Ne pas revenir à une succession d'audits périphériques.
+
+
+## V493 — intégration des potagers IA dans la simulation des trois factions · 31 décembre 2026
+
+- **Travail métier/intégration :** le test de simulation `three_faction_autonomous_building_simulation.test.js` suit désormais la production cultivée issue des potagers sur les 36 mois simulés pour les factions bleue, noire et filles. Un scénario complémentaire de pénurie alimentaire réelle démarre une construction de potager dans chacune des trois factions, fait tourner l'allocation IA et la boucle mensuelle pendant huit mois, puis vérifie l'achèvement, le passage du niveau 1 au niveau 2, la production cultivée et l'intégrité de la main-d'œuvre.
+- **Portée :** intégration de la fonctionnalité V492 au cycle autonome multi-factions ; aucune nouvelle règle, aucun coefficient, coût ou délai modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Commit de test :** `108c6314ab909f338ba1d4645ac294b173f7a5be`.
+- **Validation :** le commit est publié sur `develop/bloc1-v136`. Aucun run GitHub Actions n'est encore retourné pour ce SHA ; les tests ne sont donc pas déclarés passants à ce stade. Validation CI à obtenir avant clôture de V493.
+- **Progression officielle :** delta +0 ; aucun pourcentage du classeur n'est modifié sans réconciliation de la ligne métier source.
+- **Travail non effectué :** aucun changement au système de recherche, aux coefficients économiques, aux coûts/délais validés du joueur, ni au système d'usure/réparation.
+- **Prochaine action :** obtenir et lire le résultat CI de V493, corriger tout échec éventuel, puis sélectionner et implémenter la prochaine fonctionnalité métier restante du Bloc 1 — pas un audit périphérique.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
