@@ -5966,3 +5966,5 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Rapport : `SUIVI/LIVRAISON_BLOC1_V498_2026-12-31.md`.
 
 - **Revalidation V498 :** après correction de l'assertion, le workflow complet #52951048903 (run 591) est associé au SHA exact `768c495ee917f8ed76cdcc223a3c09d09603923b`. Au dernier contrôle, le job #163940520550 est **QUEUED** ; aucun résultat de test n'est disponible. V498 reste non validée jusqu'à la fin du run et à la lecture des journaux.
+
+- **Diagnostic V498 :** le run #52951048903 a échoué à 661/662, la faction bleue terminant à 22/25 habitants. L'analyse a montré que le scénario omettait `allocateAI()` avant `monthly()` et simulait donc des affectations de travail statiques au lieu de l'allocation autonome mensuelle. Le test a été corrigé pour appeler `E.allocateAI(actor)` à chaque mois avant `monthly()`. Commit : `a826f21e00fb9f427e9b47ce8692d5cb45e53812`. Aucun changement du moteur ni des règles. Suite complète à valider sur ce nouveau SHA.
