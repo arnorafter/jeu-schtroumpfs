@@ -5640,3 +5640,12 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** delta **+0** ; correctif d'intégrité des sauvegardes, sans clôture d'une tâche métier complète. Bloc 1 seulement ; Bloc 2 non commencé.
 - **Prochain travail :** récupérer les statuts et journaux des workflows du SHA exact `f64701e125471282283ecd5f19f4bf83edbe7824`, vérifier les nouveaux tests et les six suites de régression, corriger toute anomalie puis relancer.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+### Complément V483 — correction de l'assertion de condition et CI finale · 31 décembre 2026 01:29
+
+- Le premier test rouge sur le commit `903e433372a87813f00900eccfbdf576223202bf` a confirmé le défaut de plancher sur les comptes (402 pass, 1 fail), mais l'assertion de condition était trop stricte : l'entrepôt 1,9 doit être ramené à 1 et reçoit donc bien une condition à 100. Le journal du job `163674010777` confirme que c'était l'unique échec.
+- La correction moteur `f64701e125471282283ecd5f19f4bf83edbe7824` a été exécutée dans six workflows : provisions animales, recherche active, identité animale et identité mensuelle SUCCESS ; suite complète et régressions ont échoué uniquement sur l'assertion trop stricte de condition (628 pass/1 fail pour la suite, 402 pass/1 fail pour les régressions). Le journal de la suite confirme que le test concerné est le seul échec.
+- Assertion corrigée : le seul bâtiment complet après plancher (entrepôt) doit recevoir `{warehouse:100}`. Commit test final `0ca23ec7aab2cccf241bff23be0c8775afa1db76`.
+- **CI finale sur le SHA exact `0ca23ec7aab2cccf241bff23be0c8775afa1db76` :** suite complète #52870457430 et régressions #52870457418 déclenchées automatiquement ; au dernier contrôle, les deux jobs sont encore `in_progress`. Pas de conclusion SUCCESS avant lecture de leurs journaux.
+- Delta officiel toujours **+0** ; Bloc 1 uniquement, Bloc 2 non commencé.
