@@ -6089,3 +6089,21 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** delta **+0** ; le durcissement d'entrée et son contrat de non-régression ne clôturent pas une tâche métier du classeur. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochain travail :** poursuivre l'audit d'imputation des provisions animales d'expédition dans le cycle mensuel et du rapprochement des provisions consommées, sans modifier les coefficients gelés. Vérifier également l'absence de double débit entre soins du village et provisions d'expédition.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+### V503 — cohérence du registre de provisions d'expédition · 31 décembre 2026
+
+- **État de départ :** branche `develop/bloc1-v136`, HEAD vérifié avant intervention `9adf4d2f115a53a25e345638d181cd4aee77a0e2`. Référentiel Bloc 1 V277 et suivi horaire relus. `SUIVI/CONTINUITE.md` absent.
+- **Anomalie :** `chargeExpeditionAnimalExtension` validait séparément les montants `animalProvisions` et `totalProvisions`, sans contrôler leur cohérence avec la composante d'équipe `provisions`. Une sauvegarde contradictoire pouvait être débitée puis aggravée lors d'une prolongation.
+- **Correction moteur :** validation des composantes numériques non négatives ; rejet atomique d'un total explicite inférieur aux provisions animales ou différent de la somme équipe + animal (tolérance d'arrondi de 0,01) ; reconstruction du total agrégé lorsqu'il manque dans une sauvegarde legacy à partir des composantes disponibles. Aucun tarif, coefficient, rendement ou seuil de gameplay modifié.
+- **Tests ajoutés dans `animal_mission_lifecycle.test.js` :** (1) registre explicite contradictoire rejeté sans mutation du stock ni de la mission ; (2) total absent reconstruit correctement pour une ancienne mission et prolongation débitée une seule fois.
+- **Commits :** moteur `ed1095df13328b4c693422a1f7deef55ae790b89` ; tests `8bdda33d0d0f14c47e50d5ab5c8e4ebb8cb04690`.
+- **Validation sur le SHA final des tests `8bdda33d0d0f14c47e50d5ab5c8e4ebb8cb04690` :**
+  - Suite complète #606 / run `53044014883`, job `164250105386` : SUCCESS ; checkout SHA exact ; 146 fichiers découverts ; **671 tests, 671 PASS, 0 FAIL**. Les 11 tests ciblés de préparation IA ont également réussi.
+  - Provisions animales #262 / run `53044014775`, job `164250104921` : SUCCESS ; **55/55**, zéro échec.
+  - Identité mensuelle #272 / run `53044014835`, job `164250105162` : SUCCESS ; **87/87**, zéro échec.
+  - Régressions Bloc 1 #737 / run `53044014866`, job `164250105161` : SUCCESS ; **417/417**, zéro échec.
+  - Journaux complets des jobs relus ; les workflows ciblés et la suite générale ont terminé avec succès sur le SHA exact des tests.
+- **Progression officielle :** delta **+0** ; correctif de robustesse et de compatibilité des sauvegardes, sans clôture d'une tâche métier du classeur. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** poursuivre le rapprochement des écritures de mission et des stocks de nourriture au lancement, lors des prolongations météo/décisions, au retour et après sauvegarde/rechargement. L'audit V460 sur la priorité de ration en pénurie reste une décision de conception non tranchée : ne pas inventer de priorité.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
