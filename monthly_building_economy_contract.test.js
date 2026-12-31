@@ -226,3 +226,19 @@ test('numeric-string building counts remain whole and finite in monthly upkeep',
  assert.ok(Math.abs(upkeep.wood-0.88)<1e-12);
  assert.ok(Math.abs(upkeep.fibres-0.09)<1e-12);
 });
+
+
+test('monthly ledger exposes one exact net upkeep charge without double-debiting resources',()=>{
+ for(const faction of ['blue','black','girls']){
+  const actor={faction,pop:0,houses:1,food:0,wood:10,fibres:10,med:0,tools:0,
+   health:100,morale:70,security:50,fatigue:0,buildings:{}};
+  const result=E.monthly(actor,0,faction,{});
+  assert.deepEqual(result.upkeep,{wood:0.12,fibres:0.02});
+  assert.equal(result.woodProd,0);
+  assert.equal(result.fibreProd,0);
+  assert.ok(Math.abs(result.woodNet+0.12)<1e-12);
+  assert.ok(Math.abs(result.fibreNet+0.02)<1e-12);
+  assert.ok(Math.abs(actor.wood-9.88)<1e-12,'wood upkeep is applied exactly once');
+  assert.ok(Math.abs(actor.fibres-9.98)<1e-12,'fibre upkeep is applied exactly once');
+ }
+});
