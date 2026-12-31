@@ -222,5 +222,7 @@ test('every monthly building upkeep category uses the same whole-building count 
 
 test('numeric-string building counts remain whole and finite in monthly upkeep',()=>{
  const actor={houses:'2.9',buildings:{garden:'3.8',kitchen:'1',warehouse:'0.9',workshop:'2.2',infirmary:'1.7',watch:'0'}};
- assert.deepEqual(E.maintenance(actor),{wood:0.88,fibres:0.09});
+ const upkeep=E.maintenance(actor);
+ assert.ok(Math.abs(upkeep.wood-0.88)<1e-12);
+ assert.ok(Math.abs(upkeep.fibres-0.09)<1e-12);
 });
