@@ -16,7 +16,13 @@ La garde V490 dans `careAnimals()` n'était pas suffisante pour protéger le cyc
 - `index.html`, commit `678f9f5e3c9506e3599d3f75f5de373e540c14b5` : garde de type avant la validation du compagnon dans `advanceMissions()`. La mission corrompue est annulée sans récompense ; aucune réécriture silencieuse du registre.
 - `animal_malformed_registry_mission_guard.test.js`, commit `507dc7623bf29970dd33991da72944de0fe95c0d` : tests objet/chaîne/nombre, helpers moteur, annulation sûre d'expédition IA sans récompense, et contrat statique du chemin joueur.
 
-## CI — en attente de résultats finaux
+## CI — correction du test statique et relance
+
+Le premier run complet #52924879440 sur le SHA `507dc7623bf29970dd33991da72944de0fe95c0d` a échoué avec 641/642 tests réussis. Les deux tests moteur V491 sont passés. L'unique échec venait d'un échappement de saut de ligne incorrect dans le test statique qui localise le handler joueur, pas du code applicatif. Le test a été corrigé dans le commit `fa33a106317e19aeca31986a7985b701b1b880d6`. Le nouveau run complet #52924953908 sur ce SHA exact est `in_progress` ; résultat final et logs à vérifier.
+
+Régressions moteur/interface : workflows #52924860037, #52924860109, #52924859994, #52924860004, #52924860055, #52924868266, #52924868295, #52924868250 et #52924868232 ont des jobs SUCCESS. Le run complet #52924868295 est sur le SHA interface `678f9f5e3c9506e3599d3f75f5de373e540c14b5` et confirme 639/639 PASS, mais ne contient pas encore le nouveau test V491.
+
+## CI — résultats finaux à confirmer
 - Suite complète V491 : run #52924879440, commit exact `507dc7623bf29970dd33991da72944de0fe95c0d`, statut initial queued.
 - Régressions sur le commit moteur : #52924860037 provisions animaux (in_progress), #52924860109 identité mensuelle (queued), #52924859994 recherche active (SUCCESS), #52924860004 affectations/repos (in_progress), #52924860055 identité animale (in_progress).
 - Régressions sur le commit interface : #52924868266 affectations/repos (in_progress), #52924868295 suite complète (in_progress), #52924868250 provisions animaux (queued), #52924868232 recherche active (in_progress).
