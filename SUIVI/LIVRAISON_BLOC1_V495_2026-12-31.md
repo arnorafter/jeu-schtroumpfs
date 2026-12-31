@@ -25,8 +25,10 @@ Implémenter les arrivées périodiques de nouveaux habitants et leur attente lo
 - Commit interface final : `7ec347bf9b267bd91e0d88fae5e55f8ff6b205e0`
 - Commit tests final : `3e7dcf49d7e7e2993ec217a72b0c55aae70bb9c3`
 - Workflow GitHub Actions : [run #52930852200](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52930852200)
-- Résultat : **657 tests PASS, 0 échec** ; tests ciblés du workflow 11/11 PASS.
-- SHA exact validé : `3e7dcf49d7e7e2993ec217a72b0c55aae70bb9c3`.
+- Résultat : **658 tests PASS, 0 échec** ; tests ciblés du workflow 11/11 PASS.
+- SHA exact validé : `4018b7aff788bccc979322839067060a8da4e851`.
+- Campagne complémentaire : 600 mois × 3 factions, dix arrivées par faction, population finale 25 sans dépassement de capacité d'habitat. Commit de simulation : `4018b7aff788bccc979322839067060a8da4e851`.
+- Workflow de validation finale de la campagne : [run #52931005163](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52931005163).
 
 ## Impact et limites
 
