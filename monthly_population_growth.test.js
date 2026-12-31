@@ -78,3 +78,23 @@ test('three factions use the same arrival cadence and generate unique resident i
   assert.equal(new Set(actor.people.map(p=>p.id)).size,17,faction);
  }
 });
+
+test('three factions complete a 600-month autonomous population-growth campaign without exceeding housing or the population limit',()=>{
+ for(const faction of ['blue','black','girls']){
+  const actor=village(faction,{houses:13,food:120,wood:500,fibres:300,monthIndex:0});
+  let arrivals=0;
+  for(let month=1;month<=600;month++){
+   actor.monthIndex=month;
+   const jobs=E.allocateAI(actor);
+   E.monthly(actor,(month-1)%12,faction,jobs,true);
+   const result=E.processPopulationGrowth(actor,month,{name:`Habitant ${month}`,skill:2});
+   if(result.ok)arrivals++;
+   assert.ok(actor.pop<=25,faction+` population limit at month ${month}`);
+   assert.ok(actor.pop<=actor.houses*2,faction+` housing capacity at month ${month}`);
+  }
+  assert.equal(arrivals,10,faction);
+  assert.equal(actor.pop,25,faction);
+  assert.equal(actor.people.length,25,faction);
+  assert.equal(actor.pendingPopulationArrival,false,faction);
+ }
+});
