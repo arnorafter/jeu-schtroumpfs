@@ -36,13 +36,11 @@ test('AI garden upgrade completes after the player-validated two builder-months 
 });
 
 test('completed AI garden upgrade immediately improves cultivated food production',()=>{
- const actor=village({pop:2,houses:10,food:0,wood:20,fibres:10,people:[
-  {id:'gardener-1',job:'gardener',health:100,fatigue:0,skill:2}
- ],buildings:{garden:1,kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1}});
+ const actor=village({pop:2,houses:10,food:0,wood:20,fibres:10,people:[],buildings:{garden:1,kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1}});
  assert.equal(E.startAIConstruction(actor).id,'garden');
  E.advanceAIConstruction(actor,1);
  E.advanceAIConstruction(actor,1);
- const result=E.monthly(actor,0,'blue',{},true);
+ const result=E.monthly(actor,0,'blue',{gardener:1},true);
  assert.equal(actor.buildings.garden,2);
  assert.equal(result.gardenBonus,1.2);
  assert.equal(result.gardenFoodProd,6);
