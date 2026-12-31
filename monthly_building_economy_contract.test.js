@@ -270,3 +270,40 @@ test('animal expedition extension accepts absent legacy provision totals as zero
  assert.equal(mission.animalProvisions,0.5);
  assert.equal(mission.totalProvisions,0.5);
 });
+
+
+test('animals reserved by an expedition are excluded from village care until released',()=>{
+ const actor={food:2,animals:[
+  {id:'mission-squirrel',species:'squirrel',missionId:'expedition-1',health:80,trust:40,fatigue:20,available:false},
+  {id:'village-squirrel',species:'squirrel',missionId:null,health:80,trust:40,fatigue:20,available:true}
+ ]};
+ const result=E.careAnimals(actor);
+ assert.equal(result.fed,1);
+ assert.equal(result.shortage,0);
+ assert.equal(result.cost,0.5);
+ assert.equal(actor.food,1.5);
+ assert.deepEqual(
+  {health:actor.animals[0].health,trust:actor.animals[0].trust,fatigue:actor.animals[0].fatigue},
+  {health:80,trust:40,fatigue:20},
+  'the expedition companion receives no village care while away'
+ );
+ assert.deepEqual(
+  {health:actor.animals[1].health,trust:actor.animals[1].trust,fatigue:actor.animals[1].fatigue},
+  {health:81,trust:42,fatigue:10},
+  'the companion remaining in the village receives normal care'
+ );
+});
+
+test('released expedition companions resume village care on the next care cycle',()=>{
+ const actor={food:1,animals:[
+  {id:'returned-squirrel',species:'squirrel',missionId:null,health:80,trust:40,fatigue:20,available:true}
+ ]};
+ const result=E.careAnimals(actor);
+ assert.equal(result.fed,1);
+ assert.equal(result.cost,0.5);
+ assert.equal(actor.food,0.5);
+ assert.deepEqual(
+  {health:actor.animals[0].health,trust:actor.animals[0].trust,fatigue:actor.animals[0].fatigue},
+  {health:81,trust:42,fatigue:10}
+ );
+});
