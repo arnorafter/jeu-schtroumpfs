@@ -326,3 +326,20 @@ test('village animal care feeds only companions covered by the remaining food ba
   {health:77,trust:34,fatigue:25,available:true}
  );
 });
+
+test('building counts reject coercible non-numeric types without granting upkeep or capacity',()=>{
+ for(const invalid of [true,false,[],[2],{},null]){
+  const actor={houses:invalid,buildings:{garden:invalid,warehouse:invalid}};
+  assert.deepEqual(E.maintenance(actor),{wood:0,fibres:0},String(invalid));
+  const monthlyActor={faction:'blue',pop:0,houses:0,food:200,wood:200,fibres:200,med:100,tools:0,
+   health:100,morale:70,security:50,fatigue:0,buildings:{warehouse:invalid,garden:invalid}};
+  const result=E.monthly(monthlyActor,0,'blue',{gardener:1});
+  assert.equal(result.gardenFoodProd,5,'invalid garden values cannot grant a production bonus');
+  assert.equal(monthlyActor.food,90,'invalid warehouse values cannot expand storage');
+  assert.equal(monthlyActor.wood,120,'invalid warehouse values cannot expand wood storage');
+  assert.equal(monthlyActor.fibres,120,'invalid warehouse values cannot expand fibre storage');
+  assert.equal(monthlyActor.med,60,'invalid warehouse values cannot expand medicine storage');
+  assert.deepEqual(monthlyActor.buildingCondition,{},'invalid building values cannot create condition records');
+ }
+});
+
