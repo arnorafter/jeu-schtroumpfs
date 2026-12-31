@@ -42,9 +42,9 @@ test('three AI factions autonomously develop specialist buildings over three yea
   const actors = factions.map(aiVillage);
   const randoms = actors.map((_,i)=>seeded(5101+i*113));
   const stats = Object.fromEntries(factions.map(f=>[f,{
-    started:{workshop:0,infirmary:0,watch:0,house:0},
-    completed:{workshop:0,infirmary:0,watch:0,house:0},
-    constructionMonths:0,toolProduction:0,foodShortageMonths:0
+    started:{garden:0,workshop:0,infirmary:0,watch:0,house:0},
+    completed:{garden:0,workshop:0,infirmary:0,watch:0,house:0},
+    constructionMonths:0,toolProduction:0,gardenFoodProduction:0,foodShortageMonths:0
   }]));
 
   for (let monthIndex=0; monthIndex<36; monthIndex++) {
@@ -59,6 +59,7 @@ test('three AI factions autonomously develop specialist buildings over three yea
       const result=E.monthly(actor,month,faction,jobs,true);
       if(result.healthShortage>0)stats[faction].foodShortageMonths++;
       stats[faction].toolProduction+=result.toolProd||0;
+      stats[faction].gardenFoodProduction+=result.gardenFoodProd||0;
       E.careAnimals(actor);
       E.applyWeatherImpact(actor,month%11===4?'storm':month%7===2?'rain':'calm',random);
 
@@ -87,6 +88,8 @@ test('three AI factions autonomously develop specialist buildings over three yea
 
   actors.forEach((actor,i)=>{
     const faction=factions[i], s=stats[faction];
+    assert.ok(s.completed.garden>=1,`${faction} should complete a food-security garden upgrade: ${JSON.stringify(s)}`);
+    assert.ok(s.gardenFoodProduction>0,`${faction} should produce cultivated food through its garden: ${JSON.stringify(s)}`);
     assert.ok(s.completed.infirmary>=1,`${faction} should complete its medically-triggered infirmary: ${JSON.stringify(s)}`);
     assert.ok(s.completed.workshop>=1,`${faction} should complete a workshop: ${JSON.stringify(s)}`);
     assert.ok(s.completed.watch>=1,`${faction} should complete a watchtower: ${JSON.stringify(s)}`);
