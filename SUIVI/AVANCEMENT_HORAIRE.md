@@ -5981,3 +5981,11 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Prochaine action : vérifier les logs et le statut final du run #594, corriger tout échec puis relancer la suite complète.
 - Aucune dépense, activation de facturation ou modification des paramètres de paiement.
 - Workflow V499 : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52956896134
+
+
+### Résultat final V499 — 31 décembre 2026
+
+- Workflow #594 / run `52956896134`, job `163959992593`, commit testé exactement `139ee94546291a46982d46a8c7f552c7050fd34c` : **SUCCESS**.
+- Tests ciblés IA : **11 PASS / 0 FAIL**. Suite complète : **665 PASS / 0 FAIL** (durée rapportée ~15,96 s pour la suite complète).
+- Artifact du journal TAP : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52956896134/artifacts/18326771093
+- V499 est techniquement validée. La branche a ensuite reçu des commits de documentation uniquement ; le commit de code/test validé reste le SHA ci-dessus.
