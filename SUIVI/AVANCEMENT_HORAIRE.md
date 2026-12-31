@@ -5964,3 +5964,5 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - La suite complète doit être relancée sur ce SHA exact ; aucun résultat final n'est revendiqué à ce stade.
 - Bloc 1 uniquement ; Bloc 2 non commencé ; progression officielle inchangée.
 - Rapport : `SUIVI/LIVRAISON_BLOC1_V498_2026-12-31.md`.
+
+- **Revalidation V498 :** après correction de l'assertion, le workflow complet #52951048903 (run 591) est associé au SHA exact `768c495ee917f8ed76cdcc223a3c09d09603923b`. Au dernier contrôle, le job #163940520550 est **QUEUED** ; aucun résultat de test n'est disponible. V498 reste non validée jusqu'à la fin du run et à la lecture des journaux.
