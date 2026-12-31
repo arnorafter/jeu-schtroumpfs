@@ -1,0 +1,35 @@
+# Livraison Bloc 1 — V498 — campagne longue de logements et croissance démographique
+
+Date : 31 décembre 2026.
+
+## État initial
+- Dépôt : `arnorafter/jeu-schtroumpfs`, public, accès push confirmé.
+- Branche : `develop/bloc1-v136`.
+- Référentiel Bloc 1 et journal horaire relus.
+- `SUIVI/CONTINUITE.md` est absent (404) ; aucune continuité fictive n'a été créée.
+- La priorité de V497 est de valider la croissance sur une campagne où les logements se construisent au fil des arrivées.
+
+## Travail
+- Nouveau test : `three_faction_long_term_housing_growth.test.js`.
+- Commit de test : `00a1dfb88b6739969c25907797081fe6bc8bca09`.
+- Blob du test : `1428bc19acb668867e9a8b8a3ecea1eea65df236`.
+- Le scénario exécute 600 mois pour les factions bleue, noire et filles.
+- Il fait tourner le moteur mensuel, la progression de construction IA, les arrivées périodiques, les demandes de logement, et contrôle chaque mois la capacité, la cohérence du compteur de population, les stocks non négatifs et l'intégrité de la main-d'œuvre.
+- Critère de sortie : atteindre 25 habitants dans chaque faction, avoir construit au moins cinq maisons, ne laisser aucune arrivée en attente et ne jamais dépasser la capacité de logement.
+- Aucun coût, rendement, coefficient, délai ou seuil validé n'a été modifié. Aucun pourcentage officiel n'a été modifié.
+
+## Tests
+- Node.js local est présent (v22.16.0), mais le clone GitHub local a échoué à cause de la résolution DNS indisponible. Le workflow GitHub Actions existant a été utilisé.
+- Workflow complet #52950955010, run #590, job #163940210141.
+- Le checkout du commit exact et Node.js 22 ont réussi ; le test ciblé de sauvetage IA a réussi.
+- Au moment de la publication de ce rapport, l'étape de suite complète est encore en cours. Aucun résultat de suite complète n'est revendiqué.
+- SHA de code soumis à validation : `00a1dfb88b6739969c25907797081fe6bc8bca09`.
+- Journaux : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52950955010
+
+## Prochain travail
+- Lire le résultat final du workflow et les métriques du nouveau scénario.
+- Si un échec est constaté, corriger la cause et relancer la suite sur le nouveau SHA.
+- Ne pas augmenter le pourcentage du Bloc 1 sans clôture vérifiée d'une tâche source du classeur.
+- Bloc 2 non commencé.
+
+Aucune dépense, activation de facturation ou modification des paramètres de paiement.
