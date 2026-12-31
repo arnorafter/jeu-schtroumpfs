@@ -5779,3 +5779,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement officiel :** delta +0 ; aucun pourcentage modifié, car cette robustesse technique ne clôt pas une tâche métier du référentiel. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochain travail :** poursuivre l'intégration vérifiée des soins animaux avec le cycle mensuel et les transitions de retour d'expédition, en isolant toute anomalie métier reproductible avant modification.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V491 — garde des registres animaux malformés dans les transitions d'expédition · 31 décembre 2026
+
+- **État du dépôt :** branche publiée `develop/bloc1-v136`, HEAD code/tests `507dc7623bf29970dd33991da72944de0fe95c0d`. Journal et référentiel Bloc 1 relus ; rapport V490 relu. Le fichier `SUIVI/CONTINUITE.md` n'existe toujours pas à ce chemin.
+- **Point de départ validé :** V490 confirmée par le workflow complet #52920335224, SUCCESS, 639/639 tests passés sur le SHA exact `c8a740c3e4c9b4c64d1e586ca1661395631b58ae`.
+- **Anomalie V491 :** la correction V490 protégeait `careAnimals()`, mais les chemins de retour d'expédition continuaient d'appeler `.filter()` directement sur `actor.animals||[]` / `state.animals||[]`. Un registre malformé mais truthy (objet, chaîne, nombre) pouvait donc encore faire planter le cycle mensuel lorsqu'une mission portait un compagnon. Les opérations de sélection, réservation et libération IA présentaient aussi des accès analogues.
+- **Corrections moteur :** commit `d233b2a7811c39831dfcbb85fa996bfcde5df8e5`. Les fonctions de réservation, libération, sélection IA, réserve alimentaire et validation de retour traitent désormais un registre non-array comme vide, sans réécrire la donnée persistée.
+- **Correction interface joueur :** commit `678f9f5e3c9506e3599d3f75f5de373e540c14b5`. La validation du compagnon dans `advanceMissions()` vérifie le type du registre avant `.filter()`. En cas de registre corrompu, la mission est annulée sans transfert de récompense ; le nettoyage de réservation ne modifie pas le registre source.
+- **Tests ajoutés :** commit `507dc7623bf29970dd33991da72944de0fe95c0d`, nouveau fichier `animal_malformed_registry_mission_guard.test.js`. Trois tests couvrent les trois formes malformées, les helpers, l'annulation sûre d'une mission IA sans récompense, et la garde statique du chemin joueur.
+- **CI :** suite complète V491 run #52924879440 en file d'attente sur le SHA exact `507dc7623bf29970dd33991da72944de0fe95c0d`. Régressions déclenchées sur les commits moteur et interface : workflows #52924860037 (provisions animaux), #52924860109 (identité mensuelle), #52924859994 (recherche active), #52924860004 (affectations/repos), #52924860055 (identité animale), puis #52924868266, #52924868295, #52924868250 et #52924868232. À cette mise à jour, les runs concernés sont encore queued/in_progress sauf #52924859994 SUCCESS. Ne pas déclarer V491 validée avant les statuts finaux et lecture des journaux.
+- **Fichiers modifiés :** `engine.js`, `index.html`, nouveau `animal_malformed_registry_mission_guard.test.js`, présent journal et rapport V491.
+- **Progression officielle :** delta **+0** ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochaine action :** contrôler les jobs et logs de la suite complète et des régressions sur les SHA exacts, corriger tout échec puis relancer.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
