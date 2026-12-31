@@ -6053,3 +6053,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - V501 n'est pas encore validée globalement. Progression officielle inchangée ; Bloc 1 uniquement ; Bloc 2 non commencé.
 - Prochaine action : relever les conclusions et journaux des runs du SHA correctif, corriger tout nouvel échec puis relancer.
 - Aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V501B — validation finale après correction regex · 31 décembre 2026
+
+- Reprise du suivi et du référentiel Bloc 1 sur la branche publiée `develop/bloc1-v136`. Le fichier `SUIVI/CONTINUITE.md` est absent ; aucune continuité fictive n'a été créée.
+- Le correctif moteur `cef2fada91cc71f8be43e153f8e33d11bbe93dfc` a été validé par le workflow complet #602 / run `52972403000`. Job `164011326474`, checkout exact du commit, Node.js 22, étape de suite complète SUCCESS.
+- Journal complet consulté : **668 tests, 668 PASS, 0 FAIL, 0 annulé, 0 ignoré**. Durée rapportée : 16,08 s. Artifact TAP : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52972403000/artifacts/18332648509.
+- Workflows complémentaires sur le même SHA moteur : provisions animales #259 / run `52972403061` SUCCESS ; identité animale #139 / run `52972402975` SUCCESS ; régressions affectations/repos #733 / run `52972402988` SUCCESS ; recherche active #260 / run `52972403013` SUCCESS ; identité mensuelle #269 / run `52972402980` SUCCESS.
+- La régression V501 est donc corrigée et la suite complète passe. Aucun coût, rendement, coefficient, seuil ou règle de gameplay n'a été modifié. Pourcentage officiel inchangé : ce correctif technique ne clôt pas une tâche métier du classeur.
+- Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, facturation ou modification des paramètres de paiement.
+- Prochain travail issu du référentiel : auditer et tester l'imputation mensuelle des coûts d'animaux engagés en expédition et des charges d'exploitation des bâtiments, sans modifier les règles gelées.
