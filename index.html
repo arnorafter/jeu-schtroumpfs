@@ -416,7 +416,7 @@ function advanceMissions(){
    // A player expedition must retain its exact companion reservation until it returns.
    // Cancel before weather, incidents, rewards or return fatigue can mutate the mission.
    if(m.animalId!=null){
-     const matches=(state.animals||[]).filter(a=>a&&[a.id,a.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(m.animalId)));
+     const matches=(Array.isArray(state.animals)?state.animals:[]).filter(a=>a&&[a.id,a.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(m.animalId)));
      const companion=matches.length===1?matches[0]:null;
      const valid=!!companion&&!companion.identityConflict&&String(companion.missionId)===String(m.id)&&companion.available!==true;
      if(!valid){
