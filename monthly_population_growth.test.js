@@ -12,7 +12,7 @@ test('population growth does not create an arrival before the 24-month milestone
  const result=E.processPopulationGrowth(actor,23,{name:'Timide'});
  assert.equal(result.reason,'not_due');
  assert.equal(actor.people.length,15);
- assert.equal(actor.pendingPopulationArrival,undefined);
+ assert.equal(actor.pendingPopulationArrival,false);
 });
 
 test('each 24-month milestone adds one resident when housing is available',()=>{
