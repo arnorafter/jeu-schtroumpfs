@@ -28,6 +28,7 @@ test('three factions expand housing in time to accommodate every periodic arriva
     for (const actor of actors) {
       actor.monthIndex = month;
       actor.year = Math.floor((month - 1) / 12) + 1;
+      E.allocateAI(actor);
       const result = E.monthly(actor, (month - 1) % 12, actor.faction, {}, true);
       const builders = result.activeJobCounts.builder || 0;
       const construction = E.advanceAIConstruction(actor, builders);
