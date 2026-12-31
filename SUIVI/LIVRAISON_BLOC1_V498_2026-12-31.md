@@ -47,3 +47,12 @@ Aucune dépense, activation de facturation ou modification des paramètres de pa
 - Diagnostic : le test appelait `monthly()` sans appeler au préalable `allocateAI()`. Il conservait donc des affectations initiales statiques au lieu de reproduire l'arbitrage autonome mensuel de la main-d'œuvre. Ce n'est pas une preuve d'un défaut de croissance du moteur.
 - Correction : appel de `E.allocateAI(actor)` avant chaque cycle mensuel, comme requis pour tester les décisions d'affectation IA. Commit : `a826f21e00fb9f427e9b47ce8692d5cb45e53812`.
 - Aucun changement au moteur, aux coûts, coefficients ou règles. Le scénario corrigé doit encore être validé par le workflow complet.
+
+
+### Validation finale V498 — 31 décembre 2026
+
+- Workflow complet #592, run ID `52956614554`, job `163959098619`, sur le commit exact `a826f21e00fb9f427e9b47ce8692d5cb45e53812` : **SUCCESS**.
+- Suite complète : **662 tests, 662 PASS, 0 FAIL**. Tests ciblés IA : 11/11 PASS.
+- Le scénario de 600 mois confirme pour blue, black et girls : population 25, capacité d'habitat 26, cinq maisons construites et aucune arrivée encore en attente. Aucun stock négatif et audit de main-d'œuvre propre à chaque mois.
+- V498 est validée techniquement. Cela ne modifie pas à lui seul le pourcentage officiel du Bloc 1 : aucune tâche source du référentiel de progression n'a été clôturée dans cette livraison.
+- Workflow : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52956614554
