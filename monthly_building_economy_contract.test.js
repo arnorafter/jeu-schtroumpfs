@@ -205,5 +205,5 @@ test('fractional saved building counts are floored consistently for upkeep, prod
  assert.equal(actor.wood,140,'one complete warehouse gives 140 wood capacity');
  assert.equal(actor.fibres,140,'one complete warehouse gives 140 fibre capacity');
  assert.equal(actor.med,80,'one complete warehouse gives 80 medicine capacity');
- assert.deepEqual(actor.buildingCondition,{},'fractional-only garden/workshop must not create condition records');
+ assert.deepEqual(actor.buildingCondition,{warehouse:100},'only the floored complete warehouse receives an initial condition record');
 });
