@@ -1084,8 +1084,15 @@
     // Existing mission ledgers are persisted data: reject corrupt balances before
     // debiting the village or allowing NaN/Infinity to spread through the totals.
     const animalLedger=mission.animalProvisions==null?0:Number(mission.animalProvisions);
-    const totalLedger=mission.totalProvisions==null?0:Number(mission.totalProvisions);
-    if(!Number.isFinite(animalLedger)||animalLedger<0||!Number.isFinite(totalLedger)||totalLedger<0)
+    const teamLedger=mission.provisions==null?0:Number(mission.provisions);
+    // Older saves may not persist totalProvisions. Rebuild that aggregate from
+    // its components, but never accept an explicit aggregate that contradicts them.
+    const totalLedger=mission.totalProvisions==null
+      ?Number((teamLedger+animalLedger).toFixed(2))
+      :Number(mission.totalProvisions);
+    if(!Number.isFinite(animalLedger)||animalLedger<0||!Number.isFinite(teamLedger)||teamLedger<0||
+       !Number.isFinite(totalLedger)||totalLedger<animalLedger||
+       (mission.totalProvisions!=null&&mission.provisions!=null&&Math.abs(totalLedger-(teamLedger+animalLedger))>0.01))
       return {ok:false,reason:'invalid_provision_ledger'};
     const available=savedFood;
     if(available<cost)return {ok:false,reason:'insufficient_provisions',cost,available};
