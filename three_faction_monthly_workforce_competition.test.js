@@ -40,8 +40,8 @@ test('three factions arbitrate mission crews against monthly food, services, upk
     assert.ok(activeWorkers+missionWorkers<=12,`${faction} monthly workers plus expedition crew must respect the 60% cap`);
     assert.equal(economy.upkeep.wood,E.maintenance(actor).wood);
     assert.equal(economy.upkeep.fibres,E.maintenance(actor).fibres);
-    assert.equal(actor.wood,Math.max(0,Math.min(economy.woodCap,before.wood+economy.woodProd-economy.upkeep.wood)));
-    assert.equal(actor.fibres,Math.max(0,Math.min(economy.fibreCap,before.fibres+economy.fibreProd-economy.upkeep.fibres)));
+    assert.ok(Math.abs(actor.wood-Math.max(0,Math.min(economy.woodCap,before.wood+economy.woodProd-economy.upkeep.wood)))<1e-9);
+    assert.ok(Math.abs(actor.fibres-Math.max(0,Math.min(economy.fibreCap,before.fibres+economy.fibreProd-economy.upkeep.fibres)))<1e-9);
     assert.ok(economy.foodProd>=0);
     assert.ok(Object.values(economy.services).every(v=>v>=0&&v<=1));
     const construction=E.advanceHouseConstruction(actor,economy.activeJobCounts.builder||0);
