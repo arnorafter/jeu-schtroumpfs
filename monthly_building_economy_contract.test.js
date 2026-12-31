@@ -207,3 +207,14 @@ test('fractional saved building counts are floored consistently for upkeep, prod
  assert.equal(actor.med,80,'one complete warehouse gives 80 medicine capacity');
  assert.deepEqual(actor.buildingCondition,{warehouse:100},'only the floored complete warehouse receives an initial condition record');
 });
+
+
+test('every monthly building upkeep category uses the same whole-building count across factions',()=>{
+ const buildings={garden:1.9,kitchen:1.8,warehouse:1.7,workshop:1.6,infirmary:1.5,watch:1.4};
+ for(const faction of ['blue','black','girls']){
+  const actor={faction,houses:1.9,buildings};
+  assert.deepEqual(E.maintenance(actor),{wood:0.68,fibres:0.05},faction);
+ }
+ const malformed={houses:Infinity,buildings:{garden:NaN,kitchen:-2,warehouse:Infinity,workshop:-1,infirmary:NaN,watch:-Infinity}};
+ assert.deepEqual(E.maintenance(malformed),{wood:0,fibres:0});
+});
