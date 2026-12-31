@@ -6077,3 +6077,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Progression officielle inchangée : correction de robustesse technique, aucune tâche métier du classeur clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
 - Prochaine action : relever les statuts et journaux des workflows sur le SHA exact, corriger tout échec puis relancer.
 - Aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V502 — validation finale des nombres de bâtiments · 31 décembre 2026
+
+- **État vérifié :** branche `develop/bloc1-v136`. Le workflow GitHub Actions déclenché par le push a explicitement fetché et checkouté le SHA `656ce551d4225e962449ff375235f08ce1e0f446` comme `origin/develop/bloc1-v136` ; `git log -1` confirme exactement ce SHA. Le référentiel Bloc 1 V277 et le rapport V502 ont été relus. `SUIVI/CONTINUITE.md` reste absent.
+- **Travail V502 :** validation stricte des nombres de bâtiments dans `engine.js` ; seuls nombres finis et chaînes numériques restent acceptés, sans changer l'arrondi, les coefficients, les coûts ou rendements. Le test `monthly_building_economy_contract.test.js` couvre les booléens, tableaux, objets et null pour entretien, production, capacités et initialisation des états.
+- **Fichiers code/tests :** `engine.js`, commit moteur `697e63441ddb2532dc239566063fa69b6d9b80c4` ; `monthly_building_economy_contract.test.js`, commit de test final `656ce551d4225e962449ff375235f08ce1e0f446`.
+- **Validation complète relue après exécution :** suite complète run #604 / ID `53016370123`, job `full-node-test-suite` ID `164158444077`, **SUCCESS**, Node.js 22. Le journal confirme le checkout du SHA exact et **669 tests, 669 passés, 0 échec, 0 annulé, 0 ignoré**. Régressions Bloc 1 run #735 / ID `53016370139`, job `legacy-rest-regressions` ID `164158443873`, **SUCCESS** ; journal : **415/415**, zéro échec. Les étapes checkout et tests des deux jobs sont terminées avec succès.
+- **Résultat :** V502 est validée techniquement sur le SHA exact `656ce551d4225e962449ff375235f08ce1e0f446`. Les charges d'entretien, capacités et productions conservent leurs règles nominales ; les valeurs coercibles non numériques ne créent plus de bâtiments fictifs.
+- **Avancement officiel :** delta **+0** ; le durcissement d'entrée et son contrat de non-régression ne clôturent pas une tâche métier du classeur. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** poursuivre l'audit d'imputation des provisions animales d'expédition dans le cycle mensuel et du rapprochement des provisions consommées, sans modifier les coefficients gelés. Vérifier également l'absence de double débit entre soins du village et provisions d'expédition.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
