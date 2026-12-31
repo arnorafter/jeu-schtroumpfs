@@ -5737,3 +5737,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers modifiés :** `monthly_building_economy_contract.test.js`, présent journal et nouveau rapport V488. Aucun changement de `engine.js`.
 - **Prochaine action :** récupérer les workflows complets et régressions du SHA V488 exact ; corriger toute assertion erronée ou régression et relancer. Ensuite cartographier l'orchestration applicative des soins animaux distincts de `monthly()` avant toute proposition d'intégration.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V489 — correction du contrat de rationnement animal — 31 décembre 2026 07:22
+
+- **État réel :** branche `develop/bloc1-v136`. HEAD avant correction documentaire : `3652eb4d807049ca2f0c3066ec1638dd5a4dd4b8` (le correctif de test est son parent immédiat). Référentiel Bloc 1, journal, moteur et workflows relus.
+- **Résultat V488 :** sur SHA `d252c93cd3ea8fb1f1de5d3873ba5cd070cbbce6`, suite complète run 560 FAILURE et régressions run 713 FAILURE. Les deux ont bien checkout le SHA exact ; Node.js 22 s'est installé. L'étape de tests a échoué.
+- **Cause :** le test attendait `available: 1`, alors que l'écureuil sous-alimenté conserve une santé de 77, confiance 34 et fatigue 25. Ces valeurs dépassent les seuils de disponibilité 35/25/85 ; le résultat correct est donc `available: 2`. La disponibilité ne signifie pas « nourri pendant ce cycle ».
+- **Correction :** assertion de `monthly_building_economy_contract.test.js` mise à jour vers `available: 2`, avec commentaire explicitant la règle. Aucun changement moteur ou économique.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V489_2026-12-31.md`.
+- **CI V489 :** workflows push relancés automatiquement par le commit de test. Statuts finaux à vérifier sur le SHA exact avant validation.
+- **Progression :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement, Bloc 2 non commencé.
+- **Prochaine action :** contrôler suite complète et régressions V489, puis poursuivre l'analyse de l'orchestration de soins animaux sans double débit.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
