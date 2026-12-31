@@ -3,7 +3,7 @@
 (function(root){
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   // Building inventories are discrete. Share one sanitizer across upkeep, monthly effects and condition initialization.
-  const buildingCount=value=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;};
+  const buildingCount=value=>{if(typeof value!=='number'&&typeof value!=='string')return 0;const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0;};
   function fatigueFactor(f){return f<=25?1:f<=50?.95:f<=70?.85:f<=88?.65:.4;}
   function skillFactor(s){return .8+clamp(Number(s)||1,1,5)*.05;}
   // Character profile: explicit domain skills override the legacy general skill. Trait effects are provisional balancing values.
