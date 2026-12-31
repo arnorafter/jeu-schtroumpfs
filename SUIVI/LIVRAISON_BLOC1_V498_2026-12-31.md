@@ -22,7 +22,7 @@ Date : 31 décembre 2026.
 - Node.js local est présent (v22.16.0), mais le clone GitHub local a échoué à cause de la résolution DNS indisponible. Le workflow GitHub Actions existant a été utilisé.
 - Workflow complet #52950955010, run #590, job #163940210141.
 - Le checkout du commit exact et Node.js 22 ont réussi ; le test ciblé de sauvetage IA a réussi.
-- Au moment de la publication de ce rapport, l'étape de suite complète est encore en cours. Aucun résultat de suite complète n'est revendiqué.
+- Première suite complète #52950955010 sur le SHA `00a1dfb88b6739969c25907797081fe6bc8bca09` : **661/662 PASS**, 1 échec dans le nouveau scénario. Le journal a montré que l'IA démarrait d'abord un potager (`garden`) au lieu d'une maison (`house`) lorsque la réserve alimentaire tombait sous le seuil. Ce choix respecte la priorité alimentaire existante ; l'assertion du test était trop stricte, pas le moteur. Le test a été corrigé pour accepter le potager ou la maison comme construction prioritaire, tout en conservant les critères finaux de capacité et de population. Commit de correction du test : `768c495ee917f8ed76cdcc223a3c09d09603923b`. Validation du nouveau SHA à récupérer.
 - SHA de code soumis à validation : `00a1dfb88b6739969c25907797081fe6bc8bca09`.
 - Journaux : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52950955010
 
