@@ -5649,3 +5649,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Assertion corrigée : le seul bâtiment complet après plancher (entrepôt) doit recevoir `{warehouse:100}`. Commit test final `0ca23ec7aab2cccf241bff23be0c8775afa1db76`.
 - **CI finale sur le SHA exact `0ca23ec7aab2cccf241bff23be0c8775afa1db76` :** suite complète #52870457430 et régressions #52870457418 déclenchées automatiquement ; au dernier contrôle, les deux jobs sont encore `in_progress`. Pas de conclusion SUCCESS avant lecture de leurs journaux.
 - Delta officiel toujours **+0** ; Bloc 1 uniquement, Bloc 2 non commencé.
+
+
+### Résultats finaux V483 et travail V484 — 31 décembre 2026 02:22
+
+- **V483 validée :** le SHA exact `0ca23ec7aab2cccf241bff23be0c8775afa1db76` a été check-out dans les deux jobs. Suite complète #52870457430 : **629 PASS, 0 FAIL, 0 skipped**. Régressions affectations/repos #52870457418 : **403 PASS, 0 FAIL, 0 skipped**. Les deux tests de bâtiments fractionnaires et de plafonds invalides sont PASS. Les workflows complémentaires du commit moteur V483 sont également SUCCESS.
+- **Nouvelle tâche V484 :** supprimer le risque de divergence entre les règles d'arrondi des quantités de bâtiments. Le normaliseur fini/non négatif/entier inférieur était dupliqué dans `maintenance()` et `monthly()`, tandis que l'initialisation des conditions avait une variante équivalente. Un helper partagé `buildingCount()` est désormais utilisé dans ces trois chemins.
+- **Contrats ajoutés :** couverture des six catégories de bâtiments (jardin, cuisine, entrepôt, atelier, infirmerie, guet) et des trois factions ; valeurs fractionnaires ramenées au plancher ; valeurs non finies/négatives neutralisées ; chaînes numériques conservées comme valeurs de sauvegarde lisibles.
+- **Calculs attendus vérifiés dans les tests :** maisons 1,9 + bâtiments 1,9 etc. donnent entretien bois 0,68 et fibres 0,05 pour les trois factions. Cas chaînes numériques (maisons 2,9, jardin 3,8, cuisine 1, entrepôt 0,9, atelier 2,2, infirmerie 1,7, guet 0) : bois 0,88 et fibres 0,09.
+- **Commits V484 :** test initial `ccf6829f6395e68c0e2c7bee77cec116a9c45852`, refactor moteur `29396db50c02128e31a1d6dfa9fe4e4ac09a69d0`, contrat supplémentaire `27991eac0ee40b2734328fcd637d44b7b41759f8`, correction d'attente arithmétique `d510a92a39d2ad61229b62cb75a759ab4c97bbeb`.
+- **CI V484 :** sur le SHA exact `d510a92a39d2ad61229b62cb75a759ab4c97bbeb`, suite complète #52878209688 et régressions #52878209683 ont été déclenchées. Au contrôle 02:22, régressions `in_progress`, suite `queued`. Les journaux n'étaient pas encore disponibles (GitHub renvoie BlobNotFound tant que le job n'a pas produit de logs). **V484 non validée à cette heure** ; récupérer les statuts finaux et journaux avant de conclure.
+- **Progression officielle :** +0. V483 est validée techniquement ; V484 est un refactor de cohérence et n'achève pas une tâche métier du classeur. Bloc 1 uniquement, Bloc 2 non commencé.
+- **Fichiers V484 :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal, nouveau rapport V484.
+- **Prochain travail :** valider V484 sur le SHA exact, puis reprendre la priorité métier du référentiel : traçabilité des charges d'exploitation de bâtiments dans le cycle mensuel et absence de double débit, sans changer les coefficients.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
