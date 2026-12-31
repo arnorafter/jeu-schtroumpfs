@@ -51,6 +51,17 @@ test('AI garden priority includes the recurring food demand of animals staying i
  assert.equal(result.id,'garden','animal food demand raises the same reserve threshold used by AI workforce allocation');
 });
 
+test('duplicate animal identities do not inflate the AI garden food reserve',()=>{
+ const actor=village({food:20,animals:[
+  {id:'duplicate-animal',species:'squirrel'},
+  {id:'duplicate-animal',species:'squirrel'}
+ ]});
+ const result=E.startAIConstruction(actor);
+ assert.equal(result.started,false);
+ assert.equal(result.reason,'no_need','ambiguous duplicate animals are quarantined from recurring food demand');
+ assert.equal(actor.buildings.garden,1);
+});
+
 test('AI garden construction uses the exact player cost and duration contract',()=>{
  const fs=require('node:fs');
  const html=fs.readFileSync('index.html','utf8');
