@@ -307,3 +307,22 @@ test('released expedition companions resume village care on the next care cycle'
   {health:81,trust:42,fatigue:10}
  );
 });
+
+
+test('village animal care feeds only companions covered by the remaining food balance',()=>{
+ const actor={food:0.75,animals:[
+  {id:'first-squirrel',species:'squirrel',missionId:null,health:80,trust:40,fatigue:20,available:true},
+  {id:'second-squirrel',species:'squirrel',missionId:null,health:80,trust:40,fatigue:20,available:true}
+ ]};
+ const result=E.careAnimals(actor);
+ assert.deepEqual(result,{fed:1,shortage:1,cost:0.5,available:1});
+ assert.equal(actor.food,0.25,'care must not spend more food than the village has');
+ assert.deepEqual(
+  {health:actor.animals[0].health,trust:actor.animals[0].trust,fatigue:actor.animals[0].fatigue,available:actor.animals[0].available},
+  {health:81,trust:42,fatigue:10,available:true}
+ );
+ assert.deepEqual(
+  {health:actor.animals[1].health,trust:actor.animals[1].trust,fatigue:actor.animals[1].fatigue,available:actor.animals[1].available},
+  {health:77,trust:34,fatigue:25,available:true}
+ );
+});
