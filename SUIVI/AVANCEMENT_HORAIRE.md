@@ -5695,3 +5695,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers modifiés :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal et rapport V485.
 - **Prochaine action :** récupérer/déclencher le workflow existant sur le SHA V485 exact, lire les logs de suite complète et de régressions, corriger tout échec puis relancer. Après validation, poursuivre l'audit des charges d'exploitation mensuelles et des provisions animales dans le cycle économique sans double débit.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V485 validée et V486 — intégrité du registre de provisions animales — 31 décembre 2026 04:26
+
+- **État réel :** branche publiée `develop/bloc1-v136` confirmée. Référentiel Bloc 1, rapport V485 et journal horaire relus. `SUIVI/CONTINUITE.md` et `SUIVI/REFERENTIEL_BLOC1.md` sont absents (404).
+- **V485 validée sur SHA exact** `c0085d04ec75e28ba731db585e5f6b147f4689ad` : suite complète run `52885902473` SUCCESS **632/632 PASS**, 0 FAIL, 0 skipped ; régressions run `52885902446` SUCCESS **406/406 PASS**, 0 FAIL, 0 skipped. Les logs des deux jobs confirment fetch/checkout du SHA exact et PASS du nouveau test de registre mensuel sans double débit.
+- **Nouvelle anomalie V486 :** `chargeExpeditionAnimalExtension()` traitait un registre existant de provisions avec `Number(value)||0`. Cela neutralise `NaN` en zéro, mais conserve `Infinity` (truthy) et les valeurs négatives ; l'extension pouvait donc débiter la nourriture du village tout en propageant un total de mission non fini ou incohérent.
+- **Correction moteur publiée :** commit `1bdd5112b811a1758d1d5e88e9d8881e38f91808`. Les deux champs de registre existants sont validés comme finis et non négatifs avant tout débit. Un champ absent dans une ancienne sauvegarde reste interprété comme zéro. En cas de registre corrompu, retour `invalid_provision_ledger`, sans modifier le stock alimentaire ni les champs de mission.
+- **Tests ajoutés :** commit `041975839e290ca5b29bda7fbbdca02305873be6`. Couverture de `Infinity`, `NaN`, valeurs négatives sur les deux compteurs, absence de débit et conservation des valeurs corrompues pour diagnostic ; un test confirme la compatibilité des anciennes missions sans compteurs, avec coût normal de 0,5.
+- **CI V486 :** immédiatement après le commit de test, l'API Actions pour `push` n'a pas encore retourné de workflow (liste vide). Aucun résultat V486 n'est revendiqué à ce stade. Le clone local n'est pas utilisé comme preuve ; attendre les workflows GitHub Actions et lire les logs sur le SHA exact.
+- **Progression officielle :** +0. V485 est une amélioration technique de traçabilité validée ; V486 est une correction d'intégrité en attente CI. Aucun pourcentage modifié. Bloc 1 uniquement, Bloc 2 non commencé.
+- **Fichiers modifiés :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal et rapport V486.
+- **Prochaine action :** récupérer les workflows complets et régressions du SHA V486 exact, vérifier les tests 11/11 ciblés et les suites complètes, corriger tout échec puis relancer. Ensuite poursuivre le rapprochement des coûts des animaux engagés et des animaux restant au village pour prévenir toute double imputation mensuelle.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
