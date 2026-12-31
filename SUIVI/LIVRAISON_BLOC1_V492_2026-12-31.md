@@ -33,7 +33,7 @@ Commits :
 - Régressions sur ce SHA : #52925836966 **411/411**, #52925836955 **26/26**, #52925836968 **53/53**, #52925836988 **26/26**, #52925836961 **85/85** — toutes SUCCESS.
 - Sur le SHA test intermédiaire `787cad5d6a0740d78fad3955a1787be0911bdbb8`, suite complète #52925845381 : **SUCCESS, 648/648 PASS**.
 - Une première suite avec le test de production a échoué car la fixture de test utilisait un tableau vide de résidents, et non le chemin de calcul par jobs synthétiques. Le test a été corrigé pour utiliser explicitement `people:null`, sans modification moteur.
-- Suite complète finale #52925994028 sur SHA exact `c5719602c400ee7bd9c675413c25cbe435a00863` : **en cours au moment de cette livraison**. Checkout exact, Node.js 22 et tests ciblés IA réussis ; exécution complète en attente. Aucun PASS final n'est revendiqué à ce stade.
+- Suite complète finale #52925994028 sur SHA exact `c5719602c400ee7bd9c675413c25cbe435a00863` : **SUCCESS**, job #163857122509. Log consulté : **649 tests, 649 passés, 0 échec, 0 annulé, 0 ignoré**. Checkout exact, Node.js 22, test ciblé IA et suite complète terminés avec succès. Les sept tests dédiés à la construction du potager IA sont passés.
 
 ## Périmètre et progression
 
