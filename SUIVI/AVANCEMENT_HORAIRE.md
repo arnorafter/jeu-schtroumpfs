@@ -5968,3 +5968,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Revalidation V498 :** après correction de l'assertion, le workflow complet #52951048903 (run 591) est associé au SHA exact `768c495ee917f8ed76cdcc223a3c09d09603923b`. Au dernier contrôle, le job #163940520550 est **QUEUED** ; aucun résultat de test n'est disponible. V498 reste non validée jusqu'à la fin du run et à la lecture des journaux.
 
 - **Diagnostic V498 :** le run #52951048903 a échoué à 661/662, la faction bleue terminant à 22/25 habitants. L'analyse a montré que le scénario omettait `allocateAI()` avant `monthly()` et simulait donc des affectations de travail statiques au lieu de l'allocation autonome mensuelle. Le test a été corrigé pour appeler `E.allocateAI(actor)` à chaque mois avant `monthly()`. Commit : `a826f21e00fb9f427e9b47ce8692d5cb45e53812`. Aucun changement du moteur ni des règles. Suite complète à valider sur ce nouveau SHA.
+
+
+### 31 décembre 2026 — validation V498 et lancement V499
+
+- Dépôt contrôlé : `arnorafter/jeu-schtroumpfs`, branche publiée `develop/bloc1-v136`, HEAD code/test `139ee94546291a46982d46a8c7f552c7050fd34c`.
+- V498 : workflow #592 / run `52956614554` / job `163959098619`, commit testé exactement `a826f21e00fb9f427e9b47ce8692d5cb45e53812` : **662/662 PASS, 0 échec**. Campagne 600 mois : chacune des trois factions atteint 25 habitants, construit 5 maisons et termine sans arrivée en attente.
+- V499 — correction de validation des mois de croissance démographique : `processPopulationGrowth` exige maintenant un entier sûr strictement positif. Avant correction, `Infinity` pouvait traverser la validation et être inscrit comme `arrivalMonth` si une arrivée était déjà en attente. Les valeurs non finies, fractionnaires, nulles, négatives ou hors plage sont maintenant rejetées sans consommer l'arrivée en attente.
+- Fichiers modifiés : `engine.js` (commit `355d4b656a7ee93d3af963f8d0706803c18fd7d4`) et nouveau `population_growth_month_validation.test.js` (commit `139ee94546291a46982d46a8c7f552c7050fd34c`).
+- Validation V499 : workflow complet #594 / run `52956896134`, sur le commit exact `139ee94546291a46982d46a8c7f552c7050fd34c`, **QUEUED au moment de ce relevé**. Aucun résultat de test V499 revendiqué.
+- Progression officielle inchangée. Aucun coût, rendement, coefficient, délai ou seuil de jeu modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- Prochaine action : vérifier les logs et le statut final du run #594, corriger tout échec puis relancer la suite complète.
+- Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- Workflow V499 : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52956896134
