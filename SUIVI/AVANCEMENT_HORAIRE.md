@@ -5768,3 +5768,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 
 
 - **Mise à jour CI V490 :** le workflow automatique `Bloc 1 — full repository test suite` est maintenant apparu : run `52920335224`, job `163838626607`, statut `in_progress`. Le job a terminé checkout du commit et installation de Node.js 22 ; l'étape `Run every repository test file` est en cours. Aucun résultat de test final n'est encore disponible. La recherche par SHA `c8a740c3e4c9b4c64d1e586ca1661395631b58ae` ne retourne toujours qu'un seul workflow ; aucune régression ne doit être annoncée comme passée tant que son workflow n'est pas apparu et terminé.
+
+
+## V490 — validation finale du registre animal malformé · 31 décembre 2026, 08:21
+
+- **État vérifié :** branche publiée `develop/bloc1-v136`. Le dernier commit documentaire connu au début du contrôle était `751da85895774f220a04fb6c8fe3391467d85e6a`; le commit de code moteur V490 est `4b1dcb1909d879f404377f68dc17d0b56c8d0a61`, suivi du test `c8a740c3e4c9b4c64d1e586ca1661395631b58ae`.
+- **Validation complète :** workflow #52920335224, job #163838626607, SUCCESS sur le SHA exact du test `c8a740c3e4c9b4c64d1e586ca1661395631b58ae`. Journaux consultés : **639 tests, 639 passés, 0 échec, 0 annulé, 0 ignoré**. Le checkout exact, Node.js 22, les tests ciblés de sauvetage IA et l'exécution de tous les tests sont terminés avec succès.
+- **Régressions ciblées du moteur :** sur le SHA moteur `4b1dcb1909d879f404377f68dc17d0b56c8d0a61`, workflows #52920330720 (affectations/repos), #52920330728 (identité mensuelle), #52920330784 (provisions animaux), #52920330863 (identité animale) et #52920330715 (recherche active) : tous SUCCESS ; jobs terminés avec succès.
+- **Conclusion V490 :** correction et tests validés. Un registre animal absent ou malformé ne déclenche plus d'exception ni de débit de nourriture ; les données persistées invalides ne sont pas réécrites silencieusement. Aucune règle économique ni valeur de coût modifiée.
+- **Avancement officiel :** delta +0 ; aucun pourcentage modifié, car cette robustesse technique ne clôt pas une tâche métier du référentiel. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** poursuivre l'intégration vérifiée des soins animaux avec le cycle mensuel et les transitions de retour d'expédition, en isolant toute anomalie métier reproductible avant modification.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
