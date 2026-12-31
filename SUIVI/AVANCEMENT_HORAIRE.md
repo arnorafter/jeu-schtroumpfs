@@ -6064,3 +6064,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - La régression V501 est donc corrigée et la suite complète passe. Aucun coût, rendement, coefficient, seuil ou règle de gameplay n'a été modifié. Pourcentage officiel inchangé : ce correctif technique ne clôt pas une tâche métier du classeur.
 - Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, facturation ou modification des paramètres de paiement.
 - Prochain travail issu du référentiel : auditer et tester l'imputation mensuelle des coûts d'animaux engagés en expédition et des charges d'exploitation des bâtiments, sans modifier les règles gelées.
+
+
+### V502 — validation stricte des nombres de bâtiments · 31 décembre 2026
+
+- Branche vérifiée : `develop/bloc1-v136`. HEAD avant modification : `6e8d580dba86fa8e3ddd5a587e38ee727c88d177`.
+- Audit : `buildingCount` utilisait `Number(value)`, ce qui convertissait notamment `true` en 1 et `[2]` en 2. Ces types ne sont pas des nombres de bâtiments valides et pouvaient gonfler artificiellement entretien, capacité de stockage ou bonus de production.
+- Correction : `engine.js` accepte désormais uniquement les nombres et chaînes numériques, puis conserve la règle existante de plancher à l'entier inférieur et de rejet des valeurs non finies/négatives.
+- Test ajouté : `monthly_building_economy_contract.test.js`, couvrant booléens, tableaux, objets et null pour entretien, production, capacités et initialisation de l'état des bâtiments. Les tests existants conservent la compatibilité des chaînes numériques et des fractions déjà définies.
+- Commits publiés : moteur `697e63441ddb2532dc239566063fa69b6d9b80c4`; tests `656ce551d4225e962449ff375235f08ce1e0f446`.
+- GitHub Actions déclenché par push sur le SHA de tests exact `656ce551d4225e962449ff375235f08ce1e0f446` : suite complète #? à identifier dans Actions, statut QUEUED au relevé ; régressions Bloc 1 run `53016370139`, statut QUEUED. Aucun résultat de test n'est revendiqué à ce stade.
+- Progression officielle inchangée : correction de robustesse technique, aucune tâche métier du classeur clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
+- Prochaine action : relever les statuts et journaux des workflows sur le SHA exact, corriger tout échec puis relancer.
+- Aucune dépense, facturation ou modification des paramètres de paiement.
