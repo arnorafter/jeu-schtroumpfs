@@ -5929,3 +5929,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochaine action :** lancer `full-suite.yml` manuellement depuis GitHub Actions sur le HEAD `b7e4ec8af54f968f64d396a917079564423cd567`, puis lire le log complet et vérifier les 661 tests avant de clôturer V497. Ne pas augmenter le suivi avant cette preuve.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### Complément de validation — V497, test complémentaire · 31 décembre 2026, 11h27
+
+- Le workflow complet #52947790766 a finalement été associé au commit exact `b7e4ec8af54f968f64d396a917079564423cd567`, branche `develop/bloc1-v136`.
+- Job #163929601936 : **SUCCESS**. Checkout exact, Node.js 22, test ciblé 11/11 PASS, suite complète **661/661 PASS**, 0 échec, 0 annulé, 0 ignoré.
+- Le nouveau test `addResident honors an explicit arrival month and preserves the legacy clock fallback` est le test #423 et PASS. Le test V497 initial est le #422 et PASS.
+- Le commit `b7e4ec8af54f968f64d396a917079564423cd567` est donc validé par la suite complète. Le HEAD de branche comprend ensuite ce relevé documentaire ; aucun changement de code supplémentaire n'a été apporté après le SHA testé.
+- Progression officielle inchangée : delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- Prochaine priorité : reprendre la campagne économique de longue durée avec construction progressive des logements, croissance démographique en attente et soutenabilité des ressources ; vérifier les règles source avant de modifier des coefficients.
