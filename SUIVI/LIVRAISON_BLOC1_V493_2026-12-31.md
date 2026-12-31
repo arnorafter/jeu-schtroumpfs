@@ -22,7 +22,10 @@ Commit : `108c6314ab909f338ba1d4645ac294b173f7a5be`.
 
 ## Validation
 
-Le commit est publié sur la branche de travail. Aucun résultat GitHub Actions n'est encore disponible pour ce SHA ; la livraison reste en attente de validation CI. Aucun test n'est présenté comme réussi sans résultat vérifié.
+Validation GitHub Actions sur le SHA exact `108c6314ab909f338ba1d4645ac294b173f7a5be` :
+- Suite complète #52927220502 : **SUCCESS, 650/650 PASS**, 0 échec, 0 annulé, 0 ignoré ; 140 fichiers de test découverts. Job #163861119870, checkout exact, Node.js 22.
+- Régressions Bloc 1 #52927220539 : **SUCCESS, 412/412 PASS**, 0 échec. Job #163861120261, checkout exact confirmé.
+- Le scénario de récupération des potagers est inclus dans la suite complète ; les deux workflows ont terminé avec succès.
 
 ## Périmètre
 
