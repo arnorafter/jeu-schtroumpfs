@@ -103,3 +103,25 @@ test('animal adoption preserves insufficient-food behavior for legacy missing ba
   assert.deepEqual(result,{ok:false,reason:'insufficient_food'});
   assert.deepEqual(actor.animals,[]);
 });
+
+
+test('expedition animal duration rejects implicit boolean and array coercions without changing ledgers',()=>{
+  for(const months of [true,false,[],[1],{},null]){
+    const actor={food:10,animals:[{id:'A1',species:'squirrel',missionId:'M1',available:false}]};
+    const mission={id:'M1',animalId:'A1',animalProvisions:0,totalProvisions:1};
+    const before=JSON.stringify({food:actor.food,mission});
+    assert.deepEqual(E.chargeExpeditionAnimalExtension(actor,mission,months),{ok:false,reason:'invalid_duration'},String(months));
+    assert.equal(JSON.stringify({food:actor.food,mission}),before,String(months));
+  }
+});
+
+test('expedition animal duration keeps numeric and decimal-string compatibility',()=>{
+  const actor={food:10,animals:[{id:'A1',species:'squirrel',missionId:'M1',available:false}]};
+  const mission={id:'M1',animalId:'A1',animalProvisions:0,totalProvisions:1};
+  const result=E.chargeExpeditionAnimalExtension(actor,mission,' 1.2 ');
+  assert.equal(result.ok,true);
+  assert.equal(result.cost,1);
+  assert.equal(actor.food,9);
+  assert.equal(mission.animalProvisions,1);
+  assert.equal(E.animalMissionProvisionCost({species:'squirrel'},true),0);
+});
