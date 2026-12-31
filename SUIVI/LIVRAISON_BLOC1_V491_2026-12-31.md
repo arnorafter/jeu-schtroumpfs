@@ -16,17 +16,15 @@ La garde V490 dans `careAnimals()` n'était pas suffisante pour protéger le cyc
 - `index.html`, commit `678f9f5e3c9506e3599d3f75f5de373e540c14b5` : garde de type avant la validation du compagnon dans `advanceMissions()`. La mission corrompue est annulée sans récompense ; aucune réécriture silencieuse du registre.
 - `animal_malformed_registry_mission_guard.test.js`, commit `507dc7623bf29970dd33991da72944de0fe95c0d` : tests objet/chaîne/nombre, helpers moteur, annulation sûre d'expédition IA sans récompense, et contrat statique du chemin joueur.
 
-## CI — correction du test statique et relance
+## CI — validation finale
 
-Le premier run complet #52924879440 sur le SHA `507dc7623bf29970dd33991da72944de0fe95c0d` a échoué avec 641/642 tests réussis. Les deux tests moteur V491 sont passés. L'unique échec venait d'un échappement de saut de ligne incorrect dans le test statique qui localise le handler joueur, pas du code applicatif. Le test a été corrigé dans le commit `fa33a106317e19aeca31986a7985b701b1b880d6`. Le nouveau run complet #52924953908 sur ce SHA exact est `in_progress` ; résultat final et logs à vérifier.
+- Premier run complet #52924879440 sur SHA `507dc7623bf29970dd33991da72944de0fe95c0d` : FAILURE, 641/642 PASS. Les tests moteur V491 étaient réussis ; l'unique échec venait d'un échappement incorrect dans le test statique du handler joueur.
+- Correction du test dans le commit `fa33a106317e19aeca31986a7985b701b1b880d6`.
+- Suite complète finale #52924953908 : **SUCCESS**, job #163853724409, SHA exact `fa33a106317e19aeca31986a7985b701b1b880d6`, branche `develop/bloc1-v136`. Log consulté : **642 tests, 642 passés, 0 échec, 0 annulé, 0 ignoré**. Checkout exact et Node.js 22 confirmés.
+- Régressions sur SHA moteur `d233b2a7811c39831dfcbb85fa996bfcde5df8e5` : #52924860037 provisions animaux 53/53 PASS ; #52924860109 identité mensuelle 85/85 PASS ; #52924859994 recherche active 26/26 PASS ; #52924860004 affectations/repos 411/411 PASS ; #52924860055 identité animale 26/26 PASS. Tous SUCCESS, SHA exact confirmé.
+- Régressions sur SHA interface `678f9f5e3c9506e3599d3f75f5de373e540c14b5` : #52924868266 affectations/repos 411/411 PASS ; #52924868295 suite complète 639/639 PASS ; #52924868250 provisions animaux 53/53 PASS ; #52924868232 recherche active 26/26 PASS. Tous SUCCESS, SHA exact confirmé.
 
-Régressions moteur/interface : workflows #52924860037, #52924860109, #52924859994, #52924860004, #52924860055, #52924868266, #52924868295, #52924868250 et #52924868232 ont des jobs SUCCESS. Le run complet #52924868295 est sur le SHA interface `678f9f5e3c9506e3599d3f75f5de373e540c14b5` et confirme 639/639 PASS, mais ne contient pas encore le nouveau test V491.
-
-## CI — résultats finaux à confirmer
-- Suite complète V491 : run #52924879440, commit exact `507dc7623bf29970dd33991da72944de0fe95c0d`, statut initial queued.
-- Régressions sur le commit moteur : #52924860037 provisions animaux (in_progress), #52924860109 identité mensuelle (queued), #52924859994 recherche active (SUCCESS), #52924860004 affectations/repos (in_progress), #52924860055 identité animale (in_progress).
-- Régressions sur le commit interface : #52924868266 affectations/repos (in_progress), #52924868295 suite complète (in_progress), #52924868250 provisions animaux (queued), #52924868232 recherche active (in_progress).
-- Les runs qui ne sont pas SUCCESS ne sont pas considérés comme validés. Les journaux et SHA checkout exacts restent à vérifier avant de clôturer V491.
+La correction V491 est validée. Les registres animaux absents ou malformés ne font plus planter les helpers ni la validation de retour des expéditions joueur/IA. Une mission incohérente est annulée sans récompense ; la donnée persistée invalide n'est pas réécrite silencieusement.
 
 ## Périmètre et progression
 Delta officiel : +0. Aucun pourcentage augmenté. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune règle économique, aucun tarif et aucun coefficient n'ont été modifiés. Aucune dépense, facturation ou modification des paramètres de paiement.
