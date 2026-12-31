@@ -23,12 +23,13 @@ Date : 31 décembre 2026.
 ## Fichiers et commits
 - `engine.js` — `355d4b656a7ee93d3af963f8d0706803c18fd7d4`.
 - `population_growth_month_validation.test.js` — `139ee94546291a46982d46a8c7f552c7050fd34c`.
-- `SUIVI/AVANCEMENT_HORAIRE.md) — historique append-only mis à jour.
+- `SUIVI/AVANCEMENT_HORAIRE.md` — historique append-only mis à jour.
 
 ## Tests V499
 - Workflow complet #594 / run `52956896134`.
 - Commit exact testé : `139ee94546291a46982d46a8c7f552c7050fd34c`.
-- Statut au moment de ce rapport : QUEUED. Aucun résultat de test V499 n'est revendiqué.
+- Résultat final : **SUCCESS**. Tests ciblés IA : **11/11 PASS**. Suite complète : **665/665 PASS, 0 FAIL**.
+- Artifact TAP : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52956896134/artifacts/18326771093
 - L'environnement de validation utilisé est GitHub Actions, workflow existant `.github/workflows/full-suite.yml`.
 
 ## Suite
