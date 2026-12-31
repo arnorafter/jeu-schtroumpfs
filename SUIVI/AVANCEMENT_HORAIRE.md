@@ -5890,3 +5890,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - CI finale : run #52931005163, job #163873543246, SUCCESS sur le SHA exact ; **658/658 tests PASS**, 0 échec. Les tests ciblés du workflow sont également PASS (11/11).
 - Cette simulation valide la cadence et l'intégration mensuelle sur 1 800 mois-faction cumulés. Elle utilise des logements disponibles dès le départ ; elle ne remplace donc pas encore une campagne de croissance qui doit construire les maisons au fur et à mesure et vérifier la soutenabilité complète des stocks.
 - Progression officielle inchangée : delta +0 ; aucune tâche du classeur n'est déclarée terminée sur la seule base de ce test.
+
+
+## Relevé horaire — 31 décembre 2026, 09h30 (Europe/Paris)
+
+- **Branche de travail publiée :** `develop/bloc1-v136`. HEAD de code testé : `ad6ca653715376a3059fcdf373323c5d5ed58e20`; le dépôt est public et le workflow GitHub Actions existant a bien été déclenché sur ce SHA.
+- **Travail concret :** ajout de `population_arrival_after_ai_house.test.js`. Le scénario vérifie une arrivée au mois 24 bloquée par le manque de logement, la construction IA d'une maison avec les coûts/durée existants, les deux mois d'affectation de bâtisseurs, puis l'accueil de l'habitant au mois suivant.
+- **Validation :** run [#52931593238](https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52931593238), job `full-node-test-suite`. Au dernier contrôle, le job était `in_progress` après son démarrage ; aucun résultat global PASS n'est revendiqué. La suite s'exécute sur GitHub avec Node.js 22.
+- **Fichier de code ajouté :** `population_arrival_after_ai_house.test.js` (commit `ad6ca653715376a3059fcdf373323c5d5ed58e20`).
+- **Documentation ajoutée :** `SUIVI/LIVRAISON_BLOC1_V496_2026-12-31.md` (commit `18b9d1914c3be64ce47a6ae0e6153784e2ac35f7`).
+- **Progression officielle :** delta **+0** ; le registre de tâches n'est pas modifié et aucune tâche n'est déclarée terminée sur la seule base de ce test. Les références antérieures du classeur ne sont pas recalculées.
+- **Prochaine action :** consulter les journaux finaux de #52931593238 ; corriger toute anomalie démontrée et relancer la suite. Ensuite, étendre la campagne aux logements construits au fil de la croissance et à la soutenabilité des ressources sur plusieurs décennies.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucun coût/coefficient validé modifié. Aucune dépense, facturation ou modification des paramètres de paiement.
+- **Preuve :** [Livraison V496](LIVRAISON_BLOC1_V496_2026-12-31.md).
