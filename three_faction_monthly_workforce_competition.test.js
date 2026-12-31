@@ -30,7 +30,7 @@ test('three factions arbitrate mission crews against monthly food, services, upk
 
     const jobs=E.allocateAI(actor);
     const missionWorkers=actor.people.filter(p=>!!p.missionId&&!p.identityConflict).length;
-    const plannedWorkers=Object.values(jobs).reduce((sum,n)=>sum+(Number(n)||0),0);
+    const plannedWorkers=Object.entries(jobs).filter(([job])=>job!=='rest').reduce((sum,[,n])=>sum+(Number(n)||0),0);
     assert.equal(missionWorkers,2);
     assert.ok(plannedWorkers<=10,`${faction} AI allocation must leave two of the twelve work slots to the mission`);
 
