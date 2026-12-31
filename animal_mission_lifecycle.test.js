@@ -834,3 +834,35 @@ test('AI expedition return releases a unique companion reservation when a legacy
  assert.equal(actor.expeditionsReturned,1);
  assert.equal(actor.wood,0,'a retreating expedition must not grant resources');
 });
+
+
+test('expedition extension rejects a total provision ledger that contradicts its team and animal components',()=>{
+ const a=actor();
+ a.food=10;
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions[0].animalId='A1';
+ a.missions[0].provisions=2;
+ a.missions[0].animalProvisions=1;
+ a.missions[0].totalProvisions=2.25;
+ const before=JSON.stringify({food:a.food,mission:a.missions[0]});
+ const result=E.chargeExpeditionAnimalExtension(a,a.missions[0],1);
+ assert.deepEqual(result,{ok:false,reason:'invalid_provision_ledger'});
+ assert.equal(JSON.stringify({food:a.food,mission:a.missions[0]}),before,
+  'an inconsistent persisted ledger must not debit food or be silently compounded');
+});
+
+test('expedition extension reconstructs a missing legacy total from provision components',()=>{
+ const a=actor();
+ a.food=10;
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions[0].animalId='A1';
+ a.missions[0].provisions=2;
+ a.missions[0].animalProvisions=1;
+ delete a.missions[0].totalProvisions;
+ const result=E.chargeExpeditionAnimalExtension(a,a.missions[0],1);
+ assert.equal(result.ok,true);
+ assert.equal(result.cost,0.5);
+ assert.equal(a.food,9.5);
+ assert.equal(a.missions[0].animalProvisions,1.5);
+ assert.equal(a.missions[0].totalProvisions,3.5);
+});
