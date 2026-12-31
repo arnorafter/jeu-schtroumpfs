@@ -5723,3 +5723,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers modifiés dans ce cycle :** `monthly_building_economy_contract.test.js`, présent journal et rapport V486. `engine.js` n'a pas été modifié dans V487 : le contrôle existant était déjà correct.
 - **Prochaine action :** valider V487 sur GitHub Actions, puis examiner l'intégration des soins animaux dans le cycle mensuel global et la cohérence de la transition retour d'expédition vers village, sans doubler les rations.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V487 validée et V488 — rationnement animal en cas de stock alimentaire insuffisant — 31 décembre 2026 06:30
+
+- **État réel du dépôt :** branche publiée `develop/bloc1-v136` confirmée par recherche de branches. Référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md`, présent journal, rapport V486, `engine.js` et `monthly_building_economy_contract.test.js` relus. `SUIVI/CONTINUITE.md`, `SUIVI/REFERENTIEL_BLOC1.md` et le rapport V487 étaient absents à leurs chemins historiques.
+- **V487 validée sur SHA exact** `22cc97aad5255aad66f1de0362a43026e689d7f0` : suite complète run `52901748466` SUCCESS **636/636 PASS, 0 FAIL, 0 skipped** ; régressions run `52901748508` SUCCESS **410/410 PASS, 0 FAIL, 0 skipped**. Les deux journaux confirment fetch/checkout du SHA exact et les tests 302 et 303 PASS : exclusion des animaux réservés à une expédition des soins du village, puis reprise des soins après libération.
+- **Tâche V488 :** test contractuel supplémentaire du rationnement de `careAnimals()` lorsque la nourriture couvre un seul compagnon sur deux. Avec 0,75 unité et deux écureuils à 0,5 chacun, le premier reçoit sa ration, le second subit la conséquence de pénurie, le coût reste 0,5 et le stock final 0,25. Le test vérifie les changements de santé, confiance, fatigue et disponibilité.
+- **Commit V488 tests :** `d252c93cd3ea8fb1f1de5d3873ba5cd070cbbce6`.
+- **CI V488 :** deux interrogations de l'API Actions pour événement push ont retourné une liste vide. Le test est publié mais pas encore déclaré exécuté. Aucun run manuel/dispatch n'est disponible via les actions GitHub connectées. Attendre les workflows automatiques, puis vérifier SHA exact et logs avant validation.
+- **Analyse de périmètre :** `monthly()` n'appelle pas directement `careAnimals()` dans `engine.js`; la fonction est une étape distincte. Ne pas l'intégrer au cycle mensuel sans vérifier l'orchestration applicative et les décisions de conception, afin d'éviter une double alimentation. V488 se limite au contrat de rationnement.
+- **Progression officielle :** delta **+0**. V487 verrouille une règle existante par tests et est validée ; V488 est en attente CI. Aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Fichiers modifiés :** `monthly_building_economy_contract.test.js`, présent journal et nouveau rapport V488. Aucun changement de `engine.js`.
+- **Prochaine action :** récupérer les workflows complets et régressions du SHA V488 exact ; corriger toute assertion erronée ou régression et relancer. Ensuite cartographier l'orchestration applicative des soins animaux distincts de `monthly()` avant toute proposition d'intégration.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
