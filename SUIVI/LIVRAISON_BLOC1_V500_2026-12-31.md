@@ -11,7 +11,7 @@ Date : 31 décembre 2026.
 - Tests mis à jour dans `population_growth_month_validation.test.js` : vérification des valeurs rejetées et conservation du comportement de la chaîne numérique valide.
 - Commit moteur : `8d68233827bbb1486070b7f89dc1df35f7fe7b60`.
 - Commit tests : `60ec8ab1226244cfee6fd75533b2233114e1260b`.
-- Workflow complet #596, run `52957935552`, lancé sur le commit test `60ec8ab1226244cfee6fd75533b2233114e1260b`. Statut lors de la rédaction : IN_PROGRESS. Résultat non revendiqué.
+- Workflow complet #596, run `52957935552`, lancé sur le commit test `60ec8ab1226244cfee6fd75533b2233114e1260b`. Statut initial : IN_PROGRESS. Deux exécutions (#596 et #597) ont ensuite révélé un défaut de regex : le motif contenait deux antislashs et rejetait une chaîne numérique valide. Le moteur a été corrigé dans le commit `95ec82ba04d499513244a565207853e97ab1636b`. La suite complète #598 est en cours sur ce commit.
 - Workflow mis à jour pour afficher l'inventaire exact des fichiers de test exécutés (commit `4bec142b1ff01a4d7b24539aef28fcf7f5172ff7`).
 
 ## Périmètre
@@ -22,3 +22,10 @@ Date : 31 décembre 2026.
 Prochaine action : vérifier les logs et la conclusion du workflow #596, puis corriger et relancer si nécessaire.
 
 Workflow : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52957935552
+
+
+## Diagnostic et correction CI
+- Runs #596 et #597 : 666 tests, 665 PASS, 1 FAIL. Le test concerné vérifiait la chaîne numérique `' 24 '`.
+- Cause : expression régulière échappée deux fois dans le fichier source. Correction du motif publiée dans `engine.js` au commit `95ec82ba04d499513244a565207853e97ab1636b`.
+- Workflow complet #598 : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52958050854 — IN_PROGRESS au relevé.
+- Le workflow CI affiche désormais le SHA testé et l'inventaire des tests (commit `00c2ad050a3c3318966c5a2b9cf970df9c1e3895`).
