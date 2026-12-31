@@ -5830,3 +5830,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Travail non effectué :** aucun changement au système de recherche, aux coefficients économiques, aux coûts validés du joueur, ni au système d'usure/réparation.
 - **Prochaine action :** obtenir le résultat final du run #52925994028 ; si PASS, ajouter le comportement aux simulations comparatives des trois factions et reprendre la prochaine fonctionnalité métier manquante du Bloc 1, plutôt que multiplier les audits périphériques.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V492 — validation finale · 31 décembre 2026
+
+- Suite complète #52925994028 : **SUCCESS**, job #163857122509, SHA exact `c5719602c400ee7bd9c675413c25cbe435a00863`, branche `develop/bloc1-v136`. Log récupéré : **649 tests, 649 passés, 0 échec, 0 annulé, 0 ignoré**. Checkout exact et Node.js 22 confirmés.
+- Les sept tests de `ai_garden_construction.test.js` sont tous passés, y compris l'effet de production alimentaire réel après achèvement, la demande animale et le filtrage des identités dupliquées.
+- V492 est donc validée par la suite complète sur le commit final.
+- Le rapport de livraison V492 est publié dans `SUIVI/LIVRAISON_BLOC1_V492_2026-12-31.md`.
+- **Progression officielle :** delta +0 ; aucun pourcentage du classeur n'a été modifié. La fonctionnalité IA potager est développée et vérifiée, mais le statut du classeur doit être réconcilié avec la ligne source avant tout delta officiel.
+- **Suite de développement :** intégrer les potagers IA dans une campagne comparative des trois factions, puis poursuivre directement les fonctionnalités métier manquantes du Bloc 1. Ne pas revenir à une succession d'audits périphériques.
