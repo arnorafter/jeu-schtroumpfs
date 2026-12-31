@@ -6020,3 +6020,10 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Les tests ajoutés passent : chaîne numérique entourée d'espaces acceptée ; booléens, tableaux, objets, null, décimaux textuels et valeurs avec signe rejetés.
 - Workflow #599 / run `52958079969`, commit CI `00c2ad050a3c3318966c5a2b9cf970df9c1e3895`, est en cours ; il revalide le même code et la nouvelle sortie de diagnostic de l'inventaire des tests.
 - La correction V500 est techniquement validée par le run #598. Aucun paramètre de gameplay, coût ou coefficient modifié.
+
+
+### Revalidation finale CI V500 — 31 décembre 2026
+
+- Workflow #599 / run `52958079969`, job `163963908243`, commit CI exact `00c2ad050a3c3318966c5a2b9cf970df9c1e3895` : **SUCCESS**.
+- Tests ciblés IA : **11/11 PASS** ; suite complète : **666/666 PASS, 0 FAIL**, 146 fichiers découverts. Le log confirme explicitement le SHA testé et le nombre de fichiers.
+- V500 est confirmée sur le commit code corrigé `95ec82ba04d499513244a565207853e97ab1636b`, puis revalidée avec le commit CI suivant.
