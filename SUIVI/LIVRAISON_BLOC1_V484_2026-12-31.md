@@ -32,3 +32,9 @@ Delta officiel : +0. Aucun pourcentage augmenté. Bloc 1 uniquement ; Bloc 2 non
 
 ## Prochaine action
 Récupérer les statuts et journaux finaux des deux workflows sur le SHA exact. Puis reprendre la priorité du référentiel : vérifier l'imputation des charges de bâtiments dans le cycle mensuel et l'absence de double débit.
+
+
+## Analyse CI et correction de test
+Le run de régression #706 (`52878209683`) sur le SHA `d510a92a39d2ad61229b62cb75a759ab4c97bbeb` a échoué sur une seule assertion exacte de flottants : résultat bois `0.8799999999999999` au lieu de `0.88`. Les fibres valent `0.09`, et le contrat multi-faction est PASS. Le moteur n'a pas été modifié en réponse à cet écart de représentation binaire.
+
+Assertion corrigée avec tolérance `1e-12`, commit `cd1afa62790322951cbba0fa5d1b9a48934262d3`. Au contrôle 02:24, aucun run Actions n'était encore retourné pour ce SHA ; la suite complète sur le SHA précédent était encore en cours. V484 reste NON VALIDÉE en attente des journaux et d'une exécution verte du SHA corrigé.
