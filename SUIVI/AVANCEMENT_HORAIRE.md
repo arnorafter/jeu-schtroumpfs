@@ -5765,3 +5765,6 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** delta **+0** ; V490 est une correction de robustesse en attente de CI, aucune tâche métier du classeur n'est clôturée. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochaine action :** récupérer et valider les workflows V490. Puis poursuivre les tests d'intégration de cycle mensuel (soins village, provisions d'expédition, libération au retour) sans ajouter une deuxième passe de soins.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+- **Mise à jour CI V490 :** le workflow automatique `Bloc 1 — full repository test suite` est maintenant apparu : run `52920335224`, job `163838626607`, statut `in_progress`. Le job a terminé checkout du commit et installation de Node.js 22 ; l'étape `Run every repository test file` est en cours. Aucun résultat de test final n'est encore disponible. La recherche par SHA `c8a740c3e4c9b4c64d1e586ca1661395631b58ae` ne retourne toujours qu'un seul workflow ; aucune régression ne doit être annoncée comme passée tant que son workflow n'est pas apparu et terminé.
