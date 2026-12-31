@@ -5865,3 +5865,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Travail non effectué :** aucun nouveau système de réparation/usure, ni modification des coûts d'entretien. Ces règles restent à développer selon les paramètres validés, sans inventer de valeurs.
 - **Prochaine action :** poursuivre l'intégration de l'économie sur longue durée et traiter une fonctionnalité métier restante du Bloc 1, plutôt que d'ajouter des contrôles isolés.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V495 — arrivées démographiques périodiques et attente d'un logement · 31 décembre 2026
+
+- **Fonctionnalité livrée :** raccordement de la croissance démographique au cycle mensuel du village joueur et des villages IA. Une arrivée est désormais déclenchée à chaque jalon de 24 mois, jusqu'à 25 habitants.
+- **Règle de logement :** si aucune place habitable n'est disponible au jalon, l'arrivée reste en attente. Elle est accueillie au premier mois où une place se libère. Aucun habitant n'est créé sans logement.
+- **Intégration :** le moteur expose `processPopulationGrowth`, qui réutilise `addResident` et garantit une identité unique. Le traitement est commun aux trois factions. La génération aléatoire du nom n'est sollicitée qu'au jalon d'arrivée ou lorsqu'une arrivée est en attente ; les autres mois ne consomment pas le flux aléatoire pour cette fonctionnalité.
+- **Tests :** nouveau fichier `monthly_population_growth.test.js`, couvrant l'absence d'arrivée avant 24 mois, l'arrivée au jalon, l'attente quand le logement est plein, l'arrivée différée, la limite de 25 habitants et les trois factions avec identifiants uniques.
+- **Commits :** moteur `f21440c444f94959e4f4c1c432aa28cda6bc4847`; raccordement interface `306703cc34ac8928d3761899711fdab155e4caff`; correction du flux aléatoire hors jalon `7ec347bf9b267bd91e0d88fae5e55f8ff6b205e0`; tests `9857c826ecf42d918d518ac53bbecbfb1120ce45`; assertion corrigée `3e7dcf49d7e7e2993ec217a72b0c55aae70bb9c3`.
+- **CI finale :** run #52930852200, job #163873020924, SUCCESS sur le SHA exact `3e7dcf49d7e7e2993ec217a72b0c55aae70bb9c3`. Suite complète : **657 tests, 657 PASS, 0 échec**. Les tests ciblés de sauvetage IA exécutés par le workflow sont également PASS (11/11).
+- **Échec intermédiaire corrigé :** le premier run #52930762784 avait 656/657 tests PASS ; l'unique échec concernait une assertion de test qui attendait un champ absent alors que le nouvel état l'initialisait explicitement à `false`. L'assertion a été corrigée ; aucun défaut moteur n'a été signalé par ce test. Le run complet suivant est entièrement vert.
+- **Règles et coûts :** aucune modification des coûts, rendements, coefficients, seuils de travail, entretien ou règles de santé. Aucun coût de ressource n'est imputé à l'arrivée, conformément à la feuille de règle qui ne définit pas de coût d'accueil.
+- **Progression officielle :** delta **+0** ; le classeur de suivi n'est pas modifié et aucun pourcentage n'est revendiqué. La fonctionnalité est développée et testée, mais la tâche de croissance/recrutement ne sera déclarée terminée qu'après réconciliation de son statut source et validation de la campagne longue.
+- **Périmètre :** Bloc 1 uniquement. Bloc 2 non commencé. Aucune dépense, facturation ou modification des paramètres de paiement.
+- **Prochaine action :** intégrer les arrivées périodiques à une campagne longue comparative des trois factions, en vérifiant capacité, logements, stocks, fatigue et absence de population sans place.
