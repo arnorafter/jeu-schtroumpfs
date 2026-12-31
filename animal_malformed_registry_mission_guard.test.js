@@ -38,7 +38,7 @@ test('AI expedition with a malformed animal registry is cancelled without crashi
 test('player expedition return validates companions without calling filter on a malformed registry',()=>{
  const html=fs.readFileSync('index.html','utf8');
  const start=html.indexOf('function advanceMissions(){');
- const end=html.indexOf('\\nfunction ',start+1);
+ const end=html.indexOf('\nfunction ',start+1);
  assert.ok(start>=0&&end>start,'player mission advancement handler must exist');
  const handler=html.slice(start,end);
  assert.match(handler,/Array\.isArray\(state\.animals\)\?state\.animals:\[\]/);
