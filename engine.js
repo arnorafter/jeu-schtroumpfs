@@ -1051,11 +1051,17 @@
     const cost=animalMissionProvisionCost(companion,duration);
     const savedFood=Number(actor.food??0);
     if(!Number.isFinite(savedFood)||savedFood<0)return {ok:false,reason:'invalid_food_balance'};
+    // Existing mission ledgers are persisted data: reject corrupt balances before
+    // debiting the village or allowing NaN/Infinity to spread through the totals.
+    const animalLedger=mission.animalProvisions==null?0:Number(mission.animalProvisions);
+    const totalLedger=mission.totalProvisions==null?0:Number(mission.totalProvisions);
+    if(!Number.isFinite(animalLedger)||animalLedger<0||!Number.isFinite(totalLedger)||totalLedger<0)
+      return {ok:false,reason:'invalid_provision_ledger'};
     const available=savedFood;
     if(available<cost)return {ok:false,reason:'insufficient_provisions',cost,available};
     actor.food=Number((available-cost).toFixed(2));
-    mission.animalProvisions=Number(((Number(mission.animalProvisions)||0)+cost).toFixed(2));
-    mission.totalProvisions=Number(((Number(mission.totalProvisions)||0)+cost).toFixed(2));
+    mission.animalProvisions=Number((animalLedger+cost).toFixed(2));
+    mission.totalProvisions=Number((totalLedger+cost).toFixed(2));
     return {ok:true,cost,foodRemaining:actor.food};
   }
   function careAnimals(actor){
