@@ -5804,3 +5804,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Régressions moteur/interface :** workflows #52924860037 (provisions animaux), #52924860109 (identité mensuelle), #52924859994 (recherche active), #52924860004 (affectations/repos), #52924860055 (identité animale), #52924868266 (affectations/repos), #52924868295 (suite complète), #52924868250 (provisions animaux), #52924868232 (recherche active) ont tous des jobs SUCCESS. Le log du run complet #52924868295 sur le SHA interface `678f9f5e3c9506e3599d3f75f5de373e540c14b5` confirme 639/639 tests passés ; le test V491 ajouté ensuite n'était pas encore présent sur ce SHA.
 - **Progression officielle :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochaine action :** contrôler le run complet #52924953908 sur le SHA corrigé, consulter son log et vérifier les régressions correspondantes avant validation.
+
+
+### V491 — validation finale après correction du test · 31 décembre 2026
+
+- **Validation suite complète :** run #52924953908, SUCCESS, job #163853724409, commit exact `fa33a106317e19aeca31986a7985b701b1b880d6`, branche `develop/bloc1-v136`. Le log confirme **642 tests, 642 passés, 0 échec, 0 annulé, 0 ignoré**. Checkout exact, Node.js 22, test ciblé IA et suite complète terminés avec succès.
+- **Régressions moteur :** sur SHA `d233b2a7811c39831dfcbb85fa996bfcde5df8e5), runs #52924860037 provisions animaux **53/53 PASS**, #52924860109 identité mensuelle **85/85 PASS**, #52924859994 recherche active **26/26 PASS**, #52924860004 affectations/repos **411/411 PASS**, #52924860055 identité animale **26/26 PASS**. Tous SUCCESS, SHA exact confirmé par les métadonnées des runs.
+- **Régressions interface :** sur SHA `678f9f5e3c9506e3599d3f75f5de373e540c14b5), runs #52924868266 affectations/repos **411/411 PASS**, #52924868295 suite complète **639/639 PASS**, #52924868250 provisions animaux **53/53 PASS**, #52924868232 recherche active **26/26 PASS**. Tous SUCCESS, SHA exact confirmé.
+- **Correction du test :** le premier run #52924879440 a signalé un unique échec de contrat statique dû à une chaîne de recherche du séparateur de fonction mal échappée. Le test a été corrigé dans `fa33a106317e19aeca31986a7985b701b1b880d6`, puis le run complet a réussi. Aucun échec applicatif n'a été constaté dans les deux tests moteur V491.
+- **Conclusion V491 :** les registres animaux absents/malformés ne font plus planter les helpers ni la validation de retour des expéditions joueur/IA ; une mission incohérente est annulée sans récompense, et la donnée source invalide n'est pas silencieusement réécrite.
+- **Progression officielle :** delta **+0** ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochaine action :** poursuivre l'audit économique des provisions d'expédition et de leur interaction avec le coût mensuel des animaux au village, sans changer les coefficients gelés.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
