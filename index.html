@@ -556,15 +556,13 @@ function monthlyEconomy(actor, faction, month, isAI=false){
   actor.serviceLast=result.services;
   actor.careLast={peopleTreated:result.peopleTreated||0,treatedPersonId:result.treatedPersonId||null,illnessCasesTreated:result.illnessCasesTreated||0,injuriesTreated:result.injuriesTreated||0};
   if(!isAI&&result.peopleTreated&&result.treatedPersonId){const patient=actor.people.find(p=>(p.id||p.personId)===result.treatedPersonId);addlog(`L’infirmerie soigne ${patient?.name||'un habitant'}${result.illnessCasesTreated?' : traitement de la maladie.':result.injuriesTreated?' : soins de blessure.':'.'}`);}
-  if(month===11 && actor.pop<(actor.houses||0)*2 && actor.food>25 && rand()<.35){
-    const newcomerNames=['Timide','Malin','Pétillant','Rêveur','Agile'];
-    const newcomerName=isAI?`Habitant ${actor.people?.length+1||1}`:newcomerNames[Math.floor(rand()*newcomerNames.length)];
-    const arrival=window.SmurfEngine.addResident(actor,{id:`${actor.faction||'village'}-arrival-${actor.year||1}-${month}`,name:newcomerName,skill:isAI?2:1});
-    if(arrival.ok){
-      const message=isAI?`Un nouvel habitant rejoint ${actor.name||'le village voisin'}.`:`${newcomerName} rejoint le village. Une maison était disponible !`;
-      if(isAI){actor.log=actor.log||[];actor.log.unshift(message);}
-      else addlog(message);
-    }
+  const newcomerNames=['Timide','Malin','Pétillant','Rêveur','Agile'];
+  const newcomerName=isAI?`Habitant ${actor.people?.length+1||1}`:newcomerNames[Math.floor(rand()*newcomerNames.length)];
+  const arrival=window.SmurfEngine.processPopulationGrowth(actor,mindex(),{id:`${actor.faction||'village'}-arrival-${mindex()}`,name:newcomerName,skill:isAI?2:1});
+  if(arrival.ok){
+    const message=isAI?`Un nouvel habitant rejoint ${actor.name||'le village voisin'}.`:`${newcomerName} rejoint le village. Une maison était disponible !`;
+    if(isAI){actor.log=actor.log||[];actor.log.unshift(message);}
+    else addlog(message);
   }
   return result;
 }
