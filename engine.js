@@ -693,8 +693,12 @@
     if(!(actor.buildings?.watch>0)&&(Number(actor.security??50)<40))candidates.push('watch');
     // Match the existing workforce food reserve: invest in a garden when recurring food demand is not covered.
     const animals=Array.isArray(actor.animals)?actor.animals:[];
-    const animalFoodDemand=animals.filter(animal=>animal&&!animal.missionId&&!animal.identityConflict)
-      .reduce((sum,animal)=>sum+(ANIMAL_SPECIES[animal.species||animal.type]?.food??.5),0);
+    const animalIdentityCounts=new Map();
+    const animalIdentityKeys=animal=>[...new Set([animal?.id,animal?.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String))];
+    animals.forEach(animal=>animalIdentityKeys(animal).forEach(id=>animalIdentityCounts.set(id,(animalIdentityCounts.get(id)||0)+1)));
+    const animalFoodDemand=animals.filter(animal=>
+      animal&&!animal.missionId&&!animal.identityConflict&&!animalIdentityKeys(animal).some(id=>animalIdentityCounts.get(id)>1)
+    ).reduce((sum,animal)=>sum+(ANIMAL_SPECIES[animal.species||animal.type]?.food??.5),0);
     const foodSafetyThreshold=pop*1.5+animalFoodDemand*6;
     if((Number(actor.food)||0)<foodSafetyThreshold)candidates.push('garden');
     if(pop>=houses*2&&Number(actor.food||0)>30)candidates.push('house');
