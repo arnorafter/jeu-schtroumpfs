@@ -17,7 +17,7 @@ Commit moteur `f64701e125471282283ecd5f19f4bf83edbe7824` :
 - plancher dans le normaliseur des effets mensuels ;
 - pas de condition initiale pour une fraction inférieure à une construction.
 
-## CI — en cours au moment de la livraison
+## CI — historique et validation finale en cours
 - SHA corrigé exact : `f64701e125471282283ecd5f19f4bf83edbe7824`.
 - Suite complète #52870365250.
 - Régressions affectations/repos #52870365361.
@@ -29,3 +29,9 @@ Commit moteur `f64701e125471282283ecd5f19f4bf83edbe7824` :
 
 ## Progression
 Delta officiel : +0. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense ni modification de facturation.
+
+
+### Complément après analyse des journaux
+Le premier test sur le commit `903e433372a87813f00900eccfbdf576223202bf` a échoué sur une assertion trop stricte : le warehouse 1,9 est correctement ramené à 1 et doit recevoir une condition initiale de 100. L'unique assertion fautive a été corrigée dans `0ca23ec7aab2cccf241bff23be0c8775afa1db76`.
+
+Sur le commit moteur `f64701e125471282283ecd5f19f4bf83edbe7824`, quatre workflows complémentaires sont SUCCESS (provisions, recherche active, identité animale, identité mensuelle). Suite complète et régressions ont chacune échoué sur cette même assertion uniquement. Les deux workflows finaux ont été déclenchés sur le SHA corrigé `0ca23ec7aab2cccf241bff23be0c8775afa1db76` : #52870457430 et #52870457418 ; au dernier contrôle ils sont encore en cours. Livraison non déclarée validée tant que ces deux résultats ne sont pas SUCCESS.
