@@ -5852,3 +5852,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Travail non effectué :** aucun changement au système de recherche, aux coefficients économiques, aux coûts/délais validés du joueur, ni au système d'usure/réparation.
 - **Prochaine action :** obtenir et lire le résultat CI de V493, corriger tout échec éventuel, puis sélectionner et implémenter la prochaine fonctionnalité métier restante du Bloc 1 — pas un audit périphérique.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V494 — arbitrage mensuel entre expéditions, métiers, services et entretien · 31 décembre 2026
+
+- **Travail concret :** ajout de `three_faction_monthly_workforce_competition.test.js`. Le scénario exécute, pour les factions bleue, noire et filles, une réservation réelle de deux éclaireurs en expédition, l'allocation IA, la boucle économique mensuelle, l'entretien, la production, la couverture des services et la progression d'un chantier de maison.
+- **Résultat mesuré :** pour chacune des trois factions, les deux membres de mission sont comptés dans le plafond de 60 % ; l'IA planifie et le moteur active au maximum 10 travailleurs restants sur 20 habitants. Les stocks de bois et de fibres correspondent à la production moins l'entretien, sans double débit. Le chantier avance uniquement si deux bâtisseurs sont effectivement actifs. Métriques CI : bleus 2 mission / 10 actifs, noirs 2 / 10, filles 2 / 10.
+- **Périmètre :** intégration et preuve du partage du budget de main-d'œuvre existant ; aucun coefficient, coût, seuil ou règle nominale modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Fichier :** `three_faction_monthly_workforce_competition.test.js`. Commit validé `bb0c69ae702fc64d72544540fe9b52e20414f3a5`.
+- **Validation CI :** suite complète #52930038870 **SUCCESS, 651/651 PASS**, 0 échec ; nouveau scénario inclus et métriques de trois factions présentes dans le journal. Job #163870327897, checkout du commit exact.
+- **Progression officielle :** delta +0 ; ce scénario prouve l'intégration mais ne suffit pas à lui seul à clôturer la tâche complète du classeur (simulation longue et critères métier à rapprocher). Aucun pourcentage artificiellement augmenté.
+- **Travail non effectué :** aucun nouveau système de réparation/usure, ni modification des coûts d'entretien. Ces règles restent à développer selon les paramètres validés, sans inventer de valeurs.
+- **Prochaine action :** poursuivre l'intégration de l'économie sur longue durée et traiter une fonctionnalité métier restante du Bloc 1, plutôt que d'ajouter des contrôles isolés.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
