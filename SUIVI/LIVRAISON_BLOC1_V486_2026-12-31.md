@@ -25,8 +25,14 @@ Avant tout débit, le moteur valide les compteurs `animalProvisions` et `totalPr
 - Moteur : `1bdd5112b811a1758d1d5e88e9d8881e38f91808`
 - Tests : `041975839e290ca5b29bda7fbbdca02305873be6`
 
-## CI V486 — EN ATTENTE
-À la première interrogation de l'API Actions après le commit de test, aucun workflow push n'était encore retourné. Aucun test V486 n'est déclaré exécuté ou réussi. Vérifier les workflows sur le SHA exact `041975839e290ca5b29bda7fbbdca02305873be6`, lire les logs et corriger/relancer si nécessaire.
+## CI V486 — VALIDÉE
+SHA exact `041975839e290ca5b29bda7fbbdca02305873be6` :
+- Suite complète run `52893721064` : **634/634 PASS**, 0 échec, 0 ignoré.
+- Régressions run `52893721068` : **408/408 PASS**, 0 échec, 0 ignoré.
+- Les journaux confirment le fetch/checkout du SHA exact et les deux tests de registre corrompu et compatibilité legacy PASS.
+
+## Suite V487 — tests de soins animaux en attente
+Le code `careAnimals()` ignore déjà les animaux réservés à une expédition et reprend les soins quand la réservation est levée. Deux tests de contrat ont été ajoutés dans `monthly_building_economy_contract.test.js`, commit `22cc97aad5255aad66f1de0362a43026e689d7f0`. À la première interrogation Actions, aucun workflow push n'était encore retourné. Ne pas déclarer V487 validée avant les résultats CI.
 
 ## Progression
 Delta +0. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense ni modification de facturation.
