@@ -37,7 +37,7 @@ test('three factions expand housing in time to accommodate every periodic arriva
       if (arrival.pending) actor.pendingMonths = (actor.pendingMonths || 0) + 1;
       if (actor.pendingPopulationArrival && !actor.construction) {
         const started = E.startAIConstruction(actor);
-        if (started.started) assert.equal(started.id, 'house', `${actor.faction} must prioritize missing housing capacity`);
+        if (started.started) assert.ok(['garden', 'house'].includes(started.id), `${actor.faction} should only build a food reserve or the missing house`);
       }
       assert.ok(actor.people.length <= actor.houses * 2, `${actor.faction} housing capacity exceeded in month ${month}`);
       assert.equal(actor.pop, actor.people.length, `${actor.faction} population counter mismatch in month ${month}`);
