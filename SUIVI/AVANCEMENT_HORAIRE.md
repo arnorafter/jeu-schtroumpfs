@@ -5916,3 +5916,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
 
 ---
+
+
+## Relevé horaire — 31 décembre 2026, 11h25 (Europe/Paris)
+
+- **État du dépôt vérifié :** dépôt public, droits push disponibles ; branche `develop/bloc1-v136`. HEAD avant ce relevé : `cb5b74c14157d272ccc1c33257434f2373786596`, commit documentaire V497. HEAD après ajout du test : `b7e4ec8af54f968f64d396a917079564423cd567`.
+- **Continuité :** aucun fichier `SUIVI/CONTINUITE.md` n'existe dans l'arbre de cette branche. Le suivi horaire est la source de continuité disponible ; historique conservé.
+- **Contrôle V497 :** le premier commit de test `e5fff08a9b4b736e03d14672bf077f288f6a0018` a échoué sur la suite complète : 659/660 PASS. Le journal a révélé que ce test précédait le commit moteur. Après publication de `engine.js` dans `01e95fd796027a10bfc57566c65136a231c38b10`, le workflow #52939729515 a réussi sur ce SHA exact : **660/660 PASS**, 0 échec ; les six workflows de régression associés à ce commit sont tous SUCCESS. Le test d'identité du mois d'arrivée est inclus et PASS (test #422).
+- **Travail supplémentaire de cette exécution :** extension de `population_arrival_month_identity.test.js` pour vérifier aussi `addResident` directement : un mois explicite (24) doit être conservé malgré `actor.monthIndex=31`, tandis qu'un appel historique sans mois explicite doit conserver le repli sur 31.
+- **Commit du nouveau test :** `b7e4ec8af54f968f64d396a917079564423cd567`. Le commit est bien le HEAD publié. Le workflow `full-suite.yml` se déclenche sur push, mais aucun run n'est associé à ce commit lors du contrôle ; les commits créés par l'intégration GitHub ne déclenchent pas ici le workflow. L'outil GitHub disponible ne propose pas de dispatch manuel. Le clone local est impossible car la résolution réseau GitHub est indisponible dans le conteneur. **Le nouveau test ajouté dans ce commit reste donc non exécuté** ; ne pas le présenter comme validé.
+- **Fichiers modifiés :** `population_arrival_month_identity.test.js` uniquement pour le code/test de cette exécution ; ce relevé documente la validation antérieure et le test ajouté.
+- **Progression officielle :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochaine action :** lancer `full-suite.yml` manuellement depuis GitHub Actions sur le HEAD `b7e4ec8af54f968f64d396a917079564423cd567`, puis lire le log complet et vérifier les 661 tests avant de clôturer V497. Ne pas augmenter le suivi avant cette preuve.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
