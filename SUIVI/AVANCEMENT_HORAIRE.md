@@ -5663,3 +5663,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers V484 :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal, nouveau rapport V484.
 - **Prochain travail :** valider V484 sur le SHA exact, puis reprendre la priorité métier du référentiel : traçabilité des charges d'exploitation de bâtiments dans le cycle mensuel et absence de double débit, sans changer les coefficients.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### Analyse CI V484 et correction de précision — 31 décembre 2026 02:24
+
+- La suite complète #553 / run `52878209688` est toujours `in_progress` au contrôle.
+- Régressions affectations/repos #706 / run `52878209683` a terminé **FAIL** sur le SHA exact `d510a92a39d2ad61229b62cb75a759ab4c97bbeb`. Le journal montre un seul échec : l'assertion attendait exactement `0.88`, tandis que l'addition flottante JavaScript produit `0.8799999999999999`. Les fibres sont exactement `0.09`. Le test fonctionnel multi-faction est PASS ; aucune erreur moteur n'est signalée.
+- Correction du test : comparaison avec tolérance `1e-12` pour bois et fibres. Commit `cd1afa62790322951cbba0fa5d1b9a48934262d3`.
+- Au contrôle suivant, aucun workflow n'était encore retourné pour le nouveau SHA `cd1afa62790322951cbba0fa5d1b9a48934262d3` par l'API Actions (`push`). La suite du SHA précédent demeure en cours ; son résultat final et le nouveau test restent à récupérer. **V484 reste non validée.**
+- Aucun résultat de test local n'est revendiqué. La correction est une tolérance d'assertion, pas une modification de calcul économique.
+- Progression +0 ; Bloc 1 uniquement, Bloc 2 non commencé. Aucune dépense ni modification de facturation.
+- Prochaine action : vérifier le run complet sur `d510a92a...`, retrouver/déclencher le workflow existant sur `cd1afa627...` si le déclenchement automatique n'apparaît pas, lire les journaux et relancer jusqu'à vert.
