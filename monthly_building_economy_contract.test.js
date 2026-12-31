@@ -315,7 +315,7 @@ test('village animal care feeds only companions covered by the remaining food ba
   {id:'second-squirrel',species:'squirrel',missionId:null,health:80,trust:40,fatigue:20,available:true}
  ]};
  const result=E.careAnimals(actor);
- assert.deepEqual(result,{fed:1,shortage:1,cost:0.5,available:1});
+ assert.deepEqual(result,{fed:1,shortage:1,cost:0.5,available:2},'availability is a health/trust/fatigue threshold, not a guarantee of having been fed');
  assert.equal(actor.food,0.25,'care must not spend more food than the village has');
  assert.deepEqual(
   {health:actor.animals[0].health,trust:actor.animals[0].trust,fatigue:actor.animals[0].fatigue,available:actor.animals[0].available},
