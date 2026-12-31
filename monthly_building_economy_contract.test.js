@@ -242,3 +242,31 @@ test('monthly ledger exposes one exact net upkeep charge without double-debiting
   assert.ok(Math.abs(actor.fibres-9.98)<1e-12,'fibre upkeep is applied exactly once');
  }
 });
+
+
+test('animal expedition extension rejects corrupt persisted provision ledgers without debiting village food',()=>{
+ const actor={food:10,animals:[{id:'squirrel-1',species:'squirrel',missionId:'mission-1'}]};
+ const cases=[
+  {animalProvisions:Infinity,totalProvisions:0},
+  {animalProvisions:0,totalProvisions:NaN},
+  {animalProvisions:-1,totalProvisions:0},
+  {animalProvisions:0,totalProvisions:-1}
+ ];
+ for(const ledger of cases){
+  const mission={id:'mission-1',animalId:'squirrel-1',...ledger};
+  const before=actor.food;
+  const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
+  assert.deepEqual(result,{ok:false,reason:'invalid_provision_ledger'});
+  assert.equal(actor.food,before);
+  assert.deepEqual({animalProvisions:mission.animalProvisions,totalProvisions:mission.totalProvisions},ledger);
+ }
+});
+
+test('animal expedition extension accepts absent legacy provision totals as zero',()=>{
+ const actor={food:10,animals:[{id:'squirrel-1',species:'squirrel',missionId:'mission-1'}]};
+ const mission={id:'mission-1',animalId:'squirrel-1'};
+ const result=E.chargeExpeditionAnimalExtension(actor,mission,1);
+ assert.deepEqual(result,{ok:true,cost:0.5,foodRemaining:9.5});
+ assert.equal(mission.animalProvisions,0.5);
+ assert.equal(mission.totalProvisions,0.5);
+});
