@@ -38,3 +38,7 @@ Récupérer les statuts et journaux finaux des deux workflows sur le SHA exact. 
 Le run de régression #706 (`52878209683`) sur le SHA `d510a92a39d2ad61229b62cb75a759ab4c97bbeb` a échoué sur une seule assertion exacte de flottants : résultat bois `0.8799999999999999` au lieu de `0.88`. Les fibres valent `0.09`, et le contrat multi-faction est PASS. Le moteur n'a pas été modifié en réponse à cet écart de représentation binaire.
 
 Assertion corrigée avec tolérance `1e-12`, commit `cd1afa62790322951cbba0fa5d1b9a48934262d3`. Au contrôle 02:24, aucun run Actions n'était encore retourné pour ce SHA ; la suite complète sur le SHA précédent était encore en cours. V484 reste NON VALIDÉE en attente des journaux et d'une exécution verte du SHA corrigé.
+
+
+## Relance après correction
+Le run de suite complète #554 (`52878209688`) sur le SHA antérieur `d510a92a39d2ad61229b62cb75a759ab4c97bbeb` a terminé avec 630 PASS / 1 FAIL / 0 skipped ; l'unique échec est l'égalité flottante `0.8799999999999999` contre `0.88`. Sur le SHA corrigé `cd1afa62790322951cbba0fa5d1b9a48934262d3`, suite complète #554 (`52878278826`) queued et régressions #707 (`52878278950`) in_progress au contrôle 02:25. V484 reste non validée en attente des deux résultats.
