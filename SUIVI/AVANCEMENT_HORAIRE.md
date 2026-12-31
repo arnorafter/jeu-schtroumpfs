@@ -5681,3 +5681,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Suite complète du SHA précédent `d510a92a39d2ad61229b62cb75a759ab4c97bbeb` : run #554 / `52878209688` terminé **FAIL**, 630 PASS / 1 FAIL / 0 skipped. L'unique échec est la même assertion de flottants bois `0.8799999999999999` vs `0.88`. Les autres tests passent.
 - Sur le SHA corrigé `cd1afa62790322951cbba0fa5d1b9a48934262d3`, deux nouveaux workflows sont maintenant visibles : suite complète #554 / `52878278826` **queued**, régressions #707 / `52878278950` **in_progress**.
 - Pas de conclusion finale V484 à ce stade. Récupérer les deux statuts et journaux sur ce SHA exact.
+
+
+### V484 validée et V485 — traçabilité du solde mensuel — 31 décembre 2026 03:23
+
+- **État réel :** branche `develop/bloc1-v136` confirmée. Référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md`, rapport V484 et journal horaire relus. `SUIVI/CONTINUITE.md` et `SUIVI/REFERENTIEL_BLOC1.md` absents (404).
+- **V484 désormais validée :** sur SHA exact `cd1afa62790322951cbba0fa5d1b9a48934262d3`, suite complète #554 / run `52878278826` SUCCESS **631/631 PASS, 0 FAIL, 0 skipped** ; régressions #707 / run `52878278950` SUCCESS **405/405 PASS, 0 FAIL, 0 skipped**. Les logs des deux jobs confirment le fetch et checkout du SHA exact. Le test chaînes numériques est PASS.
+- **Tâche V485 réalisée :** rendre explicites les mouvements nets mensuels du bois et des fibres dans le résultat de `monthly()`. Le moteur calcule `woodNet = woodProd - upkeep.wood` et `fibreNet = fibreProd - upkeep.fibres`, applique chacun une seule fois au stock, puis expose ces deux valeurs dans le résultat retourné. Cela permet d'auditer la production brute, la charge et le mouvement net sans recalculer ni débiter une seconde fois.
+- **Test V485 ajouté :** pour chacune des trois factions, un village avec une maison, aucune production et des stocks suffisants doit exposer entretien bois 0,12/fibres 0,02, mouvement net -0,12/-0,02 et stocks finaux 9,88/9,98 depuis 10. Les comparaisons utilisent une tolérance de 1e-12 pour l'arithmétique flottante.
+- **Commits V485 :** moteur `24d62fcdbc5f8b0df54cc09123b6fa6fd66c10a8`; test `c0085d04ec75e28ba731db585e5f6b147f4689ad`.
+- **CI V485 :** au contrôle immédiat et à une seconde interrogation, aucun run Actions n'est encore retourné pour le SHA test `c0085d04ec75e28ba731db585e5f6b147f4689ad` (événement push). Aucun résultat vert n'est revendiqué pour V485. Le résultat V484 ne vaut que pour son propre SHA antérieur.
+- **Progression :** +0, aucun pourcentage modifié. V484 est une correction/refactor technique validée ; V485 est une amélioration de traçabilité et reste en attente CI. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Fichiers modifiés :** `engine.js`, `monthly_building_economy_contract.test.js`, présent journal et rapport V485.
+- **Prochaine action :** récupérer/déclencher le workflow existant sur le SHA V485 exact, lire les logs de suite complète et de régressions, corriger tout échec puis relancer. Après validation, poursuivre l'audit des charges d'exploitation mensuelles et des provisions animales dans le cycle économique sans double débit.
+- **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
