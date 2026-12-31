@@ -1093,7 +1093,7 @@
   }
   function assignAnimalToMission(actor,animalId,missionId){
     if(animalId==null||String(animalId).trim()==='')return {ok:false,reason:'invalid_identity'};
-    const animals=actor.animals||[];
+    const animals=Array.isArray(actor.animals)?actor.animals:[];
     const matches=animals.filter(a=>a&&[a.id,a.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(animalId)));
     if(matches.length>1)return {ok:false,reason:'duplicate_identity'};
     const animal=matches[0];
@@ -1113,7 +1113,7 @@
   }
   function releaseAnimalFromMission(actor,animalId,expectedMissionId=null){
     if(animalId==null||String(animalId).trim()==='')return null;
-    const matches=(actor.animals||[]).filter(a=>a&&[a.id,a.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(animalId)));
+    const matches=(Array.isArray(actor.animals)?actor.animals:[]).filter(a=>a&&[a.id,a.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(animalId)));
     // Never release an arbitrary record when a persisted identity is ambiguous.
     if(matches.length!==1||matches[0].identityConflict)return null;
     const animal=matches[0];
@@ -1149,7 +1149,7 @@
     return animal;
   }
   function chooseAIAnimal(actor){
-    const animals=(actor.animals||[]).filter(a=>a.available&&!a.identityConflict&&!a.missionId&&a.health>=50&&a.trust>=40&&a.fatigue<65);
+    const animals=(Array.isArray(actor.animals)?actor.animals:[]).filter(a=>a.available&&!a.identityConflict&&!a.missionId&&a.health>=50&&a.trust>=40&&a.fatigue<65);
     return animals.sort((a,b)=>((b.trust||0)+(b.health||0)-(b.fatigue||0))-((a.trust||0)+(a.health||0)-(a.fatigue||0)))[0]||null;
   }
 
@@ -1297,7 +1297,7 @@
     const companion=chooseAIAnimal(actor);
     // The selected companion is autonomous for the mission: do not reserve six months
     // of recurring village care for it. Its one-off mission provisions are added below.
-    const animalReserve=(actor.animals||[]).filter(a=>!a.missionId&&a!==companion).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species||a.type]?.food??.5),0);
+    const animalReserve=(Array.isArray(actor.animals)?actor.animals:[]).filter(a=>!a.missionId&&a!==companion).reduce((sum,a)=>sum+(ANIMAL_SPECIES[a.species||a.type]?.food??.5),0);
     // Expeditions cannot be used to solve an immediate structural stockout if
     // their absence would further weaken local maintenance production.
     // Defer new expeditions until the settlement is above its existing timber safety reserve.
@@ -1460,7 +1460,7 @@
       // and reservation for the whole mission. Never return rewards with a missing,
       // ambiguous, available, or differently-owned companion.
       if(m.animalId!=null){
-        const animalMatches=(actor.animals||[]).filter(animal=>animal&&
+        const animalMatches=(Array.isArray(actor.animals)?actor.animals:[]).filter(animal=>animal&&
           [animal.id,animal.animalId].some(identity=>identity!=null&&String(identity).trim()!==''&&String(identity)===String(m.animalId)));
         const assignedAnimal=animalMatches.length===1?animalMatches[0]:null;
         const validAnimal=!!assignedAnimal&&!assignedAnimal.identityConflict&&
