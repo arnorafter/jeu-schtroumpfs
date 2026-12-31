@@ -5880,3 +5880,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** delta **+0** ; le classeur de suivi n'est pas modifié et aucun pourcentage n'est revendiqué. La fonctionnalité est développée et testée, mais la tâche de croissance/recrutement ne sera déclarée terminée qu'après réconciliation de son statut source et validation de la campagne longue.
 - **Périmètre :** Bloc 1 uniquement. Bloc 2 non commencé. Aucune dépense, facturation ou modification des paramètres de paiement.
 - **Prochaine action :** intégrer les arrivées périodiques à une campagne longue comparative des trois factions, en vérifiant capacité, logements, stocks, fatigue et absence de population sans place.
+
+
+### V495 — campagne autonome de 600 mois sur les trois factions · validation complémentaire
+
+- Ajout d'un scénario dans `monthly_population_growth.test.js` : 600 mois exécutés pour chacune des factions bleue, noire et filles, avec allocation IA réelle et moteur économique mensuel avant le traitement de l'arrivée.
+- Avec 15 habitants au départ et une capacité d'habitat de 26 places, les trois factions atteignent exactement 25 habitants après dix arrivées périodiques ; aucune ne dépasse la capacité de logement ou la limite de 25. Aucun habitant n'est laissé sans place.
+- Commit du scénario : `4018b7aff788bccc979322839067060a8da4e851`.
+- CI finale : run #52931005163, job #163873543246, SUCCESS sur le SHA exact ; **658/658 tests PASS**, 0 échec. Les tests ciblés du workflow sont également PASS (11/11).
+- Cette simulation valide la cadence et l'intégration mensuelle sur 1 800 mois-faction cumulés. Elle utilise des logements disponibles dès le départ ; elle ne remplace donc pas encore une campagne de croissance qui doit construire les maisons au fur et à mesure et vérifier la soutenabilité complète des stocks.
+- Progression officielle inchangée : delta +0 ; aucune tâche du classeur n'est déclarée terminée sur la seule base de ce test.
