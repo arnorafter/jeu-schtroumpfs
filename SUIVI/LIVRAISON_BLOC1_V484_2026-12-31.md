@@ -1,0 +1,34 @@
+# Livraison Bloc 1 — V484 — normalisation commune des quantités de bâtiments
+
+Date : 31 décembre 2026
+
+## État initial
+V483 a été validée sur le SHA `0ca23ec7aab2cccf241bff23be0c8775afa1db76` : suite complète 629/629 et régressions affectations/repos 403/403, zéro échec et zéro test ignoré. Les journaux confirment le checkout du SHA exact.
+
+## Travail
+Le moteur avait trois variantes équivalentes de la normalisation des bâtiments : dans l'entretien, les effets mensuels et l'initialisation des conditions. Elles ont été remplacées par un helper commun `buildingCount()` : conversion numérique, rejet des valeurs non finies, borne basse zéro, plancher pour obtenir un nombre entier de constructions.
+
+## Tests ajoutés
+- Toutes les catégories : maisons, jardin, cuisine, entrepôt, atelier, infirmerie et guet.
+- Vérification dans les trois factions.
+- Valeurs fractionnaires : entretien attendu bois 0,68 et fibres 0,05.
+- Valeurs invalides négatives et non finies : aucun coût.
+- Chaînes numériques : entretien attendu bois 0,88 et fibres 0,09.
+
+## Commits
+- Contrat multi-faction : `ccf6829f6395e68c0e2c7bee77cec116a9c45852`
+- Helper commun moteur : `29396db50c02128e31a1d6dfa9fe4e4ac09a69d0`
+- Contrat de chaînes numériques : `27991eac0ee40b2734328fcd637d44b7b41759f8`
+- Correction de l'attente arithmétique : `d510a92a39d2ad61229b62cb75a759ab4c97bbeb`
+
+## Validation CI — EN ATTENTE
+SHA exact soumis : `d510a92a39d2ad61229b62cb75a759ab4c97bbeb`.
+- Suite complète #52878209688 : queued au dernier contrôle.
+- Régressions affectations/repos #52878209683 : in_progress au dernier contrôle.
+Les journaux ne sont pas encore disponibles ; aucune réussite V484 n'est revendiquée. Le clone local n'est pas utilisé comme preuve de test.
+
+## Progression
+Delta officiel : +0. Aucun pourcentage augmenté. Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense ni modification de facturation.
+
+## Prochaine action
+Récupérer les statuts et journaux finaux des deux workflows sur le SHA exact. Puis reprendre la priorité du référentiel : vérifier l'imputation des charges de bâtiments dans le cycle mensuel et l'absence de double débit.
