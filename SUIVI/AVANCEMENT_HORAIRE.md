@@ -5794,3 +5794,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** delta **+0** ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochaine action :** contrôler les jobs et logs de la suite complète et des régressions sur les SHA exacts, corriger tout échec puis relancer.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+### V491 — correction du test de contrat et relance CI · 31 décembre 2026
+
+- **Premier résultat suite complète :** run #52924879440 sur SHA `507dc7623bf29970dd33991da72944de0fe95c0d`, FAILURE : 641/642 tests passés. Les deux tests moteur de registre malformé (helpers et annulation de mission IA) ont réussi. L'unique échec venait du test statique du handler joueur : la chaîne de recherche du séparateur de fonction contenait un échappement de saut de ligne incorrect, et non d'un défaut applicatif.
+- **Correction du test :** commit `fa33a106317e19aeca31986a7985b701b1b880d6`, le test recherche désormais le vrai saut de ligne avant la fonction suivante.
+- **Nouvelle validation :** suite complète run #52924953908 sur le SHA exact `fa33a106317e19aeca31986a7985b701b1b880d6`, statut `in_progress` au moment de cette entrée. Ne pas déclarer la suite validée avant lecture du log final.
+- **Régressions moteur/interface :** workflows #52924860037 (provisions animaux), #52924860109 (identité mensuelle), #52924859994 (recherche active), #52924860004 (affectations/repos), #52924860055 (identité animale), #52924868266 (affectations/repos), #52924868295 (suite complète), #52924868250 (provisions animaux), #52924868232 (recherche active) ont tous des jobs SUCCESS. Le log du run complet #52924868295 sur le SHA interface `678f9f5e3c9506e3599d3f75f5de373e540c14b5` confirme 639/639 tests passés ; le test V491 ajouté ensuite n'était pas encore présent sur ce SHA.
+- **Progression officielle :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochaine action :** contrôler le run complet #52924953908 sur le SHA corrigé, consulter son log et vérifier les régressions correspondantes avant validation.
