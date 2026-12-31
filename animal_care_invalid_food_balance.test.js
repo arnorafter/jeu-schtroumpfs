@@ -21,3 +21,22 @@ test('animal care keeps valid fractional food balances and species costs unchang
   assert.equal(actor.animals[0].trust,52);
   assert.equal(actor.animals[0].health,81);
 });
+
+
+test('animal care safely ignores a malformed saved animal registry without debiting village food',()=>{
+ for(const animals of [{not:'an animal array'},'legacy-corrupt-registry',42]){
+  const actor={food:1.25,animals};
+  const result=E.careAnimals(actor);
+  assert.deepEqual(result,{fed:0,shortage:0,cost:0,available:0});
+  assert.equal(actor.food,1.25,'invalid registry cannot consume village food');
+  assert.equal(actor.animals,animals,'care does not silently rewrite the saved registry');
+ }
+});
+
+test('animal care treats a missing animal registry as an empty village roster',()=>{
+ const actor={food:0.75};
+ const result=E.careAnimals(actor);
+ assert.deepEqual(result,{fed:0,shortage:0,cost:0,available:0});
+ assert.equal(actor.food,0.75);
+ assert.equal(Object.hasOwn(actor,'animals'),false);
+});
