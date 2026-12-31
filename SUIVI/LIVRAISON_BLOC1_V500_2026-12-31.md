@@ -1,0 +1,24 @@
+# Livraison Bloc 1 — V500 — validation stricte des entrées démographiques
+
+Date : 31 décembre 2026.
+
+## Référence V499
+- Workflow #594 : SUCCESS ; tests ciblés IA 11/11 PASS ; suite complète 665/665 PASS.
+- Commit testé : `139ee94546291a46982d46a8c7f552c7050fd34c`.
+
+## Travail V500
+- Correction dans `engine.js` : `processPopulationGrowth` accepte un nombre entier sûr ou une chaîne ne contenant que des chiffres (espaces extérieurs tolérés). Les booléens, tableaux, objets, null, chaînes décimales et chaînes avec signe ne sont plus acceptés par coercition implicite.
+- Tests mis à jour dans `population_growth_month_validation.test.js` : vérification des valeurs rejetées et conservation du comportement de la chaîne numérique valide.
+- Commit moteur : `8d68233827bbb1486070b7f89dc1df35f7fe7b60`.
+- Commit tests : `60ec8ab1226244cfee6fd75533b2233114e1260b`.
+- Workflow complet #596, run `52957935552`, lancé sur le commit test `60ec8ab1226244cfee6fd75533b2233114e1260b`. Statut lors de la rédaction : IN_PROGRESS. Résultat non revendiqué.
+- Workflow mis à jour pour afficher l'inventaire exact des fichiers de test exécutés (commit `4bec142b1ff01a4d7b24539aef28fcf7f5172ff7`).
+
+## Périmètre
+- Aucun changement des coûts, rendements, coefficients, délais ou seuils de jeu.
+- Progression officielle inchangée ; Bloc 2 non commencé.
+- Aucune dépense ou activation de facturation.
+
+Prochaine action : vérifier les logs et la conclusion du workflow #596, puis corriger et relancer si nécessaire.
+
+Workflow : https://github.com/arnorafter/jeu-schtroumpfs/actions/runs/52957935552
