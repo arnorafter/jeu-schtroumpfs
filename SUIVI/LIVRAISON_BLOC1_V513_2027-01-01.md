@@ -19,9 +19,9 @@ Le test ne modifie aucune règle du moteur, aucun coefficient et aucune donnée 
 
 ## Validation
 
-- Aucun test local n'est revendiqué.
-- La recherche des exécutions GitHub Actions par SHA exact n'a pas encore retourné de run associé à ce commit au moment du relevé.
-- Aucun PASS V513 n'est revendiqué. La validation CI doit être confirmée sur le SHA exact avant de considérer ce test comme validé.
+- Aucun test local n'est revendiqué ; validation effectuée sur GitHub Actions.
+- Sur le SHA exact `37a29260418455b7da7ff36df3dd6e2d6619e4a2` : suite complète #53145226790 **SUCCESS**, régressions Bloc 1 #53145226757 **SUCCESS**, identité mensuelle #53145226716 **SUCCESS**, provisions animales #53145226767 **SUCCESS**.
+- Les quatre runs ont checkouté le SHA exact ; Node.js 22 et les étapes de test sont terminés en succès. Le job complet confirme l'exécution de tous les fichiers de test.
 
 ## Contrôle précédent V512
 
