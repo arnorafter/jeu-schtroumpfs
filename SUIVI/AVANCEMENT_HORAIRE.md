@@ -6269,3 +6269,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 
 
 - **Complément V516 — relevé ultérieur :** sur le SHA final `f78f64467510aab4a4701998f1926f940a97d488`, provisions animales #53173279614 SUCCESS, régressions affectations/repos #53173279702 SUCCESS et identité mensuelle #53173279589 SUCCESS. La suite complète #53173279555 reste `in_progress` ; l'étape « Run every repository test file » est toujours en cours. Aucun PASS de suite complète n'est donc revendiqué à cette heure.
+
+
+## Complément V516 — validation finale confirmée, 1er janvier 2027, 20h22 (Europe/Paris)
+
+- Vérification fraîche de GitHub Actions : les quatre workflows du SHA exact `f78f64467510aab4a4701998f1926f940a97d488` sont maintenant terminés avec conclusion SUCCESS : suite complète #53173279555, provisions animaux #53173279614, régressions affectations/repos #53173279702 et identité mensuelle #53173279589.
+- Les métadonnées des runs confirment tous la branche `develop/bloc1-v136` et le même `head_sha`. La suite complète a terminé SUCCESS ; les journaux détaillés doivent être consultés avant de publier un nombre de tests ou un résultat TAP détaillé.
+- Le rapport V516 a été complété avec ces conclusions finales. Aucun nouveau code n'a été ajouté dans ce cycle de vérification.
+- Avancement métier inchangé : 82,02 %, 72 terminées, 2 en cours, 15 à faire sur 89. Aucun statut métier clôturé par la validation CI seule. Bloc 1 uniquement ; Bloc 2 non commencé.
+- Prochain travail : reprendre la réconciliation des provisions d'expédition au départ, à la prolongation, au cycle mensuel et au retour ; identifier les deux tâches métier en cours à partir du classeur source avant tout changement de statut.
+- Aucune dépense, activation de facturation ou modification des paramètres de paiement.
