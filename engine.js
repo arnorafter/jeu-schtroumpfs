@@ -1092,7 +1092,8 @@
       :Number(mission.totalProvisions);
     if(!Number.isFinite(animalLedger)||animalLedger<0||!Number.isFinite(teamLedger)||teamLedger<0||
        !Number.isFinite(totalLedger)||totalLedger<animalLedger||
-       (mission.totalProvisions!=null&&mission.provisions!=null&&Math.abs(totalLedger-(teamLedger+animalLedger))>0.01))
+       totalLedger+0.01<teamLedger+animalLedger||
+       (mission.totalProvisions!=null&&Math.abs(totalLedger-(teamLedger+animalLedger))>0.01))
       return {ok:false,reason:'invalid_provision_ledger'};
     const available=savedFood;
     if(available<cost)return {ok:false,reason:'insufficient_provisions',cost,available};
