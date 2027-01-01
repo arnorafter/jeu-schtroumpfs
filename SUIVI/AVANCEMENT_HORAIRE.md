@@ -1,3 +1,16 @@
+## V513 — compléter le contrat des durées d'extension animale · 1er janvier 2027
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`. Le rapport V512 et le journal ont été relus. `SUIVI/CONTINUITE.md` est toujours absent (404).
+- **Validation V512 actualisée :** sur le SHA exact `3bd72326a0e2621a31db976361728f7c4296ae69`, suite complète #53138549818 **SUCCESS**, provisions animales #53138549820 **SUCCESS**, identité mensuelle #53138549823 **SUCCESS**, régressions Bloc 1 #53138549836 **SUCCESS**. Jobs et étapes de checkout/Node/test terminés avec succès.
+- **Travail concret V513 :** ajout dans `animal_mission_lifecycle.test.js` d'un contrat complémentaire qui vérifie qu'une durée nulle ne modifie aucun registre et qu'une durée positive fractionnaire (0,1 mois) est arrondie à un mois pour le débit de provisions animales. Les assertions vérifient aussi le solde alimentaire et les agrégats de provisions.
+- **Commit :** test `37a29260418455b7da7ff36df3dd6e2d6619e4a2`. Fichier modifié : `animal_mission_lifecycle.test.js`.
+- **Tests V513 :** aucun test local revendiqué. La recherche GitHub Actions par SHA exact ne retourne pas encore de run push associé à `37a29260418455b7da7ff36df3dd6e2d6619e4a2` ; aucun résultat PASS n'est revendiqué pour V513. Le contrôle CI reste à effectuer dès qu'un run est visible.
+- **Avancement :** delta métier +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Bloc 1 seulement ; Bloc 2 non commencé.
+- **Prochain travail :** confirmer la CI sur le SHA V513 puis reprendre la réconciliation des provisions d'expédition au lancement, prolongation, cycle mensuel et retour, sans modifier les règles métier validées sans preuve.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V512 — rejeter les durées négatives de prolongation d'expédition · 1er janvier 2027
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136`; référentiel Bloc 1, rapport V511 et journal horaire relus. `SUIVI/CONTINUITE.md` absent (404).
