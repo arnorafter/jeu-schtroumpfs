@@ -1323,6 +1323,9 @@
     return [...out];
   }
   function planAIMission(actor,context={},random=Math.random){
+    // Reject corrupt persisted food balances before any AI planning mutation or debit.
+    if(actor?.food!=null&&(!Number.isFinite(Number(actor.food))||Number(actor.food)<0))
+      return {launched:false,reason:'invalid_food_balance'};
     normalizePersonIdentityConflicts(actor);
     initializeAIFaction(actor,context.seed||1,actor.aiIndex||0);
     if((actor.missions||[]).length||actor.missionCooldown>0)return {launched:false,reason:'busy_or_cooldown'};
