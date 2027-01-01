@@ -48,3 +48,14 @@ Bloc 1 uniquement ; Bloc 2 non commencé.
 Poursuivre la réconciliation économique des provisions d'expédition au départ, à la prolongation, au cycle mensuel et au retour. Identifier les deux tâches métier ouvertes dans le classeur source avant tout changement de statut.
 
 Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## Vérification CI complémentaire — 2 janvier 2027, 00h30
+
+Sur le SHA exact `0bd14c7f8d1982135232c2912cd0fbdd1b8ded68` :
+- Provisions animales #53216410339 : **SUCCESS**, 63 tests, 63 réussis, 0 échec. Le journal du job a été lu ; le test V517 est inclus dans la suite et les étapes checkout/Node/test sont réussies.
+- Identité mensuelle #53216410367 : **SUCCESS**.
+- Suite complète #53216410309 : encore `in_progress`.
+- Régressions affectations/repos #53216410354 : encore `in_progress`.
+
+Aucun succès final n'est revendiqué pour les deux derniers workflows tant qu'ils ne sont pas terminés. Le commit documentaire ne modifie pas le SHA applicatif testé.
