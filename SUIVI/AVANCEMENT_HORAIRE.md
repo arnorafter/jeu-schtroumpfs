@@ -6135,3 +6135,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Progression officielle :** delta **+0** ; correctif de robustesse et de compatibilité des sauvegardes, sans clôture d'une tâche métier du classeur. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochain travail :** poursuivre le rapprochement des écritures de mission et des stocks de nourriture au lancement, lors des prolongations météo/décisions, au retour et après sauvegarde/rechargement. L'audit V460 sur la priorité de ration en pénurie reste une décision de conception non tranchée : ne pas inventer de priorité.
 - **Coût :** aucune dépense, facturation ou modification des paramètres de paiement.
+
+
+## V506 — validation du solde alimentaire avant lancement d'expédition IA · 1er janvier 2027
+
+- **État initial :** branche `develop/bloc1-v136`, branche retrouvée et V505 relue. Référentiel Bloc 1 relu ; la ligne 96 (personnages, animaux et expéditions) reste une tâche transverse en cours. `SUIVI/CONTINUITE.md` absent.
+- **Défaut corrigé :** `planAIMission()` utilisait les tests de vérité `(actor.food||0)`. Une sauvegarde avec `Infinity` pouvait franchir les réserves alimentaires, et une valeur `NaN`/négative n'était pas signalée comme solde invalide.
+- **Correction moteur :** avant toute normalisation ou mutation de la faction, le lancement refuse un solde alimentaire explicite non fini ou négatif avec `{launched:false,reason:'invalid_food_balance'}`. Les valeurs absentes/nulles gardent le comportement antérieur ; les nombres et chaînes numériques valides restent acceptés.
+- **Test ajouté :** `animal_mission_lifecycle.test.js` couvre `Infinity`, `NaN` et `-1`, vérifie le motif de refus et l'absence de mutation du stock et de l'équipe.
+- **Commits :** test `e269067957f3631a30539d3d16c48ab035fd87bd` ; moteur `2b0183ba771052a3610e7937befff303f0a2fa26`.
+- **CI sur le SHA moteur exact `2b0183ba771052a3610e7937befff303f0a2fa26` :** provisions animaux #53107738282 SUCCESS ; identité animale #53107738322 SUCCESS ; validation recherche active #53107738301 SUCCESS. Suite complète #53107738330 et régressions Bloc 1 #53107738310 encore en cours au moment de cette entrée. Le run mensuel #53107738367 est également en cours. Aucun succès final n'est revendiqué pour les campagnes encore actives.
+- **Progression :** delta officiel du noyau métier +0. Cette correction améliore la sûreté du moteur mais ne clôt pas une des 89 tâches métier ni la tâche transverse entière de la ligne 96 ; le score source reste 80,90 %. Pas d'augmentation artificielle.
+- **Fichiers modifiés :** `engine.js`, `animal_mission_lifecycle.test.js`, présent journal et rapport V506.
+- **Prochain travail :** achever le rapprochement complet des provisions et des écritures de missions (lancement, prolongation, retour et cycle mensuel) ; ne pas changer les coefficients/règles de rationnement sans arbitrage.
+- **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, activation de facturation ou modification des paramètres de paiement.
