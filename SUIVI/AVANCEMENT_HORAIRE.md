@@ -1,3 +1,15 @@
+## V509 — diagnostic CI V508 et retour à corriger · 1er janvier 2027
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`. Référentiel V507, rapport V508 et journal horaire relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Contrôle CI demandé par V508 :** run complet #53113402302 terminé **FAILURE** sur le SHA exact `60584cdd8b3f9273191c0a7f5dce8a1da7236801`. Checkout exact et Node.js 22 réussis ; 676 tests exécutés, 672 passés, 4 échoués. Échecs identifiés : `animal_mission_lifecycle.test.js:611` (prolongation d'expédition), `animal_mission_provision_identity_guard.test.js:33` (compagnon historique), `:79` (solde nourriture historique), `:122` (compatibilité durée numérique/texte). Les workflows mensuel #53113402238, provisions #53113402274 et régressions #53113402248 ont également conclu FAILURE sur ce SHA.
+- **Diagnostic :** la nouvelle validation stricte de V508 refuse des registres historiques incomplets/incompatibles avec le contrat de compatibilité antérieur. Le test ajouté isolément n'a pas suffi à préserver les chemins historiques. Le résultat V508 ne peut donc pas être considéré comme validé sans régression.
+- **Fichiers modifiés dans ce cycle :** aucun fichier moteur/test modifié ; aucune correction ou relance réussie revendiquée. Le journal et le présent rapport documentent le résultat CI observé.
+- **Progression :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochaine action impérative :** restaurer la compatibilité des registres historiques sans accepter un total explicitement contradictoire lorsqu'il est complet et fiable ; ajouter des tests de migration/registre partiel pour les quatre cas, puis relancer les quatre workflows et la suite complète sur le nouveau SHA exact.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V508 — rejet des totaux de provisions d'expédition incohérents · 1er janvier 2027
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136`. Référentiel Bloc 1 V507, rapport V507, journal horaire et workflow `.github/workflows/bloc1-regressions.yml` relus. `SUIVI/CONTINUITE.md` absent (404).
