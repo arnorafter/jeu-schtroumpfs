@@ -1,4 +1,17 @@
 
+## V505 — contrat de charges discrètes d'entretien des bâtiments · 1er janvier 2027
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, HEAD avant cette livraison V504 suivi documentaire ; référentiel Bloc 1 et rapport V504 relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Travail concret :** ajout de `building_maintenance_discrete_counts.test.js`. Le test verrouille le contrat déjà implémenté par `buildingCount()` : seuls les nombres entiers non négatifs et finis de bâtiments génèrent des charges ; les valeurs numériques textuelles sont converties, les fractions sont tronquées, les valeurs négatives/non finies/non numériques donnent zéro. Il vérifie aussi que le calcul ne réécrit pas les quantités sauvegardées.
+- **Intégration CI :** ajout du chemin du nouveau test à `.github/workflows/bloc1-regressions.yml`. Commits : test `de286c1d89ce3c14b185aeb483cee8711b71b426`, workflow `1694e0b21ecb8576821baab872b92f8cf8831f1a`.
+- **Tests GitHub Actions :** push du commit workflow `1694e0b21ecb8576821baab872b92f8cf8831f1a` a déclenché suite complète #53107281487 et régressions Bloc 1 #53107281501. Au moment de cette entrée, les deux runs ont checkouté le SHA exact ; jobs encore en cours. Aucun succès final n'est revendiqué avant lecture des conclusions et journaux.
+- **Progression :** delta +0 ; test de contrat/robustesse, sans clôture d'une tâche métier du classeur. Bloc 1 uniquement, Bloc 2 non commencé. Aucune règle économique, aucun coefficient et aucune dépense/facturation modifiés.
+- **Fichiers modifiés :** `building_maintenance_discrete_counts.test.js`, `.github/workflows/bloc1-regressions.yml`, présent journal.
+- **Prochain travail :** après validation CI, reprendre le rapprochement des provisions d'expédition au lancement, prolongation, retour et cycle mensuel ; vérifier séparément l'entretien des bâtiments dans le cycle mensuel.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V504 — ignorer les entrées animales historiques malformées pendant les soins · 1er janvier 2027
 
 - **État initial vérifié :** branche `develop/bloc1-v136`, HEAD `e63e79eb854491b4428193cd93017f5a6715f115`. Référentiel Bloc 1 et livraison V503 relus. `SUIVI/CONTINUITE.md` absent (404).
