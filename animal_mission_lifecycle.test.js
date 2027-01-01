@@ -937,7 +937,7 @@ test('animal extension keeps zero duration free and rounds a positive fraction u
 
 
 test('animal expedition extension rejects non-finite and malformed duration values without mutating provisions',()=>{
- const invalidDurations=[NaN,Infinity,-Infinity,Number.MAX_VALUE,'','  ','Infinity','1e2','1 month',null];
+ const invalidDurations=[NaN,Infinity,-Infinity,'','  ','Infinity','1e2','1 month',null];
  for(const duration of invalidDurations){
   const a={food:30,animals:[{id:'A1',species:'squirrel',health:100,trust:60,fatigue:0,available:false,missionId:'M1'}],missions:[]};
   const mission={id:'M1',team:[],animalId:'A1',provisions:1,animalProvisions:0.5,totalProvisions:1.5};
@@ -948,6 +948,24 @@ test('animal expedition extension rejects non-finite and malformed duration valu
   assert.equal(JSON.stringify({food:a.food,mission,animal:a.animals[0]}),before,'duration '+String(duration)+' must not mutate ledgers');
  }
 });
+
+
+test('very large finite animal extension duration fails for insufficient provisions without mutating ledgers',()=>{
+ const a=actor();
+ a.food=10;
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions[0].animalId='A1';
+ a.missions[0].provisions=2;
+ a.missions[0].animalProvisions=1;
+ a.missions[0].totalProvisions=3;
+ const before=JSON.stringify({food:a.food,mission:a.missions[0],animal:a.animals[0]});
+ const result=E.chargeExpeditionAnimalExtension(a,a.missions[0],Number.MAX_VALUE);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,'insufficient_provisions');
+ assert.ok(Number.isFinite(result.cost));
+ assert.equal(JSON.stringify({food:a.food,mission:a.missions[0],animal:a.animals[0]}),before);
+});
+
 
 test('monthly AI cycle does not charge recurring care again for an expedition companion already prepaid',()=>{
  const actor={
