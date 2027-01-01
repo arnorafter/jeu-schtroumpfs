@@ -866,3 +866,22 @@ test('expedition extension reconstructs a missing legacy total from provision co
  assert.equal(a.missions[0].animalProvisions,1.5);
  assert.equal(a.missions[0].totalProvisions,3.5);
 });
+
+test('AI expedition launch rejects non-finite or negative food balances without mutating the village',()=>{
+ const makeActor=food=>({
+  faction:'blue',aiIndex:0,pop:10,food,wood:100,fibres:100,health:100,
+  people:Array.from({length:10},(_,i)=>({id:'AI-FOOD-'+i,job:'rest',fatigue:0,health:100,skill:1})),
+  animals:[],knownNodes:['village','clearing'],
+  routeGraph:{village:[{to:'meadow',distance:0.1,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:0.1,terrain:'meadow',quality:1}]},
+  localNodes:{meadow:{id:'meadow',res:'wood',stock:20,discovered:false},clearing:{id:'clearing',res:'food',stock:20,discovered:true}}
+ });
+ for(const food of [Infinity,NaN,-1]){
+  const actor=makeActor(food);
+  const peopleBefore=JSON.stringify(actor.people);
+  const result=E.planAIMission(actor,{seed:1,season:'spring',weather:'calm',monthIndex:0},()=>0);
+  assert.deepEqual(result,{launched:false,reason:'invalid_food_balance'});
+  assert.equal(actor.food,food);
+  assert.equal(actor.missions?.length||0,0);
+  assert.equal(JSON.stringify(actor.people),peopleBefore);
+ }
+});
