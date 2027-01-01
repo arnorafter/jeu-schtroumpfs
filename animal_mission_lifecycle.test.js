@@ -912,3 +912,25 @@ test('animal extension rejects a total provision ledger that omits team provisio
  assert.equal(result.reason,'invalid_provision_ledger');
  assert.equal(JSON.stringify({food:a.food,mission}),before,'corrupt ledgers must not debit food or mutate totals');
 });
+
+
+test('animal extension keeps zero duration free and rounds a positive fraction up to one month',()=>{
+ const a=actor();
+ a.food=10;
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions[0].animalId='A1';
+ a.missions[0].provisions=2;
+ a.missions[0].animalProvisions=1;
+ a.missions[0].totalProvisions=3;
+ const before=JSON.stringify({food:a.food,mission:a.missions[0]});
+ const zero=E.chargeExpeditionAnimalExtension(a,a.missions[0],0);
+ assert.deepEqual(zero,{ok:true,cost:0});
+ assert.equal(JSON.stringify({food:a.food,mission:a.missions[0]}),before,
+  'zero duration must remain a no-op');
+ const fractional=E.chargeExpeditionAnimalExtension(a,a.missions[0],0.1);
+ assert.equal(fractional.ok,true);
+ assert.equal(fractional.cost,0.5,'positive fractions round up to one month of companion food');
+ assert.equal(a.food,9.5);
+ assert.equal(a.missions[0].animalProvisions,1.5);
+ assert.equal(a.missions[0].totalProvisions,3.5);
+});
