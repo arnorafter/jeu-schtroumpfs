@@ -61,3 +61,16 @@ Les quatre workflows déclenchés sur le commit final de test `f78f64467510aab4a
 Le SHA vérifié est identique pour les quatre exécutions : `f78f64467510aab4a4701998f1926f940a97d488`. Les jobs et étapes ont été relus via l'API GitHub Actions. Aucun échec restant sur ce SHA.
 
 Cette validation confirme le garde-fou et le test V516, mais ne clôture pas à elle seule une tâche métier du classeur. Avancement strict inchangé : **82,02 % — 72 terminées, 2 en cours, 15 à faire sur 89**. Prochaine priorité inchangée : réconciliation métier complète des provisions au départ, à la prolongation, au cycle mensuel et au retour.
+
+
+## Complément de validation finale — 1er janvier 2027, 20h22 (Europe/Paris)
+
+Les quatre workflows sont désormais terminés avec conclusion **SUCCESS** sur le SHA exact `f78f64467510aab4a4701998f1926f940a97d488`, branche `develop/bloc1-v136` :
+- Suite complète #53173279555 : SUCCESS.
+- Provisions animaux #53173279614 : SUCCESS.
+- Régressions affectations/repos #53173279702 : SUCCESS.
+- Identité mensuelle #53173279589 : SUCCESS.
+
+La suite complète, encore en cours dans le complément précédent, est maintenant confirmée terminée avec succès. Les métadonnées des runs ont été relues. Aucun nombre de tests TAP supplémentaire n'est avancé dans ce complément sans lecture des journaux détaillés.
+
+Aucun nouveau fichier de code/test n'a été modifié dans ce cycle de vérification. La validation CI ne clôture pas à elle seule une tâche métier : progression inchangée à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Bloc 1 uniquement ; Bloc 2 non commencé. Prochaine priorité : réconciliation complète des provisions au lancement, prolongation, cycle mensuel et retour, puis rapprochement des deux tâches métier en cours avec le classeur source. Aucune dépense ni modification de facturation.
