@@ -1063,8 +1063,8 @@
   function chargeExpeditionAnimalExtension(actor,mission,months=1){
     const rawDuration=typeof months==='number'?months:
       (typeof months==='string'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(months.trim())?Number(months.trim()):NaN);
-    if(!Number.isFinite(rawDuration))return {ok:false,reason:'invalid_duration'};
-    const duration=Math.max(0,Math.ceil(rawDuration));
+    if(!Number.isFinite(rawDuration)||rawDuration<0)return {ok:false,reason:'invalid_duration'};
+    const duration=Math.ceil(rawDuration);
     if(!duration||mission?.animalId==null)return {ok:true,cost:0};
     const companions=(Array.isArray(actor.animals)?actor.animals:[]).filter(animal=>
       animal&&[animal.id,animal.animalId].some(id=>id!=null&&String(id).trim()!==''&&String(id)===String(mission.animalId)));
