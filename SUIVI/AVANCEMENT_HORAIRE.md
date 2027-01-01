@@ -6191,3 +6191,16 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 
 
 - **Complément de validation V506 :** six campagnes terminées SUCCESS sur le SHA moteur exact `2b0183ba771052a3610e7937befff303f0a2fa26` : suite complète #53107738330 **675/675**, régressions Bloc 1 #53107738310 **418/418**, provisions animaux #53107738282 **56/56**, identité animale #53107738322 **26/26**, recherche active #53107738301 **26/26**, identité mensuelle #53107738367 **88/88** ; zéro échec dans chaque campagne. Journaux TAP consultés.
+
+
+## V511 — validation CI finale de V510 · 1er janvier 2027
+
+- **État vérifié :** branche de travail publiée `develop/bloc1-v136`. Référentiel Bloc 1 et rapports V509/V510 relus. `SUIVI/CONTINUITE.md` n'existe toujours pas dans le dépôt.
+- **Commit moteur validé :** `dada5ce1a38b35fab1b1267187b4de67b14b713d`, correctif de compatibilité des registres partiels de provisions d'expédition dans `engine.js`.
+- **Suite complète :** run #53131800683, commit exact confirmé par l'API GitHub, statut final SUCCESS ; checkout exact et job Node.js 22 SUCCESS ; journal TAP relu : **676 tests, 676 PASS, 0 FAIL, 0 annulé, 0 ignoré**.
+- **Workflows ciblés sur le même SHA exact :** #53131800735 provisions animaux SUCCESS ; #53131800762 identité mensuelle SUCCESS ; #53131800801 identité animale SUCCESS ; #53131801080 recherche active SUCCESS ; #53131801104 affectations/repos SUCCESS. Tous les jobs et toutes les étapes sont SUCCESS. Journaux du run complet consultés, y compris le récapitulatif TAP.
+- **Travail de ce cycle :** validation finale des régressions V508/V509 après le correctif V510 ; rapport de livraison V511 ajouté. Aucun nouveau changement moteur/test n'a été nécessaire dans ce cycle.
+- **Fichiers modifiés dans ce cycle :** `SUIVI/LIVRAISON_BLOC1_V511_2027-01-01.md` et présent journal. Le moteur `engine.js` demeure celui du commit V510 ci-dessus.
+- **Avancement métier :** delta +0 ; score maintenu à **82,02 %** (72 terminées, 2 en cours, 15 à faire sur 89). La validation d'une correction de compatibilité ne clôture pas une tâche métier supplémentaire. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** rapprochement comptable des provisions d'expédition sur les cycles complets — lancement, prolongation, consommation mensuelle et retour — pour joueur et IA, en recherchant les doubles débits et en préservant les coefficients gelés.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
