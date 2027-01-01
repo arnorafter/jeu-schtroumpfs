@@ -26,7 +26,7 @@ Les workflows push déclenchés sur le SHA exact du test `3bd72326a0e2621a31db97
 - identité mensuelle #53138549823 ;
 - régressions Bloc 1 #53138549836.
 
-Au moment de la rédaction, ces quatre runs sont en état `queued`. Aucun résultat de test final n'est revendiqué. La suite ciblée provisions sur le commit moteur `722d5aa33be018db193ff1e788c3218998d3c2d9` (run #53138545742) est terminée en SUCCESS ; les autres workflows de ce SHA restent en cours ou en attente.
+Résultat actualisé : provisions animales #53138549820, identité mensuelle #53138549823 et régressions Bloc 1 #53138549836 sont terminés en SUCCESS sur le SHA exact du test. La suite complète #53138549818 a checkouté le même SHA, Node.js 22 et le test de sauvetage ciblé ont réussi ; l'exécution de tous les fichiers de test est encore `in_progress`. Aucun succès global n'est revendiqué tant que ce run n'est pas terminé.
 
 ## Avancement
 
