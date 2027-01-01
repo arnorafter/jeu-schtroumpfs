@@ -1109,8 +1109,13 @@
     const animals=Array.isArray(actor.animals)?actor.animals:[]; let fed=0,shortage=0,cost=0;
     const identityCounts=new Map();
     const identityKeys=animal=>[...new Set([animal?.id,animal?.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String))];
-    animals.forEach(animal=>identityKeys(animal).forEach(id=>identityCounts.set(id,(identityCounts.get(id)||0)+1)));
+    animals.forEach(animal=>{
+      if(!animal||typeof animal!=='object')return;
+      identityKeys(animal).forEach(id=>identityCounts.set(id,(identityCounts.get(id)||0)+1));
+    });
     animals.forEach(a=>{
+      // Ignore malformed legacy slots without preventing care for valid companions.
+      if(!a||typeof a!=='object')return;
       const keys=identityKeys(a);
       if(keys.some(id=>identityCounts.get(id)>1)){a.identityConflict=true;a.available=false;return;}
       if(a.identityConflict===true)a.identityConflict=false;
@@ -1126,7 +1131,7 @@
       else {shortage++;a.trust=clamp((a.trust??50)-6,0,100);a.health=clamp((a.health??100)-3,0,100);a.fatigue=clamp((a.fatigue||0)+5,0,100);}
       a.available=a.health>=35&&a.trust>=25&&a.fatigue<85;
     });
-    return {fed,shortage,cost:Number(cost.toFixed(2)),available:animals.filter(a=>a.available&&!a.missionId).length};
+    return {fed,shortage,cost:Number(cost.toFixed(2)),available:animals.filter(a=>a&&typeof a==='object'&&a.available&&!a.missionId).length};
   }
   function assignAnimalToMission(actor,animalId,missionId){
     if(animalId==null||String(animalId).trim()==='')return {ok:false,reason:'invalid_identity'};
