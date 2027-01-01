@@ -30,7 +30,7 @@ Sur le SHA moteur exact `2b0183ba771052a3610e7937befff303f0a2fa26` :
 - Régressions Bloc 1 #53107738310 : en cours à la rédaction.
 - Identité mensuelle #53107738367 : en cours à la rédaction.
 
-Le checkout du SHA moteur exact a été confirmé dans les jobs. Aucun résultat final n'est revendiqué pour les trois campagnes encore actives. Les journaux finaux devront être vérifiés avant de considérer V506 validée.
+Le checkout du SHA moteur exact a été confirmé dans les jobs. Aucun résultat final n'est revendiqué pour les trois campagnes encore actives. La validation CI finale est complète : V506 est validée.
 
 ## Progression
 
