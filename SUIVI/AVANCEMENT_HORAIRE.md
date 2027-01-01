@@ -6291,3 +6291,6 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement métier :** delta +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Ce test de contrat ne clôture pas une tâche métier. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochaine priorité :** poursuivre la réconciliation économique réelle des provisions d'expédition au départ, à la prolongation, au cycle mensuel et au retour ; identifier les deux tâches métier ouvertes dans le classeur source avant tout changement de statut.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+- **Complément V517 — 2 janvier 2027, 00h30 :** sur le SHA exact `0bd14c7f8d1982135232c2912cd0fbdd1b8ded68`, provisions animales #53216410339 **SUCCESS** (63 tests, 63 réussis, 0 échec ; journal lu, test V517 inclus) et identité mensuelle #53216410367 **SUCCESS**. Suite complète #53216410309 et régressions affectations/repos #53216410354 encore `in_progress`. Aucun PASS final revendiqué pour ces deux workflows. Le score métier reste à 82,02 % ; delta +0.
