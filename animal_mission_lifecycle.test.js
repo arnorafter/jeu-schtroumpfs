@@ -885,3 +885,14 @@ test('AI expedition launch rejects non-finite or negative food balances without 
   assert.equal(JSON.stringify(actor.people),peopleBefore);
  }
 });
+
+
+test('animal extension rejects a total provision ledger that omits team provisions',()=>{
+ const a={food:10,animals:[{id:'A1',species:'squirrel',health:100,trust:60,fatigue:0,available:false,missionId:'M1'}],missions:[]};
+ const mission={id:'M1',animalId:'A1',provisions:4,animalProvisions:1,totalProvisions:1};
+ const before=JSON.stringify({food:a.food,mission});
+ const result=E.chargeExpeditionAnimalExtension(a,mission,1);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,'invalid_provision_ledger');
+ assert.equal(JSON.stringify({food:a.food,mission}),before,'corrupt ledgers must not debit food or mutate totals');
+});
