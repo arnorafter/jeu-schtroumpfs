@@ -1,3 +1,16 @@
+## V510 — restaurer la compatibilité des registres partiels de provisions · 1er janvier 2027
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`. Référentiel Bloc 1, livraisons V508/V509 et journal horaire relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Correction moteur :** dans `chargeExpeditionAnimalExtension()`, l'égalité stricte entre `totalProvisions` et la somme équipe+animal n'est appliquée que lorsque les deux composantes sont explicitement présentes. Une composante équipe absente dans une ancienne sauvegarde est inconnue, pas un zéro certain. Les contrôles de validité numérique, non-négativité et couverture minimale des composantes connues restent actifs.
+- **Régressions ciblées concernées :** prolongation d'expédition avec compagnon (ancien test ligne 611) et compagnon historique avec total déjà renseigné. Les cas de solde alimentaire manquant et de durée décimale doivent encore être confirmés par exécution.
+- **Fichier moteur :** `engine.js`, commit `dada5ce1a38b35fab1b1267187b4de67b14b713d`. Rapport : `SUIVI/LIVRAISON_BLOC1_V510_2027-01-01.md`, commit documentaire `d9f3d2727c4e11d64bb6d6e9437a44407c6a175e`.
+- **Tests :** pas de tests locaux revendiqués. Recherche des runs GitHub Actions de type push sur le SHA moteur exact `dada5ce1a38b35fab1b1267187b4de67b14b713d` : aucun run retourné au moment de cette entrée. Aucun succès CI n'est revendiqué ; validation complète à obtenir.
+- **Avancement :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement, Bloc 2 non commencé.
+- **Prochain travail :** obtenir la suite complète sur le SHA V510, examiner les journaux, puis confirmer/corriger les deux cas restants (solde nourriture historique et durée numérique/chaîne).
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V509 — diagnostic CI V508 et retour à corriger · 1er janvier 2027
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136`. Référentiel V507, rapport V508 et journal horaire relus. `SUIVI/CONTINUITE.md` absent (404).
