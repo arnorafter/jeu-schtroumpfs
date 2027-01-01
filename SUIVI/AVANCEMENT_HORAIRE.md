@@ -1,3 +1,17 @@
+## V508 — rejet des totaux de provisions d'expédition incohérents · 1er janvier 2027
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`. Référentiel Bloc 1 V507, rapport V507, journal horaire et workflow `.github/workflows/bloc1-regressions.yml` relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Défaut corrigé :** `chargeExpeditionAnimalExtension()` pouvait accepter un total explicite égal aux seules provisions animales alors que des provisions d'équipe étaient également inscrites. Le contrôle vérifie désormais la somme complète (équipe + animal), avec tolérance de 0,01 pour le total explicite.
+- **Test ajouté :** `animal_mission_lifecycle.test.js` vérifie le rejet `invalid_provision_ledger` et l'absence de débit ou mutation en cas de total incohérent.
+- **Fichiers modifiés :** `engine.js`, `animal_mission_lifecycle.test.js`. Rapport : `SUIVI/LIVRAISON_BLOC1_V508_2027-01-01.md`.
+- **Commits :** moteur `d87517b747eff672ff92ffc1cead7753e48e531d` ; test `60584cdd8b3f9273191c0a7f5dce8a1da7236801`.
+- **CI :** suite complète #53113402302 sur SHA exact `60584cdd8b3f9273191c0a7f5dce8a1da7236801`, état **queued** à la rédaction. Aucun résultat final ni succès revendiqué ; journaux à consulter après achèvement.
+- **Progression :** delta +0 ; correction de robustesse, aucune tâche métier clôturée. Pourcentages inchangés. Bloc 1 uniquement, Bloc 2 non commencé.
+- **Prochaine action :** vérifier la conclusion et les journaux du run #53113402302, puis poursuivre l'audit des écritures de provisions au lancement/prolongation/retour.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 
 ## V505 — contrat de charges discrètes d'entretien des bâtiments · 1er janvier 2027
 
