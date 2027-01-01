@@ -29,6 +29,7 @@ on:
       - 'village_place_comic.test.js'
       - 'sw.js'
       - 'animal_mission_lifecycle.test.js'
+      - 'building_maintenance_discrete_counts.test.js'
       - 'player_expedition_launch_contract.test.js'
       - 'player_expedition_production_wiring.test.js'
       - 'mission_economy_construction_integration.test.js'
