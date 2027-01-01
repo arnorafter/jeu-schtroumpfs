@@ -1,3 +1,16 @@
+## V512 — rejeter les durées négatives de prolongation d'expédition · 1er janvier 2027
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`; référentiel Bloc 1, rapport V511 et journal horaire relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Correction moteur :** `chargeExpeditionAnimalExtension()` rejette maintenant les durées non finies ou négatives avec `invalid_duration`. Les durées zéro restent sans débit ; les durées positives conservent l'arrondi au mois supérieur. Aucun coefficient ni coût animal modifié.
+- **Test ajouté :** `animal_mission_lifecycle.test.js` couvre `-1` et `"-0.5"`, et vérifie que le solde de nourriture et le registre de provisions restent inchangés.
+- **Commits :** moteur `722d5aa33be018db193ff1e788c3218998d3c2d9` ; test `3bd72326a0e2621a31db976361728f7c4296ae69`. Rapport : `SUIVI/LIVRAISON_BLOC1_V512_2027-01-01.md`.
+- **CI :** run provisions #53138545742 sur le SHA moteur terminé SUCCESS. Sur le SHA exact du test `3bd72326a0e2621a31db976361728f7c4296ae69`, suite complète #53138549818, provisions #53138549820, identité mensuelle #53138549823 et régressions Bloc 1 #53138549836 sont déclenchés et encore QUEUED au moment de cette entrée. Aucun succès global revendiqué.
+- **Avancement :** delta métier +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Bloc 1 seulement ; Bloc 2 non commencé.
+- **Prochain travail :** vérifier les quatre workflows et leurs journaux sur le SHA exact, corriger toute régression, puis poursuivre la réconciliation provisions départ/prolongation/mois/retour.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V510 — restaurer la compatibilité des registres partiels de provisions · 1er janvier 2027
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136`. Référentiel Bloc 1, livraisons V508/V509 et journal horaire relus. `SUIVI/CONTINUITE.md` absent (404).
