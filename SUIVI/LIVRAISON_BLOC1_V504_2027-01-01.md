@@ -37,7 +37,7 @@ Commit test : `082390daa27bf403476a886f6f890cc0bc018cc9`.
 
 - Le push du commit moteur `e3d91cc1f7ae6600eac466844f53063e0f1eec1d` a déclenché les workflows Bloc 1 (régressions, recherche active, provisions animales, identité mensuelle et suite complète). Au dernier contrôle, ces exécutions étaient encore en cours ; aucun résultat final n'est revendiqué.
 - Suite complète #53075767904 sur le SHA exact `082390daa27bf403476a886f6f890cc0bc018cc9` : **SUCCESS, 672/672, 0 échec**. Le journal confirme le fetch et le checkout de ce SHA, Node.js 22.24.0, et les compteurs TAP finaux. Le test ajouté V504 est inclus dans cette exécution.
-- Sur le commit moteur `e3d91cc1f7ae6600eac466844f53063e0f1eec1d`, les workflows ciblés sont également terminés avec succès : identité animale **26/26**, identité mensuelle **87/87**, provisions animales **55/55**, recherche active validée. Les workflows de régressions et suite complète de ce commit ont été remplacés dans la vérification finale par la suite complète sur le commit de test descendant.
+- Sur le commit moteur `e3d91cc1f7ae6600eac466844f53063e0f1eec1d`, les workflows ciblés sont également terminés avec succès : régressions Bloc 1 **417/417**, identité animale **26/26**, identité mensuelle **87/87**, provisions animales **55/55**, recherche active validée. Les workflows de régressions et suite complète de ce commit ont été remplacés dans la vérification finale par la suite complète sur le commit de test descendant.
 - Aucun test local n'est revendiqué ; validation effectuée sur GitHub Actions.
 
 ## Périmètre et progression
