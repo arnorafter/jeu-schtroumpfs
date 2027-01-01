@@ -6266,3 +6266,6 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement métier :** delta +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Aucun statut métier clôturé par ce garde-fou. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochain travail :** vérifier les conclusions et journaux des quatre workflows sur le SHA final `f78f64467510aab4a4701998f1926f940a97d488`, corriger toute régression, puis reprendre la réconciliation des provisions au lancement, prolongation, mois et retour.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+- **Complément V516 — relevé ultérieur :** sur le SHA final `f78f64467510aab4a4701998f1926f940a97d488`, provisions animales #53173279614 SUCCESS, régressions affectations/repos #53173279702 SUCCESS et identité mensuelle #53173279589 SUCCESS. La suite complète #53173279555 reste `in_progress` ; l'étape « Run every repository test file » est toujours en cours. Aucun PASS de suite complète n'est donc revendiqué à cette heure.
