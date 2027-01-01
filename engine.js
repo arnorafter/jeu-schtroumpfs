@@ -1079,6 +1079,9 @@
     if(mission.id==null||String(mission.id).trim()===''||String(companion.missionId)!==String(mission.id))
       return {ok:false,reason:'invalid_reservation'};
     const cost=animalMissionProvisionCost(companion,duration);
+    // A finite but astronomically large duration can still overflow when converted
+    // into a food cost. Reject it as malformed before touching any persisted ledger.
+    if(!Number.isFinite(cost)||cost<0)return {ok:false,reason:'invalid_duration'};
     const savedFood=Number(actor.food??0);
     if(!Number.isFinite(savedFood)||savedFood<0)return {ok:false,reason:'invalid_food_balance'};
     // Existing mission ledgers are persisted data: reject corrupt balances before
