@@ -937,7 +937,7 @@ test('animal extension keeps zero duration free and rounds a positive fraction u
 
 
 test('animal expedition extension rejects non-finite and malformed duration values without mutating provisions',()=>{
- const invalidDurations=[NaN,Infinity,-Infinity,'','  ','Infinity','1e2','1 month',null];
+ const invalidDurations=[NaN,Infinity,-Infinity,Number.MAX_VALUE,'','  ','Infinity','1e2','1 month',null];
  for(const duration of invalidDurations){
   const a={food:30,animals:[{id:'A1',species:'squirrel',health:100,trust:60,fatigue:0,available:false,missionId:'M1'}],missions:[]};
   const mission={id:'M1',team:[],animalId:'A1',provisions:1,animalProvisions:0.5,totalProvisions:1.5};
