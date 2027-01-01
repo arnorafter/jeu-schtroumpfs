@@ -6279,3 +6279,15 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Avancement métier inchangé : 82,02 %, 72 terminées, 2 en cours, 15 à faire sur 89. Aucun statut métier clôturé par la validation CI seule. Bloc 1 uniquement ; Bloc 2 non commencé.
 - Prochain travail : reprendre la réconciliation des provisions d'expédition au départ, à la prolongation, au cycle mensuel et au retour ; identifier les deux tâches métier en cours à partir du classeur source avant tout changement de statut.
 - Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V517 — contrat de disponibilité au retour d'une mission animale legacy · 2 janvier 2027, 00h28 (Europe/Paris)
+
+- **État initial :** branche publiée `develop/bloc1-v136`, HEAD avant livraison `82bd28243520f16ace82c751fad2fc211758f861`. Référentiel Bloc 1, rapport V516, journal horaire, moteur et tests de cycle animal relus. `SUIVI/CONTINUITE.md` absent.
+- **Travail concret :** ajout dans `animal_mission_lifecycle.test.js` d'un test de non-régression sur le chemin de récupération legacy `releaseMissionAnimal()`, lorsque la mission ne contient plus de pointeur `animalId` mais que le compagnon conserve `missionId`. Le test vérifie la libération, l'application de la fatigue de retour (+12), le recalcul de disponibilité (santé 80, confiance 60, fatigue finale 32 => disponible) et l'intégrité des réservations.
+- **Constat moteur :** le code actuel recalcule déjà correctement `animal.available` dans ce chemin ; la livraison V517 verrouille ce comportement contre une régression. Aucun changement de `engine.js`.
+- **Commit code/test :** `0bd14c7f8d1982135232c2912cd0fbdd1b8ded68`. Fichier modifié : `animal_mission_lifecycle.test.js`.
+- **CI :** quatre workflows déclenchés automatiquement sur le SHA exact V517 : provisions animales #53216410339, suite complète #53216410309, régressions affectations/repos #53216410354, identité mensuelle #53216410367. Au moment de ce relevé, les quatre sont `in_progress`. Aucun résultat PASS n'est revendiqué avant leur fin et la lecture des journaux.
+- **Avancement métier :** delta +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Ce test de contrat ne clôture pas une tâche métier. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochaine priorité :** poursuivre la réconciliation économique réelle des provisions d'expédition au départ, à la prolongation, au cycle mensuel et au retour ; identifier les deux tâches métier ouvertes dans le classeur source avant tout changement de statut.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
