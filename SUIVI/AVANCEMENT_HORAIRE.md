@@ -1,3 +1,18 @@
+
+## V504 — ignorer les entrées animales historiques malformées pendant les soins · 1er janvier 2027
+
+- **État initial vérifié :** branche `develop/bloc1-v136`, HEAD `e63e79eb854491b4428193cd93017f5a6715f115`. Référentiel Bloc 1 et livraison V503 relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Défaut reproduit par inspection :** `careAnimals()` parcourait directement le registre. Une entrée `null` ou primitive provoquait une exception malgré le contrat de tolérance aux anciennes sauvegardes malformées.
+- **Correction moteur :** ignorer les entrées non-objets lors du comptage d'identités et du soin ; les exclure aussi du décompte final des animaux disponibles. Les compagnons valides conservent leur ration et leurs effets de soin.
+- **Test ajouté :** `animal_care_invalid_condition_values.test.js` couvre un registre contenant `null`, une chaîne et un compagnon valide ; assertions sur l'absence de crash, le débit, les effets de soin et le décompte disponible.
+- **Commits :** moteur `e3d91cc1f7ae6600eac466844f53063e0f1eec1d` ; test `082390daa27bf403476a886f6f890cc0bc018cc9`. Rapport détaillé `SUIVI/LIVRAISON_BLOC1_V504_2027-01-01.md`.
+- **CI :** workflows Bloc 1 déclenchés par le push moteur ; suite complète #53075767904 déclenchée sur le SHA de test `082390daa27bf403476a886f6f890cc0bc018cc9`. Au moment de la rédaction, les campagnes pertinentes étaient queued/in_progress ; résultats finaux à confirmer, aucun succès anticipé.
+- **Progression :** delta +0 ; aucun pourcentage modifié. Bloc 1 uniquement, Bloc 2 non commencé. Aucune règle économique, coût, priorité de rationnement, dépense ou paramètre de facturation modifié.
+- **Prochain travail :** vérifier tous les résultats CI sur leurs SHA exacts, puis poursuivre l'audit des écritures de provisions au lancement/prolongation/retour et au cycle mensuel. Décision V460 sur la priorité en pénurie toujours réservée à un arbitrage métier.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V475 — contrat de sauvegarde/rechargement avant annulation d'un sauvetage IA · 30 décembre 2026
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136`. HEAD initial constaté dans l'historique : `2c51b8db7514cc7934d4970ac3c53fb7f326743c`, avec V474 déjà livré. Référentiel Bloc 1 et livraisons V471/V474 relus. `SUIVI/CONTINUITE.md` absent (404).
