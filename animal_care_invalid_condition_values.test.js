@@ -25,3 +25,15 @@ test('animal care clamps finite out-of-range persisted condition values',()=>{
   assert.equal(actor.animals[0].trust,0);
   assert.equal(actor.animals[0].fatigue,100);
 });
+
+test('animal care skips malformed legacy registry entries and still cares for valid companions',()=>{
+  const valid={id:'owl-after-malformed',species:'owl',health:90,trust:50,fatigue:10};
+  const actor={food:0.5,animals:[null,'malformed-entry',valid]};
+  const result=E.careAnimals(actor);
+  assert.deepEqual(result,{fed:1,shortage:0,cost:0.5,available:1});
+  assert.equal(actor.food,0);
+  assert.equal(valid.health,91);
+  assert.equal(valid.trust,52);
+  assert.equal(valid.fatigue,0);
+  assert.equal(valid.available,true);
+});
