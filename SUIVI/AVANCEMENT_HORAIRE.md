@@ -6149,3 +6149,6 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Fichiers modifiés :** `engine.js`, `animal_mission_lifecycle.test.js`, présent journal et rapport V506.
 - **Prochain travail :** achever le rapprochement complet des provisions et des écritures de missions (lancement, prolongation, retour et cycle mensuel) ; ne pas changer les coefficients/règles de rationnement sans arbitrage.
 - **Périmètre :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+- **Complément de validation V506 :** six campagnes terminées SUCCESS sur le SHA moteur exact `2b0183ba771052a3610e7937befff303f0a2fa26` : suite complète #53107738330 **675/675**, régressions Bloc 1 #53107738310 **418/418**, provisions animaux #53107738282 **56/56**, identité animale #53107738322 **26/26**, recherche active #53107738301 **26/26**, identité mensuelle #53107738367 **88/88** ; zéro échec dans chaque campagne. Journaux TAP consultés.
