@@ -189,6 +189,19 @@ test('mid-mission save preserves injury and exhausted companion until post-retur
 });
 
 
+test('legacy mission return restores animal availability after return fatigue',()=>{
+ const actor={
+  animals:[{id:'A-legacy',species:'squirrel',health:80,trust:60,fatigue:20,available:false,missionId:'M-legacy'}],
+  missions:[{id:'M-legacy',team:[],animalId:null}]
+ };
+ const released=E.releaseMissionAnimal(actor,'M-legacy');
+ assert.ok(released);
+ assert.equal(released.missionId,null);
+ assert.equal(released.fatigue,32);
+ assert.equal(released.available,true);
+ assert.deepEqual(E.auditWorkforceIntegrity(actor).issues,[]);
+});
+
 test('animal mission reservation accepts string form of a numeric saved identity',()=>{
  const a={animals:[{id:0,health:100,trust:60,fatigue:0,available:true,missionId:null}],missions:[{id:'M0',team:[],animalId:null}]};
  const assigned=E.assignAnimalToMission(a,'0','M0');
