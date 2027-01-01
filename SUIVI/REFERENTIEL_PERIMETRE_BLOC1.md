@@ -1,6 +1,6 @@
 # Référentiel de périmètre — Bloc 1 Personnages et économie
 
-Mise à jour : 24 décembre 2026 — cycle V277  
+Mise à jour : 1er janvier 2027 — cycle V507  
 Source de référence : classeur `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx`, onglet `Avancement détaillé` (440 lignes de tâches). Les numéros ci-dessous sont les numéros de ligne Excel, en-tête compris.
 
 ## Règle de classement
@@ -34,12 +34,12 @@ La phase 12 contient **5 tâches** dans le classeur actuel (3 terminées, 2 à f
 
 ## Décompte consolidé sans double comptage
 
-- Noyau métier strict V276 : **89 tâches** (71 terminées, 2 en cours, 16 à faire), score descriptif pondéré **80,90 %**.
+- Noyau métier strict V507 : **89 tâches** (72 terminées, 2 en cours, 15 à faire), score descriptif pondéré **82,02 %**. La tâche de la ligne Excel 341 (« Intégrer les besoins individuels, la fatigue, les compétences et les animaux dans la boucle ») est clôturée sur preuves d’intégration mensuelle et tests ciblés ; voir `SUIVI/LIVRAISON_BLOC1_V507_2027-01-01.md`.
 - Dépendances population/habitat et bâtiments V276 : **25 tâches** (21 terminées, 4 à faire), suivies à part.
 - Transverses développement V277 : **3 tâches en cours** à rattacher qualitativement (lignes 93, 95, 96), non ajoutées au 89.
 - Validation globale V277 : **2 tâches à faire** (lignes 80–81), suivies à part.
-- Aucun pourcentage officiel Bloc 1 recalculé dans ce cycle ; delta de clôture **+0**. Aucun statut du classeur n'a été modifié.
+- Pourcentage strict Bloc 1 recalculé : **82,02 %**, soit **+1,12 point** depuis 80,90 %. Une tâche métier clôturée ; aucune autre tâche ni statut transverse n’est modifié.
 
 ## Prochaine vérification
 
-Vérifier dans le moteur que les coûts d'animaux engagés en expédition et les charges d'exploitation des bâtiments sont effectivement imputés dans le cycle mensuel, puis produire un test ciblé avant toute clôture de tâche. Les règles et coefficients gelés restent inchangés.
+Poursuivre le rapprochement comptable des provisions d’expédition : débit initial, prolongations, retour et consommation mensuelle. La tâche d’intégration générale des besoins individuels, de la fatigue, des compétences et des animaux est clôturée ; ne pas la recompter. Les règles et coefficients gelés restent inchangés.
