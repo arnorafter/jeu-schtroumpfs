@@ -6230,3 +6230,14 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement métier :** delta +0 ; score maintenu à **82,02 %** (72 terminées, 2 en cours, 15 à faire sur 89). La validation d'une correction de compatibilité ne clôture pas une tâche métier supplémentaire. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochain travail :** rapprochement comptable des provisions d'expédition sur les cycles complets — lancement, prolongation, consommation mensuelle et retour — pour joueur et IA, en recherchant les doubles débits et en préservant les coefficients gelés.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## Relevé horaire — 1er janvier 2027, 15h23 (Europe/Paris)
+
+- **Cumul : 82,02 %** — référence inchangée : 72 terminées, 2 en cours, 15 à faire sur 89. Delta métier **+0** ; ajout d'un test de contrat, sans clôture de tâche métier.
+- **État du dépôt :** branche publiée `develop/bloc1-v136`. Rapport V513 et journal relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Travail concret V514 :** ajout dans `animal_mission_lifecycle.test.js` d'un test de rejet des durées malformées/non finies (NaN, ±Infinity, vide, espaces, notation exponentielle, texte non numérique, null). Chaque cas vérifie `invalid_duration` et l'absence de mutation du solde alimentaire et des registres animal/équipe/total.
+- **Commit code/test :** `0e0a731808150467787e960c999ae95e897014cd`. Rapport : [V514](LIVRAISON_BLOC1_V514_2027-01-01.md), commit documentaire `c97e6bed2c825138beb85b3d05f84981c062fcc6`.
+- **Tests :** pas de test local revendiqué. La recherche GitHub Actions associée au SHA V514 n'a retourné aucun run à 15h23 ; aucun succès CI revendiqué. La validation exacte reste à obtenir.
+- **Prochaine action :** obtenir CI sur le SHA V514, puis poursuivre la réconciliation des provisions au lancement, prolongation, cycle mensuel et retour. Bloc 2 reste fermé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
