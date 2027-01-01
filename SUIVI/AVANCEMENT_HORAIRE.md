@@ -6252,3 +6252,17 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - **Avancement métier :** delta +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Test d'intégration supplémentaire, sans clôture d'une tâche métier. Bloc 1 uniquement ; Bloc 2 non commencé.
 - **Prochaine action :** attendre et vérifier les conclusions/journaux de la suite complète et des régressions Bloc 1 sur le SHA exact V515, corriger toute régression, puis poursuivre le rapprochement des provisions au lancement, prolongation, mois et retour.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V516 — garde-fou des provisions animales sur durée extrême · 1er janvier 2027, 18h27 (Europe/Paris)
+
+- **État initial vérifié :** branche publiée `develop/bloc1-v136`, HEAD initial `449934a4e473c68a9b9acc842a96541bef0f2e90`. Référentiel Bloc 1 et livraisons V514/V515 relus. `SUIVI/CONTINUITE.md` absent (404).
+- **Travail code :** `engine.js` rejette maintenant un coût de prolongation animale non fini ou négatif avec `invalid_duration` avant tout débit ou mutation. Fichier modifié : `engine.js`; commit `c805388c9565ad61ca2bfc1159ff1afef1b06685`.
+- **Test :** `animal_mission_lifecycle.test.js` couvre une durée finie extrême et vérifie le refus pour provisions insuffisantes ainsi que l'absence de mutation de la nourriture, de l'animal et des registres. Commit test final : `f78f64467510aab4a4701998f1926f940a97d488`.
+- **Correction du test :** le premier test ajouté dans `a83c48d` attendait à tort `invalid_duration` pour `Number.MAX_VALUE` ; le coût calculé avec les espèces actuelles restait fini. Le workflow provisions #53173233949 a donc échoué. Le test a été corrigé pour attendre `insufficient_provisions` et vérifier l'absence de mutation. Ne pas masquer cet échec intermédiaire.
+- **CI moteur SHA `c805388c9565ad61ca2bfc1159ff1afef1b06685` :** provisions animales #53173225632 SUCCESS ; identité animale #53173225555 SUCCESS ; validation recherche active #53173225476 SUCCESS. Suite complète #53173225536 et régressions affectations/repos #53173225465 encore en cours au dernier relevé.
+- **CI test SHA final `f78f64467510aab4a4701998f1926f940a97d488` :** provisions #53173279614, suite complète #53173279555, régressions affectations/repos #53173279702 et identité mensuelle #53173279589 déclenchées et encore en cours au dernier relevé. Aucun succès final revendiqué sur ce SHA.
+- **Livraison :** `SUIVI/LIVRAISON_BLOC1_V516_2027-01-01.md` (commit documentaire `176106d8c0a83ad714405796715ad9ccef185bca`).
+- **Avancement métier :** delta +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Aucun statut métier clôturé par ce garde-fou. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** vérifier les conclusions et journaux des quatre workflows sur le SHA final `f78f64467510aab4a4701998f1926f940a97d488`, corriger toute régression, puis reprendre la réconciliation des provisions au lancement, prolongation, mois et retour.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
