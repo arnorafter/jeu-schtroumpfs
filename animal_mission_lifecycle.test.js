@@ -948,3 +948,29 @@ test('animal expedition extension rejects non-finite and malformed duration valu
   assert.equal(JSON.stringify({food:a.food,mission,animal:a.animals[0]}),before,'duration '+String(duration)+' must not mutate ledgers');
  }
 });
+
+test('monthly AI cycle does not charge recurring care again for an expedition companion already prepaid',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:0,food:20,wood:20,fibres:20,med:0,tools:0,
+  health:100,morale:70,security:50,fatigue:0,people:[],
+  animals:[{id:'A1',species:'squirrel',health:91,trust:58,fatigue:24,available:false,missionId:'M1'}],
+  missions:[{id:'M1',team:[],animalId:'A1',remaining:2,total:2,nodeId:'clearing',resource:'wood',
+   route:{roundTripDays:20,weather:'calm',risk:0,months:2,nodes:['village','clearing']},
+   provisions:2,animalProvisions:1,totalProvisions:3}],
+  localNodes:{clearing:{id:'clearing',res:'wood',stock:10,discovered:true}}
+ };
+ const foodBefore=actor.food;
+ const animalBefore={health:actor.animals[0].health,trust:actor.animals[0].trust,fatigue:actor.animals[0].fatigue};
+ E.monthly(actor,0,'blue',{},true);
+ const care=E.careAnimals(actor);
+ const advance=E.advanceAIMissions(actor,{seed:1,monthIndex:0,weather:'calm'},()=>0.99);
+ assert.equal(care.fed,0,'mission companion is excluded from recurring monthly care');
+ assert.equal(care.cost,0);
+ assert.equal(actor.food,foodBefore,'prepaid expedition ration must not be debited a second time');
+ assert.deepEqual({health:actor.animals[0].health,trust:actor.animals[0].trust,fatigue:actor.animals[0].fatigue},animalBefore,
+  'companion condition is unchanged while it is away');
+ assert.equal(advance.active,1);
+ assert.equal(actor.missions[0].remaining,1,'mission advances one month on the normal monthly cycle');
+ assert.equal(actor.missions[0].animalProvisions,1);
+ assert.equal(actor.missions[0].totalProvisions,3);
+});
