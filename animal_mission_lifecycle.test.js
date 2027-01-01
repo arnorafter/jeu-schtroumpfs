@@ -836,6 +836,22 @@ test('AI expedition return releases a unique companion reservation when a legacy
 });
 
 
+test('animal extension rejects negative durations without changing food or mission ledgers',()=>{
+ const a=actor();
+ a.food=10;
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions[0].animalId='A1';
+ a.missions[0].provisions=2;
+ a.missions[0].animalProvisions=1;
+ a.missions[0].totalProvisions=3;
+ for(const duration of [-1,'-0.5']){
+  const before=JSON.stringify({food:a.food,mission:a.missions[0]});
+  const result=E.chargeExpeditionAnimalExtension(a,a.missions[0],duration);
+  assert.deepEqual(result,{ok:false,reason:'invalid_duration'});
+  assert.equal(JSON.stringify({food:a.food,mission:a.missions[0]}),before);
+ }
+});
+
 test('expedition extension rejects a total provision ledger that contradicts its team and animal components',()=>{
  const a=actor();
  a.food=10;
