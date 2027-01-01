@@ -934,3 +934,17 @@ test('animal extension keeps zero duration free and rounds a positive fraction u
  assert.equal(a.missions[0].animalProvisions,1.5);
  assert.equal(a.missions[0].totalProvisions,3.5);
 });
+
+
+test('animal expedition extension rejects non-finite and malformed duration values without mutating provisions',()=>{
+ const invalidDurations=[NaN,Infinity,-Infinity,'','  ','Infinity','1e2','1 month',null];
+ for(const duration of invalidDurations){
+  const a={food:30,animals:[{id:'A1',species:'squirrel',health:100,trust:60,fatigue:0,available:false,missionId:'M1'}],missions:[]};
+  const mission={id:'M1',team:[],animalId:'A1',provisions:1,animalProvisions:0.5,totalProvisions:1.5};
+  const before=JSON.stringify({food:a.food,mission,animal:a.animals[0]});
+  const result=E.chargeExpeditionAnimalExtension(a,mission,duration);
+  assert.equal(result.ok,false,'duration '+String(duration)+' must be rejected');
+  assert.equal(result.reason,'invalid_duration');
+  assert.equal(JSON.stringify({food:a.food,mission,animal:a.animals[0]}),before,'duration '+String(duration)+' must not mutate ledgers');
+ }
+});
