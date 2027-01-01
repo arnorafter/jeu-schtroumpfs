@@ -47,3 +47,17 @@ Delta métier : +0. Score inchangé à 82,02 %. Ce garde-fou et son test renforc
 Prochaine action : relever les conclusions et journaux des quatre workflows sur `f78f64467510aab4a4701998f1926f940a97d488`, corriger toute régression, puis reprendre le rapprochement des provisions au lancement, prolongation, cycle mensuel et retour.
 
 Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## Vérification complémentaire — 1er janvier 2027, 19h28
+
+Les quatre workflows déclenchés sur le commit final de test `f78f64467510aab4a4701998f1926f940a97d488` sont désormais terminés :
+
+- Provisions animales #53173279614 : **SUCCESS**. Checkout, configuration Node et test du cycle animal terminés avec succès.
+- Suite complète #53173279555 : **SUCCESS**. Checkout exact, Node.js 22, tests ciblés, suite de tous les fichiers et archivage du journal terminés avec succès.
+- Régressions affectations/repos #53173279702 : **SUCCESS**. Tests ciblés Bloc 1 terminés avec succès.
+- Identité mensuelle #53173279589 : **SUCCESS**. Tests de régression mensuelle terminés avec succès.
+
+Le SHA vérifié est identique pour les quatre exécutions : `f78f64467510aab4a4701998f1926f940a97d488`. Les jobs et étapes ont été relus via l'API GitHub Actions. Aucun échec restant sur ce SHA.
+
+Cette validation confirme le garde-fou et le test V516, mais ne clôture pas à elle seule une tâche métier du classeur. Avancement strict inchangé : **82,02 % — 72 terminées, 2 en cours, 15 à faire sur 89**. Prochaine priorité inchangée : réconciliation métier complète des provisions au départ, à la prolongation, au cycle mensuel et au retour.
