@@ -32,10 +32,10 @@ Assertions :
 Tous les workflows sont déclenchés sur le SHA exact V515 :
 - Provisions animales #53158478176 : **SUCCESS**, 61 tests, 0 échec. Journaux lus ; le test d'intégration est inclus.
 - Identité mensuelle #53158478279 : **SUCCESS**, 93 tests, 0 échec.
-- Suite complète #53158478255 : **IN_PROGRESS** à l'heure de rédaction.
-- Régressions Bloc 1 #53158478198 : **IN_PROGRESS** à l'heure de rédaction.
+- Suite complète #53158478255 : **SUCCESS**, 680 tests, 0 échec. Checkout du SHA exact, Node.js 22, tous les fichiers de test exécutés et journal complet archivé ; journal lu.
+- Régressions Bloc 1 #53158478198 : **SUCCESS**, 423 tests, 0 échec ; journal lu.
 
-Aucun succès global n'est revendiqué tant que les deux derniers workflows ne sont pas terminés.
+Les quatre workflows ont terminé en **SUCCESS** sur le SHA exact `2acd830b299ab76932a27c40c19a2d646ebe67bd`. Aucune régression détectée.
 
 ## Avancement et suite
 
