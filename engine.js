@@ -1364,8 +1364,19 @@
       person.profileVersion=Math.max(Number(person.profileVersion)||0,1);
     });
   }
+  // Strategic identity follows the approved faction design; it never grants hidden information or economic bonuses.
+  const AI_STRATEGIC_PROFILES=Object.freeze({
+    blue:Object.freeze({id:'cooperation_invention',priorities:Object.freeze(['cooperation','invention'])}),
+    black:Object.freeze({id:'recovery_opportunism',priorities:Object.freeze(['recovery','opportunism'])}),
+    girls:Object.freeze({id:'nature_exploration',priorities:Object.freeze(['nature','exploration'])})
+  });
+  function aiStrategicProfile(faction){
+    const profile=AI_STRATEGIC_PROFILES[faction];
+    return profile?{id:profile.id,priorities:[...profile.priorities]}:null;
+  }
   function initializeAIFaction(actor,seed=1,index=0){
     actor.aiIndex=index;
+    actor.strategicProfile=aiStrategicProfile(actor.faction);
     seedAIResidentProfiles(actor);
     actor.routeGraph=actor.routeGraph||generateRouteGraph((Number(seed)||1)+7919*(index+1));
     actor.knownNodes=Array.isArray(actor.knownNodes)?actor.knownNodes:['village','clearing'];
@@ -2258,7 +2269,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES,aiStrategicProfile,AI_STRATEGIC_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
