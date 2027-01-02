@@ -77,3 +77,14 @@ test('monthly tick resolves espionage only when an explicit outcome is supplied'
   assert.equal(a.people.some(p=>p.missionId===started.mission.id),false);
   assert.equal(a.missions.some(m=>m.id===started.mission.id),false);
 });
+
+test('monthly tick applies an explicit espionage failure and records suspicion',()=>{
+  const a=village('blue'),b=village('black');a.diplomaticContacts=['black'];
+  const started=E.startAIEspionageMission(a,b,'defenses','infiltration',6);
+  const tick=E.advanceAIMissions(a,{monthIndex:7,factions:[a,b],espionageOutcomes:{[started.mission.id]:'failure'},seed:7},()=>0.99);
+  assert.equal(tick.completed.some(x=>x.espionage?.outcome==='failure'),true);
+  assert.equal(b.suspicionByFaction.blue,1);
+  assert.equal(b.diplomacyHistory[0].type,'espionage_suspected');
+  assert.equal(a.missions.length,0);
+  assert.equal(a.people.some(p=>p.missionId===started.mission.id),false);
+});
