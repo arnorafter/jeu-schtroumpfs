@@ -1,13 +1,3 @@
-# Tâche 12/15 — Spécialisations des trois factions
+# Tâche 12/15 — audit des spécialisations des factions
 
-Date : 2027-01-02  
-Branche : `develop/bloc1-v136`
-
-## Périmètre
-Vérifier que les compétences individuelles donnent un avantage réel sans bonus caché de faction, et que les trois civilisations restent comparables sur des graines identiques.
-
-## Travail et preuve
-Le contrat existant `ai_specialist_profiles_50_year_12_seed_simulation.test.js` exécute 12 graines appariées pour chacune des trois factions, compare les profils spécialisés à leurs profils neutralisés et vérifie l'intégrité de la main-d'œuvre, les stocks, les soins et les pénuries sur 600 mois.
-
-## Validation
-Inclus dans la suite complète validée sur `3aaf4aa4dde40381421d55021ac7f5af077eb961` : 721 tests réussis, 0 échec. Aucun coefficient ni avantage caché n'a été ajouté. Tâche clôturée par audit et preuve automatisée.
+Ce document constitue un relevé de couverture, pas une clôture du backlog officiel. Le test existant `ai_specialist_profiles_50_year_12_seed_simulation.test.js` passe dans la suite complète validée sur SHA `3aaf4aa4dde40381421d55021ac7f5af077eb961` (721/721, 0 échec). Il mesure des gains moyens de profils spécialisés de 1,45 % (Bleus), 1,88 % (Noirs) et 1,52 % (Amazones) face à leurs profils neutralisés, sur 12 graines et 600 mois. Cela ne démontre pas à lui seul que l'équilibrage inter-factions est achevé : la comparaison des avantages compensés reste à traiter dans le backlog officiel.
