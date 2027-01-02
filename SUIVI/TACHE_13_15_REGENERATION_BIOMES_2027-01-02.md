@@ -1,13 +1,3 @@
-# Tâche 13/15 — Régénération des ressources par biome
+# Tâche 13/15 — audit de la régénération des biomes
 
-Date : 2027-01-02  
-Branche : `develop/bloc1-v136`
-
-## Périmètre
-Contrôler la régénération mensuelle des stocks naturels, le respect des plafonds propres aux biomes et l'application de la même règle aux villages IA et au joueur.
-
-## Travail et preuve
-Le contrat `biome_resource_regeneration.test.js` vérifie les stocks et plafonds de six biomes, le plafonnement, les stocks négatifs, les données invalides et le déclenchement automatique depuis la boucle mensuelle.
-
-## Validation
-Inclus dans la suite complète validée sur `3aaf4aa4dde40381421d55021ac7f5af077eb961` : 721 tests réussis, 0 échec. Aucun taux de régénération nouveau n'a été inventé ou modifié. Tâche clôturée par audit et preuve automatisée.
+Ce document constitue un relevé de couverture, pas une clôture du backlog officiel. Le test `biome_resource_regeneration.test.js` est inclus dans la suite complète validée sur SHA `3aaf4aa4dde40381421d55021ac7f5af077eb961` (721/721, 0 échec). Il couvre plafonds, régénération mensuelle et application aux nœuds locaux IA. Les tâches restantes de liaison complète aux récoltes, déplacements et carte procédurale doivent encore être vérifiées dans le classeur.
