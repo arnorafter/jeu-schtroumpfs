@@ -15,7 +15,7 @@ test('building recipes are centralized and define exact materials, duration and 
 });
 
 test('AI construction deducts the exact shared recipe and stores its duration',()=>{
- const actor={pop:20,houses:0,food:0,wood:20,stone:10,fibres:10,tools:0,health:100,security:20,buildings:{},people:[]};
+ const actor={pop:20,houses:0,food:100,wood:20,stone:10,fibres:10,tools:0,health:100,security:20,buildings:{},people:[]};
  const result=E.startAIConstruction(actor);
  assert.equal(result.started,true);
  assert.equal(result.id,'workshop');
