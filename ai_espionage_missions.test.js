@@ -88,3 +88,16 @@ test('monthly tick applies an explicit espionage failure and records suspicion',
   assert.equal(a.missions.length,0);
   assert.equal(a.people.some(p=>p.missionId===started.mission.id),false);
 });
+
+test('monthly tick keeps espionage pending when an explicit outcome is unsupported',()=>{
+  const a=village('blue'),b=village('black');a.diplomaticContacts=['black'];
+  const started=E.startAIEspionageMission(a,b,'stocks','observation',4);
+  const team=started.mission.team.slice();
+  const tick=E.advanceAIMissions(a,{monthIndex:5,factions:[a,b],espionageOutcomes:{[started.mission.id]:'maybe'},seed:7},()=>0.99);
+  assert.equal(tick.completed.some(x=>x.mission===started.mission&&x.pending===true&&x.reason==='invalid_outcome'),true);
+  assert.equal(a.missions.some(m=>m.id===started.mission.id),true);
+  assert.deepEqual(started.mission.team,team);
+  assert.equal(a.people.filter(p=>p.missionId===started.mission.id).length,2);
+  assert.equal(b.suspicionByFaction?.blue||0,0);
+  assert.equal(a.espionageReports?.length||0,0);
+});
