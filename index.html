@@ -267,6 +267,8 @@ function renderPrisonerControls(i,a){
 function residentDialogue(x){
  if(x.missionId)return "Je pars en expédition ! Je garderai les yeux grands ouverts.";
  if(x.forcedRest||window.SmurfEngine.effectiveJob(x)==="rest")return (Number(x.fatigue||0)>70?"Je suis épuisé… quelques heures de repos me feront du bien.":"Je reprends mon souffle avant de retrouver les autres.");
+ const remembered=window.SmurfEngine.residentMemoryDialogue(x);
+ if(remembered)return remembered;
  const traits=x.traits||[],job=window.SmurfEngine.effectiveJob(x);
  if(traits.includes("curieux"))return "J’ai remarqué quelque chose d’étrange… j’aimerais aller voir de plus près.";
  if(traits.includes("prudent"))return "Je préfère vérifier que tout est sûr avant de me lancer.";
