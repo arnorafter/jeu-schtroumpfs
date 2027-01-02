@@ -26,4 +26,4 @@ Branche : `develop/bloc1-v136`
 
 ## Validation
 
-Le code et les tests ciblés sont intégrés. La validation globale sera effectuée avec les tâches 9 et 10 ensemble ; aucun succès de suite complète n'est revendiqué à ce stade.
+La validation globale est acquise sur le commit `3aaf4aa4dde40381421d55021ac7f5af077eb961` : suite complète 721 tests, 721 réussis, 0 échec. Le contrat animaux/soins/recherche est inclus et passe.
