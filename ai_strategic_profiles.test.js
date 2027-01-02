@@ -17,3 +17,10 @@ test('AI initialization stores its strategic identity without changing village s
     assert.deepEqual([actor.food,actor.wood,actor.stone,actor.fibres,actor.tools],[37,12,8,6,4]);
   }
 });
+
+test('strategic profiles change diplomatic choice priority without changing diplomacy rules',()=>{
+  const blue={faction:'blue'},black={faction:'black'},girls={faction:'girls'};
+  assert.equal(E.aiStrategicDiplomacyPreference(blue,girls),'cooperation');
+  assert.equal(E.aiStrategicDiplomacyPreference(black,girls),'trade');
+  assert.equal(E.aiStrategicDiplomacyPreference(girls,{faction:'girls'}),'balanced');
+});
