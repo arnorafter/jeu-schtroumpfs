@@ -113,3 +113,20 @@ test('espionage cannot resolve a detached mission that is not active in the acto
   assert.equal(a.people.filter(p=>p.missionId===started.mission.id).length,2);
   assert.equal(a.espionageReports?.length||0,0);
 });
+
+test('all non-stock espionage objectives expose only broad information',()=>{
+  const target=village('black');
+  target.security=55;
+  target.lastAIAction='Construction secrète de la grande tour';
+  target.missions=[{id:'private-id',kind:'exploration',status:'travelling',team:[1,2],remaining:4}];
+  const intentions=E.buildAIEspionageReport(target,'intentions',12);
+  const defenses=E.buildAIEspionageReport(target,'defenses',12);
+  const expeditions=E.buildAIEspionageReport(target,'expeditions',12);
+  assert.equal(intentions.report.intentions,'activity_observed');
+  assert.equal(JSON.stringify(intentions).includes('Construction secrète'),false);
+  assert.equal(defenses.report.defenses,'moderate');
+  assert.deepEqual(expeditions.report.expeditions,[{kind:'exploration',status:'travelling'}]);
+  assert.equal(JSON.stringify(expeditions).includes('private-id'),false);
+  assert.equal(JSON.stringify(expeditions).includes('team'),false);
+  for(const result of [intentions,defenses,expeditions])assert.equal(result.report.confidence,'approximate');
+});
