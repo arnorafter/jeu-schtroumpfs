@@ -1866,6 +1866,13 @@
     return out;
   }
 
+  // Strategic orientation changes the order of diplomatic choices, never their costs or outcomes.
+  function aiStrategicDiplomacyPreference(a,b){
+    const factions=[a?.faction,b?.faction];
+    if(factions.includes('black'))return 'trade';
+    if(factions.includes('blue'))return 'cooperation';
+    return 'balanced';
+  }
   function advanceAIDiplomacy(actors,world,monthIndex=0,random=Math.random){
     if(!world||!Array.isArray(actors))return {contacts:0,actions:[],treaties:[]};
     world.contactsBy=world.contactsBy||{};const actions=[],newTreaties=[];let contacts=0;
@@ -1883,10 +1890,16 @@
       const cooperationActive=rel.treaties.some(t=>t.type==='cooperation'&&t.status==='active'&&monthIndex<=t.endMonth);
       if(monthIndex%3===0&&cooperationActive&&rel.project?.completed!==1&&random()<.55){const project=resolveJointProject(a,b,rel,monthIndex,world);if(project.ok){actions.push({type:'joint_project',a:a.faction,b:b.faction,...project});continue;}}
       if(monthIndex%3===0&&random()<.20){const aNeed=(a.pop||15)*1.15,bNeed=(b.pop||15)*1.15;let aid=null;if((a.food||0)<aNeed&&(b.food||0)>=(b.pop||15)*1.8)aid=resolveMutualAid(b,a,'food',3,monthIndex);else if((b.food||0)<bNeed&&(a.food||0)>=(a.pop||15)*1.8)aid=resolveMutualAid(a,b,'food',3,monthIndex);if(aid?.ok){actions.push({type:'aid',...aid});continue;}}
+      const strategicPreference=aiStrategicDiplomacyPreference(a,b);
+      const canCooperate=!active&&rel.score>=35&&a.food>=(a.pop||15)*1.5&&b.food>=(b.pop||15)*1.5;
+      const tryCooperation=()=>{if(!canCooperate||random()>=.16)return false;const t={type:'cooperation',status:'active',startMonth:monthIndex,endMonth:monthIndex+11};rel.treaties.push(t);newTreaties.push({...t,a:a.faction,b:b.faction});rel.score=clamp(rel.score+3,-100,100);recordAIRelation(rel,{type:'treaty_signed',treaty:t.type,monthIndex});actions.push({type:'treaty',a:a.faction,b:b.faction,treaty:t.type});return true;};
+      const tryTrade=()=>{if(rel.score< -10||random()>=.42)return false;const trade=aiTradeBetween(a,b,rel,monthIndex);if(trade){actions.push(trade);return true;}return false;};
+      if(strategicPreference==='cooperation'&&tryCooperation())continue;
+      if(strategicPreference==='trade'&&tryTrade())continue;
       if(!active&&rel.score>=15&&random()<.22){const t={type:'non_aggression',status:'active',startMonth:monthIndex,endMonth:monthIndex+11};rel.treaties.push(t);newTreaties.push({...t,a:a.faction,b:b.faction});rel.score=clamp(rel.score+2,-100,100);recordAIRelation(rel,{type:'treaty_signed',treaty:t.type,monthIndex});actions.push({type:'treaty',a:a.faction,b:b.faction,treaty:t.type});continue;}
-      if(!active&&rel.score>=35&&a.food>=(a.pop||15)*1.5&&b.food>=(b.pop||15)*1.5&&random()<.16){const t={type:'cooperation',status:'active',startMonth:monthIndex,endMonth:monthIndex+11};rel.treaties.push(t);newTreaties.push({...t,a:a.faction,b:b.faction});rel.score=clamp(rel.score+3,-100,100);recordAIRelation(rel,{type:'treaty_signed',treaty:t.type,monthIndex});actions.push({type:'treaty',a:a.faction,b:b.faction,treaty:t.type});continue;}
+      if(strategicPreference!=='cooperation'&&tryCooperation())continue;
       if(!active&&rel.score>=0&&random()<.18){const visit=resolveDiplomaticVisit(a,b,monthIndex);if(visit.ok){actions.push({type:'visit',a:a.faction,b:b.faction,...visit});continue;}}
-      if(rel.score>=-10&&random()<.42){const trade=aiTradeBetween(a,b,rel,monthIndex);if(trade){actions.push(trade);continue;}}
+      if(strategicPreference!=='trade'&&tryTrade())continue;
       if(rel.score>0&&random()<.08){rel.score=clamp(rel.score-1,-100,100);recordAIRelation(rel,{type:'cooling',monthIndex});}
     }
     return {contacts,actions,treaties:newTreaties,relations:world.aiRelations||[]};
@@ -2269,7 +2282,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES,aiStrategicProfile,AI_STRATEGIC_PROFILES};
+  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,aiStrategicDiplomacyPreference,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES,aiStrategicProfile,AI_STRATEGIC_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
