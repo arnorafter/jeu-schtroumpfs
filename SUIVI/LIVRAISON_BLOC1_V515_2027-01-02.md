@@ -42,6 +42,6 @@ Les quatre workflows ont terminé en SUCCESS sur le SHA exact V515. Jobs, étape
 
 Delta métier : +0. Test de robustesse transactionnelle uniquement. Pourcentage inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Bloc 1 uniquement ; Bloc 2 non commencé.
 
-Prochaine priorité : terminer la vérification CI de V515, puis identifier précisément les deux tâches métier ouvertes dans le classeur de suivi avant de traiter la réconciliation complète des provisions au départ, à la prolongation, au cycle mensuel et au retour.
+Prochaine priorité : identifier précisément les deux tâches métier ouvertes dans le classeur de suivi, puis traiter la réconciliation complète des provisions au départ, à la prolongation, au cycle mensuel et au retour.
 
 Aucune dépense, activation de facturation ou modification des paramètres de paiement.
