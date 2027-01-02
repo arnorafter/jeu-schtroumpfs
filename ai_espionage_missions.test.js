@@ -66,3 +66,14 @@ test('monthly tick cancels a corrupted espionage team without expedition rewards
   assert.equal(a.people.some(p=>p.missionId===started.mission.id),false);
   assert.equal(tick.launched,false);
 });
+
+test('monthly tick resolves espionage only when an explicit outcome is supplied',()=>{
+  const a=village('blue'),b=village('black');a.diplomaticContacts=['black'];
+  const started=E.startAIEspionageMission(a,b,'stocks','observation',4);
+  const tick=E.advanceAIMissions(a,{monthIndex:5,factions:[a,b],espionageOutcomes:{[started.mission.id]:'success'},seed:7},()=>0.99);
+  assert.equal(tick.completed.some(x=>x.mission===started.mission&&x.espionage?.outcome==='success'),true);
+  assert.equal(a.espionageReports.length,1);
+  assert.equal(a.espionageReports[0].confidence,'approximate');
+  assert.equal(a.people.some(p=>p.missionId===started.mission.id),false);
+  assert.equal(a.missions.some(m=>m.id===started.mission.id),false);
+});
