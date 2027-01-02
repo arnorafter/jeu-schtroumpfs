@@ -83,6 +83,7 @@ on:
       - 'prisoner_capture_release_exchange.test.js'
       - 'ai_research_workforce_priority.test.js'
       - 'ai_legacy_animal_food_reserve.test.js'
+      - 'ai_strategic_personality_contract.test.js'
       - 'ai_health_allocation.test.js'
       - 'infirmary_medicine_funding_contract.test.js'
       - 'bloc1_monthly_person_services_lifecycle.test.js'
@@ -178,6 +179,7 @@ jobs:
           prisoner_capture_release_exchange.test.js
           ai_research_workforce_priority.test.js
           ai_legacy_animal_food_reserve.test.js
+          ai_strategic_personality_contract.test.js
           ai_health_allocation.test.js
           infirmary_medicine_funding_contract.test.js
           bloc1_monthly_person_services_lifecycle.test.js
