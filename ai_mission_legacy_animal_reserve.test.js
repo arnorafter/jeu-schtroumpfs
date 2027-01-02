@@ -10,6 +10,7 @@ function villageWithRemainingAnimal(animal) {
     food: 28,
     wood: 100,
     fibres: 100,
+    tools: 1,
     health: 100,
     people: Array.from({ length: 10 }, (_, i) => ({
       id: 'resident-' + (i + 1),
