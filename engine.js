@@ -129,13 +129,15 @@
     // condition as V16 save migration: every constructed building starts at 100.
     // Preserve existing condition records; this is initialization, not wear.
     const condition=actor.buildingCondition&&typeof actor.buildingCondition==='object'&&!Array.isArray(actor.buildingCondition)?actor.buildingCondition:{};
+    const previouslyTracked=new Set(Object.keys(condition));
     Object.keys(actor.buildings||{}).forEach(id=>{
       if(buildingCount(actor.buildings[id])>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
     });
+    if(buildingCount(actor.houses)>0&&!Object.prototype.hasOwnProperty.call(condition,'house'))condition.house=100;
     actor.buildingCondition=condition;
-    // Each existing building loses one condition point per month.
+    // Existing tracked buildings wear by one point per month; newly migrated records start at 100.
     const maintainedIds=[...Object.keys(actor.buildings||{}),...(buildingCount(actor.houses)>0?['house']:[])];
-    [...new Set(maintainedIds)].forEach(id=>{const count=id==='house'?buildingCount(actor.houses):buildingCount(actor.buildings?.[id]);if(count>0)condition[id]=Math.max(0,Number(condition[id]??100)-1);});
+    [...new Set(maintainedIds)].forEach(id=>{const count=id==='house'?buildingCount(actor.houses):buildingCount(actor.buildings?.[id]);if(count>0&&previouslyTracked.has(id))condition[id]=Math.max(0,Number(condition[id]??100)-1);});
     const normalizedMonth=((Math.floor(Number(month)||0)%12)+12)%12;
     const season=Math.floor(normalizedMonth/3), foodYield=[5,6,3,1][season];
     const keys=['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'];
