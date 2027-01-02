@@ -85,6 +85,7 @@ on:
       - 'ai_legacy_animal_food_reserve.test.js'
       - 'ai_strategic_personality_contract.test.js'
       - 'ai_population_growth_reserve_contract.test.js'
+      - 'ai_exploration_frontier_contract.test.js'
       - 'ai_health_allocation.test.js'
       - 'infirmary_medicine_funding_contract.test.js'
       - 'bloc1_monthly_person_services_lifecycle.test.js'
@@ -182,6 +183,7 @@ jobs:
           ai_legacy_animal_food_reserve.test.js
           ai_strategic_personality_contract.test.js
           ai_population_growth_reserve_contract.test.js
+          ai_exploration_frontier_contract.test.js
           ai_health_allocation.test.js
           infirmary_medicine_funding_contract.test.js
           bloc1_monthly_person_services_lifecycle.test.js
