@@ -28,3 +28,25 @@ Branche : `develop/bloc1-v136`
 - Tâches 1 et 2 : existantes, couvertes par les tests ; aucune réécriture inutile.
 - Tâche 3 : manque confirmé ; aucun paramètre inventé.
 - Aucun pourcentage officiel modifié et aucune tâche du Bloc 1 reclassée.
+
+
+## Correction après consultation du référentiel maître V86
+
+Le classeur `Suivi_avancement_Projet_Schtroumpfs_maj86.xlsx` contient les règles détaillées du Bloc 2. Il corrige l'audit initial : les personnalités stratégiques ne sont pas à inventer. Elles sont déjà définies dans `IA des civilisations v0.2` :
+- Schtroumpfs bleus : coopération et invention ;
+- Schtroumpfs noirs : récupération et opportunisme ;
+- Village des filles : nature et exploration.
+
+Les règles imposent des tendances de décision, jamais des bonus de ressources, de rendement ou de connaissance. Les profils peuvent évoluer selon les situations.
+
+### Écart technique confirmé
+
+Le moteur contient déjà l'exploration autonome (`planAIMission`, `advanceAIMissions`) et la diplomatie (`advanceAIDiplomacy`). En revanche, la recherche dans `engine.js` ne trouve aucune implémentation d'espionnage ou de sabotage, alors que le référentiel les définit : observation d'un village ou d'une route déjà accessible, information limitée et potentiellement périmée ; sabotage exceptionnel d'une cible visible, avec risque de découverte, perte de confiance, fatigue et représailles. Les IA ne doivent jamais connaître les stocks cachés.
+
+### Ordre de travail corrigé
+
+1. Brancher les tendances stratégiques déjà définies sur les décisions IA existantes, sans modifier les règles économiques.
+2. Développer l'espionnage sur le système de missions existant, avec cible visible et informations limitées.
+3. Ajouter le sabotage exceptionnel seulement après validation des tests d'espionnage et des conséquences diplomatiques.
+
+Aucun pourcentage officiel d'avancement n'est modifié par cet audit. Les paramètres provisoires du référentiel ne sont pas transformés en nouvelles règles.
