@@ -78,7 +78,7 @@ test('animal food demand raises the AI food safety reserve before discretionary 
   const animalJobs = E.allocateAI(withAnimals);
 
   assert.equal(baseJobs.gardener, 5);
-  assert.equal(animalJobs.gardener, 4,
+  assert.equal(animalJobs.gardener, 6,
     'recurring companion food demand must increase the food-protection target');
 });
 
