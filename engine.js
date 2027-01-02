@@ -1659,8 +1659,16 @@
     (actor.missions||[]).slice().forEach(m=>{
       // Espionage is resolved only by an explicit outcome; never process it as an expedition.
       if(m.kind==='sabotage'){
-        // Sabotage remains pending until its risk and consequence rules are defined.
-        completed.push({mission:m,pending:true,status:m.status});
+        // Do not let corrupted sabotage orders enter expedition resolution.
+        if(!AI_SABOTAGE_OPERATIONS.includes(m.operation)||m.status!=='awaiting_resolution'){
+          actor.missions=actor.missions.filter(x=>x!==m);
+          actor.missionCooldown=1;
+          actor.lastAIAction='Opération de sabotage annulée : ordre invalide.';
+          completed.push({mission:m,cancelled:true,reason:'invalid_sabotage_order'});
+        }else{
+          // Resolution waits for the validated risk and consequence rules.
+          completed.push({mission:m,pending:true,status:m.status});
+        }
         return;
       }
       if(m.kind==='espionage'){
