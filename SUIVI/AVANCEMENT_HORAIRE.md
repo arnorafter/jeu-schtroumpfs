@@ -1,3 +1,15 @@
+## V514 — verrouiller le rejet des soldes alimentaires invalides lors d'une prolongation · 2 janvier 2027
+
+- **État initial vérifié :** branche de travail publiée `develop/bloc1-v136`. Le journal horaire, le référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md`, le moteur `engine.js`, le test `animal_mission_lifecycle.test.js` et le workflow `.github/workflows/bloc1-regressions.yml` ont été relus. Le journal présent dans le dépôt remonte à V513 ; les affirmations antérieures V517 ne correspondent pas au contenu récupéré sur cette branche et ne sont pas reprises comme état courant.
+- **Travail concret :** ajout d'un test ciblé couvrant les soldes de nourriture `NaN`, `Infinity` et `-1` dans `chargeExpeditionAnimalExtension()`. Le contrat vérifie le retour `invalid_food_balance`, la conservation de la valeur initiale et l'absence de mutation du registre de provisions et de la réservation animale.
+- **Commit de test :** `5200fedd31eabad8bc072d9898d4ff2b61f80c6b`. Fichier modifié : `animal_mission_lifecycle.test.js` uniquement. Le diff du commit a été relu.
+- **Tests :** aucune exécution locale revendiquée. Recherche des exécutions GitHub Actions `push` pour le SHA exact : aucune exécution retournée à la première interrogation. Le workflow Bloc 1 contient bien `animal_mission_lifecycle.test.js` dans ses chemins déclencheurs. Résultat CI final non encore disponible ; ne pas considérer cette livraison comme validée avant lecture du run et de ses journaux.
+- **Progression :** delta métier +0 ; test de robustesse uniquement. Pourcentage inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** vérifier l'exécution CI sur le SHA exact V514. Si elle échoue, corriger et relancer. Ensuite poursuivre l'audit des provisions au départ, à la prolongation, au cycle mensuel et au retour.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V513 — compléter le contrat des durées d'extension animale · 1er janvier 2027
 
 - **État initial vérifié :** branche publiée `develop/bloc1-v136`. Le rapport V512 et le journal ont été relus. `SUIVI/CONTINUITE.md` est toujours absent (404).
