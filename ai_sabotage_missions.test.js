@@ -35,3 +35,14 @@ test('monthly mission tick keeps sabotage pending and never grants expedition re
   assert.equal(started.mission.status,'awaiting_resolution');
   assert.equal(actor.expeditionsReturned||0,0);
 });
+
+test('monthly tick cancels a corrupted sabotage order without expedition rewards',()=>{
+  const actor=village('blue'),target=village('black');
+  actor.diplomaticContacts=['black'];
+  const started=E.startAISabotageMission(actor,target,'disrupt_construction',7);
+  started.mission.operation='destroy_village';
+  const tick=E.advanceAIMissions(actor,{monthIndex:8,factions:[actor,target],seed:5},()=>0.99);
+  assert.equal(tick.completed.some(x=>x.mission===started.mission&&x.cancelled===true&&x.reason==='invalid_sabotage_order'),true);
+  assert.equal(actor.missions.includes(started.mission),false);
+  assert.equal(actor.expeditionsReturned||0,0);
+});
