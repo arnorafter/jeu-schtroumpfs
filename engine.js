@@ -284,8 +284,14 @@
         if(p.identityConflict)return;
         if(p.missionId){p.fatigue=clamp((p.fatigue||0)+4,0,100);return;}
         const active=activePeople.has(p);
-        const load={gardener:5,gatherer:5,builder:6,healer:3,scout:6,rest:0,cook:3,artisan:5,steward:2,guard:4,research:3}[effectiveJob(p)]??3;
-        p.fatigue=clamp((p.fatigue||0)+(active?load:((Number(p.injuryMonths)||0)>0?-4:-7.8)),0,100);
+        const job=effectiveJob(p);
+        const load={gardener:5,gatherer:5,builder:6,healer:3,scout:6,rest:0,cook:3,artisan:5,steward:2,guard:4,research:3}[job]??3;
+        // Skilled and job-compatible residents complete the same workload with less fatigue.
+        // Normalize against the level-1 baseline so existing baseline fatigue remains unchanged.
+        const baselineWorkFactor=JOB_SKILL[job]&&p.skills&&p.skills[JOB_SKILL[job]]!=null?0.95:skillFactor(1);
+        const fatigueEfficiency=clamp(personWorkFactor(p,job)/baselineWorkFactor,0.8,1.2);
+        const adjustedLoad=load/fatigueEfficiency;
+        p.fatigue=clamp((p.fatigue||0)+(active?adjustedLoad:((Number(p.injuryMonths)||0)>0?-4:-7.8)),0,100);
         if(active) p.skill=clamp((p.skill||1)+.01,1,5);
         p.forcedRest=!active&&effectiveJob(p)!=='rest';
       });
