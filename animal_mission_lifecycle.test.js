@@ -530,7 +530,7 @@ test('AI expedition prepays companion provisions once for blue, black and Amazon
   };
   const foodBefore=actor.food;
   const result=E.planAIMission(actor,{seed:1,season:'spring',weather:'calm',monthIndex:0},()=>0);
-  assert.equal(result.launched,true,faction);
+  assert.equal(result.launched,true,`${faction}: ${JSON.stringify(result)}`);
   assert.equal(result.animalProvisions,0.5,faction);
   assert.equal(result.totalProvisions,result.provisions+0.5,faction);
   assert.equal(result.mission.animalProvisions,0.5,faction);
