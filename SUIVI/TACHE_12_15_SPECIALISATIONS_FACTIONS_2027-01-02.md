@@ -28,8 +28,8 @@ Ces résultats démontrent que les profils spécialisés produisent un gain rée
 
 ## Validation CI
 
-- SHA final testé : `f0ba9153963faa3f116885a3fdbef3732601dd4a`.
-- Suite complète GitHub Actions #53340747057 : **SUCCESS, 755/755, zéro échec**.
+- SHA final testé : `6b470fb3c09df856796392bd7b36f1343dc81f83`.
+- Suite complète GitHub Actions #53341703272 : **SUCCESS, 760/760, zéro échec**.
 - Le journal confirme les tests `ai_faction_character_rosters.test.js`, `ai_resident_skill_profile_merge.test.js`, `ai_specialist_profiles_50_year_simulation.test.js` et `ai_specialist_profiles_50_year_12_seed_simulation.test.js`.
 
 **Statut : audit de spécialisation validé.** L'équilibrage inter-factions reste explicitement non revendiqué tant qu'un critère officiel de compensation n'est pas fourni.
