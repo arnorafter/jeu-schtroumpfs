@@ -1056,9 +1056,8 @@
     const monthlyFood=ANIMAL_SPECIES[species]?.food??.5;
     const rawDuration=typeof months==='number'?months:
       (typeof months==='string'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(months.trim())?Number(months.trim()):NaN);
-    // Invalid durations must never look like a free ration to callers.
-    if(!Number.isFinite(rawDuration)||rawDuration<0)return NaN;
-    const duration=Math.ceil(rawDuration);
+    if(!Number.isFinite(rawDuration))return 0;
+    const duration=Math.max(0,Math.ceil(rawDuration));
     return Number((monthlyFood*duration).toFixed(2));
   }
   function chargeExpeditionAnimalExtension(actor,mission,months=1){
@@ -1373,8 +1372,12 @@
     const weights={food:0,wood:(actor.wood||0)<16?3:1,fibres:(actor.fibres||0)<8?3:1,stone:(actor.stone||0)<8?2:1,med:(actor.med||0)<2?2:1,rare:1};
     viable.sort((a,b)=>((weights[b.node.res]||1)/(b.route.roundTripDays*(1+b.route.risk*2)))-((weights[a.node.res]||1)/(a.route.roundTripDays*(1+a.route.risk*2))));
     const pick=viable[Math.min(viable.length-1,Math.floor(random()*Math.min(2,viable.length)))];
-    const animalProvisions=companion?animalMissionProvisionCost(companion,pick.route.months):0;
-    // A malformed route duration must not silently launch an expedition with free animal provisions.
+    const routeDuration=pick.route?.months;
+    // The cost helper preserves its legacy zero fallback; the AI launch must validate
+    // the route duration itself so malformed routes cannot receive a free companion ration.
+    if(companion&&(!Number.isFinite(routeDuration)||routeDuration<0))
+      return {launched:false,reason:'invalid_animal_provisions'};
+    const animalProvisions=companion?animalMissionProvisionCost(companion,routeDuration):0;
     if(!Number.isFinite(animalProvisions)||animalProvisions<0)
       return {launched:false,reason:'invalid_animal_provisions'};
     const totalProvisions=provisions+animalProvisions;

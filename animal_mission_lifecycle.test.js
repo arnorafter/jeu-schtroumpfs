@@ -468,6 +468,27 @@ test('player expedition excludes all duplicate copies if one is reserved by a mi
 });
 
 
+
+
+test('AI expedition launch rejects malformed route duration before debiting companion provisions',()=>{
+ const actor={
+  faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,health:100,
+  people:Array.from({length:10},(_,i)=>({id:'AI-ROUTE-'+i,job:'rest',fatigue:0,health:100,skill:1})),
+  animals:[{id:'AI-ANIMAL-1',species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null}],
+  knownNodes:['village'],
+  routeGraph:{
+   village:[{to:'meadow',distance:NaN,terrain:'meadow',quality:1}],
+   meadow:[{to:'village',distance:NaN,terrain:'meadow',quality:1}]
+  },
+  localNodes:{meadow:{id:'meadow',res:'wood',stock:20,discovered:false}}
+ };
+ const before=JSON.stringify({food:actor.food,people:actor.people,animals:actor.animals,missions:actor.missions});
+ const result=E.planAIMission(actor,{seed:1,season:'spring',weather:'calm',monthIndex:0},()=>0);
+ assert.deepEqual(result,{launched:false,reason:'invalid_animal_provisions'});
+ assert.equal(JSON.stringify({food:actor.food,people:actor.people,animals:actor.animals,missions:actor.missions}),before,
+  'malformed route duration must not debit food or reserve residents/animals');
+});
+
 test('animal expedition provisions are prepaid for the estimated mission duration',()=>{
  assert.equal(E.animalMissionProvisionCost({species:'squirrel'},3),1.5);
  assert.equal(E.animalMissionProvisionCost({species:'stork'},3),2.4);
