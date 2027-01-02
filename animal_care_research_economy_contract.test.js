@@ -61,9 +61,9 @@ test('animal care is a recurring food expense and updates companion condition wi
 });
 
 test('animal food demand raises the AI food safety reserve before discretionary research staffing', () => {
-  const withoutAnimals = village({ food: 40 });
+  const withoutAnimals = village({ food: 20 });
   const withAnimals = village({
-    food: 40,
+    food: 20,
     animals: [
       { id: 'squirrel-1', species: 'squirrel', health: 100, trust: 50, fatigue: 0, available: true },
       { id: 'stork-1', species: 'stork', health: 100, trust: 50, fatigue: 0, available: true }
