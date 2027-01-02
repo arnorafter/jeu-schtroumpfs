@@ -24,3 +24,14 @@ test('sabotage planning rejects unsupported operations without changing the vill
   assert.equal(result.reason,'invalid_operation');
   assert.equal(actor.missions.length,0);
 });
+
+test('monthly mission tick keeps sabotage pending and never grants expedition rewards',()=>{
+  const actor=village('blue'),target=village('black');
+  actor.diplomaticContacts=['black'];
+  const started=E.startAISabotageMission(actor,target,'disrupt_construction',7);
+  const tick=E.advanceAIMissions(actor,{monthIndex:8,factions:[actor,target],seed:5},()=>0.99);
+  assert.equal(tick.completed.some(x=>x.mission===started.mission&&x.pending===true),true);
+  assert.equal(actor.missions.includes(started.mission),true);
+  assert.equal(started.mission.status,'awaiting_resolution');
+  assert.equal(actor.expeditionsReturned||0,0);
+});
