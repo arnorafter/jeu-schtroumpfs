@@ -101,3 +101,15 @@ test('monthly tick keeps espionage pending when an explicit outcome is unsupport
   assert.equal(b.suspicionByFaction?.blue||0,0);
   assert.equal(a.espionageReports?.length||0,0);
 });
+
+test('espionage cannot resolve a detached mission that is not active in the actor mission list',()=>{
+  const a=village('blue'),b=village('black');a.diplomaticContacts=['black'];
+  const started=E.startAIEspionageMission(a,b,'stocks','observation',4);
+  const detached={...started.mission};
+  const result=E.resolveAIEspionageMission(a,b,detached,'success',5);
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,'mission_not_active');
+  assert.equal(a.missions.includes(started.mission),true);
+  assert.equal(a.people.filter(p=>p.missionId===started.mission.id).length,2);
+  assert.equal(a.espionageReports?.length||0,0);
+});
