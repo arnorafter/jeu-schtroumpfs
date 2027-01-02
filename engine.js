@@ -103,6 +103,25 @@
     }));
     return regenerated;
   }
+  function repairBuilding(actor,id){
+    if(!actor||!BUILDING_RECIPES[id])return {ok:false,reason:'invalid_building'};
+    const count=id==='house'?buildingCount(actor.houses):buildingCount(actor.buildings?.[id]);
+    if(count<=0)return {ok:false,reason:'building_not_found'};
+    const condition=actor.buildingCondition&&typeof actor.buildingCondition==='object'&&!Array.isArray(actor.buildingCondition)?actor.buildingCondition:{};
+    const current=clamp(Number(condition[id]??100),0,100);
+    const missing=100-current;
+    if(missing<=0)return {ok:false,reason:'already_repaired'};
+    const recipe=BUILDING_RECIPES[id];
+    const cost={wood:Math.ceil(recipe.wood*missing/100),stone:Math.ceil(recipe.stone*missing/100),fibres:Math.ceil(recipe.fibres*missing/100)};
+    if((Number(actor.wood)||0)<cost.wood||(Number(actor.stone)||0)<cost.stone||(Number(actor.fibres)||0)<cost.fibres)
+      return {ok:false,reason:'insufficient_materials',cost};
+    actor.wood=Number((Number(actor.wood||0)-cost.wood).toFixed(2));
+    actor.stone=Number((Number(actor.stone||0)-cost.stone).toFixed(2));
+    actor.fibres=Number((Number(actor.fibres||0)-cost.fibres).toFixed(2));
+    condition[id]=100;actor.buildingCondition=condition;
+    return {ok:true,id,cost,restored:missing};
+  }
+
   function monthly(actor, month, faction, jobs, isAI=false){
     // Natural biome stocks recover once per simulated month, up to their original capacity.
     const regeneratedBiomeNodes=regenerateBiomeStocks(actor);
@@ -114,6 +133,9 @@
       if(buildingCount(actor.buildings[id])>0&&!Object.prototype.hasOwnProperty.call(condition,id))condition[id]=100;
     });
     actor.buildingCondition=condition;
+    // Each existing building loses one condition point per month.
+    const maintainedIds=[...Object.keys(actor.buildings||{}),...(buildingCount(actor.houses)>0?['house']:[])];
+    [...new Set(maintainedIds)].forEach(id=>{const count=id==='house'?buildingCount(actor.houses):buildingCount(actor.buildings?.[id]);if(count>0)condition[id]=Math.max(0,Number(condition[id]??100)-1);});
     const normalizedMonth=((Math.floor(Number(month)||0)%12)+12)%12;
     const season=Math.floor(normalizedMonth/3), foodYield=[5,6,3,1][season];
     const keys=['gardener','gatherer','builder','healer','scout','rest','cook','artisan','steward','guard','research'];
@@ -2228,7 +2250,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
