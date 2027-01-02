@@ -77,7 +77,35 @@
       uniqueGroup.forEach((p,index)=>{if(ambiguous||index>0)p.identityConflict=true;});
     });
   }
+  const BIOME_STOCK_RULES={
+    meadow:{resource:'fibres',max:24,regen:2},
+    deep:{resource:'wood',max:32,regen:1},
+    marsh:{resource:'med',max:16,regen:.5},
+    rock:{resource:'stone',max:22,regen:.5},
+    cave:{resource:'rare',max:8,regen:.1},
+    clearing:{resource:'fibres',max:18,regen:1.5}
+  };
+  function regenerateBiomeStocks(actor){
+    const collections=[];
+    if(Array.isArray(actor?.map))collections.push(actor.map);
+    if(actor?.localNodes&&typeof actor.localNodes==='object'&&!Array.isArray(actor.localNodes))collections.push(Object.values(actor.localNodes));
+    let regenerated=0;
+    collections.forEach(nodes=>nodes.forEach(node=>{
+      const rule=BIOME_STOCK_RULES[node?.id];
+      if(!rule)return;
+      const stock=Number(node.stock);
+      if(!Number.isFinite(stock))return;
+      const cap=Number.isFinite(Number(node.maxStock))?Math.max(0,Number(node.maxStock)):rule.max;
+      const before=clamp(stock,0,cap);
+      node.maxStock=cap;
+      node.stock=Number(Math.min(cap,before+rule.regen).toFixed(2));
+      if(node.stock>before)regenerated++;
+    }));
+    return regenerated;
+  }
   function monthly(actor, month, faction, jobs, isAI=false){
+    // Natural biome stocks recover once per simulated month, up to their original capacity.
+    const regeneratedBiomeNodes=regenerateBiomeStocks(actor);
     // New settlements and legacy in-memory actors use the same safe initial
     // condition as V16 save migration: every constructed building starts at 100.
     // Preserve existing condition records; this is initialization, not wear.
@@ -244,7 +272,7 @@
       actor.fatigue=clamp((actor.fatigue||0)+load-(jobs.rest||0)*4,0,100);
     }
     if(!Array.isArray(actor.people))Object.keys(jobs||{}).forEach(k=>{activeJobCounts[k]=Math.max(0,Number(jobs[k])||0);});
-    return {jobs,effectiveJobs:eff,activeJobCounts,researchProgress,activeResearchProjectId:activeResearch?.id||null,completedResearchProjectId,foodProd,gardenFoodProd,gardenBonus,foodConsumed:actor.pop||0,woodProd,fibreProd,woodNet,fibreNet,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
+    return {jobs,effectiveJobs:eff,activeJobCounts,regeneratedBiomeNodes,researchProgress,activeResearchProjectId:activeResearch?.id||null,completedResearchProjectId,foodProd,gardenFoodProd,gardenBonus,foodConsumed:actor.pop||0,woodProd,fibreProd,woodNet,fibreNet,toolProd,upkeep,services,medUse,peopleTreated,treatedPersonId,illnessCasesTreated,injuriesTreated,healthShortage,warehouseCap,woodCap,fibreCap,netFood:foodProd-(actor.pop||0)};
   }
   // Shared housing progress rule: a home needs two actually active builders for each of its two work months.
   // Keep simultaneous narrative events instead of silently discarding every event
@@ -2198,7 +2226,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
