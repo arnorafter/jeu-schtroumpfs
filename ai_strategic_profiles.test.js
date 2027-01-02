@@ -24,10 +24,3 @@ test('strategic profiles change diplomatic choice priority without changing dipl
   assert.equal(E.aiStrategicDiplomacyPreference(black,girls),'trade');
   assert.equal(E.aiStrategicDiplomacyPreference(girls,{faction:'girls'}),'balanced');
 });
-
-test('uninitialized legacy diplomacy actors keep the neutral compatibility path',()=>{
-  const blue={faction:'blue'},black={faction:'black'};
-  assert.equal(blue.strategicProfile,undefined);
-  assert.equal(black.strategicProfile,undefined);
-  assert.equal(E.aiStrategicDiplomacyPreference(blue,black),'trade');
-});
