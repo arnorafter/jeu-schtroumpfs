@@ -71,3 +71,12 @@ Cette étape pose l'identité stratégique de façon explicite. Elle ne prétend
 - Les conditions, coûts, probabilités de base et effets des actions diplomatiques restent inchangés. Aucun accès aux informations cachées n'est ajouté.
 - Test complémentaire dans `ai_strategic_profiles.test.js`, commit `e799967fad11db5f169774cd8799726def949936`.
 - La suite complète a été déclenchée ; statut observé : en cours. Validation finale non encore acquise.
+
+
+## Correction de compatibilité diplomatique — 2 janvier 2027
+
+La première intégration des priorités stratégiques a modifié l'ordre des tirages aléatoires pour des acteurs de tests et anciennes sauvegardes non initialisés. La suite a révélé 3 régressions (722/725).
+
+Correction au commit `65e0abc89348cd64cd55e901c5d2bdcaa32bf01e` : l'ordre stratégique n'est appliqué que lorsque les deux factions possèdent leur profil initialisé. Les acteurs anciens/non initialisés conservent le chemin diplomatique historique. L'interface initialise bien les deux factions IA au démarrage et lors du chargement.
+
+La nouvelle exécution complète est en cours au moment de cette note ; les 3 régressions ne sont donc pas encore déclarées corrigées tant que le résultat vert n'est pas confirmé.
