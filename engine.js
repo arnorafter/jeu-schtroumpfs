@@ -2043,6 +2043,7 @@
   // Strategic orientation changes the order of diplomatic choices, never their costs or outcomes.
   function aiStrategicDiplomacyPreference(a,b){
     const personalities=[a?.strategicPersonality,b?.strategicPersonality];
+    if(personalities.includes('independent'))return 'independent';
     if(personalities.includes('commercial'))return 'trade';
     if(personalities.includes('cautious')||personalities.includes('ambitious'))return 'cooperation';
     const factions=[a?.faction,b?.faction];
@@ -2074,9 +2075,9 @@
       if(strategicPreference==='cooperation'&&tryCooperation())continue;
       if(strategicPreference==='trade'&&tryTrade())continue;
       if(!active&&rel.score>=15&&random()<.22){const t={type:'non_aggression',status:'active',startMonth:monthIndex,endMonth:monthIndex+11};rel.treaties.push(t);newTreaties.push({...t,a:a.faction,b:b.faction});rel.score=clamp(rel.score+2,-100,100);recordAIRelation(rel,{type:'treaty_signed',treaty:t.type,monthIndex});actions.push({type:'treaty',a:a.faction,b:b.faction,treaty:t.type});continue;}
-      if(strategicPreference!=='cooperation'&&tryCooperation())continue;
+      if(strategicPreference!=='cooperation'&&strategicPreference!=='independent'&&tryCooperation())continue;
       if(!active&&rel.score>=0&&random()<.18){const visit=resolveDiplomaticVisit(a,b,monthIndex);if(visit.ok){actions.push({type:'visit',a:a.faction,b:b.faction,...visit});continue;}}
-      if(strategicPreference!=='trade'&&tryTrade())continue;
+      if(strategicPreference!=='trade'&&strategicPreference!=='independent'&&tryTrade())continue;
       if(rel.score>0&&random()<.08){rel.score=clamp(rel.score-1,-100,100);recordAIRelation(rel,{type:'cooling',monthIndex});}
     }
     return {contacts,actions,treaties:newTreaties,relations:world.aiRelations||[]};
