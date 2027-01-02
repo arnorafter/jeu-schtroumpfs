@@ -1,3 +1,17 @@
+## V521 — personnalités stratégiques IA et garde-fou de croissance démographique · 2 janvier 2027
+
+- **État vérifié :** branche `develop/bloc1-v136`. Cahier des charges IA relu : cinq orientations stratégiques (prudente, exploratrice, commerçante, indépendante, ambitieuse) et croissance démographique conditionnée au logement et aux réserves.
+- **Point 4 — personnalité stratégique :** chaque faction IA reçoit une personnalité déterministe à partir de la graine de partie, de son index et de sa faction. La personnalité est conservée lors des initialisations suivantes et n'écrase pas une valeur déjà sauvegardée. Effets effectifs : prudente privilégie les trajets moins risqués ; exploratrice accepte davantage les itinéraires risqués ; ambitieuse et commerçante modifient légèrement la pondération des ressources ; commerçante favorise le troc ; prudente et ambitieuse favorisent la coopération ; indépendante ne force ni troc ni accord de coopération. Les profils de civilisation préexistants restent distincts et inchangés.
+- **Point 5 — croissance de population IA :** le cycle IA appelle maintenant le même moteur de croissance que le joueur avec une option de réserve alimentaire. L'arrivée reste en attente si le logement manque ou si la réserve existante de sécurité alimentaire n'est pas atteinte (`population × 1,5 + demande animale × 6`). La demande animale exclut les animaux en mission et les identités dupliquées, comme dans les calculs de réserve déjà présents. Le comportement de croissance du joueur reste inchangé. Le chantier de maison continue d'utiliser les coûts, délais et deux bâtisseurs déjà définis.
+- **Tests ajoutés :** `ai_strategic_personality_contract.test.js` et `ai_population_growth_reserve_contract.test.js`. Contrats couvrant attribution déterministe, persistance, préférences diplomatiques, attente de réserve, logement obligatoire et non-régression du parcours joueur.
+- **Fichiers applicatifs modifiés :** `engine.js`, `index.html`. Workflow de régression mis à jour pour inclure les deux contrats.
+- **Commits principaux :** moteur personnalité `4a4eaa6bb424c0f3d22cabc6e6e18ca4d11f1562`, moteur réserve démographique `74fffd1b9aa6bfff16f8997992a8455a046a02de`, raccordement interface `d4584b1423575d7d59c8be33b0d632f85f181950`, personnalité indépendante `73de8a8fbedb56010bd5fa6c5c0952c3764e47c1`, tests finaux `f9d30c1ea7e729e6ed29e013822143999156afee`.
+- **CI sur SHA exact des tests finaux `f9d30c1ea7e729e6ed29e013822143999156afee` :** suite complète #53332154951 **SUCCESS, 753/753** ; régressions Bloc 1 #53332154860 **SUCCESS, 438/438**. Les journaux ont été relus et confirment zéro échec.
+- **Avancement métier :** points 4 et 5 du module IA implémentés et testés. Aucun pourcentage global modifié dans ce journal ; pas de clôture artificielle d'une ligne du classeur sans rapprochement de son identifiant exact. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V520 — correction du fixture de condition des maisons et validation CI · 2 janvier 2027
 
 - **État vérifié :** branche publiée `develop/bloc1-v136`. La suite complète précédente signalait un seul échec dans `monthly_building_economy_contract.test.js` : le test attendait une condition de maison sans déclarer de maison dans son fixture.
