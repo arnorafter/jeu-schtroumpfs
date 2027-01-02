@@ -537,7 +537,7 @@ test('AI expedition prepays companion provisions once for blue, black and Amazon
   assert.equal(result.mission.totalProvisions,result.provisions+0.5,faction);
   assert.equal(actor.food,foodBefore-result.totalProvisions,faction);
   assert.equal(actor.animals[0].missionId,result.mission.id,faction);
-  assert.ok(actor.lastAIAction.includes('0.5 animal).'),faction);
+  assert.ok(actor.lastAIAction.includes('0.5 animal), usure'),faction);
   const foodAfterLaunch=actor.food;
   const care=E.careAnimals(actor);
   assert.equal(care.fed,0,'the expedition companion must not consume monthly village food: '+faction);
