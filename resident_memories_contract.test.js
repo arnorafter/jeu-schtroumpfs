@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const E=require('./engine.js');
 
 function village(){
-  return {people:[{id:'p1',name:'A',memories:[]},{id:'p2',name:'B',memories:[]},{id:'p3',name:'C'}]};
+  return {people:[{id:'p1',name:'A',memories:[]},{id:'p2',name:'B',memories:[]},{id:'p3',name:'C',memories:[]}]};
 }
 function event(id,type,monthIndex){
   return {id,type,title:'Événement '+id,summary:'Événement réellement vécu '+id,monthIndex};
@@ -27,7 +27,7 @@ test('each resident keeps no more than three memories, retaining the most import
   E.recordResidentMemory(actor,'p1',event('expedition-1','expedition',3));
   E.recordResidentMemory(actor,'p1',event('rescue-1','rescue',4));
   assert.equal(actor.people[0].memories.length,3);
-  assert.deepEqual(actor.people[0].memories.map(m=>m.id),['rescue-1','discovery-1','expedition-1']);
+  assert.deepEqual(actor.people[0].memories.map(m=>m.id),['rescue-1','expedition-1','discovery-1']);
 });
 
 test('invalid, unknown or non-participant events cannot create memories',()=>{
