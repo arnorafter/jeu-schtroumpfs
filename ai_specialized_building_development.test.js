@@ -101,25 +101,16 @@ test('AI building completion preserves an explicit pre-existing condition record
 });
 
 
-test('AI construction plans keep the player-validated costs and durations for shared buildings',()=>{
+test('AI and player construction use the same centralized building recipes',()=>{
  const fs=require('node:fs');
  const html=fs.readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
- const engine=fs.readFileSync(require('node:path').join(__dirname,'engine.js'),'utf8');
- const readEntries=(source,pattern)=>{
-  const match=source.match(pattern);
-  assert.ok(match,'construction configuration must remain discoverable');
-  return Object.fromEntries([...match[1].matchAll(/([a-z]+):\{([^}]*)\}/g)].map(([,id,body])=>[
-   id,Object.fromEntries([...body.matchAll(/([a-z]+):([0-9]+)/g)].map(([,key,value])=>[key,Number(value)]))
-  ]));
- };
- const playerCosts=readEntries(html,/let costs=\{([\s\S]*?)\}\[id\]/);
- const playerDurations=Object.fromEntries([...html.match(/let duration=\{([^}]+)\}/)[1].matchAll(/([a-z]+):([0-9]+)/g)].map(([,id,value])=>[id,Number(value)]));
- const aiPlans=readEntries(engine,/const AI_BUILDING_PLANS=\{([\s\S]*?)\n  \};/);
- for(const id of ['house','workshop','infirmary','watch']){
-  assert.deepEqual(
-   {wood:aiPlans[id].wood,stone:aiPlans[id].stone||0,fibres:aiPlans[id].fibres||0,duration:aiPlans[id].duration},
-   {wood:playerCosts[id].wood,stone:playerCosts[id].stone||0,fibres:playerCosts[id].fibres||0,duration:playerDurations[id]},
-   `${id} AI plan must match the player's shared building contract`
-  );
+ assert.match(html,/window\.SmurfEngine\.BUILDING_RECIPES\[id\]/);
+ assert.equal(E.AI_BUILDING_PLANS,E.BUILDING_RECIPES);
+ for(const id of ['house','garden','workshop','infirmary','watch']){
+  assert.ok(E.BUILDING_RECIPES[id],id+' recipe exists');
+  assert.equal(E.AI_BUILDING_PLANS[id].wood,E.BUILDING_RECIPES[id].wood);
+  assert.equal(E.AI_BUILDING_PLANS[id].stone,E.BUILDING_RECIPES[id].stone);
+  assert.equal(E.AI_BUILDING_PLANS[id].fibres,E.BUILDING_RECIPES[id].fibres);
+  assert.equal(E.AI_BUILDING_PLANS[id].duration,E.BUILDING_RECIPES[id].duration);
  }
 });
