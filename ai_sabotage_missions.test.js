@@ -46,3 +46,32 @@ test('monthly tick cancels a corrupted sabotage order without expedition rewards
   assert.equal(actor.missions.includes(started.mission),false);
   assert.equal(actor.expeditionsReturned||0,0);
 });
+
+test('explicit sabotage success is recorded on the target and removes the active order',()=>{
+  const actor=village('blue'),target=village('black');
+  actor.diplomaticContacts=['black'];
+  const started=E.startAISabotageMission(actor,target,'delay_production',7);
+  const tick=E.advanceAIMissions(actor,{monthIndex:8,factions:[actor,target],sabotageOutcomes:{[started.mission.id]:'success'}},()=>0.99);
+  assert.equal(tick.completed.some(x=>x.mission===started.mission&&x.sabotage?.outcome==='success'),true);
+  assert.equal(actor.missions.includes(started.mission),false);
+  assert.equal(target.sabotageHistory[0].operation,'delay_production');
+  assert.equal(target.sabotageHistory[0].outcome,'success');
+});
+test('explicit sabotage failure records suspicion and diplomatic history',()=>{
+  const actor=village('blue'),target=village('black');
+  actor.diplomaticContacts=['black'];
+  const started=E.startAISabotageMission(actor,target,'divert_expedition',7);
+  const tick=E.advanceAIMissions(actor,{monthIndex:8,factions:[actor,target],sabotageOutcomes:{[started.mission.id]:'failure'}},()=>0.99);
+  assert.equal(tick.completed.some(x=>x.mission===started.mission&&x.sabotage?.outcome==='failure'),true);
+  assert.equal(target.suspicionByFaction.blue,1);
+  assert.equal(target.diplomacyHistory[0].type,'sabotage_suspected');
+  assert.equal(actor.missions.includes(started.mission),false);
+});
+test('invalid explicit sabotage outcome leaves the mission pending',()=>{
+  const actor=village('blue'),target=village('black');
+  actor.diplomaticContacts=['black'];
+  const started=E.startAISabotageMission(actor,target,'disrupt_construction',7);
+  const tick=E.advanceAIMissions(actor,{monthIndex:8,factions:[actor,target],sabotageOutcomes:{[started.mission.id]:'maybe'}},()=>0.99);
+  assert.equal(tick.completed.some(x=>x.mission===started.mission&&x.pending===true&&x.reason==='invalid_outcome'),true);
+  assert.equal(actor.missions.includes(started.mission),true);
+});
