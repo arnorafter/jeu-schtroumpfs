@@ -962,11 +962,16 @@
     return {ok:true,option,teamSize:members.length,remaining:mission.remaining,retreating:!!option.retreat};
   }
 
+  function expeditionExtractionYield(explorationSkill){
+    const skill=Number(explorationSkill);
+    const normalized=Number.isFinite(skill)?clamp(skill,1,5):1;
+    return Number((5+(normalized-1)*.25).toFixed(2));
+  }
   function resolveExpeditionReturn(mission,node){
     if(!node||mission.retreating)return {gain:0,resource:mission.resource||null,discovered:!!node?.discovered};
     const savedStock=Number(node.stock);
     const availableStock=Number.isFinite(savedStock)?Math.max(0,savedStock):0;
-    const gain=Math.min(5,availableStock);
+    const gain=Math.min(expeditionExtractionYield(mission.extractionSkill),availableStock);
     node.stock=Number((availableStock-gain).toFixed(2));
     node.discovered=true;
     return {gain,resource:mission.resource||node.res||null,discovered:true};
@@ -1399,7 +1404,8 @@
     actor.food=Math.max(0,(actor.food||0)-totalProvisions);
     actor.tools=Number((savedTools-toolCost).toFixed(2));
     const id=`AI${actor.aiIndex||0}-${(actor.expeditionsLaunched||0)+1}`;
-    const mission={id,nodeId:pick.target,resource:pick.node.res,team,remaining:pick.route.months,total:pick.route.months,route:pick.route,terrain:pick.route.terrain,risk:pick.route.risk,animalId:companion?.id??companion?.animalId??null,incidents:[],provisions,animalProvisions,totalProvisions,toolCost,launchedAt:context.monthIndex||0};
+    const extractionSkill=team.reduce((sum,index)=>sum+Number(actor.people[index]?.skills?.exploration??actor.people[index]?.skill??1),0)/Math.max(1,team.length);
+    const mission={id,nodeId:pick.target,resource:pick.node.res,team,extractionSkill,remaining:pick.route.months,total:pick.route.months,route:pick.route,terrain:pick.route.terrain,risk:pick.route.risk,animalId:companion?.id??companion?.animalId??null,incidents:[],provisions,animalProvisions,totalProvisions,toolCost,launchedAt:context.monthIndex||0};
     team.forEach(i=>{actor.people[i].missionId=id;});
     actor.missions.push(mission);
     if(companion){
@@ -2192,7 +2198,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
+  const api={resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
