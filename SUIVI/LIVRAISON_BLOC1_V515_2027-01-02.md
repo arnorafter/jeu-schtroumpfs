@@ -31,12 +31,12 @@ Cette vérification couvre le caractère atomique du débit économique, distinc
 ## Validation GitHub Actions
 
 Les quatre workflows ont été déclenchés automatiquement sur le SHA exact `981dda9cb8a7eb3fbe3e1dd7527a0ce901b8e75d` :
-- Provisions animales #53267528734 : SUCCESS.
-- Identité mensuelle #53267528782 : SUCCESS.
-- Régressions Bloc 1 #53267528750 : en cours lors de la rédaction.
-- Suite complète #53267528731 : en cours lors de la rédaction.
+- Provisions animales #53267528734 : **SUCCESS**, 65 tests réussis, 0 échec. Le nouveau test apparaît comme test 54.
+- Identité mensuelle #53267528782 : **SUCCESS**, 97 tests réussis, 0 échec.
+- Régressions Bloc 1 #53267528750 : **SUCCESS**, 427 tests réussis, 0 échec. Le nouveau test apparaît comme test 123.
+- Suite complète #53267528731 : **SUCCESS**, 684 tests réussis, 0 échec ; 147 fichiers de test découverts. Le log confirme le checkout du SHA exact `981dda9cb8a7eb3fbe3e1dd7527a0ce901b8e75d` et le nouveau test au rang 173.
 
-La validation globale n'est pas considérée comme acquise avant la fin des deux derniers runs et la lecture de leurs journaux. Aucun test local n'est revendiqué.
+Les quatre workflows ont terminé en SUCCESS sur le SHA exact V515. Jobs, étapes et journaux ont été lus. Aucun test local n'est revendiqué.
 
 ## Avancement et suite
 
