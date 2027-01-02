@@ -1467,8 +1467,11 @@
     const season=context.season||'spring',weather=context.weather||'calm';
     const candidates=[];
     const frontier=aiFrontier(actor);
-    const knownHarvestable=(actor.knownNodes||[]).filter(n=>n!=='village'&&(actor.localNodes?.[n]?.stock||0)>0);
-    const targetPool=frontier.length?frontier:knownHarvestable;
+    const availableFrontier=frontier.filter(n=>(Number(actor.localNodes?.[n]?.stock)||0)>0);
+    const knownHarvestable=(actor.knownNodes||[]).filter(n=>n!=='village'&&(Number(actor.localNodes?.[n]?.stock)||0)>0);
+    // Exhausted frontier nodes must not block expeditions to resources already discovered.
+    // Prefer unexplored territory whenever at least one frontier node still has stock.
+    const targetPool=availableFrontier.length?availableFrontier:knownHarvestable;
     [...new Set(targetPool)].forEach(target=>{
       const sharedGraph=applySharedInfrastructure(actor.routeGraph,context.sharedWorld?.infrastructure||[],actor.faction);
       const graph=aiVisibleGraph(actor,target,sharedGraph);
