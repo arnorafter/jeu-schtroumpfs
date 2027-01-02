@@ -88,6 +88,7 @@ on:
       - 'ai_exploration_frontier_contract.test.js'
       - 'ai_building_priority.test.js'
       - 'ai_construction_resource_priority.test.js'
+      - 'biome_resource_regeneration.test.js'
       - 'ai_health_allocation.test.js'
       - 'infirmary_medicine_funding_contract.test.js'
       - 'bloc1_monthly_person_services_lifecycle.test.js'
@@ -188,6 +189,7 @@ jobs:
           ai_exploration_frontier_contract.test.js
           ai_building_priority.test.js
           ai_construction_resource_priority.test.js
+          biome_resource_regeneration.test.js
           ai_health_allocation.test.js
           infirmary_medicine_funding_contract.test.js
           bloc1_monthly_person_services_lifecycle.test.js
