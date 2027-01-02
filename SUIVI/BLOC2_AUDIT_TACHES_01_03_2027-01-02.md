@@ -99,3 +99,16 @@ Limite volontaire de cette première tranche : la résolution est appelée avec 
 La suite complète GitHub sur le commit de tests `753a0a1` est verte : **729 tests réussis, 0 échec** (run `53295824534`). Les quatre tests espionnage couvrent cible connue, réservation des deux éclaireurs, rapports approximatifs, suspicion après échec et rejet d'équipe corrompue.
 
 Cette validation porte sur les fonctions de démarrage/résolution et leurs garde-fous. Elle ne valide pas encore un cycle autonome complet : durée, calcul de détection/capture et déclenchement IA restent explicitement à faire. Ne pas clôturer le chantier espionnage à ce stade.
+
+
+## Intégration du cycle mensuel espionnage — 2 janvier 2027
+
+- Commit moteur : `041d2dd` ; commit de test : `e925c5e`.
+- `advanceAIMissions` reconnaît désormais explicitement les missions `espionage` : elles ne tombent plus dans le traitement des expéditions.
+- Une équipe valide reste réservée en attente de résolution ; une équipe corrompue est annulée sans gain ni retour d'expédition.
+- La suite complète a réussi sur `e925c5e` (run GitHub Actions `53296899026`).
+- Commit moteur suivant : `fbde651` ; test d'intégration : `d7343ae`.
+- Le cycle mensuel accepte maintenant un résultat explicite via `context.espionageOutcomes[mission.id]`. En l'absence de résultat, la mission reste en attente ; aucun tirage ni taux de réussite n'est inventé.
+- Le test de résolution mensuelle explicite est inclus. La suite complète a réussi sur `d7343ae` (run `53297736029`).
+
+Le chantier reste ouvert : le déplacement/durée, les règles de détection et de capture, et le déclenchement autonome ne sont pas implémentés. Aucune valeur d'équilibrage n'a été ajoutée.
