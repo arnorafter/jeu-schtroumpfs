@@ -25,4 +25,9 @@ Un besoin prioritaire non finançable est sauté ; le premier besoin suivant qui
 - Un chantier prioritaire non finançable est sauté au profit du besoin suivant finançable.
 
 ## Statut
-Implémentation et tests ciblés ajoutés. La validation complète GitHub Actions est en cours ; ne pas déclarer la tâche validée avant le résultat vert.
+**Tâche validée.** L'ordre de construction est appliqué et couvert par les tests : infirmerie (besoin médical réel), atelier (outils < 8), tour de guet (sécurité < 40), potager (réserve alimentaire sous le seuil), maison (logement plein et réserve sûre). Un besoin prioritaire non finançable est sauté sans débit partiel au profit du besoin suivant finançable. La priorité de production existante a été vérifiée et conservée : soins urgents, nourriture, construction si réserve de bois insuffisante, recherche si les réserves sont sûres, puis garde/intendance/atelier/cuisine selon les besoins et la capacité de 60 %.
+
+## Validation CI
+- Régressions ciblées sur le SHA final `f0ba9153963faa3f116885a3fdbef3732601dd4a` : workflow #53340747068 **SUCCESS, 450/450**.
+- Suite complète sur le même SHA final : workflow #53340747057 **SUCCESS, 755/755**, zéro échec.
+- Le checkout exact de la branche `develop/bloc1-v136` est confirmé dans les journaux.
