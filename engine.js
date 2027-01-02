@@ -1056,8 +1056,9 @@
     const monthlyFood=ANIMAL_SPECIES[species]?.food??.5;
     const rawDuration=typeof months==='number'?months:
       (typeof months==='string'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(months.trim())?Number(months.trim()):NaN);
-    if(!Number.isFinite(rawDuration))return 0;
-    const duration=Math.max(0,Math.ceil(rawDuration));
+    // Invalid durations must never look like a free ration to callers.
+    if(!Number.isFinite(rawDuration)||rawDuration<0)return NaN;
+    const duration=Math.ceil(rawDuration);
     return Number((monthlyFood*duration).toFixed(2));
   }
   function chargeExpeditionAnimalExtension(actor,mission,months=1){
@@ -1373,6 +1374,9 @@
     viable.sort((a,b)=>((weights[b.node.res]||1)/(b.route.roundTripDays*(1+b.route.risk*2)))-((weights[a.node.res]||1)/(a.route.roundTripDays*(1+a.route.risk*2))));
     const pick=viable[Math.min(viable.length-1,Math.floor(random()*Math.min(2,viable.length)))];
     const animalProvisions=companion?animalMissionProvisionCost(companion,pick.route.months):0;
+    // A malformed route duration must not silently launch an expedition with free animal provisions.
+    if(!Number.isFinite(animalProvisions)||animalProvisions<0)
+      return {launched:false,reason:'invalid_animal_provisions'};
     const totalProvisions=provisions+animalProvisions;
     // Keep the six-month food safety reserve only for animals staying in the village;
     // the expedition companion is covered by its prepaid mission ration instead.

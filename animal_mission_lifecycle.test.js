@@ -475,6 +475,15 @@ test('animal expedition provisions are prepaid for the estimated mission duratio
  assert.equal(E.animalMissionProvisionCost({species:'unknown'},2),1);
 });
 
+test('animal mission provision cost rejects invalid durations instead of treating them as free',()=>{
+ for(const duration of [NaN,Infinity,-Infinity,-1,'-0.1','','  ','Infinity','1e2','1 month',null]){
+  assert.ok(Number.isNaN(E.animalMissionProvisionCost({species:'squirrel'},duration)),
+   'invalid duration '+String(duration)+' must not produce a free ration');
+ }
+ assert.equal(E.animalMissionProvisionCost({species:'squirrel'},0),0,
+  'a valid zero duration remains free');
+});
+
 test('animals on missions are excluded from recurring care and food demand but resume care after return',()=>{
  const a={food:20,animals:[
   {id:'A1',species:'squirrel',health:100,trust:60,fatigue:20,available:false,missionId:'M1'},
