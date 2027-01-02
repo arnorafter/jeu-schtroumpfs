@@ -472,7 +472,7 @@ test('player expedition excludes all duplicate copies if one is reserved by a mi
 
 test('AI expedition launch rejects malformed route duration before debiting companion provisions',()=>{
  const actor={
-  faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,tools:1,health:100,
+  faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,tools:100,health:100,
   people:Array.from({length:10},(_,i)=>({id:'AI-ROUTE-'+i,job:'rest',fatigue:0,health:100,skill:1})),
   animals:[{id:'AI-ANIMAL-1',species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null}],
   knownNodes:['village'],
@@ -521,7 +521,7 @@ test('animals on missions are excluded from recurring care and food demand but r
 test('AI expedition prepays companion provisions once for blue, black and Amazon factions',()=>{
  for(const faction of ['blue','black','girls']){
   const actor={
-   faction,aiIndex:0,pop:10,food:100,wood:100,fibres:100,tools:1,health:100,
+   faction,aiIndex:0,pop:10,food:100,wood:100,fibres:100,tools:100,health:100,
    people:Array.from({length:10},(_,i)=>({id:faction+'-AI-P'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
    animals:[{id:faction+'-AI-A1',species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null}],
    knownNodes:['village','clearing'],
@@ -547,7 +547,7 @@ test('AI expedition prepays companion provisions once for blue, black and Amazon
 
 test('AI expedition without a companion does not charge animal provisions',()=>{
  const actor={
-  faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,tools:1,health:100,
+  faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,tools:100,health:100,
   people:Array.from({length:10},(_,i)=>({id:'AI-N'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
   animals:[],knownNodes:['village','clearing'],
   routeGraph:{village:[{to:'meadow',distance:0.1,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:0.1,terrain:'meadow',quality:1}]},
@@ -565,7 +565,7 @@ test('AI expedition without a companion does not charge animal provisions',()=>{
 
 test('AI food safety reserve excludes the selected autonomous companion and keeps its one-off ration',()=>{
  const actor={
-  faction:'blue',aiIndex:0,pop:10,food:27.5,wood:100,fibres:100,tools:1,health:100,
+  faction:'blue',aiIndex:0,pop:10,food:27.5,wood:100,fibres:100,tools:100,health:100,
   people:Array.from({length:10},(_,i)=>({id:'AI-LOW-'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
   animals:[{id:'AI-A-LOW',species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null},{id:'AI-A-REST',species:'owl',health:100,trust:60,fatigue:0,available:true,missionId:null}],
   knownNodes:['village','clearing'],
@@ -615,7 +615,7 @@ test('animal identity aliases that collide across records are rejected as ambigu
 
 test('AI expedition preserves numeric-zero companion identity through reservation and return',()=>{
  const actor={
-  faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,tools:1,health:100,
+  faction:'blue',aiIndex:0,pop:10,food:100,wood:100,fibres:100,tools:100,health:100,
   people:Array.from({length:10},(_,i)=>({id:'AI-ZERO-'+i,name:'Resident '+i,job:'rest',fatigue:0,health:100,skill:1})),
   animals:[{id:0,species:'squirrel',health:100,trust:60,fatigue:0,available:true,missionId:null}],
   knownNodes:['village','clearing'],
@@ -924,7 +924,7 @@ test('expedition extension reconstructs a missing legacy total from provision co
 
 test('AI expedition launch rejects non-finite or negative food balances without mutating the village',()=>{
  const makeActor=food=>({
-  faction:'blue',aiIndex:0,pop:10,food,wood:100,fibres:100,tools:1,health:100,
+  faction:'blue',aiIndex:0,pop:10,food,wood:100,fibres:100,tools:100,health:100,
   people:Array.from({length:10},(_,i)=>({id:'AI-FOOD-'+i,job:'rest',fatigue:0,health:100,skill:1})),
   animals:[],knownNodes:['village','clearing'],
   routeGraph:{village:[{to:'meadow',distance:0.1,terrain:'meadow',quality:1}],meadow:[{to:'village',distance:0.1,terrain:'meadow',quality:1}]},
