@@ -40,6 +40,7 @@ test('positive and negative job traits change fatigue in the expected direction'
 
 test('forced rest recovery remains unchanged by job skill and traits',()=>{
   const resting=actor({id:'resting',job:'gardener',health:100,fatigue:50,skill:5,skills:{agriculture:5},traits:['patient']});
+  resting.pop=1;
   const result=E.monthly(resting,0,'blue',{});
   assert.equal(resting.people[0].fatigue,42.2);
   assert.equal(resting.people[0].forcedRest,true);
