@@ -54,3 +54,15 @@ test('monthly mission tick keeps espionage pending and never treats it as an exp
   assert.deepEqual(a.people.map(p=>p.fatigue),before);
   assert.equal(a.expeditionsReturned||0,0);
 });
+
+test('monthly tick cancels a corrupted espionage team without expedition rewards',()=>{
+  const a=village('blue'),b=village('black');a.diplomaticContacts=['black'];
+  const started=E.startAIEspionageMission(a,b,'stocks','observation',4);
+  a.people[started.mission.team[0]].missionId='other-mission';
+  const tick=E.advanceAIMissions(a,{monthIndex:5,factions:[a,b],seed:7},()=>0.99);
+  assert.equal(tick.active,0);
+  assert.equal(a.missions.length,0);
+  assert.equal(a.expeditionsReturned||0,0);
+  assert.equal(a.people.some(p=>p.missionId===started.mission.id),false);
+  assert.equal(tick.launched,false);
+});
