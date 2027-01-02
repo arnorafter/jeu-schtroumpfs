@@ -32,4 +32,4 @@ Aucun nouveau coefficient, coût, seuil de production, taux d'usure ou priorité
 
 ## Validation
 
-La validation globale est acquise sur le commit `3aaf4aa4dde40381421d55021ac7f5af077eb961` : suite complète 721 tests, 721 réussis, 0 échec. Le test intégré couvre 600 mois pour chacune des trois factions, puis sauvegarde et reprise.
+La validation est confirmée sur le SHA final `f0ba9153963faa3f116885a3fdbef3732601dd4a` : suite complète #53340747057 **SUCCESS, 755/755, zéro échec**. Le journal confirme l'inclusion de `bloc1_integrated_50_year_economy_contract.test.js`. Le contrat exécute bien 600 mois pour chacune des trois factions et contrôle chaque mois les ressources, la fatigue, la santé, le plafond de main-d'œuvre, l'intégrité des réservations et l'état des bâtiments ; il vérifie aussi soins, recherche, réparations et sauvegarde/reprise.
