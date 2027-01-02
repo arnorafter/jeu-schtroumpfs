@@ -482,10 +482,10 @@ test('AI expedition launch rejects malformed route duration before debiting comp
   },
   localNodes:{meadow:{id:'meadow',res:'wood',stock:20,discovered:false}}
  };
- const before=JSON.stringify({food:actor.food,people:actor.people.map(p=>p.missionId??null),animals:actor.animals,missions:actor.missions});
+ const before=JSON.stringify({food:actor.food,people:actor.people.map(p=>p.missionId??null),animals:actor.animals,missions:actor.missions??[]});
  const result=E.planAIMission(actor,{seed:1,season:'spring',weather:'calm',monthIndex:0},()=>0);
  assert.deepEqual(result,{launched:false,reason:'invalid_animal_provisions'});
- assert.equal(JSON.stringify({food:actor.food,people:actor.people.map(p=>p.missionId??null),animals:actor.animals,missions:actor.missions}),before,
+ assert.equal(JSON.stringify({food:actor.food,people:actor.people.map(p=>p.missionId??null),animals:actor.animals,missions:actor.missions??[]}),before,
   'malformed route duration must not debit food or reserve residents/animals');
 });
 
