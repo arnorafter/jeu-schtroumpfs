@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const E=require('./engine.js');
 
 test('monthly harvest and extraction already scale with domain skills',()=>{
- const make=(job,skills)=>({faction:'blue',pop:0,food:0,wood:20,fibres:20,med:0,tools:0,health:100,fatigue:0,buildings:{warehouse:1},people:[{id:job,job,health:100,fatigue:0,skill:1,skills}]});
+ const make=(job,skills)=>({faction:'blue',pop:2,food:0,wood:20,fibres:20,med:0,tools:0,health:100,fatigue:0,buildings:{warehouse:1},people:[{id:job,job,health:100,fatigue:0,skill:1,skills}]});
  const low=make('gatherer',{observation:1}),high=make('gatherer',{observation:5});
  assert.ok(E.monthly(high,0,'blue',{}).foodProd>E.monthly(low,0,'blue',{}).foodProd);
  const lowGarden=make('gardener',{agriculture:1}),highGarden=make('gardener',{agriculture:5});
