@@ -70,7 +70,7 @@ test('Bloc 1 — traits, santé, fatigue et blessure modifient réellement le tr
   const injured = rotationVillage('blue');
 
   base.people = [base.people[0]];
-  trait.people = [{ ...trait.people[0], traits: ['curieux'] }];
+  trait.people = [{ ...trait.people[0], traits: ['patient'] }];
   tired.people = [{ ...tired.people[0], fatigue: 80, health: 80 }];
   injured.people = [{ ...injured.people[0], injuryMonths: 2, health: 70 }];
 
