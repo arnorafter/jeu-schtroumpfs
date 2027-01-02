@@ -48,7 +48,7 @@ test('90-point healer priority sustains long-term recovery in all three factions
     const result = simulate(makeSettlement(faction));
     assert.ok(result.conditionsRemaining.every(x => x.illnessMonths === 0 && x.injuryMonths === 0), faction + ': conditions must resolve');
     assert.ok(result.patientHealth.every(health => health > 95), faction + ': both residents should recover above 95 health');
-    assert.equal(result.metrics.healerMonths, 32, faction + ': healer reservation duration should match validated 90-point policy');
-    assert.equal(result.metrics.treatmentMonths, 32, faction + ': treatments should continue during reserved care');
+    assert.equal(result.metrics.healerMonths, 34, faction + ': healer reservation duration under skill-adjusted fatigue');
+    assert.equal(result.metrics.treatmentMonths, 34, faction + ': treatments should continue during reserved care');
   }
 });
