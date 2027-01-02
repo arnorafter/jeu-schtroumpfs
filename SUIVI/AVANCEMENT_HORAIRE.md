@@ -1,3 +1,16 @@
+## V520 — correction du fixture de condition des maisons et validation CI · 2 janvier 2027
+
+- **État vérifié :** branche publiée `develop/bloc1-v136`. La suite complète précédente signalait un seul échec dans `monthly_building_economy_contract.test.js` : le test attendait une condition de maison sans déclarer de maison dans son fixture.
+- **Correction :** ajout de `houses: 1` au fixture du test « monthly initialization creates full condition records for constructed buildings in all factions ». Aucune modification du moteur, des règles économiques ou des coefficients.
+- **Fichier applicatif modifié :** `monthly_building_economy_contract.test.js`.
+- **CI sur SHA exact `f7ed55dea8d7870837690df5e999d6583323b31d` :** suite complète #53284701893 **SUCCESS, 713/713** (154 fichiers) ; régressions affectations/repos #53284701956 **SUCCESS, 432/432**. Journaux relus, checkout exact confirmé, Node.js 22.
+- **Avancement métier :** delta +0 ; aucun pourcentage modifié. Correction de test uniquement, aucune tâche métier clôturée.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V520_2027-01-02.md`.
+- **Périmètre/coût :** Bloc 1 uniquement ; Bloc 2 non commencé. Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- **Prochain travail :** reprendre une tâche métier restante du noyau Bloc 1 et exiger une preuve fonctionnelle et CI verte avant clôture.
+
+---
+
 ## V519 — clôture des deux tâches ouvertes du noyau Bloc 1 · 2 janvier 2027
 
 - **État vérifié :** branche publiée `develop/bloc1-v136`. Source relue : `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx`, onglet `Avancement détaillé`. Les deux tâches strictement ouvertes sont les lignes 381 (rotation/fatigue sur 50 ans) et 382 (raccordement services, animaux, soins et événements à la boucle).
