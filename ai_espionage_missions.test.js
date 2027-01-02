@@ -41,3 +41,16 @@ test('espionage rejects malformed teams and unsupported objectives',()=>{
   a.people[started.mission.team[0]].missionId='corrupted';
   assert.equal(E.resolveAIEspionageMission(a,b,started.mission,'success').reason,'invalid_mission_team');
 });
+
+test('monthly mission tick keeps espionage pending and never treats it as an expedition',()=>{
+  const a=village('blue'),b=village('black');a.diplomaticContacts=['black'];
+  const started=E.startAIEspionageMission(a,b,'stocks','observation',4);
+  const before=a.people.map(p=>p.fatigue);
+  const tick=E.advanceAIMissions(a,{monthIndex:5,factions:[a,b],seed:7},()=>0.99);
+  assert.equal(tick.active,1);
+  assert.equal(a.missions[0].kind,'espionage');
+  assert.equal(a.missions[0].status,'awaiting_resolution');
+  assert.equal(a.people.filter(p=>p.missionId===started.mission.id).length,2);
+  assert.deepEqual(a.people.map(p=>p.fatigue),before);
+  assert.equal(a.expeditionsReturned||0,0);
+});
