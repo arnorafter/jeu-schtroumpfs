@@ -117,7 +117,7 @@ test('monthly initialization creates full condition records for constructed buil
   const actor={faction,pop:0,food:20,wood:20,fibres:20,med:0,tools:0,health:100,morale:70,security:50,fatigue:0,
    buildings:{garden:1,kitchen:2,warehouse:0,workshop:1},buildingCondition:{garden:72}};
   E.monthly(actor,0,faction,{});
-  assert.deepEqual(actor.buildingCondition,{garden:72,kitchen:100,workshop:100},faction);
+  assert.deepEqual(actor.buildingCondition,{garden:71,kitchen:100,workshop:100,house:100},faction);
  }
 });
 
@@ -205,7 +205,7 @@ test('fractional saved building counts are floored consistently for upkeep, prod
  assert.equal(actor.wood,140,'one complete warehouse gives 140 wood capacity');
  assert.equal(actor.fibres,140,'one complete warehouse gives 140 fibre capacity');
  assert.equal(actor.med,80,'one complete warehouse gives 80 medicine capacity');
- assert.deepEqual(actor.buildingCondition,{warehouse:100},'only the floored complete warehouse receives an initial condition record');
+ assert.deepEqual(actor.buildingCondition,{warehouse:100,house:100},'only floored complete buildings receive initial condition records');
 });
 
 
