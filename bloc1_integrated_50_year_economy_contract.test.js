@@ -46,6 +46,7 @@ function settlement(faction, seed) {
       unlocks: []
     }
   };
+  Object.assign(people[0], { health: 70, illnessMonths: 6, healthStatus: 'ill' });
   E.initializeAIFaction(actor, seed, faction === 'blue' ? 0 : faction === 'black' ? 1 : 2);
   return actor;
 }
