@@ -112,3 +112,12 @@ Cette validation porte sur les fonctions de démarrage/résolution et leurs gard
 - Le test de résolution mensuelle explicite est inclus. La suite complète a réussi sur `d7343ae` (run `53297736029`).
 
 Le chantier reste ouvert : le déplacement/durée, les règles de détection et de capture, et le déclenchement autonome ne sont pas implémentés. Aucune valeur d'équilibrage n'a été ajoutée.
+
+## Sabotage — sécurisation du cycle mensuel (2 janvier 2027)
+
+- Commits moteur/tests : `ed412e2`, `dc2bd57`, `1bf8b60`, `21db986`.
+- Le cycle mensuel reconnaît explicitement les missions de sabotage et les maintient en attente, sans les traiter comme des expéditions.
+- Une commande corrompue (opération non prévue ou statut incohérent) est annulée proprement, sans récompense d'expédition.
+- Les trois opérations prévues restent : ralentir la production, perturber une construction, détourner une expédition.
+- La résolution et ses conséquences restent à définir à partir des règles validées ; aucune probabilité, durée, coût ou effet n'a été inventé.
+- Validation précédente : 739 tests réussis, 0 échec sur le commit `dc2bd57`. La validation des derniers garde-fous est en attente.
