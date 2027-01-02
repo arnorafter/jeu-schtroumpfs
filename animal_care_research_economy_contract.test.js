@@ -62,6 +62,8 @@ test('animal care is a recurring food expense and updates companion condition wi
 
 test('animal food demand raises the AI food safety reserve before discretionary research staffing', () => {
   const withoutAnimals = village({ food: 20 });
+  withoutAnimals.people.push(...Array.from({ length: 10 }, (_, index) => ({ id: 'extra-base-' + index, job: 'rest', role: 'ordinary', health: 100, fatigue: 0, skill: 2 })));
+  withoutAnimals.pop = 20;
   const withAnimals = village({
     food: 20,
     animals: [
@@ -69,6 +71,8 @@ test('animal food demand raises the AI food safety reserve before discretionary 
       { id: 'stork-1', species: 'stork', health: 100, trust: 50, fatigue: 0, available: true }
     ]
   });
+  withAnimals.people.push(...Array.from({ length: 10 }, (_, index) => ({ id: 'extra-animal-' + index, job: 'rest', role: 'ordinary', health: 100, fatigue: 0, skill: 2 })));
+  withAnimals.pop = 20;
 
   const baseJobs = E.allocateAI(withoutAnimals);
   const animalJobs = E.allocateAI(withAnimals);
