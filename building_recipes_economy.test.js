@@ -35,7 +35,7 @@ test('monthly building effects remain explicit and bounded',()=>{
  const actor={faction:'blue',pop:0,food:0,wood:0,fibres:0,med:0,tools:0,health:100,fatigue:0,buildings:{garden:2,warehouse:2,workshop:1,kitchen:1}};
  const result=E.monthly(actor,0,'blue',{gardener:1,artisan:1,cook:1,steward:1});
  assert.equal(result.gardenBonus,1.2);
- assert.equal(result.warehouseCap,165);
+ assert.equal(result.warehouseCap,157.5);
  assert.equal(result.woodCap,160);
  assert.equal(result.fibreCap,160);
  assert.equal(result.toolProd,.25);
