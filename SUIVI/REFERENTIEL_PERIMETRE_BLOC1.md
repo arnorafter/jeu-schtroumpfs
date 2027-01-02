@@ -34,12 +34,18 @@ La phase 12 contient **5 tâches** dans le classeur actuel (3 terminées, 2 à f
 
 ## Décompte consolidé sans double comptage
 
-- Noyau métier strict V507 : **89 tâches** (72 terminées, 2 en cours, 15 à faire), score descriptif pondéré **82,02 %**. La tâche de la ligne Excel 341 (« Intégrer les besoins individuels, la fatigue, les compétences et les animaux dans la boucle ») est clôturée sur preuves d’intégration mensuelle et tests ciblés ; voir `SUIVI/LIVRAISON_BLOC1_V507_2027-01-01.md`.
+- Noyau métier strict V519 : **89 tâches** (74 terminées, 0 en cours, 15 à faire), score descriptif pondéré **83,15 %**. La tâche de la ligne Excel 341 (« Intégrer les besoins individuels, la fatigue, les compétences et les animaux dans la boucle ») est clôturée sur preuves d’intégration mensuelle et tests ciblés ; voir `SUIVI/LIVRAISON_BLOC1_V507_2027-01-01.md`.
 - Dépendances population/habitat et bâtiments V276 : **25 tâches** (21 terminées, 4 à faire), suivies à part.
 - Transverses développement V277 : **3 tâches en cours** à rattacher qualitativement (lignes 93, 95, 96), non ajoutées au 89.
 - Validation globale V277 : **2 tâches à faire** (lignes 80–81), suivies à part.
 - Pourcentage strict Bloc 1 recalculé : **82,02 %**, soit **+1,12 point** depuis 80,90 %. Une tâche métier clôturée ; aucune autre tâche ni statut transverse n’est modifié.
 
+## Clôture V519 — lignes 381 et 382 du classeur
+
+- Ligne 381 — « Calibrer fatigue et rotation des équipes sur 50 ans » : clôturée après simulation déterministe de 600 mois sur les trois factions. Le plafond de 60 % est respecté et les 10 habitants effectuent chacun 360 mois actifs.
+- Ligne 382 — « Raccorder services, animaux, soins et événements à la boucle » : clôturée après vérification de la boucle joueur/IA dans `index.html` et tests des services, soins, animaux, météo et file d’événements.
+- Preuve : `SUIVI/LIVRAISON_BLOC1_V519_2027-01-02.md`; CI sur SHA applicatif `983e2dee684f249bd266af6c43a47d925e15b011`, 432/432 régressions Bloc 1 et 689/689 suite complète, zéro échec.
+
 ## Prochaine vérification
 
-Poursuivre le rapprochement comptable des provisions d’expédition : débit initial, prolongations, retour et consommation mensuelle. La tâche d’intégration générale des besoins individuels, de la fatigue, des compétences et des animaux est clôturée ; ne pas la recompter. Les règles et coefficients gelés restent inchangés.
+Poursuivre les 15 tâches restantes du noyau Bloc 1. Les règles et coefficients gelés restent inchangés.
