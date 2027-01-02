@@ -14,11 +14,11 @@ test('AI construction gives urgent medical care first priority',()=>{
  assert.equal(result.id,'infirmary');
 });
 
-test('AI construction prioritizes food security before workshop and defence during a shortage',()=>{
+test('AI construction prioritizes workshop before defence and garden when tools are below eight',()=>{
  const actor=village({tools:0,food:0,security:10});
  const result=E.startAIConstruction(actor);
  assert.equal(result.started,true);
- assert.equal(result.id,'garden');
+ assert.equal(result.id,'workshop');
 });
 
 test('AI construction prioritizes defence when food reserves are safe and security is critically low',()=>{
