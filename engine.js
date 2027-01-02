@@ -702,7 +702,36 @@
     actor.pendingPopulationArrival=false;
     return {...arrival,month,pending:false};
   }
-    function normalizeSavedResidents(state){
+    // Each resident keeps at most three memories of events they actually participated in.
+  const RESIDENT_MEMORY_LIMIT=3;
+  const RESIDENT_MEMORY_TYPES=new Set(['rescue','expedition','festival','discovery','help_received','promise_kept','conflict_resolved']);
+  const RESIDENT_MEMORY_IMPORTANCE={rescue:5,help_received:4,promise_kept:4,conflict_resolved:4,discovery:3,expedition:3,festival:2};
+  function recordResidentMemory(actor,residentIds,event){
+    if(!actor||!Array.isArray(actor.people))return {ok:false,reason:'invalid_village'};
+    if(!event||typeof event!=='object'||!RESIDENT_MEMORY_TYPES.has(event.type))return {ok:false,reason:'invalid_event_type'};
+    const eventId=String(event.id??'').trim(),title=String(event.title??'').trim(),summary=String(event.summary??'').trim();
+    if(!eventId||!title||!summary||!Number.isFinite(Number(event.monthIndex)))return {ok:false,reason:'incomplete_event'};
+    const ids=[...new Set((Array.isArray(residentIds)?residentIds:[residentIds]).filter(id=>id!=null).map(String))];
+    if(!ids.length)return {ok:false,reason:'no_participants'};
+    const participants=actor.people.filter(p=>p&&!p.identityConflict&&ids.includes(String(p.id??p.personId)));
+    if(participants.length!==ids.length)return {ok:false,reason:'participant_not_found'};
+    const memory={id:eventId,type:event.type,title,summary,monthIndex:Number(event.monthIndex),importance:RESIDENT_MEMORY_IMPORTANCE[event.type]};
+    participants.forEach(person=>{
+      const memories=Array.isArray(person.memories)?person.memories.filter(m=>m&&m.id!==eventId):[];
+      memories.push(memory);
+      memories.sort((a,b)=>(Number(b.importance)||0)-(Number(a.importance)||0)||(Number(b.monthIndex)||0)-(Number(a.monthIndex)||0));
+      person.memories=memories.slice(0,RESIDENT_MEMORY_LIMIT);
+    });
+    return {ok:true,recordedFor:participants.length,memory,limit:RESIDENT_MEMORY_LIMIT};
+  }
+  function residentMemoryDialogue(person){
+    const memories=Array.isArray(person?.memories)?person.memories:[];
+    const memory=memories.filter(m=>m&&RESIDENT_MEMORY_TYPES.has(m.type)).sort((a,b)=>(Number(b.importance)||0)-(Number(a.importance)||0)||(Number(b.monthIndex)||0)-(Number(a.monthIndex)||0))[0];
+    if(!memory)return null;
+    const lines={rescue:'Je me souviens de ce sauvetage : je n’oublierai pas ceux qui m’ont aidé.',expedition:'Cette expédition m’a appris à rester attentif dans la forêt.',festival:'Je repense avec joie à cette fête du village.',discovery:'Cette découverte m’a vraiment marqué.',help_received:'Je n’ai pas oublié l’aide que j’ai reçue.',promise_kept:'Une promesse tenue, ça compte énormément pour moi.',conflict_resolved:'Je suis heureux que nous ayons réussi à régler ce conflit.'};
+    return lines[memory.type]||null;
+  }
+  function normalizeSavedResidents(state){
     if(!state||typeof state!=='object'||Array.isArray(state))return [];
     const faction=['blue','black','girls'].includes(state.faction)?state.faction:'blue';
     state.people=(Array.isArray(state.people)?state.people:[]).map((person,index)=>({
@@ -711,7 +740,8 @@
       health:Number(person.health??100),
       fatigue:Number(person.fatigue)||0,
       healthStatus:person.healthStatus||'stable',
-      traits:Array.isArray(person.traits)?person.traits:[]
+      traits:Array.isArray(person.traits)?person.traits:[],
+      memories:Array.isArray(person.memories)?person.memories.filter(m=>m&&typeof m==='object').slice(0,RESIDENT_MEMORY_LIMIT):[]
     }));
     return state.people;
   }
@@ -2463,7 +2493,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={AI_SABOTAGE_OPERATIONS,startAISabotageMission,resolveAISabotageMission,AI_ESPIONAGE_OBJECTIVES,AI_ESPIONAGE_METHODS,espionageStockBand,buildAIEspionageReport,startAIEspionageMission,resolveAIEspionageMission,resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,populationFoodSafetyThreshold,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,aiStrategicDiplomacyPreference,AI_STRATEGIC_PERSONALITIES,aiStrategicPersonality,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES,aiStrategicProfile,AI_STRATEGIC_PROFILES};
+  const api={RESIDENT_MEMORY_LIMIT,recordResidentMemory,residentMemoryDialogue,AI_SABOTAGE_OPERATIONS,startAISabotageMission,resolveAISabotageMission,AI_ESPIONAGE_OBJECTIVES,AI_ESPIONAGE_METHODS,espionageStockBand,buildAIEspionageReport,startAIEspionageMission,resolveAIEspionageMission,resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,populationFoodSafetyThreshold,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,aiStrategicDiplomacyPreference,AI_STRATEGIC_PERSONALITIES,aiStrategicPersonality,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES,aiStrategicProfile,AI_STRATEGIC_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
