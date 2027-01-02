@@ -1,13 +1,3 @@
-# Tâche 14/15 — Cohérence des recettes et coûts des bâtiments
+# Tâche 14/15 — audit des recettes de bâtiments
 
-Date : 2027-01-02  
-Branche : `develop/bloc1-v136`
-
-## Périmètre
-Vérifier que les recettes de construction sont centralisées et identiques pour le joueur et l'IA, avec coûts, durées et effectifs cohérents.
-
-## Travail et preuve
-Le contrat `building_recipes_economy.test.js` contrôle les recettes de maison, potager, atelier, infirmerie et tour de guet, le débit exact des matériaux par l'IA, l'utilisation du registre commun par l'interface joueur et les effets mensuels bornés.
-
-## Validation
-Inclus dans la suite complète validée sur `3aaf4aa4dde40381421d55021ac7f5af077eb961` : 721 tests réussis, 0 échec. Les coûts et durées existants sont préservés. Tâche clôturée par audit et preuve automatisée.
+Ce document constitue un relevé de couverture, pas une clôture du backlog officiel. Le test `building_recipes_economy.test.js` est inclus dans la suite complète validée sur SHA `3aaf4aa4dde40381421d55021ac7f5af077eb961` (721/721, 0 échec). Il vérifie le registre central et plusieurs recettes, mais ne prouve pas à lui seul que toutes les consommations, tous les coûts d'exploitation et tous les bâtiments sont intégrés dans la simulation 50 ans.
