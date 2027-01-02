@@ -7,29 +7,36 @@ function village(overrides={}) {
   health:100,security:70,buildings:{},people:[],...overrides};
 }
 
-test('AI construction prioritizes food production before tools when food reserve is unsafe',()=>{
- const actor=village({food:0,tools:0});
- const result=E.startAIConstruction(actor);
- assert.equal(result.started,true);
- assert.equal(result.id,'garden');
-});
-
-test('AI construction prioritizes urgent medical care over housing and optional tools',()=>{
- const actor=village({pop:10,houses:5,food:50,tools:0,health:70});
+test('AI construction gives urgent medical care first priority',()=>{
+ const actor=village({health:70,tools:0,food:0,security:10});
  const result=E.startAIConstruction(actor);
  assert.equal(result.started,true);
  assert.equal(result.id,'infirmary');
 });
 
-test('AI construction prioritizes housing before workshop when food reserve is safe',()=>{
- const actor=village({pop:10,houses:5,food:50,tools:0});
+test('AI construction prioritizes workshop before defence and food infrastructure when tools are low',()=>{
+ const actor=village({tools:0,food:0,security:10});
  const result=E.startAIConstruction(actor);
  assert.equal(result.started,true);
- assert.equal(result.id,'house');
+ assert.equal(result.id,'workshop');
+});
+
+test('AI construction prioritizes defence before garden when security is critically low',()=>{
+ const actor=village({tools:20,food:0,security:20});
+ const result=E.startAIConstruction(actor);
+ assert.equal(result.started,true);
+ assert.equal(result.id,'watch');
+});
+
+test('AI construction starts a garden when recurring food reserves are unsafe and higher priorities are met',()=>{
+ const actor=village({food:0,tools:20,security:70});
+ const result=E.startAIConstruction(actor);
+ assert.equal(result.started,true);
+ assert.equal(result.id,'garden');
 });
 
 test('AI construction skips an unaffordable higher-priority building and starts the next affordable need',()=>{
- const actor=village({food:0,wood:0,stone:10,fibres:10,tools:0});
+ const actor=village({health:70,food:100,tools:0,fibres:0});
  const result=E.startAIConstruction(actor);
  assert.equal(result.started,true);
  assert.equal(result.id,'workshop');
