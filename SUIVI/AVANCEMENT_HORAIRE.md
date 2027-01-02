@@ -1,3 +1,16 @@
+## V519 — clôture des deux tâches ouvertes du noyau Bloc 1 · 2 janvier 2027
+
+- **État vérifié :** branche publiée `develop/bloc1-v136`. Source relue : `Suivi_avancement_Projet_Schtroumpfs_maj69_2.xlsx`, onglet `Avancement détaillé`. Les deux tâches strictement ouvertes sont les lignes 381 (rotation/fatigue sur 50 ans) et 382 (raccordement services, animaux, soins et événements à la boucle).
+- **Travail concret :** ajout de `bloc1_monthly_person_services_lifecycle.test.js`. Simulation de 600 mois pour les trois factions : plafond de 60 % respecté, chaque habitant travaille 360 mois sur 600, écart de rotation nul. Contrats complémentaires sur traits, santé, fatigue et blessure. Vérification du raccordement de la boucle joueur/IA dans `index.html`, incluant services, soins, animaux, météo, missions et file d’événements.
+- **Fichiers modifiés :** `bloc1_monthly_person_services_lifecycle.test.js`, `.github/workflows/bloc1-regressions.yml`, `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md`, `SUIVI/LIVRAISON_BLOC1_V519_2027-01-02.md` et présent journal.
+- **CI finale sur SHA applicatif exact `983e2dee684f249bd266af6c43a47d925e15b011` :** régressions Bloc 1 #53280171875 **SUCCESS, 432/432** ; suite complète #53280171936 **SUCCESS, 689/689**. Journaux lus : checkout exact, Node.js 22, nouveaux tests inclus, zéro échec.
+- **Correction intermédiaire transparente :** une première exécution a échoué sur un fixture de test utilisant « curieux » pour le métier jardinier, trait sans effet sur ce métier. Fixture corrigé en « patient » ; relance finale réussie. Aucun défaut moteur constaté.
+- **Avancement métier :** clôture des lignes 381 et 382. Nouveau cumul : **74 terminées, 0 en cours, 15 à faire sur 89 — 83,15 %**. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Règles/coûts :** aucun coefficient métier modifié, aucune dépense, activation de facturation ou modification des paramètres de paiement.
+- **Prochain travail :** choisir et traiter une des 15 tâches métier restantes du Bloc 1, avec validation fonctionnelle et CI avant clôture.
+
+---
+
 ## V515 — garantir l'atomicité d'une prolongation animale non finançable · 2 janvier 2027
 
 - **État initial vérifié :** HEAD `782cfd21024719aa7064b3ab1ec07bc19ec69feb`, branche publiée `develop/bloc1-v136`. V514 et le référentiel Bloc 1 relus. Les quatre workflows V514 sont SUCCESS sur le SHA `5200fedd31eabad8bc072d9898d4ff2b61f80c6b`, dont 64/64 tests provisions.
