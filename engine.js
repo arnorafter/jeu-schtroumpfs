@@ -782,6 +782,8 @@
       (Number(p.health??100)<75||Number(p.illnessMonths)>0||Number(p.injuryMonths)>0));
     const candidates=[];
     if(!(actor.buildings?.infirmary>0)&&medicalNeed)candidates.push('infirmary');
+    if(!(actor.buildings?.workshop>0)&&(Number(actor.tools)||0)<8)candidates.push('workshop');
+    if(!(actor.buildings?.watch>0)&&(Number(actor.security??50)<40))candidates.push('watch');
     // Match the existing workforce food reserve: invest in a garden when recurring food demand is not covered.
     const animals=Array.isArray(actor.animals)?actor.animals:[];
     const animalIdentityCounts=new Map();
@@ -793,8 +795,6 @@
     const foodSafetyThreshold=pop*1.5+animalFoodDemand*6;
     const foodShortage=(Number(actor.food)||0)<foodSafetyThreshold;
     if(foodShortage)candidates.push('garden');
-    if(!(actor.buildings?.workshop>0)&&(Number(actor.tools)||0)<8)candidates.push('workshop');
-    if(!(actor.buildings?.watch>0)&&(Number(actor.security??50)<40))candidates.push('watch');
     if(pop>=houses*2&&Number(actor.food||0)>30)candidates.push('house');
     for(const id of candidates){
       const plan=AI_BUILDING_PLANS[id];
