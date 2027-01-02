@@ -1537,6 +1537,7 @@
   }
   function resolveAIEspionageMission(actor,target,mission,outcome='success',monthIndex=0){
     if(!actor||!target||!mission||mission.kind!=='espionage'||mission.status!=='awaiting_resolution')return {ok:false,reason:'invalid_mission'};
+    if(!Array.isArray(actor.missions)||!actor.missions.includes(mission))return {ok:false,reason:'mission_not_active'};
     if(mission.targetFaction!==target.faction)return {ok:false,reason:'wrong_target'};
     if(!['success','failure'].includes(outcome))return {ok:false,reason:'invalid_outcome'};
     const indexes=Array.isArray(mission.team)?mission.team:[];
