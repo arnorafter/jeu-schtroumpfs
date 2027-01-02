@@ -1005,3 +1005,21 @@ test('monthly AI cycle does not charge recurring care again for an expedition co
  assert.equal(actor.missions[0].animalProvisions,1);
  assert.equal(actor.missions[0].totalProvisions,3);
 });
+
+test('animal extension rejects invalid village food balances without mutating mission provisions',()=>{
+ for(const food of [NaN,Infinity,-1]){
+  const a=actor();
+  a.food=food;
+  a.animals[0].missionId='M1';a.animals[0].available=false;
+  a.missions[0].animalId='A1';
+  a.missions[0].provisions=2;
+  a.missions[0].animalProvisions=1;
+  a.missions[0].totalProvisions=3;
+  const before=JSON.stringify({mission:a.missions[0],animal:a.animals[0]});
+  const result=E.chargeExpeditionAnimalExtension(a,a.missions[0],1);
+  assert.deepEqual(result,{ok:false,reason:'invalid_food_balance'});
+  assert.equal(a.food,food);
+  assert.equal(JSON.stringify({mission:a.missions[0],animal:a.animals[0]}),before,
+   'invalid food balance must not mutate persisted provision ledgers');
+ }
+});
