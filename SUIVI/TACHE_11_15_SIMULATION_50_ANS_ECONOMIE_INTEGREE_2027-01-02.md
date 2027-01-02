@@ -32,4 +32,4 @@ Aucun nouveau coefficient, coût, seuil de production, taux d'usure ou priorité
 
 ## Validation
 
-Le test est intégré à la suite automatique via la découverte des fichiers `*.test.js`. La tâche reste **en préparation / validation CI en attente** jusqu'à l'exécution réussie de la suite complète sur le SHA exact contenant ce fichier. Aucun succès de simulation n'est revendiqué avant ce résultat.
+La validation globale est acquise sur le commit `3aaf4aa4dde40381421d55021ac7f5af077eb961` : suite complète 721 tests, 721 réussis, 0 échec. Le test intégré couvre 600 mois pour chacune des trois factions, puis sauvegarde et reprise.
