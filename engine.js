@@ -1658,6 +1658,11 @@
     let completed=[];
     (actor.missions||[]).slice().forEach(m=>{
       // Espionage is resolved only by an explicit outcome; never process it as an expedition.
+      if(m.kind==='sabotage'){
+        // Sabotage remains pending until its risk and consequence rules are defined.
+        completed.push({mission:m,pending:true,status:m.status});
+        return;
+      }
       if(m.kind==='espionage'){
         const valid=Array.isArray(m.team)&&m.team.length===2&&m.team.every((i,n)=>Number.isInteger(i)&&i>=0&&i<actor.people.length&&m.team.indexOf(i)===n&&String(actor.people[i]?.missionId)===String(m.id));
         if(!valid){
