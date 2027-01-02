@@ -34,3 +34,34 @@ test('monthly economy applies biome regeneration automatically',()=>{
  assert.equal(result.regeneratedBiomeNodes,1);
  assert.equal(actor.map[0].stock,21);
 });
+
+
+test('player expedition extraction consumes map stock and the monthly cycle regenerates that same biome',()=>{
+ const actor={faction:'blue',pop:0,food:0,wood:0,fibres:0,med:0,tools:0,health:100,fatigue:0,buildings:{},
+  map:[{id:'meadow',stock:24}]};
+ const mission={extractionSkill:1,resource:'fibres'};
+ const extraction=E.resolveExpeditionReturn(mission,actor.map[0]);
+ assert.equal(extraction.gain,5);
+ assert.equal(actor.map[0].stock,19);
+ E.monthly(actor,0,'blue',{});
+ assert.equal(actor.map[0].stock,21,'the depleted player-map node recovers by its existing monthly rate');
+});
+
+test('AI expedition extraction consumes local node stock and the monthly cycle regenerates that same node',()=>{
+ const actor={faction:'black',pop:0,food:0,wood:0,fibres:0,med:0,tools:0,health:100,fatigue:0,buildings:{},
+  localNodes:{deep:{id:'deep',res:'wood',stock:32}}};
+ const mission={extractionSkill:1,resource:'wood'};
+ const extraction=E.resolveExpeditionReturn(mission,actor.localNodes.deep);
+ assert.equal(extraction.gain,5);
+ assert.equal(actor.localNodes.deep.stock,27);
+ E.monthly(actor,0,'black',{});
+ assert.equal(actor.localNodes.deep.stock,28,'the depleted AI node recovers by its existing monthly rate');
+});
+
+test('procedural route graphs retain a reachable route identity for every resource biome',()=>{
+ const graph=E.generateRouteGraph(73129);
+ for(const id of Object.keys(E.BIOME_STOCK_RULES)){
+  assert.ok(Object.prototype.hasOwnProperty.call(graph,id),id+' must remain represented in the generated route graph');
+  assert.ok(Array.isArray(graph[id]),id+' must retain its outgoing route list');
+ }
+});
