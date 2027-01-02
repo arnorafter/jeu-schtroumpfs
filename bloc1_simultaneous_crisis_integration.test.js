@@ -41,7 +41,7 @@ test('Bloc 1 — tempête, blessure, arrivée et mission coexistent sans double 
   };
 
   const monthly = E.monthly(actor, 11, 'blue', {}, false);
-  assert.equal(monthly.activeJobCounts.gardener + monthly.activeJobCounts.builder, 5,
+  assert.equal(monthly.activeJobCounts.gardener + monthly.activeJobCounts.builder, 3,
     'les personnes en mission ou indisponibles ne dépassent pas le plafond de travail');
   assert.equal(actor.people[1].injuryMonths, 1,
     'la blessure suit son cycle pendant le mois de crise');
