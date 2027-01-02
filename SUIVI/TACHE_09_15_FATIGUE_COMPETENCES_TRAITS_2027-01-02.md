@@ -16,7 +16,7 @@ Branche : `develop/bloc1-v136`
 
 - `person_fatigue_skill_trait_contract.test.js` couvre le niveau de référence, l'effet d'une compétence élevée, les traits favorables/défavorables et le repos forcé.
 - `active_research_workforce.test.js` vérifie que la fatigue d'un chercheur dépend aussi de sa compétence et de ses traits.
-- La suite complète GitHub Actions est en cours ; la tâche ne sera déclarée validée qu'après succès du workflow global.
+- La tâche est **validée** sur le SHA final `f0ba9153963faa3f116885a3fdbef3732601dd4a`. La suite complète GitHub Actions #53340747057 est **SUCCESS : 755/755, zéro échec**. Le journal confirme l'inclusion et le succès de `person_fatigue_skill_trait_contract.test.js` et `active_research_workforce.test.js`. Le niveau 1 conserve sa charge de référence ; compétence et traits modulent la fatigue dans les bornes documentées. Le repos forcé, les missions et le plafond de 60 % restent inchangés.
 
 ## Fichiers modifiés
 
