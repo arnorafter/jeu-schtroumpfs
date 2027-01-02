@@ -59,3 +59,16 @@ Sur le SHA exact `0bd14c7f8d1982135232c2912cd0fbdd1b8ded68` :
 - Régressions affectations/repos #53216410354 : encore `in_progress`.
 
 Aucun succès final n'est revendiqué pour les deux derniers workflows tant qu'ils ne sont pas terminés. Le commit documentaire ne modifie pas le SHA applicatif testé.
+
+
+## Validation CI finale — 2 janvier 2027, 01h21
+
+Sur le SHA exact V517 `0bd14c7f8d1982135232c2912cd0fbdd1b8ded68`, les quatre workflows sont maintenant terminés **SUCCESS** :
+- Suite complète #53216410309 : SUCCESS ; checkout exact et exécution de tous les fichiers de test terminés. Journal de job consulté ; artefact du journal complet #18431734107 archivé.
+- Régressions affectations/repos #53216410354 : SUCCESS, **425 tests réussis, 0 échec, 0 ignoré** ; journal consulté.
+- Provisions animales #53216410339 : SUCCESS, 63 tests réussis, 0 échec (journal lu dans le relevé précédent).
+- Identité mensuelle #53216410367 : SUCCESS.
+
+Les quatre métadonnées de runs confirment le même `head_sha` V517. Le HEAD de branche a ensuite avancé au commit documentaire `82897e2222193bcc8447d5bf0b96a58c878d2f0c`, parent direct de V517 ; aucun changement applicatif n'a été introduit par ce commit documentaire.
+
+Avancement métier inchangé : 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89), delta +0. Aucun statut métier n'est clôturé par cette validation de test.
