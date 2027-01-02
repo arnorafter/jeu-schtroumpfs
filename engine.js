@@ -1644,6 +1644,20 @@
     if(actor.missionCooldown>0)actor.missionCooldown--;
     let completed=[];
     (actor.missions||[]).slice().forEach(m=>{
+      // Espionage is resolved only by an explicit outcome; never process it as an expedition.
+      if(m.kind==='espionage'){
+        const valid=Array.isArray(m.team)&&m.team.length===2&&m.team.every((i,n)=>Number.isInteger(i)&&i>=0&&i<actor.people.length&&m.team.indexOf(i)===n&&String(actor.people[i]?.missionId)===String(m.id));
+        if(!valid){
+          (actor.people||[]).forEach(p=>{if(p&&String(p.missionId)===String(m.id))delete p.missionId;});
+          actor.missions=actor.missions.filter(x=>x!==m);
+          actor.missionCooldown=1;
+          actor.lastAIAction='Mission de renseignement annulée : équipe incohérente.';
+          completed.push({mission:m,cancelled:true,reason:'invalid_mission_team'});
+        }else{
+          completed.push({mission:m,pending:true,status:m.status});
+        }
+        return;
+      }
       if(m.kind==='prisoner_rescue'){
         const rescue=advanceAIRescueMission(actor,m,context,random);
         if(rescue.status==='completed')actor.missions=actor.missions.filter(x=>x.id!==m.id);
