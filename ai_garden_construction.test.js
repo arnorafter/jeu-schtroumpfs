@@ -86,7 +86,7 @@ test('AI garden construction uses the exact player cost and duration contract',(
  assert.ok(gardenCost&&gardenPlan);
  assert.equal(gardenCost.wood,5);
  assert.equal(gardenCost.fibres,2);
- assert.match(durations[1],/garden:2/);
+ assert.equal(E.BUILDING_RECIPES.garden.duration,2);
  assert.match(gardenPlan[1],/wood:5/);
  assert.match(gardenPlan[1],/fibres:2/);
  assert.match(gardenPlan[1],/duration:2/);
