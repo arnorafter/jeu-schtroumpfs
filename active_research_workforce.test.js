@@ -29,7 +29,7 @@ test('active researchers advance only the selected project and obey the shared w
   assert.equal(result.activeResearchProjectId,'forest_study');
   assert.ok(result.researchProgress>1);
   assert.equal(actor.research.projects[0].progress,result.researchProgress);
-  assert.equal(actor.people[0].fatigue,3);
+  assert.ok(Math.abs(actor.people[0].fatigue-(3/(E.personWorkFactor(actor.people[0],'research')/0.95)))<1e-9,'research fatigue must use the resident\'s research skill and traits');
   assert.equal(actor.knowledge,0);
 });
 
