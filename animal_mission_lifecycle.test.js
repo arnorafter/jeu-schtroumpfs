@@ -1023,3 +1023,21 @@ test('animal extension rejects invalid village food balances without mutating mi
    'invalid food balance must not mutate persisted provision ledgers');
  }
 });
+
+test('animal extension rejects insufficient food without partially debiting or mutating provision ledgers',()=>{
+ const a=actor();
+ a.food=0.49;
+ a.animals[0].missionId='M1';a.animals[0].available=false;
+ a.missions[0].animalId='A1';
+ a.missions[0].provisions=2;
+ a.missions[0].animalProvisions=1;
+ a.missions[0].totalProvisions=3;
+ const before=JSON.stringify({food:a.food,mission:a.missions[0],animal:a.animals[0]});
+ const result=E.chargeExpeditionAnimalExtension(a,a.missions[0],1);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,'insufficient_provisions');
+ assert.equal(result.cost,0.5);
+ assert.equal(result.available,0.49);
+ assert.equal(JSON.stringify({food:a.food,mission:a.missions[0],animal:a.animals[0]}),before,
+  'an unaffordable extension must not partially debit food or mutate persisted provision ledgers');
+});
