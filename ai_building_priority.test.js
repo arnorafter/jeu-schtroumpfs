@@ -41,3 +41,21 @@ test('AI construction skips an unaffordable higher-priority building and starts 
  assert.equal(result.started,true);
  assert.equal(result.id,'workshop');
 });
+
+test('Bloc 2 point 2: housing pressure is evaluated when food reserves are sufficient',()=>{
+ const actor=village({pop:12,houses:5,food:100,tools:20,security:70,health:100,
+  buildings:{garden:1,workshop:1,watch:1}});
+ const result=E.startAIConstruction(actor);
+ assert.equal(result.started,true);
+ assert.equal(result.id,'house');
+ assert.equal(actor.houses,5,'housing capacity changes only when construction completes');
+});
+
+test('Bloc 2 point 2: food shortage takes precedence over housing expansion',()=>{
+ const actor=village({pop:12,houses:5,food:0,tools:20,security:70,health:100,
+  buildings:{garden:1,workshop:1,watch:1}});
+ const result=E.startAIConstruction(actor);
+ assert.equal(result.started,true);
+ assert.equal(result.id,'garden');
+ assert.equal(actor.houses,5,'AI must not spend resources on housing during a food shortage');
+});
