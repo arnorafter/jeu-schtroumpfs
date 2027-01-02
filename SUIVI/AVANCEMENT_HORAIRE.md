@@ -1,3 +1,15 @@
+## V515 — garantir l'atomicité d'une prolongation animale non finançable · 2 janvier 2027
+
+- **État initial vérifié :** HEAD `782cfd21024719aa7064b3ab1ec07bc19ec69feb`, branche publiée `develop/bloc1-v136`. V514 et le référentiel Bloc 1 relus. Les quatre workflows V514 sont SUCCESS sur le SHA `5200fedd31eabad8bc072d9898d4ff2b61f80c6b`, dont 64/64 tests provisions.
+- **Travail concret :** ajout d'un test vérifiant qu'une prolongation animale coûtant 0,50 nourriture est refusée lorsque le village ne dispose que de 0,49, sans débit partiel ni mutation des registres de provisions/réservation.
+- **Commit applicatif :** `981dda9cb8a7eb3fbe3e1dd7527a0ce901b8e75d`. Fichier modifié : `animal_mission_lifecycle.test.js`.
+- **CI sur SHA exact :** provisions #53267528734 SUCCESS ; identité mensuelle #53267528782 SUCCESS ; régressions Bloc 1 #53267528750 en cours ; suite complète #53267528731 en cours. Aucun succès global annoncé avant la fin et lecture des journaux.
+- **Progression :** delta métier +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Bloc 1 uniquement.
+- **Prochain travail :** achever les contrôles CI V515 puis rapprocher les deux tâches métier ouvertes du classeur, et poursuivre la réconciliation provisions départ/prolongation/mois/retour.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+---
+
 ## V514 — verrouiller le rejet des soldes alimentaires invalides lors d'une prolongation · 2 janvier 2027
 
 - **État initial vérifié :** branche de travail publiée `develop/bloc1-v136`. Le journal horaire, le référentiel `SUIVI/REFERENTIEL_PERIMETRE_BLOC1.md`, le moteur `engine.js`, le test `animal_mission_lifecycle.test.js` et le workflow `.github/workflows/bloc1-regressions.yml` ont été relus. Le journal présent dans le dépôt remonte à V513 ; les affirmations antérieures V517 ne correspondent pas au contenu récupéré sur cette branche et ne sont pas reprises comme état courant.
