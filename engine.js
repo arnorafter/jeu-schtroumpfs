@@ -1654,7 +1654,13 @@
           actor.lastAIAction='Mission de renseignement annulée : équipe incohérente.';
           completed.push({mission:m,cancelled:true,reason:'invalid_mission_team'});
         }else{
-          completed.push({mission:m,pending:true,status:m.status});
+          const explicitOutcome=context.espionageOutcomes?.[m.id];
+          const target=(context.factions||[]).find(f=>f&&f!==actor&&f.faction===m.targetFaction);
+          if(explicitOutcome&&target){
+            const resolved=resolveAIEspionageMission(actor,target,m,explicitOutcome,context.monthIndex||0);
+            if(resolved.ok)completed.push({mission:m,espionage:resolved});
+            else completed.push({mission:m,pending:true,status:m.status,reason:resolved.reason});
+          }else completed.push({mission:m,pending:true,status:m.status});
         }
         return;
       }
