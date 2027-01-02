@@ -35,6 +35,9 @@ test('invalid, unknown or non-participant events cannot create memories',()=>{
   assert.equal(E.recordResidentMemory(actor,'p1',{...event('x','other',1)}).reason,'invalid_event_type');
   assert.equal(E.recordResidentMemory(actor,'missing',event('x','festival',1)).reason,'participant_not_found');
   assert.equal(E.recordResidentMemory(actor,'p1',{type:'festival',title:'Sans identifiant',summary:'x',monthIndex:1}).reason,'incomplete_event');
+  assert.equal(E.recordResidentMemory(actor,'p1',event('bad-month','festival',0)).reason,'incomplete_event');
+  assert.equal(E.recordResidentMemory(actor,'p1',event('bad-decimal','festival',1.5)).reason,'incomplete_event');
+  assert.equal(E.recordResidentMemory(actor,'',event('empty-id','festival',1)).reason,'no_participants');
   assert.equal(actor.people[0].memories.length,0);
 });
 
@@ -43,6 +46,10 @@ test('legacy saves receive an empty memory list and existing memories survive no
   E.normalizeSavedResidents(state);
   assert.deepEqual(state.people[0].memories,[]);
   assert.equal(state.people[1].memories[0].id,'d1');
+  state.people[1].memories.push(event('f1','festival',4),event('r1','rescue',2),event('bad','unknown',8));
+  E.normalizeSavedResidents(state);
+  assert.deepEqual(state.people[1].memories.map(m=>m.id),['r1','d1','f1']);
+  assert.deepEqual(state.people[1].memories.map(m=>m.importance),[5,3,2]);
 });
 
 test('memory dialogue falls back cleanly when no valid memory exists',()=>{
