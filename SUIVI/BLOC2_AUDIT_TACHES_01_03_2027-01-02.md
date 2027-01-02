@@ -92,3 +92,10 @@ Commits moteur/tests : `0003cdb` et `753a0a1`.
 - Aucun sabotage ajouté.
 
 Limite volontaire de cette première tranche : la résolution est appelée avec un résultat explicite ; les probabilités de détection/capture, la durée de déplacement et le déclenchement autonome par l'IA restent à intégrer après validation des règles et tests. La suite GitHub est en cours ; ne pas considérer le chantier terminé avant son résultat.
+
+
+### Validation de la première tranche espionnage
+
+La suite complète GitHub sur le commit de tests `753a0a1` est verte : **729 tests réussis, 0 échec** (run `53295824534`). Les quatre tests espionnage couvrent cible connue, réservation des deux éclaireurs, rapports approximatifs, suspicion après échec et rejet d'équipe corrompue.
+
+Cette validation porte sur les fonctions de démarrage/résolution et leurs garde-fous. Elle ne valide pas encore un cycle autonome complet : durée, calcul de détection/capture et déclenchement IA restent explicitement à faire. Ne pas clôturer le chantier espionnage à ce stade.
