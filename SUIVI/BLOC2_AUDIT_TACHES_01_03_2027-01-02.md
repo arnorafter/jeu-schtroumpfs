@@ -121,3 +121,14 @@ Le chantier reste ouvert : le déplacement/durée, les règles de détection et 
 - Les trois opérations prévues restent : ralentir la production, perturber une construction, détourner une expédition.
 - La résolution et ses conséquences restent à définir à partir des règles validées ; aucune probabilité, durée, coût ou effet n'a été inventé.
 - Validation précédente : 739 tests réussis, 0 échec sur le commit `dc2bd57`. La validation des derniers garde-fous est en attente.
+
+
+## Sabotage — résolution explicite, première étape (2 janvier 2027)
+
+- Moteur : `14a9dbae88125fe65b6576e3455f0077417df8a7` ; tests : `3b3662e07e26b513bc6742fbefe94c5a18ea183a`.
+- Une mission de sabotage peut maintenant recevoir un résultat explicite (`success` ou `failure`) dans `context.sabotageOutcomes[mission.id]`, comme l'espionnage.
+- Succès : l'opération et son résultat sont inscrits dans l'historique de la faction ciblée.
+- Échec : l'échec est inscrit et la suspicion ainsi que l'historique diplomatique de la cible sont mis à jour.
+- Sans résultat explicite, la mission reste en attente. Aucun tirage aléatoire ni chiffre de risque/durée/coût n'a été ajouté.
+- Trois tests couvrent succès, échec et résultat invalide. Le contrôle GitHub Actions n'a pas encore retourné de run associé au commit de tests : validation complète non acquise.
+- Limite restante : l'enregistrement de l'opération n'applique pas encore une perturbation effective à la production, au chantier ou à l'expédition. Ces effets doivent être raccordés aux systèmes existants sans inventer de pénalité.
