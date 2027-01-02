@@ -5,7 +5,7 @@
 - **Commit applicatif :** `981dda9cb8a7eb3fbe3e1dd7527a0ce901b8e75d`. Fichier modifié : `animal_mission_lifecycle.test.js`.
 - **CI sur SHA exact :** provisions #53267528734 SUCCESS (65/65) ; identité mensuelle #53267528782 SUCCESS (97/97) ; régressions Bloc 1 #53267528750 SUCCESS (427/427) ; suite complète #53267528731 SUCCESS (684/684, 147 fichiers). Les journaux confirment le checkout exact et l'exécution du nouveau test.
 - **Progression :** delta métier +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Bloc 1 uniquement.
-- **Prochain travail :** achever les contrôles CI V515 puis rapprocher les deux tâches métier ouvertes du classeur, et poursuivre la réconciliation provisions départ/prolongation/mois/retour.
+- **Prochain travail :** rapprocher les deux tâches métier ouvertes du classeur, puis poursuivre la réconciliation provisions départ/prolongation/mois/retour.
 - **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
 
 ---
