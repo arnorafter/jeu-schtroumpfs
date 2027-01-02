@@ -1,3 +1,24 @@
+## V522 — exploration autonome IA et priorités de production/construction · 2 janvier 2027
+
+- **Point 7 — exploration autonome :** correction du blocage lorsque tous les territoires frontaliers sont épuisés ; l'IA se replie sur les ressources déjà découvertes et conserve la priorité aux territoires inconnus exploitables. Deux tests de contrat ajoutés.
+- **Point 8 — production et construction :** ordre des chantiers aligné sur la fiche officielle (infirmerie, atelier, tour, potager, maison) ; les chantiers prioritaires non finançables sont sautés sans débit partiel. Hiérarchie de production existante conservée.
+- **CI sur SHA final `f0ba9153963faa3f116885a3fdbef3732601dd4a` :** suite complète #53340747057 **SUCCESS, 755/755** ; régressions ciblées #53340747068 **SUCCESS, 450/450**.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V522_2027-01-02.md`. Aucun pourcentage global modifié ; aucune ligne officielle du classeur clôturée sans rapprochement explicite.
+
+---
+
+## V523 — validation des tâches 9 à 14 et raccordements économie · 2 janvier 2027
+
+- **Points 9 à 11 :** fatigue modulée par compétence/trait validée ; animaux, soins et recherche couverts ; simulation intégrée de 600 mois pour chacune des trois factions, avec ressources, santé, fatigue, services, réparations et sauvegarde/reprise.
+- **Point 12 — spécialisations :** audit des profils des trois factions et comparaison sur 12 graines appariées. Gains moyens mesurés face aux profils neutralisés : Bleus +1,45 %, Noirs +1,88 %, Amazones +1,52 %. Ces résultats ne prouvent pas à eux seuls un équilibre inter-factions ; aucun bonus de compensation arbitraire n'est ajouté.
+- **Point 13 — biomes :** tests de bout en bout ajoutés pour extraction puis régénération mensuelle côté joueur et IA, ainsi que l'accessibilité de chaque biome dans les routes générées. Le calcul d'itinéraire ne débite pas le stock ; l'extraction au retour le fait.
+- **Point 14 — bâtiments :** contrats élargis aux cinq recettes constructibles, à l'entretien des sept catégories de bâtiments et aux réparations proportionnelles des cinq bâtiments disposant d'une recette. Cuisine et entrepôt n'ont pas de recette de construction/réparation dans le registre actuel ; aucune n'a été inventée.
+- **CI sur SHA applicatif final `6b470fb3c09df856796392bd7b36f1343dc81f83` :** suite complète #53341703272 **SUCCESS, 760/760** ; régressions ciblées #53341703164 **SUCCESS, 463/463**. Journaux relus, zéro échec.
+- **Points 15 / périmètre :** audit de la suite automatisée mis à jour. La CI verte valide les tests présents, mais ne clôt pas automatiquement toutes les lignes métier du classeur. Aucun pourcentage global modifié ; Bloc 2 non commencé.
+- **Fichiers de suivi :** fiches tâches 9 à 15 actualisées ; `SUIVI/LIVRAISON_BLOC1_V523_2027-01-02.md` détaille les preuves.
+
+---
+
 ## V521 — personnalités stratégiques IA et garde-fou de croissance démographique · 2 janvier 2027
 
 - **État vérifié :** branche `develop/bloc1-v136`. Cahier des charges IA relu : cinq orientations stratégiques (prudente, exploratrice, commerçante, indépendante, ambitieuse) et croissance démographique conditionnée au logement et aux réserves.
