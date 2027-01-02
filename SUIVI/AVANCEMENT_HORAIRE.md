@@ -6294,3 +6294,13 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 
 
 - **Complément V517 — 2 janvier 2027, 00h30 :** sur le SHA exact `0bd14c7f8d1982135232c2912cd0fbdd1b8ded68`, provisions animales #53216410339 **SUCCESS** (63 tests, 63 réussis, 0 échec ; journal lu, test V517 inclus) et identité mensuelle #53216410367 **SUCCESS**. Suite complète #53216410309 et régressions affectations/repos #53216410354 encore `in_progress`. Aucun PASS final revendiqué pour ces deux workflows. Le score métier reste à 82,02 % ; delta +0.
+
+
+## Vérification V517 — 2 janvier 2027, 01h21 (Europe/Paris)
+
+- HEAD de branche constaté au début de l'exécution : `82897e2222193bcc8447d5bf0b96a58c878d2f0c`, commit documentaire V517, parent direct du SHA applicatif `0bd14c7f8d1982135232c2912cd0fbdd1b8ded68`. Branche : `develop/bloc1-v136`.
+- CI finale sur le SHA applicatif V517 : suite complète #53216410309 SUCCESS ; régressions affectations/repos #53216410354 SUCCESS (**425/425**) ; provisions animales #53216410339 SUCCESS (**63/63**) ; identité mensuelle #53216410367 SUCCESS. Les quatre runs indiquent le SHA exact V517. Journaux de la suite complète et des régressions lus ; artefact de journal complet #18431734107.
+- Le rapport `SUIVI/LIVRAISON_BLOC1_V517_2027-01-02.md` a été complété avec ces résultats (commit documentaire `5a0b0ee37619bbe974961d64ff969fb19f37e045`).
+- Avancement métier inchangé : 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89), delta +0. Aucun nouveau code applicatif dans cette exécution.
+- Priorité suivante : exploiter le classeur source avec le workflow d'audit existant pour identifier exactement les deux tâches métier ouvertes, puis livrer une correction fonctionnelle ciblée sur le cycle des provisions. Bloc 1 uniquement ; Bloc 2 non commencé.
+- Aucune dépense, activation de facturation ou modification des paramètres de paiement.
