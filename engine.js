@@ -759,8 +759,10 @@
       !p.missionId&&!p.identityConflict&&
       (Number(p.health??100)<75||Number(p.illnessMonths)>0||Number(p.injuryMonths)>0));
     const candidates=[];
-    // One clear dynamic priority order: food, health, housing, tools, then defence.
-    // Unaffordable priorities are skipped so a lower-priority affordable need can proceed.
+    if(!(actor.buildings?.infirmary>0)&&medicalNeed)candidates.push('infirmary');
+    if(!(actor.buildings?.workshop>0)&&(Number(actor.tools)||0)<8)candidates.push('workshop');
+    if(!(actor.buildings?.watch>0)&&(Number(actor.security??50)<40))candidates.push('watch');
+    // Match the existing workforce food reserve: invest in a garden when recurring food demand is not covered.
     const animals=Array.isArray(actor.animals)?actor.animals:[];
     const animalIdentityCounts=new Map();
     const animalIdentityKeys=animal=>[...new Set([animal?.id,animal?.animalId].filter(id=>id!=null&&String(id).trim()!=='').map(String))];
@@ -769,13 +771,8 @@
       animal&&!animal.missionId&&!animal.identityConflict&&!animalIdentityKeys(animal).some(id=>animalIdentityCounts.get(id)>1)
     ).reduce((sum,animal)=>sum+(ANIMAL_SPECIES[animal.species||animal.type]?.food??.5),0);
     const foodSafetyThreshold=pop*1.5+animalFoodDemand*6;
-    const foodUrgent=(Number(actor.food)||0)<foodSafetyThreshold;
-    const housingUrgent=pop>=houses*2&&(Number(actor.food)||0)>30;
-    if(foodUrgent&&!(actor.buildings?.garden>0))candidates.push('garden');
-    if(medicalNeed&&!(actor.buildings?.infirmary>0))candidates.push('infirmary');
-    if(housingUrgent)candidates.push('house');
-    if(!(actor.buildings?.workshop>0)&&(Number(actor.tools)||0)<8)candidates.push('workshop');
-    if(!(actor.buildings?.watch>0)&&(Number(actor.security??50)<40))candidates.push('watch');
+    if((Number(actor.food)||0)<foodSafetyThreshold)candidates.push('garden');
+    if(pop>=houses*2&&Number(actor.food||0)>30)candidates.push('house');
     for(const id of candidates){
       const plan=AI_BUILDING_PLANS[id];
       if(!plan||Object.entries({wood:plan.wood,stone:plan.stone,fibres:plan.fibres})
