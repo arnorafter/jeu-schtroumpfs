@@ -41,3 +41,37 @@ test('monthly building effects remain explicit and bounded',()=>{
  assert.equal(result.toolProd,.25);
  assert.equal(result.services.kitchen,1);
 });
+
+
+test('all existing building types have explicit monthly upkeep and the combined ledger charges it once',()=>{
+ const single={
+  house:{wood:.12,fibres:.02},garden:{wood:.08,fibres:0},kitchen:{wood:.08,fibres:0},
+  warehouse:{wood:.08,fibres:0},workshop:{wood:.12,fibres:.02},infirmary:{wood:.08,fibres:.01},
+  watch:{wood:.12,fibres:0}
+ };
+ for(const [id,expected] of Object.entries(single)){
+  const actor={houses:id==='house'?1:0,buildings:id==='house'?{}:{[id]:1}};
+  assert.deepEqual(E.maintenance(actor),expected,id+' upkeep');
+ }
+ const all={houses:1,buildings:{garden:1,kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1}};
+ assert.deepEqual(E.maintenance(all),{wood:.68,fibres:.05});
+ const monthlyActor={faction:'blue',pop:0,food:0,wood:10,fibres:10,med:0,tools:0,health:100,fatigue:0,
+  houses:1,buildings:{garden:1,kitchen:1,warehouse:1,workshop:1,infirmary:1,watch:1}};
+ const result=E.monthly(monthlyActor,0,'blue',{});
+ assert.equal(result.upkeep.wood,.68);
+ assert.equal(result.upkeep.fibres,.05);
+ assert.equal(monthlyActor.wood,9.32);
+ assert.equal(monthlyActor.fibres,9.95);
+});
+
+test('each repairable building uses its shared recipe for proportional repair costs',()=>{
+ for(const id of Object.keys(E.BUILDING_RECIPES)){
+  const actor={houses:id==='house'?1:0,buildings:id==='house'?{}:{[id]:1},
+   buildingCondition:{[id]:50},wood:100,stone:100,fibres:100};
+  const recipe=E.BUILDING_RECIPES[id];
+  const result=E.repairBuilding(actor,id);
+  assert.equal(result.ok,true,id+' repair');
+  assert.deepEqual(result.cost,{wood:Math.ceil(recipe.wood*.5),stone:Math.ceil(recipe.stone*.5),fibres:Math.ceil(recipe.fibres*.5)});
+  assert.equal(actor.buildingCondition[id],100);
+ }
+});
