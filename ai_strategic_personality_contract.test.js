@@ -23,4 +23,5 @@ test('commercial, cautious and ambitious personalities influence diplomacy prefe
  assert.equal(E.aiStrategicDiplomacyPreference({faction:'girls',strategicPersonality:'commercial'},{faction:'blue'}),'trade');
  assert.equal(E.aiStrategicDiplomacyPreference({faction:'girls',strategicPersonality:'cautious'},{faction:'black'}),'cooperation');
  assert.equal(E.aiStrategicDiplomacyPreference({faction:'girls',strategicPersonality:'ambitious'},{faction:'black'}),'cooperation');
+ assert.equal(E.aiStrategicDiplomacyPreference({faction:'girls',strategicPersonality:'independent'},{faction:'black'}),'independent');
 });
