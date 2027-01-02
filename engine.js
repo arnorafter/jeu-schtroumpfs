@@ -1512,6 +1512,29 @@
     actor.lastAIAction='Une opération de sabotage est préparée ; sa résolution attend des règles validées.';
     return {ok:true,mission};
   }
+  function resolveAISabotageMission(actor,target,mission,outcome='success',monthIndex=0){
+    if(!actor||!target||!mission||mission.kind!=='sabotage'||mission.status!=='awaiting_resolution')return {ok:false,reason:'invalid_mission'};
+    if(!Array.isArray(actor.missions)||!actor.missions.includes(mission))return {ok:false,reason:'mission_not_active'};
+    if(mission.targetFaction!==target.faction)return {ok:false,reason:'wrong_target'};
+    if(!AI_SABOTAGE_OPERATIONS.includes(mission.operation))return {ok:false,reason:'invalid_operation'};
+    if(!['success','failure'].includes(outcome))return {ok:false,reason:'invalid_outcome'};
+    target.sabotageHistory=Array.isArray(target.sabotageHistory)?target.sabotageHistory:[];
+    const event={type:'sabotage',sourceFaction:actor.faction,operation:mission.operation,outcome,monthIndex:Number(monthIndex)||0,missionId:mission.id};
+    target.sabotageHistory.unshift(event);
+    target.sabotageHistory=target.sabotageHistory.slice(0,30);
+    if(outcome==='failure'){
+      target.suspicionByFaction=target.suspicionByFaction||{};
+      target.suspicionByFaction[actor.faction]=(Number(target.suspicionByFaction[actor.faction])||0)+1;
+      target.diplomacyHistory=Array.isArray(target.diplomacyHistory)?target.diplomacyHistory:[];
+      target.diplomacyHistory.unshift({type:'sabotage_suspected',sourceFaction:actor.faction,operation:mission.operation,monthIndex:Number(monthIndex)||0});
+      target.diplomacyHistory=target.diplomacyHistory.slice(0,30);
+      actor.lastAIAction='Opération de sabotage échouée : la faction ciblée devient méfiante.';
+    }else actor.lastAIAction='Opération de sabotage exécutée : action enregistrée chez la faction ciblée.';
+    mission.status='completed';mission.outcome=outcome;mission.resolutionMonth=Number(monthIndex)||0;
+    actor.missions=actor.missions.filter(m=>m!==mission);
+    actor.missionCooldown=1;
+    return {ok:true,outcome,targetFaction:target.faction,operation:mission.operation,event};
+  }
   const AI_ESPIONAGE_OBJECTIVES=['stocks','intentions','defenses','expeditions'];
   const AI_ESPIONAGE_METHODS=['observation','infiltration'];
   function espionageStockBand(value,population){
@@ -1666,8 +1689,13 @@
           actor.lastAIAction='Opération de sabotage annulée : ordre invalide.';
           completed.push({mission:m,cancelled:true,reason:'invalid_sabotage_order'});
         }else{
-          // Resolution waits for the validated risk and consequence rules.
-          completed.push({mission:m,pending:true,status:m.status});
+          const explicitOutcome=context.sabotageOutcomes?.[m.id];
+          const target=(context.factions||[]).find(f=>f&&f!==actor&&f.faction===m.targetFaction);
+          if(explicitOutcome&&target){
+            const resolved=resolveAISabotageMission(actor,target,m,explicitOutcome,context.monthIndex||0);
+            if(resolved.ok)completed.push({mission:m,sabotage:resolved});
+            else completed.push({mission:m,pending:true,status:m.status,reason:resolved.reason});
+          }else completed.push({mission:m,pending:true,status:m.status});
         }
         return;
       }
@@ -2396,7 +2424,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={AI_SABOTAGE_OPERATIONS,startAISabotageMission,AI_ESPIONAGE_OBJECTIVES,AI_ESPIONAGE_METHODS,espionageStockBand,buildAIEspionageReport,startAIEspionageMission,resolveAIEspionageMission,resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,aiStrategicDiplomacyPreference,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES,aiStrategicProfile,AI_STRATEGIC_PROFILES};
+  const api={AI_SABOTAGE_OPERATIONS,startAISabotageMission,resolveAISabotageMission,AI_ESPIONAGE_OBJECTIVES,AI_ESPIONAGE_METHODS,espionageStockBand,buildAIEspionageReport,startAIEspionageMission,resolveAIEspionageMission,resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,aiStrategicDiplomacyPreference,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES,aiStrategicProfile,AI_STRATEGIC_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
