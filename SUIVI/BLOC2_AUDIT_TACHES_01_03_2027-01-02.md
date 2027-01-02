@@ -50,3 +50,15 @@ Le moteur contient déjà l'exploration autonome (`planAIMission`, `advanceAIMis
 3. Ajouter le sabotage exceptionnel seulement après validation des tests d'espionnage et des conséquences diplomatiques.
 
 Aucun pourcentage officiel d'avancement n'est modifié par cet audit. Les paramètres provisoires du référentiel ne sont pas transformés en nouvelles règles.
+
+
+## Avancement technique — profils stratégiques (2 janvier 2027)
+
+- Commit moteur : `f1d12de85ae7d2152f1828a4545f388e46773b83`.
+- Ajout des trois profils exacts du référentiel : coopération/invention (bleus), récupération/opportunisme (noirs), nature/exploration (filles).
+- Initialisation de chaque faction IA avec son profil stratégique.
+- Ajout de `ai_strategic_profiles.test.js` : vérifie les trois profils, la gestion d'une faction inconnue et l'absence de modification des stocks lors de l'initialisation.
+- Commit des tests : `5e600406a311c39194120b700ce99766ecb0ec0f`.
+- La suite complète GitHub Actions a été déclenchée et était encore en cours lors de la mise à jour. Aucun résultat vert n'est revendiqué à ce stade.
+
+Cette étape pose l'identité stratégique de façon explicite. Elle ne prétend pas encore modifier les arbitrages de construction, d'expédition ou de diplomatie : cette intégration comportementale reste le prochain chantier.
