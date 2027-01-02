@@ -26,4 +26,4 @@ Branche : `develop/bloc1-v136`
 
 ## Validation
 
-La validation globale est acquise sur le commit `3aaf4aa4dde40381421d55021ac7f5af077eb961` : suite complète 721 tests, 721 réussis, 0 échec. Le contrat animaux/soins/recherche est inclus et passe.
+La validation est confirmée sur le SHA final `f0ba9153963faa3f116885a3fdbef3732601dd4a` : suite complète #53340747057 **SUCCESS, 755/755, zéro échec**. Le journal confirme l'inclusion de `animal_care_research_economy_contract.test.js`. Les dépenses alimentaires des animaux, leur exclusion lorsqu'ils sont en mission, la réservation du soigneur et la progression effective de la recherche restent couvertes ; aucun coefficient économique n'a été changé.
