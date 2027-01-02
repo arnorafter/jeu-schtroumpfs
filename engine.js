@@ -682,7 +682,7 @@
   function processPopulationGrowth(actor,monthNumber,resident={},options={}){
     if(!actor||typeof actor!=='object')return {ok:false,reason:'invalid_village'};
     const month=typeof monthNumber==='number'?monthNumber:
-      (typeof monthNumber==='string'&&/^\\d+$/.test(monthNumber.trim())?Number(monthNumber.trim()):NaN);
+      (typeof monthNumber==='string'&&/^\d+$/.test(monthNumber.trim())?Number(monthNumber.trim()):NaN);
     if(!Number.isSafeInteger(month)||month<1)return {ok:false,reason:'invalid_month'};
     const population=Math.max(Number(actor.pop)||0,Array.isArray(actor.people)?actor.people.length:0);
     if(population>=25){actor.pendingPopulationArrival=false;return {ok:false,reason:'population_limit',population,limit:25};}
