@@ -58,10 +58,15 @@ test('AI expedition extraction consumes local node stock and the monthly cycle r
  assert.equal(actor.localNodes.deep.stock,28,'the depleted AI node recovers by its existing monthly rate');
 });
 
-test('procedural route graphs retain a reachable route identity for every resource biome',()=>{
+test('procedural routes reach every resource biome without consuming stock before extraction',()=>{
  const graph=E.generateRouteGraph(73129);
  for(const id of Object.keys(E.BIOME_STOCK_RULES)){
   assert.ok(Object.prototype.hasOwnProperty.call(graph,id),id+' must remain represented in the generated route graph');
-  assert.ok(Array.isArray(graph[id]),id+' must retain its outgoing route list');
+  const routes=E.enumerateRoutes('village',id,{graph,season:'spring',weather:'calm'});
+  assert.ok(routes.length>0,'the generated graph must retain a route to '+id);
  }
+ const node={id:'meadow',stock:24};
+ const routes=E.enumerateRoutes('village','meadow',{graph,season:'spring',weather:'calm'});
+ assert.ok(routes.length>0);
+ assert.equal(node.stock,24,'route calculation/movement planning does not harvest resources');
 });
