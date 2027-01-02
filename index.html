@@ -570,7 +570,7 @@ function monthlyEconomy(actor, faction, month, isAI=false){
   if(populationArrivalDue&&(Number(actor.pop)||0)<25){
     const newcomerNames=['Timide','Malin','Pétillant','Rêveur','Agile'];
     const newcomerName=isAI?`Habitant ${actor.people?.length+1||1}`:newcomerNames[Math.floor(rand()*newcomerNames.length)];
-    const arrival=window.SmurfEngine.processPopulationGrowth(actor,mindex(),{id:`${actor.faction||'village'}-arrival-${mindex()}`,name:newcomerName,skill:isAI?2:1});
+    const arrival=window.SmurfEngine.processPopulationGrowth(actor,mindex(),{id:`${actor.faction||'village'}-arrival-${mindex()}`,name:newcomerName,skill:isAI?2:1},{requireFoodReserve:isAI});
     if(arrival.ok){
       const message=isAI?`Un nouvel habitant rejoint ${actor.name||'le village voisin'}.`:`${newcomerName} rejoint le village. Une maison était disponible !`;
       if(isAI){actor.log=actor.log||[];actor.log.unshift(message);}
