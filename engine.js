@@ -710,12 +710,13 @@
     if(!actor||!Array.isArray(actor.people))return {ok:false,reason:'invalid_village'};
     if(!event||typeof event!=='object'||!RESIDENT_MEMORY_TYPES.has(event.type))return {ok:false,reason:'invalid_event_type'};
     const eventId=String(event.id??'').trim(),title=String(event.title??'').trim(),summary=String(event.summary??'').trim();
-    if(!eventId||!title||!summary||!Number.isFinite(Number(event.monthIndex)))return {ok:false,reason:'incomplete_event'};
-    const ids=[...new Set((Array.isArray(residentIds)?residentIds:[residentIds]).filter(id=>id!=null).map(String))];
+    const monthIndex=Number(event.monthIndex);
+    if(!eventId||!title||!summary||!Number.isInteger(monthIndex)||monthIndex<1)return {ok:false,reason:'incomplete_event'};
+    const ids=[...new Set((Array.isArray(residentIds)?residentIds:[residentIds]).filter(id=>id!=null&&String(id).trim()!=='').map(id=>String(id).trim()))];
     if(!ids.length)return {ok:false,reason:'no_participants'};
     const participants=actor.people.filter(p=>p&&!p.identityConflict&&ids.includes(String(p.id??p.personId)));
     if(participants.length!==ids.length)return {ok:false,reason:'participant_not_found'};
-    const memory={id:eventId,type:event.type,title,summary,monthIndex:Number(event.monthIndex),importance:RESIDENT_MEMORY_IMPORTANCE[event.type]};
+    const memory={id:eventId,type:event.type,title,summary,monthIndex,importance:RESIDENT_MEMORY_IMPORTANCE[event.type]};
     participants.forEach(person=>{
       const memories=Array.isArray(person.memories)?person.memories.filter(m=>m&&m.id!==eventId):[];
       memories.push(memory);
@@ -741,7 +742,7 @@
       fatigue:Number(person.fatigue)||0,
       healthStatus:person.healthStatus||'stable',
       traits:Array.isArray(person.traits)?person.traits:[],
-      memories:Array.isArray(person.memories)?person.memories.filter(m=>m&&typeof m==='object').slice(0,RESIDENT_MEMORY_LIMIT):[]
+      memories:(Array.isArray(person.memories)?person.memories.filter(m=>m&&typeof m==='object'&&RESIDENT_MEMORY_TYPES.has(m.type)&&String(m.id??'').trim()&&String(m.title??'').trim()&&String(m.summary??'').trim()&&Number.isInteger(Number(m.monthIndex))&&Number(m.monthIndex)>=1).map(m=>({...m,monthIndex:Number(m.monthIndex),importance:RESIDENT_MEMORY_IMPORTANCE[m.type]})):[]).sort((a,b)=>b.importance-a.importance||b.monthIndex-a.monthIndex).slice(0,RESIDENT_MEMORY_LIMIT)
     }));
     return state.people;
   }
