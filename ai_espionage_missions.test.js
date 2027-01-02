@@ -1,0 +1,43 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const E=require('./engine.js');
+function village(faction){
+  return {faction,pop:10,food:40,wood:40,security:55,people:Array.from({length:6},(_,i)=>({id:faction+'-'+i,name:'Habitant '+i,job:i<3?'scout':'gatherer',skill:3,fatigue:0,health:100}))};
+}
+test('espionage requires a known target and reserves a real two-scout team',()=>{
+  const a=village('blue'),b=village('black');
+  assert.equal(E.startAIEspionageMission(a,b,'stocks','observation',4).reason,'target_not_known');
+  a.diplomaticContacts=['black'];
+  const started=E.startAIEspionageMission(a,b,'stocks','observation',4);
+  assert.equal(started.ok,true);
+  assert.equal(started.mission.team.length,2);
+  assert.equal(a.people.filter(p=>p.missionId===started.mission.id).length,2);
+  assert.equal(E.startAIEspionageMission(a,b,'stocks','observation',4).reason,'busy_or_cooldown');
+});
+test('successful espionage returns approximate stock bands, never exact rival stocks',()=>{
+  const a=village('blue'),b=village('black');a.diplomaticContacts=['black'];
+  const started=E.startAIEspionageMission(a,b,'stocks','observation',4);
+  const result=E.resolveAIEspionageMission(a,b,started.mission,'success',5);
+  assert.equal(result.ok,true);
+  assert.equal(result.report.confidence,'approximate');
+  assert.deepEqual(result.report.stocks,{food:'adequate',wood:'adequate',fibres:'low',stone:'low',med:'low'});
+  assert.equal(Object.values(result.report.stocks).some(v=>typeof v==='number'),false);
+  assert.equal(a.missions.length,0);
+  assert.equal(a.people.some(p=>p.missionId),false);
+});
+test('failed espionage raises target suspicion and records a diplomatic incident',()=>{
+  const a=village('blue'),b=village('black');a.diplomaticContacts=['black'];
+  const started=E.startAIEspionageMission(a,b,'defenses','infiltration',8);
+  const result=E.resolveAIEspionageMission(a,b,started.mission,'failure',9);
+  assert.equal(result.outcome,'failure');
+  assert.equal(b.suspicionByFaction.blue,1);
+  assert.equal(b.diplomacyHistory[0].type,'espionage_suspected');
+  assert.equal(a.missions.length,0);
+});
+test('espionage rejects malformed teams and unsupported objectives',()=>{
+  const a=village('blue'),b=village('black');a.diplomaticContacts=['black'];
+  assert.equal(E.startAIEspionageMission(a,b,'everything','observation').reason,'invalid_objective');
+  const started=E.startAIEspionageMission(a,b,'expeditions','observation');
+  a.people[started.mission.team[0]].missionId='corrupted';
+  assert.equal(E.resolveAIEspionageMission(a,b,started.mission,'success').reason,'invalid_mission_team');
+});
