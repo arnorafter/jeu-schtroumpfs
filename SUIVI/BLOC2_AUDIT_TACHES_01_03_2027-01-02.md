@@ -62,3 +62,12 @@ Aucun pourcentage officiel d'avancement n'est modifié par cet audit. Les param�
 - La suite complète GitHub Actions a été déclenchée et était encore en cours lors de la mise à jour. Aucun résultat vert n'est revendiqué à ce stade.
 
 Cette étape pose l'identité stratégique de façon explicite. Elle ne prétend pas encore modifier les arbitrages de construction, d'expédition ou de diplomatie : cette intégration comportementale reste le prochain chantier.
+
+
+## Intégration comportementale des profils — en cours de validation
+
+- Commit moteur : `d2fcc42855e81ec7bc077d31d11e721632fc6f8b`.
+- Les profils influencent désormais l'ordre des choix diplomatiques : les bleus tentent prioritairement la coopération ; les noirs privilégient le troc ; les autres situations conservent l'ordre équilibré existant.
+- Les conditions, coûts, probabilités de base et effets des actions diplomatiques restent inchangés. Aucun accès aux informations cachées n'est ajouté.
+- Test complémentaire dans `ai_strategic_profiles.test.js`, commit `e799967fad11db5f169774cd8799726def949936`.
+- La suite complète a été déclenchée ; statut observé : en cours. Validation finale non encore acquise.
