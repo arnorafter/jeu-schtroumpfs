@@ -1,0 +1,26 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const E=require('./engine.js');
+function village(faction){
+  return {faction,pop:10,people:[],diplomaticContacts:[],missions:[],missionCooldown:0};
+}
+test('sabotage planning accepts only the three documented operation types against a known faction',()=>{
+  const actor=village('blue'),target=village('black');
+  assert.deepEqual(E.AI_SABOTAGE_OPERATIONS,['delay_production','disrupt_construction','divert_expedition']);
+  assert.equal(E.startAISabotageMission(actor,target,'delay_production').reason,'target_not_known');
+  actor.diplomaticContacts=['black'];
+  const result=E.startAISabotageMission(actor,target,'delay_production',7);
+  assert.equal(result.ok,true);
+  assert.equal(result.mission.kind,'sabotage');
+  assert.equal(result.mission.operation,'delay_production');
+  assert.equal(result.mission.status,'awaiting_resolution');
+  assert.equal(E.startAISabotageMission(actor,target,'disrupt_construction').reason,'busy_or_cooldown');
+});
+test('sabotage planning rejects unsupported operations without changing the village',()=>{
+  const actor=village('blue'),target=village('black');
+  actor.diplomaticContacts=['black'];
+  const result=E.startAISabotageMission(actor,target,'destroy_village',3);
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,'invalid_operation');
+  assert.equal(actor.missions.length,0);
+});
