@@ -342,7 +342,7 @@ function registerPlayerWorldDiscovery(nodes){
 }
 function finishMission(m){
  let n=state.map.find(x=>x.id===m.nodeId);
- if(n&&!m.retreating){let result=window.SmurfEngine.resolveExpeditionReturn(m,n);let gain=result.gain;if(result.resource)state[result.resource]=(state[result.resource]||0)+gain;registerPlayerWorldDiscovery(m.route?.nodes||[n.id]);addlog(`Retour de l’expédition : ${n.name} découverte, ${gain} unités rapportées${m.incidents?.length?` après ${m.incidents.length} incident(s)`:''}.`);}
+ if(n&&!m.retreating){let result=window.SmurfEngine.resolveExpeditionReturn(m,n);let gain=result.gain;if(result.resource)state[result.resource]=(state[result.resource]||0)+gain;registerPlayerWorldDiscovery(m.route?.nodes||[n.id]);const participants=(Array.isArray(m.team)?[...new Set(m.team)]:[]).map(i=>state.people[i]).filter(Boolean).map(p=>p.id??p.personId).filter(id=>id!=null);if(participants.length)window.SmurfEngine.recordResidentMemory(state,participants,{id:`expedition-${m.id}`,type:'expedition',title:`Expédition à ${n.name}`,summary:`A participé à l’expédition et découvert ${n.name}.`,monthIndex:mindex()});addlog(`Retour de l’expédition : ${n.name} découverte, ${gain} unités rapportées${m.incidents?.length?` après ${m.incidents.length} incident(s)`:''}.`);}
  else if(m.retreating)addlog(`L’équipe rentre prudemment de ${m.destinationName}, sans récolte. Les éclaireurs sont sains et saufs.`);
  (Array.isArray(m.team)?[...new Set(m.team)]:[]).forEach(i=>{if(state.people[i]&&String(state.people[i].missionId)===String(m.id)){delete state.people[i].missionId;state.people[i].skill=Math.min(5,state.people[i].skill+.1);state.people[i].fatigue=Math.max(0,(state.people[i].fatigue||0)-3);}});
  const companion=window.SmurfEngine.releaseMissionAnimal(state,m.id,m.animalId);if(companion)addlog(`${companion.name} retrouve le village et se repose après le voyage.`);
@@ -386,7 +386,7 @@ function advanceMissions(){
          }else{
            state.missions=state.missions.filter(x=>x.id!==m.id);
            if(m.outcome==='failure')addlog('L’équipe de sauvetage est rentrée sans libérer le prisonnier.');
-           else addlog(`${completed.resident?.name||m.rescuedResidentName||'L’habitant'} est accueilli au village après le retour de l’équipe.`);
+           else {const participants=(m.team||[]).map(i=>state.people[i]).filter(Boolean).map(p=>p.id??p.personId).filter(id=>id!=null);if(completed.resident?.id!=null)participants.push(completed.resident.id);window.SmurfEngine.recordResidentMemory(state,participants,{id:`rescue-${m.id}`,type:'rescue',title:'Sauvetage réussi',summary:`A participé au sauvetage de ${completed.resident?.name||m.rescuedResidentName||'un habitant'}.`,monthIndex:mindex()});addlog(`${completed.resident?.name||m.rescuedResidentName||'L’habitant'} est accueilli au village après le retour de l’équipe.`);}
          }
        }
        return;
