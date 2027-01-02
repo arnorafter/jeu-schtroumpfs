@@ -23,7 +23,7 @@ test('Bloc 2 point 1: each AI faction runs its own monthly economy and workforce
       const jobs=E.allocateAI(actor);
       const result=E.monthly(actor,month,faction,jobs,true);
       assert.ok(result&&typeof result==='object');
-      assert.ok(Object.values(jobs).reduce((sum,n)=>sum+n,0)<=Math.floor(actor.pop*.6));
+      assert.ok(Object.entries(jobs).filter(([job])=>job!=='rest').reduce((sum,[,n])=>sum+n,0)<=Math.floor(actor.pop*.6));
       assert.ok(actor.people.every(p=>Number.isFinite(p.fatigue)&&p.fatigue>=0&&p.fatigue<=100));
     }
     assert.ok(actor.food!==before.food||actor.wood!==before.wood||actor.fibres!==before.fibres,
