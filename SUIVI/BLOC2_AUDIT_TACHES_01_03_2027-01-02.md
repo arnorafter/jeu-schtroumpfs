@@ -80,3 +80,15 @@ La première intégration des priorités stratégiques a modifié l'ordre des ti
 Correction au commit `65e0abc89348cd64cd55e901c5d2bdcaa32bf01e` : l'ordre stratégique n'est appliqué que lorsque les deux factions possèdent leur profil initialisé. Les acteurs anciens/non initialisés conservent le chemin diplomatique historique. L'interface initialise bien les deux factions IA au démarrage et lors du chargement.
 
 La nouvelle exécution complète est en cours au moment de cette note ; les 3 régressions ne sont donc pas encore déclarées corrigées tant que le résultat vert n'est pas confirmé.
+
+
+## Espionnage — première tranche technique
+
+Commits moteur/tests : `0003cdb` et `753a0a1`.
+- Démarrage d'une mission uniquement vers une faction déjà connue, avec objectif et méthode prédéfinis.
+- Réservation contrôlée de deux éclaireurs disponibles ; refus si équipe invalide ou village déjà en mission.
+- Succès : rapport daté et approximatif (bandes de stocks, état qualitatif des défenses, activité ou expéditions), sans divulguer les stocks exacts.
+- Échec : suspicion côté cible et trace dans l'historique diplomatique ; équipe libérée avec fatigue.
+- Aucun sabotage ajouté.
+
+Limite volontaire de cette première tranche : la résolution est appelée avec un résultat explicite ; les probabilités de détection/capture, la durée de déplacement et le déclenchement autonome par l'IA restent à intégrer après validation des règles et tests. La suite GitHub est en cours ; ne pas considérer le chantier terminé avant son résultat.
