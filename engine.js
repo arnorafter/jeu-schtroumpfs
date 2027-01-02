@@ -1890,7 +1890,7 @@
       const cooperationActive=rel.treaties.some(t=>t.type==='cooperation'&&t.status==='active'&&monthIndex<=t.endMonth);
       if(monthIndex%3===0&&cooperationActive&&rel.project?.completed!==1&&random()<.55){const project=resolveJointProject(a,b,rel,monthIndex,world);if(project.ok){actions.push({type:'joint_project',a:a.faction,b:b.faction,...project});continue;}}
       if(monthIndex%3===0&&random()<.20){const aNeed=(a.pop||15)*1.15,bNeed=(b.pop||15)*1.15;let aid=null;if((a.food||0)<aNeed&&(b.food||0)>=(b.pop||15)*1.8)aid=resolveMutualAid(b,a,'food',3,monthIndex);else if((b.food||0)<bNeed&&(a.food||0)>=(a.pop||15)*1.8)aid=resolveMutualAid(a,b,'food',3,monthIndex);if(aid?.ok){actions.push({type:'aid',...aid});continue;}}
-      const strategicPreference=aiStrategicDiplomacyPreference(a,b);
+      const strategicPreference=a.strategicProfile&&b.strategicProfile?aiStrategicDiplomacyPreference(a,b):'balanced';
       const canCooperate=!active&&rel.score>=35&&a.food>=(a.pop||15)*1.5&&b.food>=(b.pop||15)*1.5;
       const tryCooperation=()=>{if(!canCooperate||random()>=.16)return false;const t={type:'cooperation',status:'active',startMonth:monthIndex,endMonth:monthIndex+11};rel.treaties.push(t);newTreaties.push({...t,a:a.faction,b:b.faction});rel.score=clamp(rel.score+3,-100,100);recordAIRelation(rel,{type:'treaty_signed',treaty:t.type,monthIndex});actions.push({type:'treaty',a:a.faction,b:b.faction,treaty:t.type});return true;};
       const tryTrade=()=>{if(rel.score< -10||random()>=.42)return false;const trade=aiTradeBetween(a,b,rel,monthIndex);if(trade){actions.push(trade);return true;}return false;};
