@@ -1375,9 +1375,18 @@
     const profile=AI_STRATEGIC_PROFILES[faction];
     return profile?{id:profile.id,priorities:[...profile.priorities]}:null;
   }
+  const AI_STRATEGIC_PERSONALITIES=Object.freeze(['cautious','exploratory','commercial','independent','ambitious']);
+  function aiStrategicPersonality(seed=1,index=0,faction='blue'){
+    const source=String(seed)+'|'+String(index)+'|'+String(faction);
+    let hash=2166136261;
+    for(let i=0;i<source.length;i++){hash^=source.charCodeAt(i);hash=Math.imul(hash,16777619);}
+    return AI_STRATEGIC_PERSONALITIES[(hash>>>0)%AI_STRATEGIC_PERSONALITIES.length];
+  }
   function initializeAIFaction(actor,seed=1,index=0){
     actor.aiIndex=index;
     actor.strategicProfile=aiStrategicProfile(actor.faction);
+    if(!AI_STRATEGIC_PERSONALITIES.includes(actor.strategicPersonality))
+      actor.strategicPersonality=aiStrategicPersonality(seed,index,actor.faction);
     seedAIResidentProfiles(actor);
     actor.routeGraph=actor.routeGraph||generateRouteGraph((Number(seed)||1)+7919*(index+1));
     actor.knownNodes=Array.isArray(actor.knownNodes)?actor.knownNodes:['village','clearing'];
@@ -1453,8 +1462,14 @@
     const viable=candidates.filter(x=>x.node&&x.node.stock>0);
     if(!viable.length)return {launched:false,reason:'frontier_exhausted'};
     // Priorité aux ressources rares pour le village, mais aucun accès aux stocks du joueur.
-    const weights={food:0,wood:(actor.wood||0)<16?3:1,fibres:(actor.fibres||0)<8?3:1,stone:(actor.stone||0)<8?2:1,med:(actor.med||0)<2?2:1,rare:1};
-    viable.sort((a,b)=>((weights[b.node.res]||1)/(b.route.roundTripDays*(1+b.route.risk*2)))-((weights[a.node.res]||1)/(a.route.roundTripDays*(1+a.route.risk*2))));
+    const weights={food:0,wood:(actor.wood||0)<16?3:1,fibres:(actor.fibres||0)<8?3:1,stone:(actor.stone||0)<8?2:1,med:(actor.med||0)<2?2:1,rare:actor.strategicPersonality==='ambitious'?1.25:actor.strategicPersonality==='commercial'?1.1:1};
+    const missionScore=entry=>{
+      const base=(weights[entry.node.res]||1)/(entry.route.roundTripDays*(1+entry.route.risk*2));
+      if(actor.strategicPersonality==='cautious')return base/(1+entry.route.risk*2);
+      if(actor.strategicPersonality==='exploratory')return base*(1+entry.route.risk*.35);
+      return base;
+    };
+    viable.sort((a,b)=>missionScore(b)-missionScore(a));
     const pick=viable[Math.min(viable.length-1,Math.floor(random()*Math.min(2,viable.length)))];
     const routeDuration=pick.route?.months;
     // The cost helper preserves its legacy zero fallback; the AI launch must validate
@@ -2011,6 +2026,9 @@
 
   // Strategic orientation changes the order of diplomatic choices, never their costs or outcomes.
   function aiStrategicDiplomacyPreference(a,b){
+    const personalities=[a?.strategicPersonality,b?.strategicPersonality];
+    if(personalities.includes('commercial'))return 'trade';
+    if(personalities.includes('cautious')||personalities.includes('ambitious'))return 'cooperation';
     const factions=[a?.faction,b?.faction];
     if(factions.includes('black'))return 'trade';
     if(factions.includes('blue'))return 'cooperation';
@@ -2425,7 +2443,7 @@
     return {ok:true,choiceId,label:tactic.label,status:mission.status,remaining:mission.remaining};
   }
 
-  const api={AI_SABOTAGE_OPERATIONS,startAISabotageMission,resolveAISabotageMission,AI_ESPIONAGE_OBJECTIVES,AI_ESPIONAGE_METHODS,espionageStockBand,buildAIEspionageReport,startAIEspionageMission,resolveAIEspionageMission,resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,aiStrategicDiplomacyPreference,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES,aiStrategicProfile,AI_STRATEGIC_PROFILES};
+  const api={AI_SABOTAGE_OPERATIONS,startAISabotageMission,resolveAISabotageMission,AI_ESPIONAGE_OBJECTIVES,AI_ESPIONAGE_METHODS,espionageStockBand,buildAIEspionageReport,startAIEspionageMission,resolveAIEspionageMission,resolveCapture,resolvePrisonerRelease,resolvePrisonerExchange,startRescueMission,buildRescueAssessment,rescueSuccessChance,resolveRescueMission,completeRescueReturn,chooseRescuePatrolTactic,animalMissionProvisionCost,chargeExpeditionAnimalExtension,availableExpeditionScouts,suggestFoodReassignments,reserveMissionTeam,startAIConstruction,advanceAIConstruction,AI_BUILDING_PLANS,BUILDING_RECIPES,auditWorkforceIntegrity,auditSharedProjectIntegrity,effectiveJob,enumerateRoutes,routeEstimate,generateRouteGraph,generateRoadConditions,animalRouteEffect,chooseAIRoute,ROUTE_GRAPH,monthly,addResident,processPopulationGrowth,normalizeSavedResidents,applyWeatherImpact,serializeSaveState,parseSaveState,readSaveFromStorage,writeSaveToStorage,queuePendingEvent,completePendingEvent,advanceHouseConstruction,maintenance,repairBuilding,fatigueFactor,skillFactor,personWorkFactor,illnessWorkFactor,JOB_SKILL,TRAIT_EFFECTS,TRAIT_ALIASES,healthFactor,canWork,assignPerson,allocateAI,travelRisk,resolveTravelMonth,threatChance,resolveVillageThreat,expeditionDecisionOptions,resolveExpeditionDecision,resolveExpeditionReturn,expeditionExtractionYield,regenerateBiomeStocks,BIOME_STOCK_RULES,expeditionToolCost,chooseAIExpeditionDecision,planAIRescueMission,advanceAIRescueMission,ANIMAL_SPECIES,animalEncounter,adoptAnimal,careAnimals,assignAnimalToMission,releaseAnimalFromMission,releaseMissionAnimal,chooseAIAnimal,initializeAIFaction,aiFrontier,planAIMission,advanceAIMissions,createSharedWorld,updateSharedWorldDiscovery,sharedWorldStatus,advanceAIDiplomacy,aiStrategicDiplomacyPreference,AI_STRATEGIC_PERSONALITIES,aiStrategicPersonality,resolveDiplomaticVisit,resolveMutualAid,resolveJointProject,startSharedProject,advanceSharedProjects,applySharedInfrastructure,SHARED_PROJECT_TYPES,sendDiplomaticGift,resolveTradeOffer,TRADE_VALUES,seedAIResidentProfiles,AI_RESIDENT_PROFILES,aiStrategicProfile,AI_STRATEGIC_PROFILES};
   if(typeof module!=='undefined'&&module.exports) module.exports=api;
   root.SmurfEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
