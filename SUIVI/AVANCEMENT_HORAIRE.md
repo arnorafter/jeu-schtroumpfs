@@ -6328,3 +6328,18 @@ Prochaine action : poursuivre le contrat de retour de mission et de persistance 
 - Avancement métier inchangé : 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89), delta +0. Aucun nouveau code applicatif dans cette exécution.
 - Priorité suivante : exploiter le classeur source avec le workflow d'audit existant pour identifier exactement les deux tâches métier ouvertes, puis livrer une correction fonctionnelle ciblée sur le cycle des provisions. Bloc 1 uniquement ; Bloc 2 non commencé.
 - Aucune dépense, activation de facturation ou modification des paramètres de paiement.
+
+
+## V518 — rejet d'une route IA malformée avant prépaiement des provisions animales · 2 janvier 2027
+
+- **État initial :** branche `develop/bloc1-v136`, HEAD initial `1514a81b435358243c07a6704fe23e691ac37889`. Rapports V515/V517, référentiel Bloc 1 et code du cycle animal relus. `SUIVI/CONTINUITE.md` absent.
+- **Code :** `engine.js` vérifie maintenant que `pick.route.months` est fini et non négatif avant calcul du prépaiement animal dans `planAIMission()`. Une route malformée est refusée avec `invalid_animal_provisions` avant tout débit ou réservation. Le helper `animalMissionProvisionCost()` conserve son contrat historique de retour 0 pour les entrées invalides afin de ne pas casser les consommateurs existants.
+- **Test :** `animal_mission_lifecycle.test.js` couvre une route dont la distance produit une durée NaN et vérifie le refus de lancement, l'absence de débit alimentaire et l'absence de réservation des habitants/animal.
+- **Fichiers applicatifs :** `engine.js`, `animal_mission_lifecycle.test.js`.
+- **Corrections intermédiaires :** une première version du helper a fait échouer deux tests de compatibilité ; retour au contrat historique. Le premier test IA comparait aussi des champs de profil et un registre initialisé légitimement par le moteur ; les assertions ont été resserrées sur l'état économique et les réservations. Les échecs intermédiaires sont consignés dans le rapport V518.
+- **Commit final testé :** `5b648f29e0412dbc326fa4bb954b8dbac951c26d`.
+- **CI sur SHA exact final :** provisions animales #53274284782 SUCCESS (67/67) ; identité mensuelle #53274284777 SUCCESS (99/99) ; régressions affectations/repos #53274284801 SUCCESS (429/429) ; suite complète #53274284769 SUCCESS (686/686). Journaux ciblés et suite complète lus ; aucun test local revendiqué.
+- **Rapport :** `SUIVI/LIVRAISON_BLOC1_V518_2027-01-02.md`, publié.
+- **Avancement métier :** delta +0 ; score inchangé à 82,02 % (72 terminées, 2 en cours, 15 à faire sur 89). Aucun statut métier clôturé par ce garde-fou technique. Bloc 1 uniquement ; Bloc 2 non commencé.
+- **Prochain travail :** identifier et rapprocher les deux tâches métier ouvertes du classeur, puis poursuivre la réconciliation des provisions départ/prolongation/mois/retour.
+- **Coût :** aucune dépense, activation de facturation ou modification des paramètres de paiement.
